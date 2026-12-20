@@ -19,15 +19,15 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-| Script                        | What it does                                |
-| ----------------------------- | ------------------------------------------- |
-| `npm run dev`                 | Dev server with hot reload                  |
-| `npm run check`               | Format check, lint, type-check and tests    |
-| `npm run test:watch`          | Tests in watch mode                         |
-| `npm run build`               | Production build into `dist/`               |
-| `npm run preview`             | Serve the production build locally          |
-| `npm run format`              | Format all files                            |
-| `npm run generate-pwa-assets` | Regenerate app icons from `public/logo.svg` |
+| Script                   | What it does                                |
+| ------------------------ | ------------------------------------------- |
+| `npm run dev`            | Dev server with hot reload                  |
+| `npm run check`          | Format check, lint, type-check and tests    |
+| `npm run test:watch`     | Tests in watch mode                         |
+| `npm run build`          | Production build into `dist/`               |
+| `npm run preview`        | Serve the production build locally          |
+| `npm run format`         | Format all files                            |
+| `npm run build-app-icon` | Rebuild the app icons from the wiki artwork |
 
 To try the app on your phone during development, run `npm run dev -- --host` and open the printed network address on a phone connected to the same Wi-Fi.
 
@@ -76,4 +76,6 @@ The tag triggers [.github/workflows/release.yml](.github/workflows/release.yml),
 
 ## Credits
 
-Aeon's End is designed by Kevin Riley and published by Indie Boards & Cards. This is an unofficial fan project. Card data sources and their licences will be listed in `THIRD_PARTY_NOTICES.md`.
+Aeon's End is designed by Kevin Riley and published by Indie Boards & Cards. This is an unofficial fan project, not affiliated with the publishers.
+
+The app icon combines two pieces of Aeon's End artwork taken from the [Aeon's End wiki](https://aeonsend.wiki.gg): an opened breach token and the aether symbol (built by `scripts/build-app-icon.js`). This artwork belongs to its rights holders (Action Phase Games, Indie Boards & Cards) and is **not** covered by this project's MIT licence. Card data sources and their licences will be listed in `THIRD_PARTY_NOTICES.md`.

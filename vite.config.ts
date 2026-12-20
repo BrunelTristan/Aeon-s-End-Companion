@@ -12,7 +12,9 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'logo.svg', 'apple-touch-icon-180x180.png'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png'],
+      // The 512 px icons (~300 KB each) are only read when installing the app: keep them out of the offline cache.
+      includeManifestIcons: false,
       manifest: {
         name: "Aeon's End Companion",
         short_name: 'AE Companion',
@@ -38,6 +40,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2,json}'],
+        globIgnores: ['**/pwa-512x512.png', '**/maskable-icon-512x512.png'],
         navigateFallbackDenylist: [/^\/healthz$/],
       },
     }),

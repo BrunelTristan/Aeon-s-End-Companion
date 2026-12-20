@@ -8,7 +8,8 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 
 - [x] Repository, React 19 + Vite 8 + TypeScript 6 + Tailwind 4 + Zustand + Zod
 - [x] Clean architecture folders, with layer rules enforced by ESLint
-- [x] Offline, installable PWA with generated icons
+- [x] Offline, installable PWA
+- [x] App icon from the game's opened-breach and aether artwork (`npm run build-app-icon`)
 - [x] EN/FR dictionaries (English is the reference), language switch, dark theme
 - [x] CI: format, lint, type-check, tests, build, production dependency audit, multi-arch image build
 - [x] Release on a `v*.*.*` tag:

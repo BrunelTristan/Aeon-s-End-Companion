@@ -18,7 +18,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "generate-pwa-assets": "pwa-assets-generator"
+    "build-app-icon": "node scripts/build-app-icon.js"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -45,6 +45,7 @@
     "jsdom": "^29.1.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",

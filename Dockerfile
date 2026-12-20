@@ -3,7 +3,7 @@
 # ---- Build stage ----------------------------------------------------------
 # Runs once on the build machine's own architecture ($BUILDPLATFORM): the output is
 # static HTML/JS/CSS, identical for every target, so there is no need to emulate ARM here.
-FROM --platform=$BUILDPLATFORM node:24-alpine AS build
+FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./

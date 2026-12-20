@@ -1,0 +1,17 @@
+# Self-hosting example. Each installation sets two values, on the command line or in a .env file
+# next to this one:
+#   PORT          port to serve the app on, e.g. 8080
+#   IMAGE_DIGEST  image digest printed in the GitHub release notes, e.g. sha256:3f5a...
+#
+# The image is pinned by digest, not by a tag such as :latest or :1.2.0. A tag can be moved to
+# another image by anyone holding push rights to the registry; a digest is the hash of the image
+# content, so Docker refuses anything that is not exactly the released image.
+services:
+  aeons-end-companion:
+    image: ghcr.io/bruneltristan/aeon-s-end-companion@${IMAGE_DIGEST:?Set IMAGE_DIGEST to the digest listed in the release notes}
+    # To build from source instead, replace the image line above with:  build: .
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT:?Set PORT to the port this installation should use, e.g. PORT=8080}
+    ports:
+      - '${PORT}:${PORT}'

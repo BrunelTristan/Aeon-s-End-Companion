@@ -1,0 +1,79 @@
+# Aeon's End Companion
+
+A mobile-first companion app for the cooperative deck-building board game **Aeon's End**. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. At-the-table tracking (turn order, health, minions) comes later. Available in English and French, and works offline once installed on a phone.
+
+> Status: project foundation only. The planned features are listed in [TODO.md](TODO.md).
+
+## Stack
+
+React 19 · TypeScript 6 · Vite 8 · Tailwind CSS 4 · Zustand · Zod · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
+
+The code follows clean architecture and SOLID principles; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Getting started
+
+Requires Node.js 24 (see `.nvmrc`).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+| Script                        | What it does                                |
+| ----------------------------- | ------------------------------------------- |
+| `npm run dev`                 | Dev server with hot reload                  |
+| `npm run check`               | Format check, lint, type-check and tests    |
+| `npm run test:watch`          | Tests in watch mode                         |
+| `npm run build`               | Production build into `dist/`               |
+| `npm run preview`             | Serve the production build locally          |
+| `npm run format`              | Format all files                            |
+| `npm run generate-pwa-assets` | Regenerate app icons from `public/logo.svg` |
+
+To try the app on your phone during development, run `npm run dev -- --host` and open the printed network address on a phone connected to the same Wi-Fi.
+
+## Run with Docker
+
+Each release publishes one image for `linux/amd64`, `linux/arm64` and `linux/arm/v7` at `ghcr.io/bruneltristan/aeon-s-end-companion`; Docker pulls the right variant automatically.
+
+[compose.yaml](compose.yaml) needs two values per installation, best kept in a `.env` file next to it:
+
+```env
+PORT=9000
+IMAGE_DIGEST=sha256:<digest from the release notes>
+```
+
+```bash
+docker compose up -d     # then open http://<host>:9000
+```
+
+- **`PORT`**: the image does not impose a port; each installation picks its own.
+- **`IMAGE_DIGEST`**: each [GitHub release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases) lists the digest of its image. Pinning the digest rather than a tag such as `latest` guarantees you run exactly the released image: a tag can be re-pointed by anyone who obtains push rights to the registry, a digest cannot. To upgrade, replace the digest with the one from the newer release.
+
+To build the image from source, replace the `image:` line in `compose.yaml` with `build: .` and run `docker compose up -d --build`.
+
+Without Compose: `docker run -d -e PORT=9000 -p 9000:9000 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>`.
+
+## Releases
+
+```bash
+npm version minor          # or patch / major: bumps package.json and creates the vX.Y.Z tag
+git push --follow-tags
+```
+
+The tag triggers [.github/workflows/release.yml](.github/workflows/release.yml), which:
+
+1. Runs the full CI.
+2. Pushes the multi-arch image to GitHub Container Registry.
+3. Creates a GitHub release with the zipped static build and the image digest to pin in `.env`.
+
+## Contributing
+
+`main` is protected: for now only the repository owner can push to it (see [.github/rulesets/](.github/rulesets/)). Suggestions and bug reports are welcome as issues.
+
+## Licence
+
+[MIT](LICENSE).
+
+## Credits
+
+Aeon's End is designed by Kevin Riley and published by Indie Boards & Cards. This is an unofficial fan project. Card data sources and their licences will be listed in `THIRD_PARTY_NOTICES.md`.

@@ -1,0 +1,170 @@
+# TODO
+
+Backlog for Aeon's End Companion. Tick items as they are done.
+
+---
+
+## 0. Foundation
+
+- [x] Repository, React 19 + Vite 8 + TypeScript 6 + Tailwind 4 + Zustand + Zod
+- [x] Clean architecture folders, with layer rules enforced by ESLint
+- [x] Offline, installable PWA with generated icons
+- [x] EN/FR dictionaries (English is the reference), language switch, dark theme
+- [x] CI: format, lint, type-check, tests, build, production dependency audit, multi-arch image build
+- [x] Release on a `v*.*.*` tag:
+  - Docker image for `linux/amd64`, `linux/arm64` and `linux/arm/v7`, pushed to GHCR
+  - GitHub release with the static web build as a zip
+- [x] `compose.yaml`: each installation chooses its port with `PORT`; the image imposes none
+- [x] Image pinned by digest (`IMAGE_DIGEST`), printed in each GitHub release's notes
+- [ ] Sign the image with GitHub artifact attestations and document `gh attestation verify` for installers
+- [x] MIT licence
+- [ ] Push to GitHub
+  - [ ] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
+  - [ ] Make the GHCR package public if wanted
+- [ ] `THIRD_PARTY_NOTICES.md`, added with the first imported external data
+- [ ] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
+- [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
+
+---
+
+## MVP: v1.0 "Prepare a game"
+
+Goal: on a phone, even offline, prepare a game: choose the collection, then draw the market, the nemesis and the mages. Playing at the table is **not** in the MVP.
+
+Everything is built and must work in **English** first. The **French translation** (interface and card texts) ships with the MVP.
+
+### M1. Card catalogue (`catalog`)
+
+- [ ] Domain model:
+  - Expansion: id, wave, standalone or expansion, name per language
+  - Supply card: gem / relic / spell, cost, text per language
+  - Mage
+  - Nemesis: difficulty, HP, box
+- [ ] Data import script that converts on3iro (English) and Forthtilliath (French) data into our own JSON format, keeping attribution
+- [ ] `JsonCatalogRepository` adapter, validated with Zod, plus a test that the bundled data parses
+- [ ] All 27 boxes, waves 1–9 (_Extension count_)
+- [ ] Card text in English, translated to French; falls back to English when no French text exists (_Card translation_)
+
+### M2. Collection (`collection`)
+
+- [ ] Choose owned boxes as any subset, with no forced core box (_Accept extension without set_)
+  - Show a warning, not a block, when no standalone box is selected
+- [ ] Select all, none, or a whole wave; the choice is saved on the device
+
+### M3. Market (`market`)
+
+- [ ] Market randomizer: 3 gems, 2 relics, 4 spells from the collection, no duplicates (_Market Randomizer_)
+- [ ] Presets: official Market Setup 1–6 (type and cost rule per slot) plus fully random (_Market Pre setup_)
+- [ ] Re-draw one slot; ban a card
+- [ ] Constraint solver with a clear message when the collection cannot satisfy a preset
+
+### M4. Nemesis and mages (`setup`)
+
+- [ ] Nemesis randomizer with a difficulty filter (_Némésis Randomizer_), plus manual choice (default)
+- [ ] Mage randomizer without duplicates, plus manual choice (default)
+- [ ] 1–4 players, including solo (_Allow One player_)
+- [ ] Setup summary screen: market, nemesis and mages, ready to lay out on the table
+
+### M8. Quality gates for v1.0
+
+- [ ] Every screen and every card with a French text is available in French (the type-checker enforces the interface keys)
+- [ ] One-hand layout, touch targets of at least 44 px, checked at 360 px wide
+- [ ] Domain test coverage of at least 90 %
+- [ ] Lighthouse mobile scores of at least 90 for performance, accessibility and best practices
+- [ ] Accessibility: labelled controls, AA contrast, usable with a screen reader
+
+---
+
+## After the MVP: play at the table (v2)
+
+### M5. Turn order (`turn-order`)
+
+- [ ] Turn order deck by player count, following the official rules, including the solo variants (_Order Randomizer_)
+- [ ] Draw, reshuffle at the end of the round, history of the round
+- [ ] Card-effect actions: put a card on top or bottom, reveal the next card, shuffle the remaining deck
+
+### M6. Battle tracking (`battle`)
+
+- [ ] Health of Gravehold (30), the nemesis (from its data) and each mage (10) (_Némésis management_, basic version)
+- [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
+- [ ] Large +/- buttons, long press for ±5
+- [ ] End-of-game screen: victory or defeat
+- [ ] "Start the game" button on the setup summary screen
+
+### M7. Persistence and play UX
+
+- [ ] Save the game in progress automatically and resume it after closing the app (`GameRepository` port)
+- [ ] Keep the screen awake during a game (`WakeLock` port)
+- [ ] Undo the last action
+- [ ] "New version available" prompt for PWA updates
+
+---
+
+## Additional features
+
+### At the table
+
+- [ ] Nemesis deck automation: tiered deck by player count, guided nemesis turn with attacks, powers and minions (_Némésis management_, full version; idea from L)
+  - Needs per-nemesis data; start with the base box
+- [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
+- [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
+- [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
+- [ ] Mage board: charges, opened breaches
+- [ ] Full undo history across all actions
+
+### Setup
+
+- [ ] Custom market templates: type and cost range per slot, saved on the device (_Market Pre setup_, advanced; idea from F)
+- [ ] F's named market templates (Équilibré, Porte-monnaie percé, …)
+- [ ] Tutorials market template
+- [ ] Expedition / campaign mode (idea from F and O)
+- [ ] Share a setup by URL or QR code, using a seeded `RandomSource`
+- [ ] Collection profiles, one per player's collection
+- [ ] Promos
+
+### Content and visuals
+
+- [ ] Card display styled by type and cost (_Card visuals_)
+  - Use real card images
+- [ ] Browser for cards, mages and nemeses, with search and filters
+- [ ] Favourites and personal notes
+
+### Languages
+
+- [ ] More interface languages (IT, DE, ES, PL) (_App translation_)
+- [ ] German and Polish card data from O
+- [ ] Mark fan translations clearly for boxes that have no official French edition
+
+### History and data
+
+- [ ] Game history: win/loss per nemesis and mage, difficulty
+- [ ] Export and import of all saved data (JSON backup)
+
+### Look and feel
+
+- [ ] Gem / relic / spell colour coding, animations, haptic feedback, sound cues (_App visuals_)
+
+### Distribution
+
+- [ ] Optional: wrap with Capacitor for the Play Store / App Store
+
+---
+
+## Where each of your 14 features lands
+
+| Feature                      | Milestone                                            |
+| ---------------------------- | ---------------------------------------------------- |
+| App translation              | MVP: English + French; more languages later          |
+| Card translation             | M1 (English + French)                                |
+| Card visuals                 | After the MVP                                        |
+| App visuals                  | Ongoing; polish after the MVP                        |
+| Dark theme                   | Done                                                 |
+| Market Randomizer            | M3                                                   |
+| Market Pre setup             | M3 (official setups); custom templates after the MVP |
+| Order Randomizer             | M5, after the MVP                                    |
+| Némésis Randomizer           | M4                                                   |
+| Minions Management           | M6, after the MVP (manual); automated later          |
+| Némésis management           | M6, after the MVP (health); nemesis deck later       |
+| Extension count              | M1 (27 boxes)                                        |
+| Accept extension without set | M2                                                   |
+| Allow One player             | M4 (setup for 1–4 players); solo turn order in M5    |

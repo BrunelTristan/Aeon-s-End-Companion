@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+
+# Build and test output
+dist
+dev-dist
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local research notes (kept out of GitHub)
+docs/research/
+
+# Local env files
+.env
+.env.*
+*.local
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

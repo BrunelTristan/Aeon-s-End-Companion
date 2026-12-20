@@ -12,7 +12,7 @@ The code follows clean architecture and SOLID principles; see [docs/ARCHITECTURE
 
 ## Getting started
 
-Requires Node.js 24 (see `.nvmrc`).
+Requires Node.js 26 (see `.nvmrc`).
 
 ```bash
 npm install

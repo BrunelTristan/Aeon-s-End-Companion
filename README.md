@@ -6,7 +6,7 @@ A mobile-first companion app for the cooperative deck-building board game **Aeon
 
 ## Stack
 
-React 19 · TypeScript 6 · Vite 8 · Tailwind CSS 4 · Zustand · Zod · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
+React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Zustand · Zod · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
 
 The code follows clean architecture and SOLID principles; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

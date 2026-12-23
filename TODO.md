@@ -17,11 +17,11 @@ Backlog for Aeon's End Companion. Tick items as they are done.
   - GitHub release with the static web build as a zip
 - [x] `compose.yaml`: each installation chooses its port with `PORT`; the image imposes none
 - [x] Image pinned by digest (`IMAGE_DIGEST`), printed in each GitHub release's notes
-- [ ] Sign the image with GitHub artifact attestations and document `gh attestation verify` for installers
+- [x] Sign the image with GitHub artifact attestations and document `gh attestation verify` for installers
 - [x] MIT licence
 - [x] Push to GitHub
   - [x] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
-  - [ ] Make the GHCR package public if wanted
+  - [x] Make the GHCR package public if wanted
 - [x] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
 

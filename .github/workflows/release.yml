@@ -19,6 +19,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write # request the short-lived signing certificate
+      attestations: write # store the attestation
     outputs:
       # Digest of the multi-arch image index: what installations pin in compose.yaml.
       digest: ${{ steps.build.outputs.digest }}
@@ -57,6 +59,18 @@ jobs:
           sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # Registry names must be lowercase; the repository name is not.
+      - name: Lowercase the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "${GITHUB_ENV}"
+
+      - name: Sign the image with a build provenance attestation
+        uses: actions/attest@v4
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false
 
   github-release:
     name: GitHub release with the static build and the image digest
@@ -102,6 +116,12 @@ jobs:
             echo '```'
             echo
             echo "Full reference: \`${image}@${DIGEST}\`"
+            echo
+            echo "Check that this repository built it (needs the GitHub CLI, signed in):"
+            echo
+            echo '```bash'
+            echo "gh attestation verify oci://${image}@${DIGEST} --repo ${GITHUB_REPOSITORY}"
+            echo '```'
             echo
           } > release-notes.md
 

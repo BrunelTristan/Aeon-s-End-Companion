@@ -8,6 +8,7 @@ Mobile-first web app (PWA) for the Aeon's End board game. The MVP covers game se
 - `npm run check`: format check, lint, type-check and tests. **Run it before saying a task is done.**
 - `npm run build`: production build into `dist/`
 - `npm run format`: fix formatting
+- `npm run lighthouse`: mobile Lighthouse scores of every screen, on a production build (needs Google Chrome)
 
 ## Architecture
 
@@ -46,6 +47,9 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 - No hard-coded user-visible text. Add keys to `src/presentation/i18n/en.ts` (the reference), then translate them in `fr.ts`; the type-checker fails if a key is missing.
 - Card data follows the same rule: English text is required, French text is a translation that falls back to English when missing.
 - Style with Tailwind classes. The only CSS file is `src/presentation/styles/index.css`.
+- **Run `npm run lighthouse` after every visual change** (components, screens, styles, icons, `index.html`), before saying the task is done. It covers performance, accessibility and best practices.
+- **Alert the owner if any score goes down or is below 95**: name the screen, the category, the score before and after, and the likely cause. The script ignores performance drops of 1 or 2 points, which are measurement noise. The reference scores are in `scripts/lighthouse-baseline.json`; never lower them without the owner's agreement. After an improvement, save the new scores with `npm run lighthouse -- --update-baseline`.
+- A new screen must be added to `scripts/lighthouse.js`.
 
 ## Data
 

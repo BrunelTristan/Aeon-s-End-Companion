@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@infrastructure/shared/zod';
 import type { CollectionRepository } from '@application/collection/CollectionRepository';
 import { Collection } from '@domain/collection/Collection';
 import { JsonStorage } from './JsonStorage';

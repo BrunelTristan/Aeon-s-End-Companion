@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@infrastructure/shared/zod';
 import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
 import { JsonStorage } from './JsonStorage';
 

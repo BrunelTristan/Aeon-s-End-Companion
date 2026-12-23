@@ -10,7 +10,12 @@ import { CollectionEditor } from './CollectionEditor';
 function Harness({ initial }: { initial: Collection }) {
   const [collection, setCollection] = useState(initial);
   return (
-    <CollectionEditor expansions={EXPANSIONS} collection={collection} onChange={setCollection} />
+    <CollectionEditor
+      headingLevel={2}
+      expansions={EXPANSIONS}
+      collection={collection}
+      onChange={setCollection}
+    />
   );
 }
 

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { CARD_TYPES } from '@domain/catalog/SupplyCard';
 

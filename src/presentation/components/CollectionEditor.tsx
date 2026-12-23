@@ -9,10 +9,18 @@ interface CollectionEditorProps {
   expansions: readonly Expansion[];
   collection: Collection;
   onChange: (collection: Collection) => void;
+  /** Level of the wave titles: one below the title they sit under. */
+  headingLevel: 2 | 3;
 }
 
 /** Owned boxes, grouped by wave: one tap per box, or one tap for a whole wave. */
-export function CollectionEditor({ expansions, collection, onChange }: CollectionEditorProps) {
+export function CollectionEditor({
+  expansions,
+  collection,
+  onChange,
+  headingLevel,
+}: CollectionEditorProps) {
+  const WaveHeading = `h${headingLevel}` as const;
   const t = useMessages();
   const name = useLocalize();
   const waves = [...new Set(expansions.map(({ wave }) => wave))];
@@ -58,7 +66,7 @@ export function CollectionEditor({ expansions, collection, onChange }: Collectio
         const ownership = collection.waveOwnership(expansions, wave);
         return (
           <section key={wave} className="space-y-2">
-            <h3>
+            <WaveHeading>
               <button
                 type="button"
                 aria-pressed={ownership === 'all' ? true : ownership === 'some' ? 'mixed' : false}
@@ -81,7 +89,7 @@ export function CollectionEditor({ expansions, collection, onChange }: Collectio
                   {format(t.collection.waveCount, { owned, total: boxes.length })}
                 </span>
               </button>
-            </h3>
+            </WaveHeading>
             <div className="flex flex-wrap gap-2">
               {boxes.map((expansion) => (
                 <button

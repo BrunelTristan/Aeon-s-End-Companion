@@ -68,9 +68,9 @@ Everything is built and must work in **English** first. The **French translation
 ### M8. Quality gates for v1.0
 
 - [x] Every screen and every card with a French text is available in French (the type-checker enforces the interface keys)
-- [ ] One-hand layout, touch targets of at least 44 px, checked at 360 px wide
+- [x] One-hand layout, touch targets of at least 44 px, checked at 360 px wide
 - [x] Domain test coverage of at least 90 %
-- [ ] Lighthouse mobile scores of at least 90 for performance, accessibility and best practices
+- [x] Lighthouse mobile scores of at least 90 for performance, accessibility and best practices
 - [ ] Accessibility: labelled controls, AA contrast, usable with a screen reader
 
 ---

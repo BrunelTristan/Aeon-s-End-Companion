@@ -14,6 +14,7 @@ describe('App', () => {
       await screen.findByRole('heading', { name: 'Which boxes do you own?' }),
     ).toBeInTheDocument();
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('Wave 1');
     const continueButton = screen.getByRole('button', { name: 'Continue with 0 boxes' });
     expect(continueButton).toBeDisabled();
 

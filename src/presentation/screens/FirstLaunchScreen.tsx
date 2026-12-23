@@ -38,7 +38,12 @@ export function FirstLaunchScreen() {
     >
       <div className="space-y-4">
         <p className="text-sm text-slate-300">{t.collection.firstLaunchHint}</p>
-        <CollectionEditor expansions={catalog.expansions} collection={draft} onChange={setDraft} />
+        <CollectionEditor
+          expansions={catalog.expansions}
+          collection={draft}
+          onChange={setDraft}
+          headingLevel={2}
+        />
       </div>
     </Screen>
   );

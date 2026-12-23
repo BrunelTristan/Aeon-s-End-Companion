@@ -60,6 +60,7 @@ export function SettingsScreen() {
               expansions={catalog.expansions}
               collection={collection}
               onChange={changeCollection}
+              headingLevel={3}
             />
           </Section>
         )}

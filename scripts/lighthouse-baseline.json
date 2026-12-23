@@ -1,0 +1,22 @@
+{
+  "first-launch": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100
+  },
+  "prepare": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100
+  },
+  "game": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100
+  },
+  "settings": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100
+  }
+}

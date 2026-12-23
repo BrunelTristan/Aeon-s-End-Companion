@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '@infrastructure/shared/zod';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
 import { DIFFICULTY_FILTERS } from '@domain/setup/difficulty';
 import {

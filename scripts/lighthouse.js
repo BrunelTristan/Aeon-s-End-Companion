@@ -1,0 +1,171 @@
+/* global document, location -- used by the functions that run inside the page */
+// Checks the mobile Lighthouse scores of every screen, on the production build in dist/.
+//
+// Alerts (and exits with an error) when a score is below FLOOR or lower than the one saved in
+// lighthouse-baseline.json (beyond TOLERANCE). Needs Google Chrome.
+//
+// Usage: npm run lighthouse                         build, then check
+//        npm run lighthouse -- --update-baseline    also save the scores as the new reference
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, extname, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import lighthouse from 'lighthouse';
+import puppeteer from 'puppeteer-core';
+
+const FLOOR = 95;
+// Performance is timed, so it moves by a point or two between identical runs. The rest is exact.
+const TOLERANCE = { performance: 2, accessibility: 0, 'best-practices': 0 };
+const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
+const STEP_TIMEOUT = 10_000;
+const updateBaseline = process.argv.includes('--update-baseline');
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const baselineFile = join(root, 'scripts', 'lighthouse-baseline.json');
+const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')) : {};
+
+const MIME_TYPES = {
+  '.html': 'text/html',
+  '.js': 'application/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+};
+const COMPRESSED = ['.html', '.js', '.css', '.json', '.webmanifest', '.svg'];
+
+/** Serves dist/ the way nginx does in production: same security headers, gzip, index.html fallback. */
+async function serveBuild() {
+  const nginxHeaders = readFileSync(join(root, 'docker', 'security-headers.conf'), 'utf8');
+  const headers = [...nginxHeaders.matchAll(/^add_header (\S+) "(.*)" always;/gm)];
+  if (headers.length === 0) throw new Error('No header found in docker/security-headers.conf');
+
+  const server = createServer((request, response) => {
+    const { pathname } = new URL(request.url, 'http://localhost');
+    let file = join(dist, pathname);
+    if (!file.startsWith(dist + sep) || !existsSync(file) || statSync(file).isDirectory()) {
+      file = join(dist, 'index.html');
+    }
+    const extension = extname(file);
+    for (const [, name, value] of headers) response.setHeader(name, value);
+    response.setHeader('Content-Type', MIME_TYPES[extension] ?? 'application/octet-stream');
+    // No service worker: its cache would make a screen look faster than on a first visit.
+    const body = pathname === '/registerSW.js' ? Buffer.alloc(0) : readFileSync(file);
+    if (COMPRESSED.includes(extension)) {
+      response.setHeader('Content-Encoding', 'gzip');
+      response.end(gzipSync(body));
+    } else {
+      response.end(body);
+    }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  return server;
+}
+
+async function clickButton(page, text) {
+  const button = await page.waitForSelector(`button::-p-text(${text})`, { timeout: STEP_TIMEOUT });
+  await button.click();
+}
+
+/** Owns every box and draws a game, so that the other screens have real content. */
+async function prepareGame(page, url) {
+  await page.goto(url);
+  await clickButton(page, 'Select all');
+  await clickButton(page, 'Continue');
+  await clickButton(page, 'Draw the game');
+  await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
+}
+
+async function audit(page, url, title) {
+  await page.goto('about:blank');
+  const session = await page.createCDPSession();
+  await session.send('Network.clearBrowserCache');
+  await session.detach();
+
+  // The page's storage holds the collection and the game: keep it.
+  const flags = { onlyCategories: CATEGORIES, disableStorageReset: true, logLevel: 'error' };
+  const { lhr } = await lighthouse(url, flags, undefined, page);
+  if (lhr.runtimeError) throw new Error(lhr.runtimeError.message);
+  const shown = await page.evaluate(() => document.querySelector('h1')?.textContent);
+  if (shown !== title) throw new Error(`Expected the screen "${title}", got "${shown}"`);
+  return lhr;
+}
+
+const scoresOf = (lhr) =>
+  Object.fromEntries(CATEGORIES.map((id) => [id, Math.round(lhr.categories[id].score * 100)]));
+
+const failedAudits = (lhr) =>
+  CATEGORIES.flatMap((id) =>
+    lhr.categories[id].auditRefs
+      .filter(({ id: ref, weight }) => weight > 0 && (lhr.audits[ref].score ?? 1) < 0.9)
+      .map(({ id: ref }) => `${id}: ${lhr.audits[ref].title}`),
+  );
+
+function alertsFor(screen, scores) {
+  return CATEGORIES.flatMap((id) => {
+    const before = baseline[screen]?.[id];
+    const alerts = [];
+    if (scores[id] < FLOOR) alerts.push(`${screen}: ${id} is ${scores[id]}, below ${FLOOR}`);
+    if (scores[id] < before - TOLERANCE[id])
+      alerts.push(`${screen}: ${id} went down, ${before} -> ${scores[id]}`);
+    return alerts;
+  });
+}
+
+/** One run is enough for a good result; alerts and saved scores use the median of three runs. */
+async function measure(page, screen, url, title) {
+  const runs = [await audit(page, url, title)];
+  if (updateBaseline || alertsFor(screen, scoresOf(runs[0])).length > 0) {
+    runs.push(await audit(page, url, title), await audit(page, url, title));
+  }
+  const all = runs.map(scoresOf);
+  const median = (id) => all.map((s) => s[id]).sort((a, b) => a - b)[(all.length - 1) / 2];
+  const scores = Object.fromEntries(CATEGORIES.map((id) => [id, median(id)]));
+  return { scores, failed: [...new Set(runs.flatMap(failedAudits))] };
+}
+
+const server = await serveBuild();
+let browser;
+try {
+  browser = await puppeteer.launch({ channel: 'chrome', args: ['--lang=en-US'] });
+  const page = await browser.newPage();
+  const url = `http://127.0.0.1:${server.address().port}/`;
+  const results = {};
+  const alerts = [];
+
+  const check = async (screen, hash, title) => {
+    const { scores, failed } = await measure(page, screen, url + hash, title);
+    results[screen] = scores;
+    alerts.push(...alertsFor(screen, scores));
+    console.log(`${screen}: ${CATEGORIES.map((id) => `${id} ${scores[id]}`).join(', ')}`);
+    failed.forEach((line) => console.log(`  - ${line}`));
+  };
+
+  await check('first-launch', '#/', 'Which boxes do you own?');
+  await prepareGame(page, url);
+  await check('prepare', '#/', 'New game');
+  await check('game', '#/game', 'Your game');
+  await check('settings', '#/settings', 'Settings');
+
+  if (updateBaseline) {
+    writeFileSync(baselineFile, `${JSON.stringify(results, null, 2)}\n`);
+    console.log('\nBaseline saved.');
+  }
+  if (alerts.length > 0) {
+    console.error(`\nALERT\n${alerts.map((line) => `  ${line}`).join('\n')}`);
+    process.exitCode = 1;
+  } else {
+    console.log(`\nOK: every score is at least ${FLOOR} and none went down.`);
+  }
+} finally {
+  await browser?.close();
+  server.close();
+  server.closeAllConnections();
+}

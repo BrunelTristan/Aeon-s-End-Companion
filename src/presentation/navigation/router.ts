@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { isOverlayEntry, whenHistorySettled } from './overlayHistory';
 
 /** The screens that have an address. Hash routing keeps the static build working on any host. */
 export type Route = 'prepare' | 'game' | 'settings';
@@ -31,11 +32,13 @@ export function useRoute(): Route {
 
 /** Opens a screen. `replace` swaps the current history entry instead of adding one. */
 export function navigate(route: Route, { replace = false } = {}): void {
-  const url = `${window.location.pathname}${window.location.search}${HASHES[route]}`;
-  const state = { from: routeFromHash(window.location.hash) };
-  if (replace) window.history.replaceState(state, '', url);
-  else window.history.pushState(state, '', url);
-  window.dispatchEvent(new Event(NAVIGATE_EVENT));
+  whenHistorySettled(() => {
+    const url = `${window.location.pathname}${window.location.search}${HASHES[route]}`;
+    const state = { from: routeFromHash(window.location.hash) };
+    if (replace) window.history.replaceState(state, '', url);
+    else window.history.pushState(state, '', url);
+    window.dispatchEvent(new Event(NAVIGATE_EVENT));
+  });
 }
 
 /**
@@ -43,8 +46,11 @@ export function navigate(route: Route, { replace = false } = {}): void {
  * button stays consistent), otherwise by replacing the current entry.
  */
 export function goBackTo(route: Route): void {
-  const state: unknown = window.history.state;
-  const from = typeof state === 'object' && state !== null && 'from' in state ? state.from : null;
-  if (from === route) window.history.back();
-  else navigate(route, { replace: true });
+  whenHistorySettled(() => {
+    const state: unknown = window.history.state;
+    const from = typeof state === 'object' && state !== null && 'from' in state ? state.from : null;
+    // A reload with a sheet open leaves the sheet's entry above the screen's own: skip both.
+    if (from === route) window.history.go(isOverlayEntry() ? -2 : -1);
+    else navigate(route, { replace: true });
+  });
 }

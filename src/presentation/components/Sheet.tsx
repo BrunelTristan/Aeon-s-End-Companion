@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { openOverlayEntry } from '@presentation/navigation/overlayHistory';
 import { CloseIcon } from './icons';
 
 interface SheetProps {
@@ -8,7 +9,10 @@ interface SheetProps {
   children: ReactNode;
 }
 
-/** A bottom sheet dialog, reachable with the thumb. Escape, the close button or the backdrop close it. */
+/**
+ * A bottom sheet dialog, reachable with the thumb. The back gesture, Escape, the close button or the
+ * backdrop close it.
+ */
 export function Sheet({ title, onClose, children }: SheetProps) {
   const t = useMessages();
   const titleId = useId();
@@ -18,6 +22,8 @@ export function Sheet({ title, onClose, children }: SheetProps) {
   useEffect(() => {
     close.current = onClose;
   }, [onClose]);
+
+  useEffect(() => openOverlayEntry(() => close.current()), []);
 
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;

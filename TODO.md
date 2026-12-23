@@ -19,8 +19,8 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [x] Image pinned by digest (`IMAGE_DIGEST`), printed in each GitHub release's notes
 - [ ] Sign the image with GitHub artifact attestations and document `gh attestation verify` for installers
 - [x] MIT licence
-- [ ] Push to GitHub
-  - [ ] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
+- [x] Push to GitHub
+  - [x] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
   - [ ] Make the GHCR package public if wanted
 - [x] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI

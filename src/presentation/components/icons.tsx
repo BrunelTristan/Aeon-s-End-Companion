@@ -1,0 +1,104 @@
+import type { SVGProps } from 'react';
+
+/** Stroke icons, decorative: the control that holds one carries the accessible name. */
+function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+/**
+ * The game's aether rune, sized and aligned to sit in a line of text. Unlike the stroke icons it
+ * stands for a word, so it carries its own accessible name.
+ */
+export function AetherIcon({ label }: { label: string }) {
+  return (
+    <svg
+      viewBox="322 322 390 390"
+      role="img"
+      aria-label={label}
+      fill="currentColor"
+      className="inline-block size-[1.15em] align-[-0.22em]"
+    >
+      <path d="M498 328C590 328 664 392 688 470C695 494 691 514 681 528C668 480 626 404 536 392H498Z" />
+      <path d="M536 698C444 698 370 638 346 562C339 538 343 518 353 504C366 552 408 626 498 638H536Z" />
+      <rect x="498" y="328" width="38" height="370" />
+      <circle cx="517" cy="517" r="35" />
+    </svg>
+  );
+}
+
+export const DiceIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="3" y="3" width="18" height="18" rx="4" />
+    <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" />
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" />
+  </Icon>
+);
+
+export const LockIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </Icon>
+);
+
+export const ChevronDownIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="m6 9 6 6 6-6" />
+  </Icon>
+);
+
+export const ChevronLeftIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="m15 18-6-6 6-6" />
+  </Icon>
+);
+
+export const CloseIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </Icon>
+);
+
+export const BanIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m5.6 5.6 12.8 12.8" />
+  </Icon>
+);
+
+export const CardsIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="4" y="4" width="11" height="15" rx="2" />
+    <path d="M9 21h8a2 2 0 0 0 2-2V8" />
+  </Icon>
+);
+
+export const GearIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
+  </Icon>
+);
+
+export const BoxIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="m12 3 9 5v8l-9 5-9-5V8z" />
+  </Icon>
+);

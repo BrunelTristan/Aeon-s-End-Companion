@@ -1,0 +1,87 @@
+import type { Catalog } from '@domain/catalog/Catalog';
+import type { Expansion } from '@domain/catalog/Expansion';
+import type { Mage } from '@domain/catalog/Mage';
+import type { Nemesis } from '@domain/catalog/Nemesis';
+import type { CardType, SupplyCard } from '@domain/catalog/SupplyCard';
+import type { RandomSource } from '@domain/shared/RandomSource';
+
+/** Small, hand-written catalogue data for tests. */
+export const expansion = (
+  id: string,
+  wave: number,
+  kind: Expansion['kind'] = 'expansion',
+): Expansion => ({ id, wave, kind, name: { en: id } });
+
+export const card = (
+  id: string,
+  type: CardType,
+  cost: number,
+  expansionId = 'aeons-end',
+): SupplyCard => ({
+  id,
+  expansionId,
+  type,
+  cost,
+  name: { en: id },
+  text: { en: `${id} text` },
+});
+
+export const mage = (id: string, expansionId = 'aeons-end'): Mage => ({
+  id,
+  expansionId,
+  name: { en: id },
+  title: { en: 'Breach Mage' },
+  abilityName: { en: `${id} ability` },
+  ability: { en: 'Do something.' },
+  charges: 4,
+});
+
+export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end'): Nemesis => ({
+  id,
+  expansionId,
+  name: { en: id },
+  difficulty,
+  health: 70,
+});
+
+export const EXPANSIONS: readonly Expansion[] = [
+  expansion('aeons-end', 1, 'standalone'),
+  expansion('the-depths', 1),
+  expansion('the-nameless', 1),
+  expansion('war-eternal', 2, 'standalone'),
+  expansion('the-void', 2),
+];
+
+/** Enough cards of each cost for every official market preset, all in the core box. */
+export function fullCardPool(): SupplyCard[] {
+  const cards: SupplyCard[] = [];
+  for (const type of ['gem', 'relic', 'spell'] as const) {
+    for (let cost = 2; cost <= 8; cost++) {
+      for (let copy = 1; copy <= 3; copy++) cards.push(card(`${type}-${cost}-${copy}`, type, cost));
+    }
+  }
+  return cards;
+}
+
+export const testCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
+  expansions: EXPANSIONS,
+  cards: fullCardPool(),
+  mages: ['adelheim', 'brama', 'jian', 'kadir', 'mist'].map((id) => mage(id)),
+  nemeses: [nemesis('rageborne', 3), nemesis('crooked-mask', 5), nemesis('blight-lord', 7)],
+  ...overrides,
+});
+
+/** Always returns the same number. 0 takes the first candidate after a shuffle; 0.999 keeps the order. */
+export const constantRandom = (value: number): RandomSource => ({ next: () => value });
+
+/** Plays back the given numbers in a loop. */
+export const sequenceRandom = (...values: number[]): RandomSource => {
+  let index = 0;
+  return {
+    next: () => {
+      const value = values[index % values.length] ?? 0;
+      index++;
+      return value;
+    },
+  };
+};

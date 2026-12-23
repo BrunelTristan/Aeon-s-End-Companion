@@ -1,28 +1,106 @@
-import { render, screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { App } from './App';
-import { usePreferencesStore } from './state/preferencesStore';
+import { describe, expect, it } from 'vitest';
+import { drawGameSetup } from '@domain/setup/GameSetup';
+import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
+import { useGameStore } from '@presentation/state/gameStore';
+import { constantRandom, testCatalog } from '../test/catalogFixtures';
+import { renderApp } from '../test/renderApp';
 
 describe('App', () => {
-  beforeEach(() => {
-    usePreferencesStore.setState({ locale: 'en' });
+  it('asks for the collection on first launch, then prepares a game', async () => {
+    const { ports } = renderApp({ collection: null });
+    expect(
+      await screen.findByRole('heading', { name: 'Which boxes do you own?' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    const continueButton = screen.getByRole('button', { name: 'Continue with 0 boxes' });
+    expect(continueButton).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Wave 1: all boxes' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Continue with 3 boxes' }));
+
+    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(ports.collections.collection?.expansionIds).toEqual([
+      'aeons-end',
+      'the-depths',
+      'the-nameless',
+    ]);
   });
 
-  it('shows the home screen in English', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: 'Set up a game' })).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('en');
+  it('draws a game in one tap with the default choices', async () => {
+    renderApp();
+    await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
+
+    expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
+    const market = screen.getByRole('heading', { name: 'Market' }).closest('section');
+    expect(within(market as HTMLElement).getAllByRole('listitem')).toHaveLength(9);
+    expect(screen.getByText('Player 1')).toBeInTheDocument();
+    expect(screen.getByText('Player 2')).toBeInTheDocument();
+    expect(screen.queryByText('Player 3')).not.toBeInTheDocument();
   });
 
-  it('switches the interface to French', async () => {
-    render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: 'Français' }));
-    expect(screen.getByRole('heading', { name: 'Préparer une partie' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Français' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+  it('goes back to the choices from the drawn game', async () => {
+    renderApp();
+    await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Back to choices' }));
+    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+  });
+
+  it('switches the interface to French in Settings', async () => {
+    renderApp();
+    await userEvent.click(await screen.findByRole('link', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Français' }));
+
+    expect(screen.getByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
+    await userEvent.click(screen.getByRole('link', { name: 'Préparer' }));
+    expect(await screen.findByRole('heading', { name: 'Nouvelle partie' })).toBeInTheDocument();
+  });
+
+  it('returns to the drawn game from Settings', async () => {
+    renderApp();
+    await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
+    await screen.findByRole('heading', { name: 'Your game' });
+    await userEvent.click(screen.getByRole('link', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'Prepare' }));
+    expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
+  });
+
+  it('shows a game drawn before a reload with the current card texts', async () => {
+    const catalog = testCatalog();
+    const drawn = drawGameSetup(catalog, DEFAULT_SETUP_CHOICES, constantRandom(0.5));
+    if (!drawn.ok) throw new Error('Draw failed');
+    const first = drawn.value.market[0];
+    if (!first) throw new Error('Empty market');
+    // The first app version kept the whole game, with the card texts of the time.
+    const stale = {
+      ...drawn.value,
+      market: drawn.value.market.map((pile) => ({
+        ...pile,
+        card: { ...pile.card, text: { en: 'Gain 2 aether.' } },
+      })),
+    };
+    sessionStorage.setItem('aec-game', JSON.stringify({ state: { setup: stale }, version: 1 }));
+    await useGameStore.persist.rehydrate();
+    window.history.replaceState(null, '', '/#/game');
+
+    renderApp({ catalog });
+    await screen.findByRole('heading', { name: 'Your game' });
+    const market = screen.getByRole('heading', { name: 'Market' }).closest('section');
+    const [firstTile] = within(market as HTMLElement).getAllByRole('button');
+    await userEvent.click(firstTile as HTMLElement);
+
+    const sheet = await screen.findByRole('dialog');
+    expect(sheet).toHaveTextContent(`${first.card.id} text`);
+    expect(sheet).not.toHaveTextContent('Gain 2 aether.');
+    const kept = sessionStorage.getItem('aec-game') ?? '';
+    expect(kept).toContain(first.card.id);
+    expect(kept).not.toContain('Gain 2 aether.');
+  });
+
+  it('shows an error when the catalogue cannot be loaded', async () => {
+    renderApp({ catalogReader: { read: () => Promise.reject(new Error('offline')) } });
+    expect(await screen.findByRole('alert')).toHaveTextContent('The card data could not be loaded');
   });
 });

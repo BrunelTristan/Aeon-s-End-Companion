@@ -30,11 +30,11 @@ ESLint (`eslint.config.js`) fails the build if an inner layer imports an outer o
 ```
 src/
   domain/
-    shared/          RandomSource port, shuffle
-    catalog/         Expansion, SupplyCard, Mage, Nemesis          (M1)
-    collection/      Collection rules                              (M2)
-    market/          Market, MarketPreset, MarketSolver            (M3)
-    setup/           GameSetup, nemesis and mage draws             (M4)
+    shared/          RandomSource port, shuffle, Result, Language
+    catalog/         Expansion, SupplyCard, Mage, Nemesis
+    collection/      Collection, owned content
+    market/          MarketPreset, official presets, MarketSolver, banned cards
+    setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)
     turn-order/      TurnOrderDeck                                 (M5)
     battle/          Battle state: health, minions, end of game    (M6)
   application/
@@ -43,12 +43,13 @@ src/
   infrastructure/
     random/          CryptoRandomSource (later also a seeded source)
     catalog/         JsonCatalogRepository (bundled JSON, validated with Zod)
-    storage/         localStorage / IndexedDB repositories
+    storage/         localStorage repositories (collection, banned cards, last choices)
     device/          WakeLock adapter
   presentation/
-    App.tsx, components/, screens/, state/ (Zustand), i18n/, styles/
+    App.tsx, components/, screens/, navigation/ (hash routes), state/ (Zustand), i18n/, styles/
   composition/
-    createDependencies.ts
+    createUseCases.ts      builds every use case from a set of ports (tests pass fakes)
+    createDependencies.ts  picks the real adapters
   main.tsx           entry point; renders the app with its dependencies
 ```
 
@@ -56,13 +57,13 @@ Folders marked with a milestone are planned (see [TODO.md](../TODO.md)) and do n
 
 ## How a user action flows
 
-Example: the player taps "Draw a market".
+Example: the player taps "Draw the game".
 
-1. **Presentation.** The button handler calls `useDependencies().generateMarket.execute({ presetId })` and puts the result in a Zustand store.
-2. **Application.** The `GenerateMarket` use case reads the owned cards through the `CatalogReader` port and the collection through the `CollectionRepository` port, then calls the domain.
-3. **Domain.** `MarketSolver.solve(preset, cards, random)` returns a `Market` or a typed failure. It is pure and deterministic for a given `RandomSource`.
-4. **Infrastructure.** Behind the ports, `JsonCatalogRepository` parses the bundled JSON with Zod and a localStorage repository stores the collection.
-5. **Composition.** `createDependencies()` is the only place where `new JsonCatalogRepository()` and `new GenerateMarket(...)` appear.
+1. **Presentation.** The button handler calls `useDependencies().drawGameSetup.execute(choices)` and puts the result in a Zustand store.
+2. **Application.** The `DrawGameSetup` use case reads the owned cards, mages and nemeses (minus banned cards) through the `CatalogReader`, `CollectionRepository` and `BannedCardsRepository` ports, saves the choices for the next game, then calls the domain.
+3. **Domain.** `drawGameSetup(pool, choices, random)` returns a `GameSetup` or a typed failure; the market part comes from `drawMarket(preset, cards, random)`. Both are pure and deterministic for a given `RandomSource`.
+4. **Infrastructure.** Behind the ports, `JsonCatalogRepository` parses the bundled JSON with Zod and localStorage repositories store the collection, banned cards and last choices.
+5. **Composition.** `createDependencies()` is the only place where `new JsonCatalogRepository()` and the other adapters appear; `createUseCases()` wires them into the use cases.
 
 ## State
 

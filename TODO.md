@@ -22,8 +22,7 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [ ] Push to GitHub
   - [ ] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
   - [ ] Make the GHCR package public if wanted
-- [ ] `THIRD_PARTY_NOTICES.md`, added with the first imported external data
-- [ ] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
+- [x] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
 
 ---
@@ -36,41 +35,41 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M1. Card catalogue (`catalog`)
 
-- [ ] Domain model:
+- [x] Domain model:
   - Expansion: id, wave, standalone or expansion, name per language
   - Supply card: gem / relic / spell, cost, text per language
   - Mage
   - Nemesis: difficulty, HP, box
-- [ ] Data import script that converts on3iro (English) and Forthtilliath (French) data into our own JSON format, keeping attribution
-- [ ] `JsonCatalogRepository` adapter, validated with Zod, plus a test that the bundled data parses
-- [ ] All 27 boxes, waves 1–9 (_Extension count_)
-- [ ] Card text in English, translated to French; falls back to English when no French text exists (_Card translation_)
+- [x] Catalogue built in our own JSON format; the JSON is now the only source of truth
+- [x] `JsonCatalogRepository` adapter, validated with Zod, plus a test that the bundled data parses
+- [x] All 27 boxes, waves 1–9 (_Extension count_)
+- [x] Card text in English, translated to French; falls back to English when no French text exists (_Card translation_)
 
 ### M2. Collection (`collection`)
 
-- [ ] Choose owned boxes as any subset, with no forced core box (_Accept extension without set_)
+- [x] Choose owned boxes as any subset, with no forced core box (_Accept extension without set_)
   - Show a warning, not a block, when no standalone box is selected
-- [ ] Select all, none, or a whole wave; the choice is saved on the device
+- [x] Select all, none, or a whole wave; the choice is saved on the device
 
 ### M3. Market (`market`)
 
-- [ ] Market randomizer: 3 gems, 2 relics, 4 spells from the collection, no duplicates (_Market Randomizer_)
-- [ ] Presets: official Market Setup 1–6 (type and cost rule per slot) plus fully random (_Market Pre setup_)
-- [ ] Re-draw one slot; ban a card
-- [ ] Constraint solver with a clear message when the collection cannot satisfy a preset
+- [x] Market randomizer: 3 gems, 2 relics, 4 spells from the collection, no duplicates (_Market Randomizer_)
+- [x] Presets: official Market Setup 1–6 (type and cost rule per slot) plus fully random (_Market Pre setup_)
+- [x] Re-draw one slot; ban a card
+- [x] Constraint solver with a clear message when the collection cannot satisfy a preset
 
 ### M4. Nemesis and mages (`setup`)
 
-- [ ] Nemesis randomizer with a difficulty filter (_Némésis Randomizer_), plus manual choice (default)
-- [ ] Mage randomizer without duplicates, plus manual choice (default)
-- [ ] 1–4 players, including solo (_Allow One player_)
-- [ ] Setup summary screen: market, nemesis and mages, ready to lay out on the table
+- [x] Nemesis randomizer with a difficulty filter (_Némésis Randomizer_), plus manual choice; defaults to "Random" or the last choice
+- [x] Mage randomizer without duplicates, plus manual choice; each seat defaults to "Random" or the last choice
+- [x] 1–4 players, including solo (_Allow One player_)
+- [x] Setup summary screen: market, nemesis and mages, ready to lay out on the table
 
 ### M8. Quality gates for v1.0
 
-- [ ] Every screen and every card with a French text is available in French (the type-checker enforces the interface keys)
+- [x] Every screen and every card with a French text is available in French (the type-checker enforces the interface keys)
 - [ ] One-hand layout, touch targets of at least 44 px, checked at 360 px wide
-- [ ] Domain test coverage of at least 90 %
+- [x] Domain test coverage of at least 90 %
 - [ ] Lighthouse mobile scores of at least 90 for performance, accessibility and best practices
 - [ ] Accessibility: labelled controls, AA contrast, usable with a screen reader
 
@@ -81,6 +80,7 @@ Everything is built and must work in **English** first. The **French translation
 ### M5. Turn order (`turn-order`)
 
 - [ ] Turn order deck by player count, following the official rules, including the solo variants (_Order Randomizer_)
+- [ ] Allow solo to have 3 or 4 turn order (for adjusting difficulty)
 - [ ] Draw, reshuffle at the end of the round, history of the round
 - [ ] Card-effect actions: put a card on top or bottom, reveal the next card, shuffle the remaining deck
 
@@ -121,6 +121,9 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Expedition / campaign mode (idea from F and O)
 - [ ] Share a setup by URL or QR code, using a seeded `RandomSource`
 - [ ] Collection profiles, one per player's collection
+- [ ] Adjust diffculity :
+  - nemesis hard rules
+  - game adpatation (player -2 life, gravehold -5 life, Nemesis + 10 life)
 - [ ] Promos
 
 ### Content and visuals
@@ -129,6 +132,7 @@ Everything is built and must work in **English** first. The **French translation
   - Use real card images
 - [ ] Browser for cards, mages and nemeses, with search and filters
 - [ ] Favourites and personal notes
+- [ ] Better display on computer screen
 
 ### Languages
 

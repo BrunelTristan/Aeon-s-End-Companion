@@ -1,0 +1,48 @@
+import type { RandomSource } from '@domain/shared/RandomSource';
+import type { AppDependencies } from '@application/AppDependencies';
+import type { CatalogReader } from '@application/catalog/CatalogReader';
+import { GetCatalog } from '@application/catalog/GetCatalog';
+import type { CollectionRepository } from '@application/collection/CollectionRepository';
+import { GetCollection } from '@application/collection/GetCollection';
+import { SaveCollection } from '@application/collection/SaveCollection';
+import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
+import { GetBannedCards } from '@application/market/GetBannedCards';
+import { UnbanCard } from '@application/market/UnbanCard';
+import { BanMarketCard } from '@application/setup/BanMarketCard';
+import { DrawGameSetup } from '@application/setup/DrawGameSetup';
+import { DrawPoolReader } from '@application/setup/DrawPoolReader';
+import { GetSetupChoices } from '@application/setup/GetSetupChoices';
+import { RedrawMage } from '@application/setup/RedrawMage';
+import { RedrawMarketPile } from '@application/setup/RedrawMarketPile';
+import { RedrawNemesis } from '@application/setup/RedrawNemesis';
+import { SaveSetupChoices } from '@application/setup/SaveSetupChoices';
+import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
+
+/** The ports the use cases need. Whoever calls this chooses the adapters. */
+export interface Ports {
+  readonly catalog: CatalogReader;
+  readonly collections: CollectionRepository;
+  readonly bannedCards: BannedCardsRepository;
+  readonly setupChoices: SetupChoicesRepository;
+  readonly random: RandomSource;
+}
+
+/** Builds every use case from the given ports. Used by createDependencies and by UI tests, with fakes. */
+export function createUseCases(ports: Ports): AppDependencies {
+  const { catalog, collections, bannedCards, setupChoices, random } = ports;
+  const pool = new DrawPoolReader(catalog, collections, bannedCards);
+  return {
+    getCatalog: new GetCatalog(catalog),
+    getCollection: new GetCollection(collections),
+    saveCollection: new SaveCollection(collections),
+    getBannedCards: new GetBannedCards(catalog, bannedCards),
+    unbanCard: new UnbanCard(bannedCards),
+    getSetupChoices: new GetSetupChoices(setupChoices, pool),
+    saveSetupChoices: new SaveSetupChoices(setupChoices),
+    drawGameSetup: new DrawGameSetup(pool, setupChoices, random),
+    redrawNemesis: new RedrawNemesis(pool, random),
+    redrawMage: new RedrawMage(pool, random),
+    redrawMarketPile: new RedrawMarketPile(pool, random),
+    banMarketCard: new BanMarketCard(pool, bannedCards, random),
+  };
+}

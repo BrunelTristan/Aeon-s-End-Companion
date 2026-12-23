@@ -47,9 +47,9 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 - Card data follows the same rule: English text is required, French text is a translation that falls back to English when missing.
 - Style with Tailwind classes. The only CSS file is `src/presentation/styles/index.css`.
 
-## Data and licensing
+## Data
 
-- Research on existing tools is in `docs/research/`. It is kept locally only (git-ignored), so it may be missing on another machine.
+- `src/infrastructure/catalog/data/catalog.json` is the only source of truth for card data: edit it by hand. The Zod schema (`catalogSchema.ts`) and `JsonCatalogRepository.test.ts` check it; the text markup is described in `src/domain/catalog/SupplyCard.ts`.
 
 ## Git: the owner commits, never the agent
 

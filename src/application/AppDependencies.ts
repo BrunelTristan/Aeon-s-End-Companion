@@ -1,4 +1,15 @@
-import type { RandomSource } from '@domain/shared/RandomSource';
+import type { GetCatalog } from './catalog/GetCatalog';
+import type { GetCollection } from './collection/GetCollection';
+import type { SaveCollection } from './collection/SaveCollection';
+import type { GetBannedCards } from './market/GetBannedCards';
+import type { UnbanCard } from './market/UnbanCard';
+import type { BanMarketCard } from './setup/BanMarketCard';
+import type { DrawGameSetup } from './setup/DrawGameSetup';
+import type { GetSetupChoices } from './setup/GetSetupChoices';
+import type { RedrawMage } from './setup/RedrawMage';
+import type { RedrawMarketPile } from './setup/RedrawMarketPile';
+import type { RedrawNemesis } from './setup/RedrawNemesis';
+import type { SaveSetupChoices } from './setup/SaveSetupChoices';
 
 /**
  * Everything the presentation layer may obtain from the composition root.
@@ -6,5 +17,16 @@ import type { RandomSource } from '@domain/shared/RandomSource';
  * Add each new use case or port here, then provide it in src/composition/createDependencies.ts.
  */
 export interface AppDependencies {
-  readonly random: RandomSource;
+  readonly getCatalog: GetCatalog;
+  readonly getCollection: GetCollection;
+  readonly saveCollection: SaveCollection;
+  readonly getBannedCards: GetBannedCards;
+  readonly unbanCard: UnbanCard;
+  readonly getSetupChoices: GetSetupChoices;
+  readonly saveSetupChoices: SaveSetupChoices;
+  readonly drawGameSetup: DrawGameSetup;
+  readonly redrawNemesis: RedrawNemesis;
+  readonly redrawMage: RedrawMage;
+  readonly redrawMarketPile: RedrawMarketPile;
+  readonly banMarketCard: BanMarketCard;
 }

@@ -48,7 +48,11 @@ docker compose up -d     # then open http://<host>:9000
 ```
 
 - **`PORT`**: the port to open on the host; each installation picks its own. `compose.yaml` maps it to port 8080, on which the container always listens.
-- **`IMAGE_DIGEST`**: each [GitHub release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases) lists the digest of its image. Pinning the digest rather than a tag such as `latest` guarantees you run exactly the released image: a tag can be re-pointed by anyone who obtains push rights to the registry, a digest cannot. To upgrade, replace the digest with the one from the newer release.
+- **`IMAGE_DIGEST`**: each [GitHub release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases) lists the digest of its image. Pinning the digest rather than a tag such as `latest` guarantees you run exactly the released image: a tag can be re-pointed by anyone who obtains push rights to the registry, a digest cannot.
+
+### Upgrade
+
+Replace `IMAGE_DIGEST` in `.env` with the digest of the newer release, then run `docker compose up -d`.
 
 ### Verify the image
 

@@ -47,7 +47,7 @@ IMAGE_DIGEST=sha256:<digest from the release notes>
 docker compose up -d     # then open http://<host>:9000
 ```
 
-- **`PORT`**: the image does not impose a port; each installation picks its own.
+- **`PORT`**: the port to open on the host; each installation picks its own. `compose.yaml` maps it to port 8080, on which the container always listens.
 - **`IMAGE_DIGEST`**: each [GitHub release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases) lists the digest of its image. Pinning the digest rather than a tag such as `latest` guarantees you run exactly the released image: a tag can be re-pointed by anyone who obtains push rights to the registry, a digest cannot. To upgrade, replace the digest with the one from the newer release.
 
 ### Verify the image
@@ -66,7 +66,7 @@ The command fails if the image has no valid attestation. Releases whose notes do
 
 To build the image from source, replace the `image:` line in `compose.yaml` with `build: .` and run `docker compose up -d --build`.
 
-Without Compose: `docker run -d -e PORT=9000 -p 9000:9000 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>`.
+Without Compose: `docker run -d -p 9000:8080 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>`.
 
 ## Releases
 

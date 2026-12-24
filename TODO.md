@@ -15,7 +15,7 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [x] Release on a `v*.*.*` tag:
   - Docker image for `linux/amd64`, `linux/arm64` and `linux/arm/v7`, pushed to GHCR
   - GitHub release with the static web build as a zip
-- [x] `compose.yaml`: each installation chooses its port with `PORT`; the image imposes none
+- [x] `compose.yaml`: each installation chooses its host port with `PORT`; the image always listens on 8080
 - [x] Image pinned by digest (`IMAGE_DIGEST`), printed in each GitHub release's notes
 - [x] Sign the image with GitHub artifact attestations and document `gh attestation verify` for installers
 - [x] MIT licence

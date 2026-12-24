@@ -83,7 +83,7 @@ Example: the player taps "Draw the game".
 ## Build and deployment
 
 - `npm run build` produces a static site in `dist/` with a service worker for offline use.
-- The `Dockerfile` builds the site once on the build machine's own architecture, then copies it into an unprivileged nginx image for each target platform: `linux/amd64`, `linux/arm64` and `linux/arm/v7`. The image does not impose a port: nginx renders `docker/default.conf.template` at startup and listens on the `PORT` environment variable, which each installation sets in `compose.yaml` (the image falls back to 8080 only when `PORT` is unset). The container exposes `/healthz` for health checks.
+- The `Dockerfile` builds the site once on the build machine's own architecture, then copies it into an unprivileged nginx image for each target platform: `linux/amd64`, `linux/arm64` and `linux/arm/v7`. nginx always listens on port 8080 inside the container (`docker/default.conf`); each installation chooses the host port in `compose.yaml`, through the `PORT` variable. The container exposes `/healthz` for health checks.
 - Pushing a `v*.*.*` tag runs the release workflow:
   1. Runs the full CI.
   2. Pushes the multi-arch image to `ghcr.io/<owner>/<repo>` with version tags, an SBOM and provenance, then signs its digest with a GitHub artifact attestation.

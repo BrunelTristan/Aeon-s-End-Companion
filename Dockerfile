@@ -16,16 +16,13 @@ RUN npm run build
 
 # ---- Runtime stage --------------------------------------------------------
 # Built for each target platform (linux/amd64, linux/arm64, linux/arm/v7).
-# nginx-unprivileged runs as a non-root user.
+# nginx-unprivileged runs as a non-root user and exposes port 8080. Whoever runs the
+# container publishes that port on the host port of their choice (see compose.yaml).
 FROM nginxinc/nginx-unprivileged:stable-alpine AS runtime
 
-# The listening port is chosen by whoever runs the container (see compose.yaml).
-# The nginx entrypoint renders /etc/nginx/templates/*.template into conf.d at startup.
-# PORT only has a fallback value so that a bare `docker run` still starts.
-ENV PORT=8080
-COPY docker/default.conf.template /etc/nginx/templates/default.conf.template
+COPY docker/default.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
-  CMD wget -qO /dev/null "http://127.0.0.1:${PORT}/healthz" || exit 1
+  CMD wget -qO /dev/null http://127.0.0.1:8080/healthz || exit 1

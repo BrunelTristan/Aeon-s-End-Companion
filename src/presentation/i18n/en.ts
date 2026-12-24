@@ -9,11 +9,6 @@ export const en = {
     loading: 'Loading the cards…',
     loadError: 'The card data could not be loaded. Reload the page to try again.',
   },
-  nav: {
-    label: 'Main',
-    prepare: 'Prepare',
-    settings: 'Settings',
-  },
   language: {
     label: 'Language',
     en: 'English',

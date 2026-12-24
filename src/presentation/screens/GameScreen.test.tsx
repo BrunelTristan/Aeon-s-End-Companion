@@ -38,7 +38,7 @@ describe('GameScreen', () => {
     expect(ports.bannedCards.cardIds.size).toBe(1);
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
 
-    await userEvent.click(screen.getByRole('link', { name: 'Settings' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
     const [bannedId] = [...ports.bannedCards.cardIds];
     expect(bannedName).toContain(bannedId);
     await userEvent.click(

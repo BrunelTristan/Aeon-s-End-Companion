@@ -13,7 +13,7 @@ describe('App', () => {
     expect(
       await screen.findByRole('heading', { name: 'Which boxes do you own?' }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('Wave 1');
     const continueButton = screen.getByRole('button', { name: 'Continue with 0 boxes' });
     expect(continueButton).toBeDisabled();
@@ -50,12 +50,12 @@ describe('App', () => {
 
   it('switches the interface to French in Settings', async () => {
     renderApp();
-    await userEvent.click(await screen.findByRole('link', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Settings' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Français' }));
 
     expect(screen.getByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
-    await userEvent.click(screen.getByRole('link', { name: 'Préparer' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
     expect(await screen.findByRole('heading', { name: 'Nouvelle partie' })).toBeInTheDocument();
   });
 
@@ -63,8 +63,8 @@ describe('App', () => {
     renderApp();
     await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
     await screen.findByRole('heading', { name: 'Your game' });
-    await userEvent.click(screen.getByRole('link', { name: 'Settings' }));
-    await userEvent.click(await screen.findByRole('link', { name: 'Prepare' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
     expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
   });
 

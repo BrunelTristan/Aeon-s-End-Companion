@@ -18,8 +18,6 @@ export function routeFromHash(hash: string): Route {
   return 'prepare';
 }
 
-export const hrefFor = (route: Route): string => HASHES[route];
-
 function subscribe(onChange: () => void): () => void {
   const events = ['hashchange', 'popstate', NAVIGATE_EVENT];
   events.forEach((event) => window.addEventListener(event, onChange));
@@ -41,16 +39,27 @@ export function navigate(route: Route, { replace = false } = {}): void {
   });
 }
 
+/** The screen that opened the current one; null when it was opened by its address. */
+function openedFrom(): Route | null {
+  const state: unknown = window.history.state;
+  if (typeof state !== 'object' || state === null || !('from' in state)) return null;
+  const { from } = state;
+  return from === 'prepare' || from === 'game' || from === 'settings' ? from : null;
+}
+
 /**
  * Returns to a screen: through the browser history when the user came from it (so the system back
  * button stays consistent), otherwise by replacing the current entry.
  */
 export function goBackTo(route: Route): void {
   whenHistorySettled(() => {
-    const state: unknown = window.history.state;
-    const from = typeof state === 'object' && state !== null && 'from' in state ? state.from : null;
     // A reload with a sheet open leaves the sheet's entry above the screen's own: skip both.
-    if (from === route) window.history.go(isOverlayEntry() ? -2 : -1);
+    if (openedFrom() === route) window.history.go(isOverlayEntry() ? -2 : -1);
     else navigate(route, { replace: true });
   });
+}
+
+/** Closes a screen: returns to the one that opened it, or to Prepare if there is none. */
+export function goBack(): void {
+  whenHistorySettled(() => goBackTo(openedFrom() ?? 'prepare'));
 }

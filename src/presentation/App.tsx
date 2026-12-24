@@ -1,8 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { TabBar } from './components/TabBar';
+import { useEffect, type ReactNode } from 'react';
 import { useDependencies } from './dependencies/DependenciesContext';
 import { useMessages } from './i18n/useMessages';
-import { useRoute, type Route } from './navigation/router';
+import { useRoute } from './navigation/router';
 import { FirstLaunchScreen } from './screens/FirstLaunchScreen';
 import { GameScreen } from './screens/GameScreen';
 import { PrepareScreen } from './screens/PrepareScreen';
@@ -37,20 +36,12 @@ function useAppData() {
   }, [getCatalog, getCollection, loaded, failed, restore]);
 }
 
-/** The Prepare tab returns to the drawn game if the players left it for Settings. */
-function usePrepareRoute(route: Route): Route {
-  const [prepareRoute, setPrepareRoute] = useState<Route>('prepare');
-  if (route !== 'settings' && route !== prepareRoute) setPrepareRoute(route);
-  return prepareRoute;
-}
-
 export function App() {
   const t = useMessages();
   const locale = usePreferencesStore((state) => state.locale);
   const status = useAppDataStore((state) => state.status);
   const collection = useAppDataStore((state) => state.collection);
   const route = useRoute();
-  const prepareRoute = usePrepareRoute(route);
   useAppData();
 
   useEffect(() => {
@@ -82,12 +73,11 @@ export function App() {
       </Shell>
     );
   }
-  const tabs = <TabBar route={route} prepareRoute={prepareRoute} />;
   return (
     <Shell>
-      {route === 'settings' && <SettingsScreen tabs={tabs} />}
-      {route === 'game' && <GameScreen tabs={tabs} />}
-      {route === 'prepare' && <PrepareScreen tabs={tabs} />}
+      {route === 'settings' && <SettingsScreen />}
+      {route === 'game' && <GameScreen />}
+      {route === 'prepare' && <PrepareScreen />}
     </Shell>
   );
 }

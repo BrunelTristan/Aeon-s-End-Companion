@@ -10,15 +10,15 @@ interface ScreenProps {
   action?: ReactNode;
   /** Why the last action failed. Always in sight, whatever the scroll position. */
   alert?: ReactNode;
-  /** The app's navigation: below everything on a phone, in the title bar on a wide screen. */
-  tabs?: ReactNode;
+  /** The control in the top right corner: opens Settings, or closes it. */
+  corner?: ReactNode;
 }
 
 /** On a very wide screen the bars reach the edges, but the content stops at 96rem. */
 const GUTTER = 'px-4 wide:px-[max(1.5rem,calc((100%-96rem)/2))]';
 
-/** Page frame: title bar, scrolling content, main action and navigation. */
-export function Screen({ title, leading, children, action, alert, tabs }: ScreenProps) {
+/** Page frame: title bar, scrolling content and main action. */
+export function Screen({ title, leading, children, action, alert, corner }: ScreenProps) {
   const wide = useWideScreen();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -27,12 +27,10 @@ export function Screen({ title, leading, children, action, alert, tabs }: Screen
       >
         {leading}
         <h1 className="text-lg font-bold text-violet-300 wide:text-xl">{title}</h1>
-        {wide && (
-          <div className="ml-auto flex shrink-0 items-center gap-3">
-            {tabs}
-            {action}
-          </div>
-        )}
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+          {wide && action}
+          {corner}
+        </div>
       </header>
       {wide && alert && <div className={`pt-4 empty:hidden ${GUTTER}`}>{alert}</div>}
       <main className={`min-h-0 flex-1 overflow-y-auto py-4 ${GUTTER}`}>{children}</main>
@@ -42,7 +40,6 @@ export function Screen({ title, leading, children, action, alert, tabs }: Screen
           {action}
         </div>
       )}
-      {!wide && tabs}
     </div>
   );
 }

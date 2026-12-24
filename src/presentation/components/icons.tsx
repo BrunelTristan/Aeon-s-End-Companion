@@ -83,17 +83,10 @@ export const BanIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
-export const CardsIcon = (props: SVGProps<SVGSVGElement>) => (
-  <Icon {...props}>
-    <rect x="4" y="4" width="11" height="15" rx="2" />
-    <path d="M9 21h8a2 2 0 0 0 2-2V8" />
-  </Icon>
-);
-
 export const GearIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <circle cx="12" cy="12" r="3" />
-    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
+    <path d="M10.2 4.8L10.4 1.8L13.6 1.8L13.8 4.8L15.8 5.7L18.1 3.7L20.3 5.9L18.3 8.2L19.2 10.2L22.2 10.4L22.2 13.6L19.2 13.8L18.3 15.8L20.3 18.1L18.1 20.3L15.8 18.3L13.8 19.2L13.6 22.2L10.4 22.2L10.2 19.2L8.2 18.3L5.9 20.3L3.7 18.1L5.7 15.8L4.8 13.8L1.8 13.6L1.8 10.4L4.8 10.2L5.7 8.2L3.7 5.9L5.9 3.7L8.2 5.7Z" />
   </Icon>
 );
 

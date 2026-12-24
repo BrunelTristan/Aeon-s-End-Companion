@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { findPreset } from '@domain/market/marketPresets';
 import {
   activeMageChoices,
@@ -18,6 +18,7 @@ import { NemesisPicker } from '@presentation/components/NemesisPicker';
 import { PresetPicker } from '@presentation/components/PresetPicker';
 import { Screen, Section } from '@presentation/components/Screen';
 import { Segmented } from '@presentation/components/Segmented';
+import { SettingsButton } from '@presentation/components/SettingsButton';
 import { format } from '@presentation/i18n/format';
 import { difficultyLabel, presetLabel } from '@presentation/i18n/labels';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -33,7 +34,7 @@ type Picker = { kind: 'nemesis' } | { kind: 'mage'; seat: number } | { kind: 'pr
  * The choices for the next game, prefilled with those of the last one. One tap on Draw gives a game;
  * every choice is one or two taps away.
  */
-export function PrepareScreen({ tabs }: { tabs: ReactNode }) {
+export function PrepareScreen() {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
@@ -50,7 +51,7 @@ export function PrepareScreen({ tabs }: { tabs: ReactNode }) {
 
   if (!choices) {
     return (
-      <Screen title={t.prepare.title} tabs={tabs}>
+      <Screen title={t.prepare.title} corner={<SettingsButton />}>
         {null}
       </Screen>
     );
@@ -64,7 +65,7 @@ export function PrepareScreen({ tabs }: { tabs: ReactNode }) {
   return (
     <Screen
       title={t.prepare.title}
-      tabs={tabs}
+      corner={<SettingsButton />}
       alert={<FailureAlert failure={failure} />}
       action={
         <button

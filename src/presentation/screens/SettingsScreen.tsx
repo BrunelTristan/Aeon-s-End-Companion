@@ -1,12 +1,15 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Collection } from '@domain/collection/Collection';
 import { CollectionEditor } from '@presentation/components/CollectionEditor';
+import { HeaderButton } from '@presentation/components/HeaderButton';
+import { CloseIcon } from '@presentation/components/icons';
 import { LanguageSwitch } from '@presentation/components/LanguageSwitch';
 import { Screen, Section } from '@presentation/components/Screen';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { goBack } from '@presentation/navigation/router';
 import { useAppDataStore, useCatalog } from '@presentation/state/appDataStore';
 import { useGameActions } from '@presentation/state/useGameActions';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
@@ -15,7 +18,7 @@ import { useLocalize } from '@presentation/state/useLocalize';
 const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? 'dev';
 
 /** Language, collection and banned cards. Every change is saved at once. */
-export function SettingsScreen({ tabs }: { tabs: ReactNode }) {
+export function SettingsScreen() {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
@@ -48,7 +51,14 @@ export function SettingsScreen({ tabs }: { tabs: ReactNode }) {
   };
 
   return (
-    <Screen title={t.settings.title} tabs={tabs}>
+    <Screen
+      title={t.settings.title}
+      corner={
+        <HeaderButton label={t.common.close} side="right" onClick={goBack}>
+          <CloseIcon />
+        </HeaderButton>
+      }
+    >
       <div className="space-y-6">
         <Section title={t.language.label}>
           <div className="wide:w-fit">

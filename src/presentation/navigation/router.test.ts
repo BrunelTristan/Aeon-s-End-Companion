@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { hrefFor, navigate, routeFromHash, useRoute } from './router';
+import { goBack, navigate, routeFromHash, useRoute } from './router';
 
 describe('router', () => {
   afterEach(() => window.history.replaceState(null, '', '/'));
@@ -11,7 +11,6 @@ describe('router', () => {
     expect(routeFromHash('#/game')).toBe('game');
     expect(routeFromHash('#/settings')).toBe('settings');
     expect(routeFromHash('#/unknown')).toBe('prepare');
-    expect(hrefFor('settings')).toBe('#/settings');
   });
 
   it('updates the current route on navigation', () => {
@@ -21,5 +20,22 @@ describe('router', () => {
     expect(result.current).toBe('game');
     act(() => navigate('settings', { replace: true }));
     expect(result.current).toBe('settings');
+  });
+
+  it('closes a screen back to the one that opened it, without adding a step', async () => {
+    const { result } = renderHook(() => useRoute());
+    act(() => navigate('game'));
+    act(() => navigate('settings'));
+    act(() => goBack());
+    await waitFor(() => expect(result.current).toBe('game'));
+    act(() => window.history.back());
+    await waitFor(() => expect(result.current).toBe('prepare'));
+  });
+
+  it('closes a screen opened by its address to Prepare', () => {
+    window.history.replaceState(null, '', '/#/settings');
+    const { result } = renderHook(() => useRoute());
+    act(() => goBack());
+    expect(result.current).toBe('prepare');
   });
 });

@@ -22,7 +22,7 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [x] Push to GitHub
   - [x] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
   - [x] Make the GHCR package public if wanted
-- [x] App navigation: bottom tab bar (Prepare / Settings) and routing; a Play tab arrives after the MVP
+- [x] App navigation: routing, with Settings behind a gear icon at the top right; no tab bar, to leave the room to the game
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
 
 ---

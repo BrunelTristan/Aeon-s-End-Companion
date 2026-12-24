@@ -7,11 +7,6 @@ export const fr: Messages = {
     loading: 'Chargement des cartes…',
     loadError: 'Impossible de charger les cartes. Rechargez la page pour réessayer.',
   },
-  nav: {
-    label: 'Principal',
-    prepare: 'Préparer',
-    settings: 'Réglages',
-  },
   language: {
     label: 'Langue',
     en: 'English',

@@ -1,12 +1,14 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { CardSheet } from '@presentation/components/CardSheet';
 import { FailureAlert } from '@presentation/components/FailureAlert';
 import { GameTable } from '@presentation/components/GameTable';
+import { HeaderButton } from '@presentation/components/HeaderButton';
 import { ChevronLeftIcon, DiceIcon } from '@presentation/components/icons';
 import { MageSheet } from '@presentation/components/MageSheet';
 import { MarketCardGrid } from '@presentation/components/MarketGrid';
 import { RedrawControl } from '@presentation/components/RedrawControl';
 import { Screen, Section } from '@presentation/components/Screen';
+import { SettingsButton } from '@presentation/components/SettingsButton';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { goBackTo, navigate } from '@presentation/navigation/router';
@@ -19,7 +21,7 @@ import { useWideScreen } from '@presentation/state/useWideScreen';
 type Opened = { kind: 'card'; index: number } | { kind: 'mage'; seat: number };
 
 /** The drawn game, ready to lay out on the table. Anything drawn at random can be drawn again. */
-export function GameScreen({ tabs }: { tabs: ReactNode }) {
+export function GameScreen() {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
@@ -49,19 +51,18 @@ export function GameScreen({ tabs }: { tabs: ReactNode }) {
     <Screen
       title={t.game.title}
       leading={
-        <button
-          type="button"
-          aria-label={t.game.backToChoices}
+        <HeaderButton
+          label={t.game.backToChoices}
+          side="left"
           onClick={() => {
             actions.clearFailure();
             goBackTo('prepare');
           }}
-          className="-ml-3 flex min-h-11 min-w-11 items-center justify-center rounded-xl text-slate-300"
         >
           <ChevronLeftIcon />
-        </button>
+        </HeaderButton>
       }
-      tabs={tabs}
+      corner={<SettingsButton />}
       alert={!opened && <FailureAlert failure={failure} />}
       action={
         <button

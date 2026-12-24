@@ -10,7 +10,7 @@ interface SheetProps {
 }
 
 /**
- * A bottom sheet dialog, reachable with the thumb. The back gesture, Escape, the close button or the
+ * A dialog: a bottom sheet reachable with the thumb, or a window on a wide screen. The back gesture, Escape, the close button or the
  * backdrop close it.
  */
 export function Sheet({ title, onClose, children }: SheetProps) {
@@ -39,7 +39,7 @@ export function Sheet({ title, onClose, children }: SheetProps) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center wide:items-start wide:px-6 wide:pt-[8dvh]">
       <div aria-hidden="true" className="absolute inset-0 bg-slate-950/75" onClick={onClose} />
       <div
         ref={panel}
@@ -47,7 +47,7 @@ export function Sheet({ title, onClose, children }: SheetProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-2xl border-t border-slate-700 bg-slate-900 pb-[env(safe-area-inset-bottom)] outline-none"
+        className="relative flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-2xl border-t border-slate-700 bg-slate-900 pb-[env(safe-area-inset-bottom)] outline-none wide:max-w-3xl wide:rounded-2xl wide:border"
       >
         <div className="flex items-start justify-between gap-2 py-2 pr-2 pl-4">
           <h2 id={titleId} className="min-w-0 flex-1 pt-2 text-lg font-bold text-slate-50">

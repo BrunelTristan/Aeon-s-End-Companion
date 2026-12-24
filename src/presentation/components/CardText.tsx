@@ -6,7 +6,7 @@ import { parseCardText } from './parseCardText';
 export function CardText({ text }: { text: string }) {
   const t = useMessages();
   return (
-    <div className="space-y-1.5 text-sm leading-relaxed">
+    <div className="space-y-1.5 text-sm leading-relaxed wide:leading-normal">
       {parseCardText(text).map((block, index) => {
         if (block.kind === 'or') {
           return (

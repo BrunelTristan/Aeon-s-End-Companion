@@ -112,10 +112,13 @@ export const en = {
     redrawMage: 'Draw another mage for player {n}',
     chosen: 'Chosen',
     health: '{health} HP',
+    healthLabel: 'Health',
     charges: '{charges} charges',
     slotRule: 'This pile: {type}, {rule}.',
     redrawCard: 'Draw another',
+    redrawNamed: 'Draw another card instead of {name}',
     banCard: 'Ban this card',
+    banNamed: 'Ban {name}',
     banHint: 'A banned card is never drawn again. You can allow it again in Settings.',
   },
   failure: {

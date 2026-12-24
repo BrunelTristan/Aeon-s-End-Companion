@@ -110,10 +110,13 @@ export const fr: Messages = {
     redrawMage: 'Tirer un autre mage pour le joueur {n}',
     chosen: 'Votre choix',
     health: '{health} PV',
+    healthLabel: 'Points de vie',
     charges: '{charges} charges',
     slotRule: 'Cette pile : {type}, {rule}.',
     redrawCard: 'Tirer une autre carte',
+    redrawNamed: 'Tirer une autre carte à la place de {name}',
     banCard: 'Bannir cette carte',
+    banNamed: 'Bannir {name}',
     banHint:
       "Une carte bannie n'est plus jamais tirée. Vous pouvez l'autoriser à nouveau dans les Réglages.",
   },

@@ -23,12 +23,12 @@ export function FirstLaunchScreen() {
   return (
     <Screen
       title={t.collection.firstLaunchTitle}
-      footer={
+      action={
         <button
           type="button"
           disabled={draft.size === 0}
           onClick={() => void confirm()}
-          className="min-h-12 w-full rounded-2xl bg-violet-600 text-base font-bold text-white disabled:bg-slate-800 disabled:text-slate-400"
+          className="min-h-12 w-full rounded-2xl bg-violet-600 text-base font-bold text-white disabled:bg-slate-800 disabled:text-slate-400 wide:min-h-11 wide:px-6"
         >
           {draft.size === 1
             ? t.collection.continueOne

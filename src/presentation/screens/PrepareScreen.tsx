@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { findPreset } from '@domain/market/marketPresets';
 import {
   activeMageChoices,
@@ -11,6 +11,7 @@ import {
 } from '@domain/setup/SetupChoices';
 import { FailureAlert } from '@presentation/components/FailureAlert';
 import { ChevronDownIcon, DiceIcon } from '@presentation/components/icons';
+import { MAGE_COLUMNS } from '@presentation/components/mageColumns';
 import { MagePicker } from '@presentation/components/MagePicker';
 import { MarketSlotGrid } from '@presentation/components/MarketGrid';
 import { NemesisPicker } from '@presentation/components/NemesisPicker';
@@ -32,7 +33,7 @@ type Picker = { kind: 'nemesis' } | { kind: 'mage'; seat: number } | { kind: 'pr
  * The choices for the next game, prefilled with those of the last one. One tap on Draw gives a game;
  * every choice is one or two taps away.
  */
-export function PrepareScreen() {
+export function PrepareScreen({ tabs }: { tabs: ReactNode }) {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
@@ -47,7 +48,13 @@ export function PrepareScreen() {
     if (!choices) void actions.loadChoices();
   }, [choices, actions]);
 
-  if (!choices) return <Screen title={t.prepare.title}>{null}</Screen>;
+  if (!choices) {
+    return (
+      <Screen title={t.prepare.title} tabs={tabs}>
+        {null}
+      </Screen>
+    );
+  }
 
   const preset = findPreset(choices.presetId);
   const nemesis = owned.nemeses.find(({ id }) => id === choices.nemesisId);
@@ -57,55 +64,58 @@ export function PrepareScreen() {
   return (
     <Screen
       title={t.prepare.title}
-      footer={
-        <>
-          <FailureAlert failure={failure} />
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => void actions.draw(choices)}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 text-base font-bold text-white disabled:opacity-60"
-          >
-            <DiceIcon />
-            {t.prepare.draw}
-          </button>
-        </>
+      tabs={tabs}
+      alert={<FailureAlert failure={failure} />}
+      action={
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void actions.draw(choices)}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 text-base font-bold text-white disabled:opacity-60 wide:min-h-11 wide:px-6"
+        >
+          <DiceIcon />
+          {t.prepare.draw}
+        </button>
       }
     >
       <div className="space-y-5">
-        <Section title={t.prepare.players}>
-          <Segmented
-            label={t.prepare.players}
-            options={PLAYER_COUNTS.map((count) => ({ value: count, label: String(count) }))}
-            value={choices.playerCount}
-            onChange={(count) =>
-              actions.updateChoices((current) => withPlayerCount(current, count))
-            }
-          />
-        </Section>
+        <div className="space-y-5 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0">
+          <Section title={t.prepare.players}>
+            <Segmented
+              label={t.prepare.players}
+              options={PLAYER_COUNTS.map((count) => ({ value: count, label: String(count) }))}
+              value={choices.playerCount}
+              onChange={(count) =>
+                actions.updateChoices((current) => withPlayerCount(current, count))
+              }
+            />
+          </Section>
 
-        <Section title={t.prepare.nemesis}>
-          <button
-            type="button"
-            onClick={() => setPicker({ kind: 'nemesis' })}
-            className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-rose-900 bg-rose-950/40 px-3 py-2 text-left"
-          >
-            <span className="min-w-0">
-              <span className="block font-bold text-rose-100">
-                {nemesis ? name(nemesis.name) : t.prepare.randomNemesis}
-              </span>{' '}
-              <span className="block text-xs text-slate-300">
-                {nemesis
-                  ? `${boxName(nemesis.expansionId)} · ${format(t.difficulty.value, { value: nemesis.difficulty })}`
-                  : format(t.difficulty.filter, { range: difficultyLabel(choices.difficulty, t) })}
+          <Section title={t.prepare.nemesis}>
+            <button
+              type="button"
+              onClick={() => setPicker({ kind: 'nemesis' })}
+              className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-rose-900 bg-rose-950/40 px-3 py-2 text-left"
+            >
+              <span className="min-w-0">
+                <span className="block font-bold text-rose-100">
+                  {nemesis ? name(nemesis.name) : t.prepare.randomNemesis}
+                </span>{' '}
+                <span className="block text-xs text-slate-300">
+                  {nemesis
+                    ? `${boxName(nemesis.expansionId)} · ${format(t.difficulty.value, { value: nemesis.difficulty })}`
+                    : format(t.difficulty.filter, {
+                        range: difficultyLabel(choices.difficulty, t),
+                      })}
+                </span>
               </span>
-            </span>
-            <ChevronDownIcon className="shrink-0 text-rose-200" />
-          </button>
-        </Section>
+              <ChevronDownIcon className="shrink-0 text-rose-200" />
+            </button>
+          </Section>
+        </div>
 
         <Section title={t.prepare.mages}>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className={`grid grid-cols-2 gap-2 wide:gap-3 ${MAGE_COLUMNS[choices.playerCount]}`}>
             {mageChoices.map((mageId, seat) => {
               const mage = owned.mages.find(({ id }) => id === mageId);
               return (

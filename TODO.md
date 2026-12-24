@@ -121,6 +121,7 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Expedition / campaign mode (idea from F and O)
 - [ ] Share a setup by URL or QR code, using a seeded `RandomSource`
 - [ ] Collection profiles, one per player's collection
+- [ ] Give mages informations on the setup phase
 - [ ] Adjust diffculity :
   - nemesis hard rules
   - game adpatation (player -2 life, gravehold -5 life, Nemesis + 10 life)
@@ -132,7 +133,7 @@ Everything is built and must work in **English** first. The **French translation
   - Use real card images
 - [ ] Browser for cards, mages and nemeses, with search and filters
 - [ ] Favourites and personal notes
-- [ ] Better display on computer screen
+- [x] Better display on tablet and computer screens: whole cards, nothing to open
 
 ### Languages
 

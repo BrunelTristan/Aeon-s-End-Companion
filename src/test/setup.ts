@@ -1,9 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import { whenHistorySettled } from '@presentation/navigation/overlayHistory';
 import { INITIAL_APP_DATA, useAppDataStore } from '@presentation/state/appDataStore';
 import { INITIAL_GAME, useGameStore } from '@presentation/state/gameStore';
+import { setWideScreen } from './wideScreen';
+
+beforeEach(() => setWideScreen(false));
 
 afterEach(async () => {
   cleanup();

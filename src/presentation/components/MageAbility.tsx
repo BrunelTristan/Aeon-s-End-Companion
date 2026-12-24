@@ -1,0 +1,24 @@
+import type { Mage } from '@domain/catalog/Mage';
+import { format } from '@presentation/i18n/format';
+import { useMessages } from '@presentation/i18n/useMessages';
+import { useLocalize } from '@presentation/state/useLocalize';
+import { CardText } from './CardText';
+
+/** A mage's ability: name, charges and text. */
+export function MageAbility({ mage }: { mage: Mage }) {
+  const t = useMessages();
+  const name = useLocalize();
+  return (
+    <>
+      <p className="flex items-baseline justify-between gap-2">
+        <strong>{name(mage.abilityName)}</strong>
+        {mage.charges > 0 && (
+          <span className="shrink-0 text-xs text-violet-300">
+            {format(t.game.charges, { charges: mage.charges })}
+          </span>
+        )}
+      </p>
+      <CardText text={name(mage.ability)} />
+    </>
+  );
+}

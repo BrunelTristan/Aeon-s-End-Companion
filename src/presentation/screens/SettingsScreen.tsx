@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Collection } from '@domain/collection/Collection';
 import { CollectionEditor } from '@presentation/components/CollectionEditor';
@@ -15,7 +15,7 @@ import { useLocalize } from '@presentation/state/useLocalize';
 const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? 'dev';
 
 /** Language, collection and banned cards. Every change is saved at once. */
-export function SettingsScreen() {
+export function SettingsScreen({ tabs }: { tabs: ReactNode }) {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
@@ -48,10 +48,12 @@ export function SettingsScreen() {
   };
 
   return (
-    <Screen title={t.settings.title}>
+    <Screen title={t.settings.title} tabs={tabs}>
       <div className="space-y-6">
         <Section title={t.language.label}>
-          <LanguageSwitch />
+          <div className="wide:w-fit">
+            <LanguageSwitch />
+          </div>
         </Section>
 
         {collection && (
@@ -70,7 +72,7 @@ export function SettingsScreen() {
             <p className="text-sm text-slate-400">{t.settings.noBannedCards}</p>
           )}
           {banned && banned.length > 0 && (
-            <ul className="space-y-2">
+            <ul className="space-y-2 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0 xl:wide:grid-cols-3">
               {banned.map((card) => (
                 <li
                   key={card.id}
@@ -98,7 +100,7 @@ export function SettingsScreen() {
 
         <Section title={t.settings.about}>
           <p className="text-sm text-slate-400">{t.settings.credits}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 wide:text-slate-400">
             {t.app.version} {APP_VERSION}
           </p>
         </Section>

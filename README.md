@@ -27,7 +27,7 @@ npm run dev        # http://localhost:5173
 | `npm run build`          | Production build into `dist/`               |
 | `npm run preview`        | Serve the production build locally          |
 | `npm run format`         | Format all files                            |
-| `npm run lighthouse`     | Mobile Lighthouse scores of every screen    |
+| `npm run lighthouse`     | Lighthouse scores, on phone and computer    |
 | `npm run build-app-icon` | Rebuild the app icons from the wiki artwork |
 
 To try the app on your phone during development, run `npm run dev -- --host` and open the printed network address on a phone connected to the same Wi-Fi.

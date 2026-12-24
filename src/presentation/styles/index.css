@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+/*
+ * Tablets and computers. Phones, even held sideways, do not match and keep the phone layout.
+ * Same query as WIDE_SCREEN_QUERY in ../state/useWideScreen.ts.
+ */
+@custom-variant wide (@media (min-width: 768px) and (min-height: 480px));
+
 @layer base {
   html {
     color-scheme: dark;

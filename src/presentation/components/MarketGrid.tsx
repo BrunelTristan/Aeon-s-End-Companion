@@ -11,18 +11,20 @@ import { tileNameSize } from './tileNameSize';
 export function MarketSlotGrid({ slots }: { slots: readonly MarketSlot[] }) {
   const t = useMessages();
   return (
-    <ul className="grid grid-cols-3 gap-2">
+    <ul className="grid grid-cols-3 gap-2 wide:gap-3">
       {slots.map((slot, index) => (
         <li
           key={index}
-          className={`flex min-h-14 flex-col justify-between rounded-xl border px-2 py-1.5 ${CARD_STYLES[slot.type].tile}`}
+          className={`flex min-h-14 flex-col justify-between rounded-xl border px-2 py-1.5 wide:min-h-24 wide:justify-start wide:gap-1 wide:p-3.5 ${CARD_STYLES[slot.type].tile}`}
         >
           <span
             className={`text-xs font-bold tracking-wide uppercase ${CARD_STYLES[slot.type].accent}`}
           >
             {t.cardType[slot.type]}
           </span>
-          <span className="text-sm text-slate-100">{costRuleLabel(slot.cost, t)}</span>
+          <span className="text-sm text-slate-100 wide:text-base">
+            {costRuleLabel(slot.cost, t)}
+          </span>
         </li>
       ))}
     </ul>

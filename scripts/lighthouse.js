@@ -1,5 +1,6 @@
 /* global document, location -- used by the functions that run inside the page */
-// Checks the mobile Lighthouse scores of every screen, on the production build in dist/.
+// Checks the Lighthouse scores of every screen, on phone and on computer, on the production build
+// in dist/.
 //
 // Alerts (and exits with an error) when a score is below FLOOR or lower than the one saved in
 // lighthouse-baseline.json (beyond TOLERANCE). Needs Google Chrome.
@@ -11,13 +12,15 @@ import { createServer } from 'node:http';
 import { dirname, extname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import lighthouse from 'lighthouse';
+import lighthouse, { desktopConfig } from 'lighthouse';
 import puppeteer from 'puppeteer-core';
 
 const FLOOR = 95;
 // Performance is timed, so it moves by a point or two between identical runs. The rest is exact.
 const TOLERANCE = { performance: 2, accessibility: 0, 'best-practices': 0 };
 const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
+// Lighthouse's own presets; its default one is a phone.
+const DEVICES = { phone: undefined, computer: desktopConfig };
 const STEP_TIMEOUT = 10_000;
 const updateBaseline = process.argv.includes('--update-baseline');
 
@@ -83,7 +86,7 @@ async function prepareGame(page, url) {
   await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
 }
 
-async function audit(page, url, title) {
+async function audit(page, device, url, title) {
   await page.goto('about:blank');
   const session = await page.createCDPSession();
   await session.send('Network.clearBrowserCache');
@@ -91,7 +94,7 @@ async function audit(page, url, title) {
 
   // The page's storage holds the collection and the game: keep it.
   const flags = { onlyCategories: CATEGORIES, disableStorageReset: true, logLevel: 'error' };
-  const { lhr } = await lighthouse(url, flags, undefined, page);
+  const { lhr } = await lighthouse(url, flags, DEVICES[device], page);
   if (lhr.runtimeError) throw new Error(lhr.runtimeError.message);
   const shown = await page.evaluate(() => document.querySelector('h1')?.textContent);
   if (shown !== title) throw new Error(`Expected the screen "${title}", got "${shown}"`);
@@ -108,22 +111,23 @@ const failedAudits = (lhr) =>
       .map(({ id: ref }) => `${id}: ${lhr.audits[ref].title}`),
   );
 
-function alertsFor(screen, scores) {
+function alertsFor(device, screen, scores) {
   return CATEGORIES.flatMap((id) => {
-    const before = baseline[screen]?.[id];
+    const before = baseline[device]?.[screen]?.[id];
+    const name = `${screen} (${device})`;
     const alerts = [];
-    if (scores[id] < FLOOR) alerts.push(`${screen}: ${id} is ${scores[id]}, below ${FLOOR}`);
+    if (scores[id] < FLOOR) alerts.push(`${name}: ${id} is ${scores[id]}, below ${FLOOR}`);
     if (scores[id] < before - TOLERANCE[id])
-      alerts.push(`${screen}: ${id} went down, ${before} -> ${scores[id]}`);
+      alerts.push(`${name}: ${id} went down, ${before} -> ${scores[id]}`);
     return alerts;
   });
 }
 
 /** One run is enough for a good result; alerts and saved scores use the median of three runs. */
-async function measure(page, screen, url, title) {
-  const runs = [await audit(page, url, title)];
-  if (updateBaseline || alertsFor(screen, scoresOf(runs[0])).length > 0) {
-    runs.push(await audit(page, url, title), await audit(page, url, title));
+async function measure(page, device, screen, url, title) {
+  const runs = [await audit(page, device, url, title)];
+  if (updateBaseline || alertsFor(device, screen, scoresOf(runs[0])).length > 0) {
+    runs.push(await audit(page, device, url, title), await audit(page, device, url, title));
   }
   const all = runs.map(scoresOf);
   const median = (id) => all.map((s) => s[id]).sort((a, b) => a - b)[(all.length - 1) / 2];
@@ -135,24 +139,33 @@ const server = await serveBuild();
 let browser;
 try {
   browser = await puppeteer.launch({ channel: 'chrome', args: ['--lang=en-US'] });
-  const page = await browser.newPage();
   const url = `http://127.0.0.1:${server.address().port}/`;
   const results = {};
   const alerts = [];
 
-  const check = async (screen, hash, title) => {
-    const { scores, failed } = await measure(page, screen, url + hash, title);
-    results[screen] = scores;
-    alerts.push(...alertsFor(screen, scores));
-    console.log(`${screen}: ${CATEGORIES.map((id) => `${id} ${scores[id]}`).join(', ')}`);
-    failed.forEach((line) => console.log(`  - ${line}`));
-  };
+  // One device at a time: audits running together would slow each other down.
+  for (const device of Object.keys(DEVICES)) {
+    // A new context has empty storage, so each device starts from the first launch.
+    const context = await browser.createBrowserContext();
+    const page = await context.newPage();
+    results[device] = {};
+    console.log(`\n${device}`);
 
-  await check('first-launch', '#/', 'Which boxes do you own?');
-  await prepareGame(page, url);
-  await check('prepare', '#/', 'New game');
-  await check('game', '#/game', 'Your game');
-  await check('settings', '#/settings', 'Settings');
+    const check = async (screen, hash, title) => {
+      const { scores, failed } = await measure(page, device, screen, url + hash, title);
+      results[device][screen] = scores;
+      alerts.push(...alertsFor(device, screen, scores));
+      console.log(`  ${screen}: ${CATEGORIES.map((id) => `${id} ${scores[id]}`).join(', ')}`);
+      failed.forEach((line) => console.log(`    - ${line}`));
+    };
+
+    await check('first-launch', '#/', 'Which boxes do you own?');
+    await prepareGame(page, url);
+    await check('prepare', '#/', 'New game');
+    await check('game', '#/game', 'Your game');
+    await check('settings', '#/settings', 'Settings');
+    await context.close();
+  }
 
   if (updateBaseline) {
     writeFileSync(baselineFile, `${JSON.stringify(results, null, 2)}\n`);

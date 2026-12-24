@@ -61,14 +61,14 @@ export function NemesisPicker({
         {shown.length === 0 ? (
           <p className="text-sm text-slate-400">{t.common.noMatch}</p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="space-y-2 wide:grid wide:grid-cols-2 wide:gap-2 wide:space-y-0">
             {shown.map((nemesis) => (
               <li key={nemesis.id}>
                 <button
                   type="button"
                   aria-pressed={nemesis.id === nemesisId}
                   onClick={() => onPick(nemesis.id)}
-                  className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-left aria-pressed:border-violet-400 aria-pressed:bg-violet-950"
+                  className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-left aria-pressed:border-violet-400 aria-pressed:bg-violet-950 wide:h-full"
                 >
                   <span className="min-w-0">
                     <span className="block font-semibold text-slate-100">{name(nemesis.name)}</span>{' '}

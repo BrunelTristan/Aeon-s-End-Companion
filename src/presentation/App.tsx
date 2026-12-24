@@ -13,7 +13,7 @@ import { usePreferencesStore } from './state/preferencesStore';
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-auto flex h-dvh max-w-md flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+    <div className="mx-auto flex h-dvh max-w-md flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] wide:max-w-none">
       {children}
     </div>
   );
@@ -82,12 +82,12 @@ export function App() {
       </Shell>
     );
   }
+  const tabs = <TabBar route={route} prepareRoute={prepareRoute} />;
   return (
     <Shell>
-      {route === 'settings' && <SettingsScreen />}
-      {route === 'game' && <GameScreen />}
-      {route === 'prepare' && <PrepareScreen />}
-      <TabBar route={route} prepareRoute={prepareRoute} />
+      {route === 'settings' && <SettingsScreen tabs={tabs} />}
+      {route === 'game' && <GameScreen tabs={tabs} />}
+      {route === 'prepare' && <PrepareScreen tabs={tabs} />}
     </Shell>
   );
 }

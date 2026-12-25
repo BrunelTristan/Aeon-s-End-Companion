@@ -81,7 +81,7 @@ export function GameScreen() {
           <button
             type="button"
             disabled={busy}
-            onClick={start}
+            onClick={() => void start()}
             className="min-h-12 flex-1 rounded-2xl bg-violet-600 text-base font-bold text-white disabled:opacity-60 wide:min-h-11 wide:px-6"
           >
             {t.game.start}

@@ -87,12 +87,19 @@ async function prepareGame(page, url) {
   await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
 }
 
-/** Starts the drawn game and draws a turn. The session keeps it when the audit reloads the page. */
+/**
+ * Starts the drawn game and draws turns until the nemesis plays, to have one of its cards on screen.
+ * The session keeps the game when the audit reloads the page.
+ */
 async function startGame(page, url) {
   await page.goto(`${url}#/game`);
   await clickButton(page, 'Start the game');
   await page.waitForFunction(() => location.hash === '#/play', { timeout: STEP_TIMEOUT });
-  await clickButton(page, 'Draw turn');
+  // At most the 4 turns of the players come first. One nemesis has no card in the app.
+  for (let turn = 0; turn < 5; turn++) {
+    await clickButton(page, 'Draw turn');
+    if (await page.$('main [aria-current=step]')) return;
+  }
 }
 
 async function audit(page, device, url, title) {

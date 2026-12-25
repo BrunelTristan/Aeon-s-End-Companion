@@ -177,10 +177,19 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
   });
 
-  it('gives the powers the same number of tokens as their text', async () => {
+  it('marks the effect of every power, and writes no heading by hand', async () => {
     const { nemesisCards } = await catalogPromise;
-    for (const { id, power, text } of nemesisCards) {
-      if (power !== undefined) expect(text.en, id).toContain(`**Power ${power}:**`);
+    for (const { id, type, power, text } of nemesisCards) {
+      expect(power !== undefined, id).toBe(type === 'power');
+      for (const words of [text.en, text.fr ?? text.en]) {
+        const effects = words.split('\n').filter((line) => line.startsWith('{power} '));
+        expect(effects, id).toHaveLength(type === 'power' ? 1 : 0);
+        expect(words, id).not.toMatch(
+          /^\*\*(?:To Discard|Immediately|Power|Pour défausser|Immédiatement|Puissance)/im,
+        );
+        if (type !== 'power') expect(words, id).not.toContain('{discard}');
+        if (type !== 'power' && type !== 'minion') expect(words, id).not.toContain('{immediately}');
+      }
     }
   });
 
@@ -216,6 +225,11 @@ describe('JsonCatalogRepository with the bundled data', () => {
     for (const text of texts) {
       expect(text).not.toMatch(/<[a-z/]|&[a-z]+;|\(ou\)|\(hr\)/i);
       expect(text).not.toMatch(/\n\n|^\s|\s$/);
+      const unknown = text
+        .split('\n')
+        .map((line) => line.replace(/^\{(?:or|hr)\}$|^\{(?:discard|immediately|power)\} /, ''))
+        .filter((line) => /[{}]/.test(line));
+      expect(unknown).toEqual([]);
     }
   });
 });

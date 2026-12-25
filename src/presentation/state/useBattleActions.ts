@@ -1,12 +1,20 @@
 import { useMemo } from 'react';
 import type { Battle, LifeTarget } from '@domain/battle/Battle';
+import type { CardCounter } from '@domain/battle/NemesisPlay';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { navigate } from '@presentation/navigation/router';
 import { useGameStore } from './gameStore';
 
 /** What the players can do once the game starts. Each action calls one use case. */
 export function useBattleActions() {
-  const { startGame, drawTurn, changeLife } = useDependencies();
+  const {
+    startGame,
+    drawTurn,
+    changeLife,
+    resolveNemesisCard,
+    changeNemesisCard,
+    discardNemesisCard,
+  } = useDependencies();
 
   return useMemo(() => {
     const store = useGameStore.getState;
@@ -18,17 +26,24 @@ export function useBattleActions() {
 
     return {
       /** Starts the drawn game. It takes the drawn game's place in the history: quitting skips it. */
-      start: (): void => {
+      start: async (): Promise<void> => {
         const { setup } = store();
         if (!setup) return;
         store().setFailure(null);
-        store().setBattle(startGame.execute(setup));
+        const battle = await startGame.execute(setup);
+        // Another game may have been drawn meanwhile.
+        if (store().setup !== setup) return;
+        store().setBattle(battle);
         navigate('play', { replace: true });
       },
       drawTurn: () => update((battle) => drawTurn.execute(battle)),
       changeLife: (target: LifeTarget, change: number) =>
         update((battle) => changeLife.execute(battle, target, change)),
+      nextCard: () => update((battle) => resolveNemesisCard.execute(battle)),
+      changeCard: (index: number, counter: CardCounter, change: number) =>
+        update((battle) => changeNemesisCard.execute(battle, index, counter, change)),
+      discardCard: (index: number) => update((battle) => discardNemesisCard.execute(battle, index)),
       quit: () => store().setBattle(null),
     };
-  }, [startGame, drawTurn, changeLife]);
+  }, [startGame, drawTurn, changeLife, resolveNemesisCard, changeNemesisCard, discardNemesisCard]);
 }

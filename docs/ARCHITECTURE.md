@@ -36,7 +36,8 @@ src/
     market/          MarketPreset, official presets, MarketSolver, banned cards
     setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)
     turn-order/      TurnOrder: deck by player count, draw, new round
-    battle/          Battle: life totals, charges, breaches; NemesisDeck    (minions, end of game: M6)
+    battle/          Battle: life totals, charges, breaches; NemesisDeck; NemesisPlay: cards in
+                     play and the steps of the nemesis turn    (end of game: M6)
   application/
     AppDependencies.ts   what the UI may obtain
     <feature>/           use cases and ports for that feature

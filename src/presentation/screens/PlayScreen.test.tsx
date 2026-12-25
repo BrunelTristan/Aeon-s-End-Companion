@@ -2,7 +2,13 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
-import { lifelessNemesis, testCatalog } from '../../test/catalogFixtures';
+import { createNemesisPlay } from '@domain/battle/NemesisPlay';
+import {
+  basicNemesisCards,
+  lifelessNemesis,
+  nemesisCard,
+  testCatalog,
+} from '../../test/catalogFixtures';
 import { renderApp } from '../../test/renderApp';
 import { setWideScreen } from '../../test/wideScreen';
 
@@ -119,6 +125,204 @@ describe('PlayScreen', () => {
       expect(nemesis.queryByRole('button')).not.toBeInTheDocument();
     },
   );
+
+  describe('with the nemesis deck in the app', () => {
+    const HAZE = nemesisCard('haze', {
+      type: 'minion',
+      health: 5,
+      shield: 2,
+      text: { en: '**Persistent:** Gravehold suffers.' },
+    });
+    const SKY = nemesisCard('sky', {
+      type: 'power',
+      power: 2,
+      text: { en: '{discard} Spend 5 Æ.\n{power} Unleash twice.' },
+    });
+    const SKEWER = nemesisCard('skewer', { text: { en: 'Any player suffers 3 damage.' } });
+    const catalog = testCatalog({ nemesisCards: [HAZE, SKY, SKEWER] });
+
+    /** A game with haze and sky in play, where the next two turns are a player's and the nemesis's. */
+    const playing = async ({ wide = false, tokens = 2 } = {}) => {
+      await startGame({ wide, catalog });
+      const play = createNemesisPlay([HAZE, SKY, SKEWER]);
+      const [haze, sky, ...deck] = play.deck;
+      if (!haze || !sky) throw new Error('No cards');
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          nemesisCards: { ...play, deck, inPlay: [haze, { ...sky, tokens }] },
+          turnOrder: {
+            deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }],
+            drawn: [{ kind: 'player', seat: 1 }],
+          },
+        }),
+      );
+    };
+    const cards = () => within(screen.getByRole('list', { name: 'Nemesis cards in play' }));
+    const items = () =>
+      cards()
+        .getAllByRole('listitem')
+        .map((item) => within(item).queryByRole('heading')?.textContent ?? 'placeholder');
+    const current = () =>
+      cards()
+        .getAllByRole('listitem')
+        .filter((item) => item.getAttribute('aria-current') === 'step')
+        .map((item) => within(item).getByRole('heading').textContent);
+
+    it.each([{ wide: false }, { wide: true }])(
+      'goes through the cards in order, then reveals the new one (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing({ wide });
+        await click('Draw turn 2 cards left');
+        expect(items()).toEqual(['haze', 'sky', 'placeholder']);
+        expect(current()).toEqual(['haze']);
+        expect(status()).toBe('The nemesis is playing: haze');
+        expect(screen.queryByRole('button', { name: /^Draw turn/ })).not.toBeInTheDocument();
+
+        await click('Next card Card 1 of 3');
+        expect(current()).toEqual(['sky']);
+        expect(cards().getByText('1 power token removed')).toBeInTheDocument();
+        expect(cards().getByText('To Discard:')).toBeInTheDocument();
+        expect(cards().getByText('Power 2:')).toBeInTheDocument();
+        expect(cards().queryByText('Any player suffers 3 damage.')).not.toBeInTheDocument();
+
+        await click('Reveal card Card 2 of 3');
+        expect(items()).toEqual(['haze', 'sky', 'skewer']);
+        expect(current()).toEqual(['skewer']);
+        expect(cards().getByText('Any player suffers 3 damage.')).toBeInTheDocument();
+
+        await click('Draw turn 1 card left');
+        expect(battle().nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['haze', 'sky']);
+        expect(status()).toBe('Player 1 is playing');
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'makes the players resolve a power without tokens (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing({ wide, tokens: 1 });
+        await click(/^Draw turn/);
+        await click(/^Next card/);
+        expect(cards().getByText('Triggers now!')).toBeInTheDocument();
+        expect(cards().getByText('Unleash twice.')).toBeInTheDocument();
+        expect(cards().queryByText(/To Discard/)).not.toBeInTheDocument();
+        await click('Power done Discard it');
+        expect(items()).toEqual(['haze', 'skewer']);
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'marks the "Immediately" effect of a power as resolved after the turn that reveals it (wide screen: $wide)',
+      async ({ wide }) => {
+        const rot = nemesisCard('rot', {
+          type: 'power',
+          power: 3,
+          text: { en: '{immediately} Unleash.\n{power} Unleash twice.' },
+        });
+        await startGame({ wide, catalog: testCatalog({ nemesisCards: [rot] }) });
+        act(() =>
+          useGameStore.getState().setBattle({
+            ...battle(),
+            nemesisCards: createNemesisPlay([rot]),
+            turnOrder: { deck: [{ kind: 'nemesis' }, { kind: 'nemesis' }], drawn: [] },
+          }),
+        );
+        await click(/^Draw turn/);
+        expect(cards().getByText('Immediately:')).toBeInTheDocument();
+        expect(cards().queryByText('Resolved')).not.toBeInTheDocument();
+        await click(/^Draw turn/);
+        expect(cards().getByText('Immediately:')).toBeInTheDocument();
+        expect(cards().getByText('Resolved')).toBeInTheDocument();
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'unleashes three times when the deck is empty (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing({ wide });
+        const { nemesisCards } = battle();
+        if (!nemesisCards) throw new Error('No nemesis cards');
+        act(() =>
+          useGameStore
+            .getState()
+            .setBattle({ ...battle(), nemesisCards: { ...nemesisCards, deck: [] } }),
+        );
+        await click(/^Draw turn/);
+        await click(/^Next card/);
+        await click('Reveal card Card 2 of 3');
+        expect(current()).toEqual(['Empty nemesis deck']);
+        expect(cards().getByText('Unleash three times.')).toBeInTheDocument();
+        await click(/^Draw turn/);
+        expect(battle().nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['haze', 'sky']);
+      },
+    );
+
+    it("changes a minion's life from its tile on a phone, and opens its card", async () => {
+      await playing();
+      await click('Remove 1 life from haze');
+      expect(cards().getByText('4 life')).toBeInTheDocument();
+      await click(/^haze/);
+      const sheet = within(screen.getByRole('dialog', { name: 'Nemesis card' }));
+      expect(sheet.getByText('Persistent:')).toBeInTheDocument();
+      expect(sheet.queryByRole('button', { name: 'Discard haze' })).not.toBeInTheDocument();
+      await userEvent.click(sheet.getByRole('button', { name: 'Remove 1 shield from haze' }));
+      expect(battle().nemesisCards?.inPlay[0]).toMatchObject({ life: 4, shield: 1 });
+    });
+
+    it('discards a power from its card on a phone', async () => {
+      await playing();
+      await click(/^sky/);
+      await click('Discard sky');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(battle().nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['haze']);
+    });
+
+    it('closes a card with its button or the back button, without asking to quit', async () => {
+      await playing();
+      await click(/^sky/);
+      await click('Close');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      await click(/^sky/);
+      act(() => window.history.back());
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
+      act(() => window.history.back());
+      expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+    });
+
+    it('discards a power directly on a wide screen, but not during the nemesis turn', async () => {
+      await playing({ wide: true });
+      expect(screen.getByRole('button', { name: 'Discard sky' })).toBeInTheDocument();
+      await click(/^Draw turn/);
+      expect(screen.queryByRole('button', { name: 'Discard sky' })).not.toBeInTheDocument();
+    });
+
+    it.each([{ wide: false }, { wide: true }])(
+      'starts a game with the deck built from the owned cards (wide screen: $wide)',
+      async ({ wide }) => {
+        await startGame({ wide, catalog: testCatalog({ nemesisCards: basicNemesisCards() }) });
+        expect(
+          screen.getByRole('img', { name: 'Nemesis deck: tier 1, 15 cards left' }),
+        ).toBeInTheDocument();
+      },
+    );
+
+    it('shows the deck going down, until it is empty', async () => {
+      await playing();
+      expect(
+        screen.getByRole('img', { name: 'Nemesis deck: tier 1, 1 card left' }),
+      ).toBeInTheDocument();
+      await click(/^Draw turn/);
+      await click(/^Next card/);
+      await click(/^Reveal card/);
+      expect(screen.getByRole('img', { name: 'Empty nemesis deck' })).toBeInTheDocument();
+    });
+
+    it('asks for the physical deck when the app cannot build one', async () => {
+      await startGame();
+      expect(screen.getByText('Use your own nemesis deck')).toBeInTheDocument();
+    });
+  });
 
   it('asks before quitting, and can go on playing', async () => {
     await startGame();

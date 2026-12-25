@@ -1,15 +1,26 @@
 import type { Battle, LifeTarget, MageState } from '@domain/battle/Battle';
+import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { Mage } from '@domain/catalog/Mage';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import type { TurnOrderCard } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import type { Messages } from '@presentation/i18n/en';
 
+/** What the players can do with a nemesis card in play, given its place in play. */
+export interface CardActions {
+  onChangeCard: (index: number, counter: CardCounter, change: number) => void;
+  onDiscardCard: (index: number) => void;
+}
+
 /** What both versions of the table (phone and wide screen) need. */
-export interface TableProps {
+export interface TableProps extends CardActions {
   setup: GameSetup;
   battle: Battle;
+  /** Shows a nemesis card in full, given its id. Only needed where it is not already. */
+  onOpenCard: (cardId: string) => void;
   onDrawTurn: () => void;
+  /** The current card of the nemesis turn is resolved. */
+  onNextCard: () => void;
   onChangeLife: (target: LifeTarget, change: number) => void;
   onQuit: () => void;
 }

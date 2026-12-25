@@ -1,5 +1,7 @@
-import type { BuildNemesisDecks } from './battle/BuildNemesisDecks';
 import type { ChangeLife } from './battle/ChangeLife';
+import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
+import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
+import type { ResolveNemesisCard } from './battle/ResolveNemesisCard';
 import type { StartGame } from './battle/StartGame';
 import type { GetCatalog } from './catalog/GetCatalog';
 import type { GetCollection } from './collection/GetCollection';
@@ -33,8 +35,10 @@ export interface AppDependencies {
   readonly redrawMage: RedrawMage;
   readonly redrawMarketPile: RedrawMarketPile;
   readonly banMarketCard: BanMarketCard;
-  readonly buildNemesisDecks: BuildNemesisDecks;
   readonly startGame: StartGame;
   readonly drawTurn: DrawTurn;
   readonly changeLife: ChangeLife;
+  readonly resolveNemesisCard: ResolveNemesisCard;
+  readonly changeNemesisCard: ChangeNemesisCard;
+  readonly discardNemesisCard: DiscardNemesisCard;
 }

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Battle } from '@domain/battle/Battle';
+import { knowsEveryCard } from '@domain/battle/NemesisPlay';
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { GameSetup, SetupFailure } from '@domain/setup/GameSetup';
 import { restoreGameSetup, saveGameSetup, type SavedGameSetup } from '@domain/setup/SavedGameSetup';
@@ -39,21 +40,7 @@ export const INITIAL_GAME: GameData = {
   busy: false,
 };
 
-/** `battle` is missing from what the versions before the play screen kept. */
-type Persisted = Pick<GameData, 'saved'> & Partial<Pick<GameData, 'battle'>>;
-
-/** Version 1 kept the whole drawn game, card texts included: they went stale when the catalogue changed. */
-function migrate(persisted: unknown, version: number): Persisted {
-  if (version === 1) {
-    try {
-      const { setup } = persisted as { setup: GameSetup | null };
-      return { saved: setup ? saveGameSetup(setup) : null };
-    } catch {
-      return { saved: null };
-    }
-  }
-  return persisted as Persisted;
-}
+type Persisted = Pick<GameData, 'saved' | 'battle'>;
 
 /**
  * What the Prepare, game and play screens show. The drawn game (by ids) and the game being played
@@ -73,7 +60,9 @@ export const useGameStore = create<GameState>()(
           if (setup || !saved) return { saved: null };
           try {
             const restored = restoreGameSetup(saved, catalog);
-            return { setup: restored, saved: null, battle: restored && battle };
+            const cards = battle?.nemesisCards;
+            const playable = !cards || knowsEveryCard(cards, catalog.nemesisCards);
+            return { setup: restored, saved: null, battle: restored && playable ? battle : null };
           } catch {
             return { saved: null, battle: null };
           }
@@ -81,13 +70,14 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: 'aec-game',
-      version: 2,
+      // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
+      version: 4,
       storage: createJSONStorage(() => sessionStorage),
       partialize: ({ setup, saved, battle }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,
         battle,
       }),
-      migrate,
+      migrate: (): Persisted => ({ saved: null, battle: null }),
     },
   ),
 );

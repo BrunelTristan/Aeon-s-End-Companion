@@ -25,9 +25,22 @@ export function CardText({ text }: { text: string }) {
           <p key={index}>
             {block.spans.map((span, spanIndex) => {
               if (span.style === 'aether') {
-                return <AetherIcon key={spanIndex} label={t.card.aether} />;
+                const [amount, punctuation] = span.text.split('Æ');
+                return (
+                  <span key={spanIndex} className="whitespace-nowrap">
+                    {amount}
+                    <AetherIcon label={t.card.aether} />
+                    {punctuation}
+                  </span>
+                );
               }
-              if (span.style === 'bold') return <strong key={spanIndex}>{span.text}</strong>;
+              if (span.style === 'bold') {
+                return (
+                  <strong key={spanIndex} className="font-bold">
+                    {span.text}
+                  </strong>
+                );
+              }
               if (span.style === 'hint') {
                 return (
                   <em key={spanIndex} className="opacity-80">

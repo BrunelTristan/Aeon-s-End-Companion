@@ -1,20 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES, withPlayerCount } from '@domain/setup/SetupChoices';
-import { constantRandom, lifelessNemesis, testCatalog } from '../../test/catalogFixtures';
-import { changeLife, drawBattleTurn, startBattle } from './Battle';
+import {
+  constantRandom,
+  lifelessNemesis,
+  nemesisCard,
+  testCatalog,
+} from '../../test/catalogFixtures';
+import {
+  changeBattleCard,
+  changeLife,
+  discardBattleCard,
+  drawBattleTurn,
+  resolveBattleCard,
+  startBattle,
+  type Battle,
+} from './Battle';
 
 const random = constantRandom(0.5);
 
-function battleFor(playerCount: 1 | 2 | 3 | 4) {
+function drawnFor(playerCount: 1 | 2 | 3 | 4) {
   const drawn = drawGameSetup(
     testCatalog(),
     withPlayerCount(DEFAULT_SETUP_CHOICES, playerCount),
     random,
   );
   if (!drawn.ok) throw new Error('Draw failed');
-  return startBattle(drawn.value, random);
+  return drawn.value;
 }
+
+const battleFor = (playerCount: 1 | 2 | 3 | 4) => startBattle(drawnFor(playerCount), random);
 
 describe('Battle', () => {
   it('starts with the official life totals and no charge', () => {
@@ -40,6 +55,62 @@ describe('Battle', () => {
     const next = drawBattleTurn(battle, random);
     expect(next.turnOrder.drawn).toEqual([battle.turnOrder.deck[0]]);
     expect({ ...next, turnOrder: battle.turnOrder }).toEqual(battle);
+  });
+
+  describe('with a nemesis deck', () => {
+    const NEMESIS = { kind: 'nemesis' } as const;
+    const PLAYER = { kind: 'player', seat: 0 } as const;
+    const withTurns = (...deck: Battle['turnOrder']['deck']): Battle => ({
+      ...battleFor(1),
+      turnOrder: { deck, drawn: [] },
+      nemesisCards: {
+        deck: ['skewer', 'cleave'].map((cardId) => ({
+          cardId,
+          type: 'attack',
+          tier: 1,
+          life: null,
+          shield: 0,
+          tokens: null,
+        })),
+        tierSizes: { 1: 2, 2: 0, 3: 0 },
+        inPlay: [{ cardId: 'haze', type: 'minion', life: 5, shield: 0, tokens: null }],
+        turn: null,
+      },
+    });
+    const inPlay = ({ nemesisCards }: Battle) => nemesisCards?.inPlay.map(({ cardId }) => cardId);
+
+    it('starts the deck of the game face down', () => {
+      const { nemesisCards } = startBattle(
+        { ...drawnFor(1), nemesis: lifelessNemesis('the-coven', 5) },
+        random,
+        [nemesisCard('skewer')],
+      );
+      expect(nemesisCards).toMatchObject({ deck: [{ cardId: 'skewer' }], inPlay: [], turn: null });
+    });
+
+    it('does not draw a turn before every nemesis card is resolved', () => {
+      const nemesisTurn = drawBattleTurn(withTurns(NEMESIS, PLAYER), random);
+      expect(drawBattleTurn(nemesisTurn, random)).toBe(nemesisTurn);
+      const revealed = resolveBattleCard(nemesisTurn);
+      expect(inPlay(revealed)).toEqual(['haze', 'skewer']);
+      const playerTurn = drawBattleTurn(revealed, random);
+      expect(playerTurn.turnOrder.drawn).toEqual([NEMESIS, PLAYER]);
+      expect(inPlay(playerTurn)).toEqual(['haze']);
+    });
+
+    it('starts again with the oldest card when the nemesis plays twice in a row', () => {
+      const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random));
+      const second = drawBattleTurn(first, random);
+      expect(inPlay(second)).toEqual(['haze']);
+      expect(second.nemesisCards?.turn).toEqual({ current: 0, resolved: 0, revealed: false });
+    });
+
+    it('leaves the nemesis cards alone during a player turn', () => {
+      const battle = drawBattleTurn(withTurns(PLAYER), random);
+      expect(battle.nemesisCards?.turn).toBeNull();
+      expect(changeBattleCard(battle, 0, 'life', -2).nemesisCards?.inPlay[0]?.life).toBe(3);
+      expect(inPlay(discardBattleCard(battle, 0))).toEqual([]);
+    });
   });
 
   it('changes the life of one target only', () => {

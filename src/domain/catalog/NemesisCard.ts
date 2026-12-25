@@ -31,7 +31,12 @@ export type NemesisCardTier = 0 | 1 | 2 | 3;
 export const NEMESIS_DECK_HALVES = ['myth', 'bone'] as const;
 export type NemesisDeckHalf = (typeof NEMESIS_DECK_HALVES)[number];
 
-/** A card played against the players. `text` uses the markup described in SupplyCard.ts. */
+/**
+ * A card played against the players. `text` uses the markup described in SupplyCard.ts. A line
+ * can also start with `{immediately}` on a minion or a power (the effect when it is drawn), and with
+ * `{discard}` (the cost to get rid of it) or `{power}` (the effect once its last token is removed) on
+ * a power: the app writes these headings in the player's language.
+ */
 export interface NemesisCard {
   readonly id: string;
   readonly expansionId: string;

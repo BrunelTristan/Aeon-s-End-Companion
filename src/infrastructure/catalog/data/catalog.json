@@ -8264,8 +8264,8 @@
         "fr": "Champs d'agonie"
       },
       "text": {
-        "en": "**To Discard:** Destroy a card in hand that costs 2 Æ or more.\n**Power 2:** Unleash. Any player discards three cards in hand and then draws one card.",
-        "fr": "**Pour Défausser :** Détruisez une carte coûtant 2 Æ ou plus.\n**Puissance 2 :** Déchaîné. Un joueur défausse trois cartes de sa main puis pioche une carte."
+        "en": "{discard} Destroy a card in hand that costs 2 Æ or more.\n{power} Unleash. Any player discards three cards in hand and then draws one card.",
+        "fr": "{discard} Détruisez une carte coûtant 2 Æ ou plus.\n{power} Déchaîné. Un joueur défausse trois cartes de sa main puis pioche une carte."
       },
       "power": 2
     },
@@ -8308,8 +8308,8 @@
         "fr": "Saignement Statique"
       },
       "text": {
-        "en": "**Power 3:** The player with the most prepped spells suffers 2 damage for each of their prepped spells.",
-        "fr": "**Puissance 3 :** Le joueur ayant le plus grand nombre de sorts préparés subit 2 dégâts par sort préparé."
+        "en": "{power} The player with the most prepped spells suffers 2 damage for each of their prepped spells.",
+        "fr": "{power} Le joueur ayant le plus grand nombre de sorts préparés subit 2 dégâts par sort préparé."
       },
       "power": 3
     },
@@ -8352,8 +8352,8 @@
         "fr": "Égide de la Ruine"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** The player with the most charges suffers 4 damage and loses all of their charges.",
-        "fr": "**Pour défausser :** Dépensez 7 Æ.\n**Puissance 1 :** Le joueur ayant le plus grand nombre de charges subit 4 dégâts et perd toutes ses charges."
+        "en": "{discard} Spend 7 Æ.\n{power} The player with the most charges suffers 4 damage and loses all of their charges.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Le joueur ayant le plus grand nombre de charges subit 4 dégâts et perd toutes ses charges."
       },
       "power": 1
     },
@@ -8367,8 +8367,8 @@
         "fr": "Œil du Néant"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash twice.",
-        "fr": "**Pour défausser :** Dépensez 6 Æ.\n**Puissance 2 :** Déchaîné, deux fois."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice.",
+        "fr": "{discard} Dépensez 6 Æ.\n{power} Déchaîné, deux fois."
       },
       "power": 2
     },
@@ -8469,8 +8469,8 @@
         "fr": "Rayon Pulvérisant"
       },
       "text": {
-        "en": "**Power 1:** Gravehold suffers 18 damage. The players may collectively discard up to six gems. For each gem discarded this way, prevent 3 of that damage.",
-        "fr": "**Puissance 1 :** Gravehold subit 3 dégâts sauf si un joueur défausse une gemme de sa main. Répétez ceci 5 fois de plus."
+        "en": "{power} Gravehold suffers 18 damage. The players may collectively discard up to six gems. For each gem discarded this way, prevent 3 of that damage.",
+        "fr": "{power} Gravehold subit 3 dégâts sauf si un joueur défausse une gemme de sa main. Répétez ceci 5 fois de plus."
       },
       "power": 1
     },
@@ -8484,8 +8484,8 @@
         "fr": "Rupture de la Réalité"
       },
       "text": {
-        "en": "**To Discard:** Destroy two prepped spells that each cost 3 Æ or more.\n**Power 1:** Unleash three times.",
-        "fr": "**Pour défausser :** Détruisez deux sorts préparés coûtant chacun 3 Æ ou plus.\n**Puissance 1 :** Déchaîné, trois fois."
+        "en": "{discard} Destroy two prepped spells that each cost 3 Æ or more.\n{power} Unleash three times.",
+        "fr": "{discard} Détruisez deux sorts préparés coûtant chacun 3 Æ ou plus.\n{power} Déchaîné, trois fois."
       },
       "power": 1
     },
@@ -8570,8 +8570,8 @@
         "fr": "Ciel Tissé"
       },
       "text": {
-        "en": "**To Discard:** Discard three cards in hand.\n**Power 2:** Unleash. Any player suffers 4 damage.",
-        "fr": "**Pour défausser :** Défaussez trois cartes de votre main.\n**Puissance 2 :** Déchaîné. Un joueur subit 4 dégâts."
+        "en": "{discard} Discard three cards in hand.\n{power} Unleash. Any player suffers 4 damage.",
+        "fr": "{discard} Défaussez trois cartes de votre main.\n{power} Déchaîné. Un joueur subit 4 dégâts."
       },
       "power": 2
     },
@@ -8625,7 +8625,7 @@
         "en": "Blot the Sun"
       },
       "text": {
-        "en": "**To Discard:** Lose 4 charges.\n**Power 2:** Carapace Queen Swarms. Unleash. Carapace Queen Swarms."
+        "en": "{discard} Lose 4 charges.\n{power} Carapace Queen Swarms. Unleash. Carapace Queen Swarms."
       },
       "power": 2
     },
@@ -8639,7 +8639,7 @@
         "en": "Foul Multitudes"
       },
       "text": {
-        "en": "Husks have 2 life.\nDamaged husks heal to full life at the end of each turn.\n**Immediately:** Unleash.\n**Power 3:** Carapace Queen Swarm."
+        "en": "Husks have 2 life.\nDamaged husks heal to full life at the end of each turn.\n{immediately} Unleash.\n{power} Carapace Queen Swarm."
       },
       "power": 3
     },
@@ -8666,7 +8666,7 @@
         "en": "Legion Beacon"
       },
       "text": {
-        "en": "**Immediately:** Unleash twice.\n**Power 2:** Discard half of the husks in play, rounded up. Gravehold suffers 2 damage for each husk discarded this way. Carapace Queen Swarms."
+        "en": "{immediately} Unleash twice.\n{power} Discard half of the husks in play, rounded up. Gravehold suffers 2 damage for each husk discarded this way. Carapace Queen Swarms."
       },
       "power": 2
     },
@@ -8680,7 +8680,7 @@
         "en": "Maggot Engine"
       },
       "text": {
-        "en": "**Immediately:** Unleash three times. Then, set this minion's life equal to twice the number of husks in play.\n**Persistent:** Swarm."
+        "en": "{immediately} Unleash three times. Then, set this minion's life equal to twice the number of husks in play.\n**Persistent:** Swarm."
       }
     },
     {
@@ -8760,7 +8760,7 @@
         "en": "Twisting Madness"
       },
       "text": {
-        "en": "**To Discard:** Discard four cards in hand and draw one card.\n**Power 2:** Gravehold gain 3 life. Crooked Mask gain 13 life."
+        "en": "{discard} Discard four cards in hand and draw one card.\n{power} Gravehold gain 3 life. Crooked Mask gain 13 life."
       },
       "power": 2
     },
@@ -9039,7 +9039,7 @@
         "en": "Mindguzzler"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to 8 plus the number of empty supply piles.\n**Persistent:** Unleash."
+        "en": "{immediately} Set this minion's life equal to 8 plus the number of empty supply piles.\n**Persistent:** Unleash."
       }
     },
     {
@@ -9079,7 +9079,7 @@
         "en": "Vile Feast"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Gravehold suffers 2 damage for each empty supply pile."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 2 damage for each empty supply pile."
       },
       "power": 2
     },
@@ -9133,7 +9133,7 @@
         "en": "Blood Cry"
       },
       "text": {
-        "en": "**To Discard:** Lose 4 charges.\n**Power 2:** Unleash four times."
+        "en": "{discard} Lose 4 charges.\n{power} Unleash four times."
       },
       "power": 2
     },
@@ -9147,7 +9147,7 @@
         "en": "Invoke Carnage"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash. Any player suffers 1 damage. That player suffers 1 additional damage for each Fury token Rageborne has."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. Any player suffers 1 damage. That player suffers 1 additional damage for each Fury token Rageborne has."
       },
       "power": 2
     },
@@ -9202,7 +9202,7 @@
         "en": "Rolling Death"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Rageborne Strikes twice."
+        "en": "{discard} Spend 8 Æ.\n{power} Rageborne Strikes twice."
       },
       "power": 2
     },
@@ -9294,7 +9294,7 @@
         "en": "Crushing Masses"
       },
       "text": {
-        "en": "**Power 2:** If there are no troggs in play, Unleash twice. Otherwise, Gravehold suffers 2 damage for each trogg in play."
+        "en": "{power} If there are no troggs in play, Unleash twice. Otherwise, Gravehold suffers 2 damage for each trogg in play."
       },
       "power": 2
     },
@@ -9334,7 +9334,7 @@
         "en": "Horde Hybrid"
       },
       "text": {
-        "en": "**Immediately:** Unleash. This minion becomes a trogg of the type that has the most of its type in play. When this is discarded, place it in Horde-Crone's discard pile."
+        "en": "{immediately} Unleash. This minion becomes a trogg of the type that has the most of its type in play. When this is discarded, place it in Horde-Crone's discard pile."
       },
       "health": 7
     },
@@ -9348,7 +9348,7 @@
         "en": "Rabid Hysteria"
       },
       "text": {
-        "en": "**Immediately:** Unleash twice.\n**Power 2:** Any player suffers 1 damage for each trogg in play."
+        "en": "{immediately} Unleash twice.\n{power} Any player suffers 1 damage for each trogg in play."
       },
       "power": 2
     },
@@ -9362,7 +9362,7 @@
         "en": "Servitude to Evil"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash 4 times. Then, discard two troggs in play."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash 4 times. Then, discard two troggs in play."
       },
       "power": 2
     },
@@ -9389,7 +9389,7 @@
         "en": "Underworld Totem"
       },
       "text": {
-        "en": "When a player deals damage, that player must deal damage to a trogg if there are any troggs in play.\n**Immediately:** Unleash twice.\n**Persistent:** Unleash twice."
+        "en": "When a player deals damage, that player must deal damage to a trogg if there are any troggs in play.\n{immediately} Unleash twice.\n**Persistent:** Unleash twice."
       },
       "health": 12
     },
@@ -9458,7 +9458,7 @@
         "en": "Creeping Viridian"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Any player gains a Tainted Jade and places it in their hand. Advance the Tainted Track."
+        "en": "{discard} Spend 7 Æ.\n{power} Any player gains a Tainted Jade and places it in their hand. Advance the Tainted Track."
       },
       "power": 3
     },
@@ -9499,7 +9499,7 @@
         "en": "Dread Plinth"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Advance the Tainted Track twice."
+        "en": "{discard} Spend 8 Æ.\n{power} Advance the Tainted Track twice."
       },
       "power": 2
     },
@@ -9540,7 +9540,7 @@
         "en": "Glittering Doom"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Any player discards three cards in hand and then gains three Tainted Jades and places them into their hand."
+        "en": "{discard} Spend 8 Æ.\n{power} Any player discards three cards in hand and then gains three Tainted Jades and places them into their hand."
       },
       "power": 2
     },
@@ -9621,7 +9621,7 @@
         "en": "Quantum Maze"
       },
       "text": {
-        "en": "**Power 2:** If any player has an aligned spell, a player with an aligned spell suffers 5 damage."
+        "en": "{power} If any player has an aligned spell, a player with an aligned spell suffers 5 damage."
       },
       "power": 2
     },
@@ -9635,7 +9635,7 @@
         "en": "Feedback Coil"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** The player with the most misaligned prepped spells suffers 3 damage and discards two cards."
+        "en": "{discard} Spend 7 Æ.\n{power} The player with the most misaligned prepped spells suffers 3 damage and discards two cards."
       },
       "power": 2
     },
@@ -9649,7 +9649,7 @@
         "en": "Fractured Nebula"
       },
       "text": {
-        "en": "**Power 2:** Shift Wayward One to IV. Gravehold suffers 8 damage. The players may collectively discard up to 2 aligned spells. For each spell discarded this way, prevent 4 of that damage."
+        "en": "{power} Shift Wayward One to IV. Gravehold suffers 8 damage. The players may collectively discard up to 2 aligned spells. For each spell discarded this way, prevent 4 of that damage."
       },
       "power": 2
     },
@@ -9677,7 +9677,7 @@
         "en": "Aether Flux"
       },
       "text": {
-        "en": "**Power 2:** If any player has two or more misaligned spells, a player with two or more misaligned prepped spells suffers 7 damage."
+        "en": "{power} If any player has two or more misaligned spells, a player with two or more misaligned prepped spells suffers 7 damage."
       },
       "power": 2
     },
@@ -9717,7 +9717,7 @@
         "en": "Apocalypse Ritual"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile."
       },
       "power": 2
     },
@@ -9730,7 +9730,7 @@
         "en": "Aphotic Sun"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash. The player with the most charges suffers 3 damages and loses all of their charges."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the most charges suffers 3 damages and loses all of their charges."
       },
       "power": 2
     },
@@ -9780,7 +9780,7 @@
         "en": "Chaos Flail"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. Any player places their discard pile on top of their deck and shuffles it. Then, that player reveals the top two cards of their deck and destroys the most expensive card revealed."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Any player places their discard pile on top of their deck and shuffles it. Then, that player reveals the top two cards of their deck and destroys the most expensive card revealed."
       },
       "power": 2
     },
@@ -9793,7 +9793,7 @@
         "en": "Cataclysmic Fate"
       },
       "text": {
-        "en": "**To Discard:** Destroy a prepped spell that costs 5 Æ or more and a breach in which it was prepped.\n**Power 1:** The player with the lowest life suffers 4 damage."
+        "en": "{discard} Destroy a prepped spell that costs 5 Æ or more and a breach in which it was prepped.\n{power} The player with the lowest life suffers 4 damage."
       },
       "power": 1
     },
@@ -9830,7 +9830,7 @@
         "en": "Heart of Nothing"
       },
       "text": {
-        "en": "**To Discard:** Discard four cards in hand.\n**Power 2:** Unleash twice.\n{or}\nAny player suffers 4 damage."
+        "en": "{discard} Discard four cards in hand.\n{power} Unleash twice.\n{or}\nAny player suffers 4 damage."
       },
       "power": 2
     },
@@ -9920,7 +9920,7 @@
         "en": "Night Unending"
       },
       "text": {
-        "en": "**Power 3:** Gravehold suffers 2 damage for each spell prepped by the player with the most prepped spells."
+        "en": "{power} Gravehold suffers 2 damage for each spell prepped by the player with the most prepped spells."
       },
       "power": 3
     },
@@ -9945,7 +9945,7 @@
         "en": "Morbid Gyre"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Unleash twice. The players collectively discard three cards in hand."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The players collectively discard three cards in hand."
       },
       "power": 1
     },
@@ -9958,7 +9958,7 @@
         "en": "Planar Collision"
       },
       "text": {
-        "en": "**To Discard:** Discard two prepped spells.\n**Power 2:** Unleash twice."
+        "en": "{discard} Discard two prepped spells.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -10019,7 +10019,7 @@
         "en": "Withering Beam"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. The players collectively destroy the two most expensive prepped spells."
+        "en": "{power} Unleash twice. The players collectively destroy the two most expensive prepped spells."
       },
       "power": 2
     },
@@ -10060,7 +10060,7 @@
         "en": "Temporal Nimbus"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash. Gate Witch draws an additional card during the nemesis draw phase this turn."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gate Witch draws an additional card during the nemesis draw phase this turn."
       },
       "power": 3
     },
@@ -10074,7 +10074,7 @@
         "en": "Nether Spiral"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Choose any player's turn order card in the turn order discard pile. Shuffle the rest of the turn order cards into the turn order deck."
+        "en": "{discard} Spend 7 Æ.\n{power} Choose any player's turn order card in the turn order discard pile. Shuffle the rest of the turn order cards into the turn order deck."
       },
       "power": 3
     },
@@ -10129,7 +10129,7 @@
         "en": "Infinite Enmity"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash until Gate Witch has six nemesis tokens. Place this card on the bottom of the nemesis deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash until Gate Witch has six nemesis tokens. Place this card on the bottom of the nemesis deck."
       },
       "power": 2
     },
@@ -10210,7 +10210,7 @@
         "en": "Infernal Domain"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Draw an acolyte. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
+        "en": "{discard} Spend 8 Æ.\n{power} Draw an acolyte. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
       },
       "power": 2
     },
@@ -10250,7 +10250,7 @@
         "en": "Nameless Faith"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 1:** Shuffle the two most recently discarded acolytes in the acolyte discard pile into the acolyte deck. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
+        "en": "{discard} Spend 8 Æ.\n{power} Shuffle the two most recently discarded acolytes in the acolyte discard pile into the acolyte deck. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
       },
       "power": 1
     },
@@ -10418,7 +10418,7 @@
         "en": "Rising Dark"
       },
       "text": {
-        "en": "When Magus of Cloaks is dealt damage, discard this.\n**Power 3:** Unleash. Any player suffers 3 damage. Any player destroys a prepped spell that costs 0 Æ."
+        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash. Any player suffers 3 damage. Any player destroys a prepped spell that costs 0 Æ."
       },
       "power": 3
     },
@@ -10432,7 +10432,7 @@
         "en": "Twilight Empire"
       },
       "text": {
-        "en": "**Power 3:** Gravehold suffers damage equal to the number of nemesis tokens Magus of Cloaks has. Then, Magus of Cloaks gains one nemesis token."
+        "en": "{power} Gravehold suffers damage equal to the number of nemesis tokens Magus of Cloaks has. Then, Magus of Cloaks gains one nemesis token."
       },
       "power": 3
     },
@@ -10460,7 +10460,7 @@
         "en": "Black Solstice"
       },
       "text": {
-        "en": "When Magus of Cloaks is dealt damage, discard this.\n**Power 2:** Unleash twice. Any player suffers 3 damage and discards a prepped spell."
+        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash twice. Any player suffers 3 damage and discards a prepped spell."
       },
       "power": 2
     },
@@ -10500,7 +10500,7 @@
         "en": "Shadow's Reach"
       },
       "text": {
-        "en": "**Immediately:** Magus of Cloaks gain four nemesis tokens.\n**Power 9:** Magus of Cloaks reaches its final form. Humanity is wiped out. The players lose the game."
+        "en": "{immediately} Magus of Cloaks gain four nemesis tokens.\n{power} Magus of Cloaks reaches its final form. Humanity is wiped out. The players lose the game."
       },
       "power": 9
     },
@@ -10556,7 +10556,7 @@
         "en": "Seismic Roar"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Umbra Titan loses two nemesis tokens."
+        "en": "{discard} Spend 6 Æ.\n{power} Umbra Titan loses two nemesis tokens."
       },
       "power": 3
     },
@@ -10638,7 +10638,7 @@
         "en": "Yawning Black"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Any player suffers 6 damage.\n{or}\nUmbra Titan loses three nemesis tokens."
+        "en": "{discard} Spend 8 Æ.\n{power} Any player suffers 6 damage.\n{or}\nUmbra Titan loses three nemesis tokens."
       },
       "power": 2
     },
@@ -10666,7 +10666,7 @@
         "en": "March on Gravehold"
       },
       "text": {
-        "en": "**To Discard:** Lose 4 charges.\n**Power 2:** If Knight of Shackles's breach I is open, any player suffers 4 damage. Otherwise, Unleash twice."
+        "en": "{discard} Lose 4 charges.\n{power} If Knight of Shackles's breach I is open, any player suffers 4 damage. Otherwise, Unleash twice."
       },
       "power": 2
     },
@@ -10693,7 +10693,7 @@
         "en": "Chainsworn"
       },
       "text": {
-        "en": "**Immediately:** Knight of Shackles focuses its breach III.\n**Persistent:** Any player suffers 1 damage. That player suffers 1 additional damage for each opened breach Knight of Shackles has."
+        "en": "{immediately} Knight of Shackles focuses its breach III.\n**Persistent:** Any player suffers 1 damage. That player suffers 1 additional damage for each opened breach Knight of Shackles has."
       },
       "health": 10
     },
@@ -10707,7 +10707,7 @@
         "en": "Engine of War"
       },
       "text": {
-        "en": "**To Discard:** Discard three prepped spells.\n**Power 2:** Any player suffers 1 damage. That player suffers 2 additional damage for each opened breach Knight of Shackles has. Unleash."
+        "en": "{discard} Discard three prepped spells.\n{power} Any player suffers 1 damage. That player suffers 2 additional damage for each opened breach Knight of Shackles has. Unleash."
       },
       "power": 2
     },
@@ -10748,7 +10748,7 @@
         "en": "End of All"
       },
       "text": {
-        "en": "**To Discard:** Destroy three cards in hand that each cost 3 Æ or more.\n**Power 2:** Knight of Shackles opens its closed breach with the lowest focus cost."
+        "en": "{discard} Destroy three cards in hand that each cost 3 Æ or more.\n{power} Knight of Shackles opens its closed breach with the lowest focus cost."
       },
       "power": 2
     },
@@ -10802,7 +10802,7 @@
         "en": "Aether Barb"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The players collectively discard cards in hand equal to the number of cards in the Thorn supply pile. Advance."
+        "en": "{power} Unleash. The players collectively discard cards in hand equal to the number of cards in the Thorn supply pile. Advance."
       },
       "power": 2
     },
@@ -10830,7 +10830,7 @@
         "en": "Gruesome Feast"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Destroy all of the cards in the two supply piles with the fewest cards."
+        "en": "{power} Unleash. Destroy all of the cards in the two supply piles with the fewest cards."
       },
       "power": 2
     },
@@ -10858,7 +10858,7 @@
         "en": "Molecular Razor"
       },
       "text": {
-        "en": "**To Discard:** Destroy two opened breaches.\n**Power 1:** Unleash twice. Any player draws two cards and then destroys all cards in hand that cost 2 Æ or more."
+        "en": "{discard} Destroy two opened breaches.\n{power} Unleash twice. Any player draws two cards and then destroys all cards in hand that cost 2 Æ or more."
       },
       "power": 1
     },
@@ -10913,8 +10913,8 @@
         "fr": "Sinistre Abattoir"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** The player with the most life suffers damage equal to their current life.",
-        "fr": "**Pour défausser :** Dépensez 8 Æ.\n**Puissance 2 :** Le joueur ayant le plus de points de vie subit autant de dégats que son nombre de points de vie actuelle."
+        "en": "{discard} Spend 8 Æ.\n{power} The player with the most life suffers damage equal to their current life.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Le joueur ayant le plus de points de vie subit autant de dégats que son nombre de points de vie actuelle."
       },
       "power": 2
     },
@@ -10957,7 +10957,7 @@
         "en": "Immortal Triumph"
       },
       "text": {
-        "en": "**Power 3:** If Thrice-Dead Prophet has 40 or less life, Gravehold suffers 7 damage. Otherwise, Thrice-Dead Prophet gains three nemesis tokens."
+        "en": "{power} If Thrice-Dead Prophet has 40 or less life, Gravehold suffers 7 damage. Otherwise, Thrice-Dead Prophet gains three nemesis tokens."
       },
       "power": 3
     },
@@ -10984,7 +10984,7 @@
         "en": "Chrysalis Shield"
       },
       "text": {
-        "en": "**Power 2:** If Thrice-Dead Prophet has 40 or less life, Unleash three times. Otherwise, it gains three nemesis tokens."
+        "en": "{power} If Thrice-Dead Prophet has 40 or less life, Unleash three times. Otherwise, it gains three nemesis tokens."
       },
       "power": 2
     },
@@ -10998,7 +10998,7 @@
         "en": "Eternal Edict"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Any player suffers 4 damage. Thrice-Dead Prophet gains three nemesis tokens."
+        "en": "{discard} Spend 7 Æ.\n{power} Any player suffers 4 damage. Thrice-Dead Prophet gains three nemesis tokens."
       },
       "power": 2
     },
@@ -11093,7 +11093,7 @@
         "en": "Terror Coil"
       },
       "text": {
-        "en": "**Power 3:** Unleash. The player with the lowest numbered claimed Terror tile resolves that Terror tile."
+        "en": "{power} Unleash. The player with the lowest numbered claimed Terror tile resolves that Terror tile."
       },
       "power": 3
     },
@@ -11120,7 +11120,7 @@
         "en": "Sanity Hemorrhage"
       },
       "text": {
-        "en": "**Power 3:** Unleash. Remove the highest numbered claimed Terror tile from the game."
+        "en": "{power} Unleash. Remove the highest numbered claimed Terror tile from the game."
       },
       "power": 3
     },
@@ -11162,7 +11162,7 @@
         "en": "Pulsing Madness"
       },
       "text": {
-        "en": "**To Discard:** Destroy two prepped spells that each cost 3 Æ or more.\n**Power 2:** The player with the fewest Terror tiles claims all of the Terror tiles except for the lowest numbered Terror tile without resolving them."
+        "en": "{discard} Destroy two prepped spells that each cost 3 Æ or more.\n{power} The player with the fewest Terror tiles claims all of the Terror tiles except for the lowest numbered Terror tile without resolving them."
       },
       "power": 2
     },
@@ -11188,7 +11188,7 @@
         "en": "Aether Extract"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Any player discards two gems. If both of those gems cost 0 Æ, Unleash."
+        "en": "{power} Unleash. Any player discards two gems. If both of those gems cost 0 Æ, Unleash."
       },
       "power": 2
     },
@@ -11250,7 +11250,7 @@
         "en": "Creeping Curse"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash. Any player suffers 2 damage. The players collectively discard two cards in hand."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Any player suffers 2 damage. The players collectively discard two cards in hand."
       },
       "power": 3
     },
@@ -11287,7 +11287,7 @@
         "en": "Endless Chasm"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 2 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Gravehold suffers 2 damage."
       },
       "power": 2
     },
@@ -11314,7 +11314,7 @@
         "en": "Flash of Decay"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, or no spell was destroyed, Unleash."
+        "en": "{power} Unleash twice. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, or no spell was destroyed, Unleash."
       },
       "power": 2
     },
@@ -11327,7 +11327,7 @@
         "en": "Gathering Storm"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. If there are two nemesis turn order cards in the turn order discard pile, any player suffers 4 damage. Otherwise, Gravehold suffers 4 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. If there are two nemesis turn order cards in the turn order discard pile, any player suffers 4 damage. Otherwise, Gravehold suffers 4 damage."
       },
       "power": 2
     },
@@ -11443,7 +11443,7 @@
         "en": "Tempting Offer"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash twice. The player with the lowest life suffers 3 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The player with the lowest life suffers 3 damage."
       },
       "power": 3
     },
@@ -11456,7 +11456,7 @@
         "en": "Tremor"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Gravehold suffers 4 damage."
       },
       "power": 2
     },
@@ -11551,7 +11551,7 @@
         "en": "Fleche"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. The player with the most expensive prepped spell discards that spell."
+        "en": "{power} Unleash twice. The player with the most expensive prepped spell discards that spell."
       },
       "power": 2
     },
@@ -11565,7 +11565,7 @@
         "en": "Flying Guillotine"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Gravehold suffers 6 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 6 damage."
       },
       "power": 2
     },
@@ -11593,7 +11593,7 @@
         "en": "Sever Link"
       },
       "text": {
-        "en": "(When the last power token is removed from this card, resolve it immediately.)\n**Power 3:** Deathmind severs a neural bridge: Discard a Bridge token in play. If you can't, Gravehold suffers 20 damage.\nDo not discard this card from play. Instead, add three power tokens to this card."
+        "en": "(When the last power token is removed from this card, resolve it immediately.)\n{power} Deathmind severs a neural bridge: Discard a Bridge token in play. If you can't, Gravehold suffers 20 damage.\nDo not discard this card from play. Instead, add three power tokens to this card."
       },
       "power": 3
     },
@@ -11621,7 +11621,7 @@
         "en": "Memory Burst"
       },
       "text": {
-        "en": "**To Discard:** Discard a prepped spell that costs 5 Æ or more.\n**Power 3:** Any player suffers damage equal to the number of Bridge tokens in play. Then, Unleash twice."
+        "en": "{discard} Discard a prepped spell that costs 5 Æ or more.\n{power} Any player suffers damage equal to the number of Bridge tokens in play. Then, Unleash twice."
       },
       "power": 3
     },
@@ -11648,7 +11648,7 @@
         "en": "Brama's Torment"
       },
       "text": {
-        "en": "**To Discard:** Discard two Bridge tokens in play.\n**Power 2:** Any player suffers 5 damage. The players collectively discard cards in hand equal to the number of Bridge tokens in play."
+        "en": "{discard} Discard two Bridge tokens in play.\n{power} Any player suffers 5 damage. The players collectively discard cards in hand equal to the number of Bridge tokens in play."
       },
       "power": 2
     },
@@ -11662,7 +11662,7 @@
         "en": "Cortex Jailer"
       },
       "text": {
-        "en": "**Immediately:** This minion gains one shield token for each Bridge token in play.\n**Persistent:** The player with the lowest life suffers 2 damage."
+        "en": "{immediately} This minion gains one shield token for each Bridge token in play.\n**Persistent:** The player with the lowest life suffers 2 damage."
       },
       "health": 4
     },
@@ -11716,7 +11716,7 @@
         "en": "Thoughtful Sacrifice"
       },
       "text": {
-        "en": "**To Discard:** Discard two Bridge tokens in play.\n**Power 2:** Gravehold suffers 8 damage."
+        "en": "{discard} Discard two Bridge tokens in play.\n{power} Gravehold suffers 8 damage."
       },
       "power": 2
     },
@@ -11743,7 +11743,7 @@
         "en": "Redirected Power"
       },
       "text": {
-        "en": "**To Discard:** Lose 4 charges.\n**Power 3:** Unleash twice. Any player destroys a prepped spell that costs 0 Æ."
+        "en": "{discard} Lose 4 charges.\n{power} Unleash twice. Any player destroys a prepped spell that costs 0 Æ."
       },
       "power": 3
     },
@@ -11798,7 +11798,7 @@
         "en": "Deadly Overload"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** The player with the most expensive prepped spells casts it. The damage that spell deals must be dealt to the player who casts it."
+        "en": "{discard} Spend 7 Æ.\n{power} The player with the most expensive prepped spells casts it. The damage that spell deals must be dealt to the player who casts it."
       },
       "power": 3
     },
@@ -11852,7 +11852,7 @@
         "en": "Draining Beacon"
       },
       "text": {
-        "en": "**Immediately:** Any player suffers 1 damage."
+        "en": "{immediately} Any player suffers 1 damage."
       },
       "health": 2
     },
@@ -11866,7 +11866,7 @@
         "en": "Misery Beacon"
       },
       "text": {
-        "en": "**Immediately:** Any player discards a card in hand."
+        "en": "{immediately} Any player discards a card in hand."
       },
       "health": 2
     },
@@ -11880,7 +11880,7 @@
         "en": "Grave Beacon"
       },
       "text": {
-        "en": "**Immediately:** The player with the lowest life suffers 1 damage."
+        "en": "{immediately} The player with the lowest life suffers 1 damage."
       },
       "health": 1
     },
@@ -11937,7 +11937,7 @@
         "en": "Slice"
       },
       "text": {
-        "en": "**Power 3:** The player with the most expensive card in hand degrades that card and suffers 3 damage."
+        "en": "{power} The player with the most expensive card in hand degrades that card and suffers 3 damage."
       },
       "power": 3
     },
@@ -11951,7 +11951,7 @@
         "en": "Venomous Coil"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash twice. Then, any player suffers damage equal to the number of beacons in play."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Then, any player suffers damage equal to the number of beacons in play."
       },
       "power": 3
     },
@@ -11992,7 +11992,7 @@
         "en": "Ferocious Assault"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 3:** Unleash. Set this card next to the nemesis mat. For the rest of this game, both nemesis turn order cards are Assault turn order cards. (This cannot be removed once resolved.)"
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash. Set this card next to the nemesis mat. For the rest of this game, both nemesis turn order cards are Assault turn order cards. (This cannot be removed once resolved.)"
       },
       "power": 3
     },
@@ -12006,7 +12006,7 @@
         "en": "Cracking Earth"
       },
       "text": {
-        "en": "**To Discard:** If the Assault turn order card is in the turn order discard pile, spend 8 Æ. Otherwise, spend 10 Æ.\n**Power 2:** The player with the lowest life suffers 3 damage. A different player suffers 4 damage."
+        "en": "{discard} If the Assault turn order card is in the turn order discard pile, spend 8 Æ. Otherwise, spend 10 Æ.\n{power} The player with the lowest life suffers 3 damage. A different player suffers 4 damage."
       },
       "power": 2
     },
@@ -12060,7 +12060,7 @@
         "en": "Amplify Energy"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Resolve the persistent effect of the pod with the most life three times.\n{or}\nBreeding Chamber gains 5 life."
+        "en": "{discard} Spend 6 Æ.\n{power} Resolve the persistent effect of the pod with the most life three times.\n{or}\nBreeding Chamber gains 5 life."
       },
       "power": 3
     },
@@ -12100,7 +12100,7 @@
         "en": "Accelerated Breeding"
       },
       "text": {
-        "en": "**To Discard:** Discard two gems that cost 3 Æ or more.\n**Power 2:** Resolve the persistent effect of the pod with the most life four times.\n{or}\nBreeding Chamber gains 5 life and any player suffers 2 damage."
+        "en": "{discard} Discard two gems that cost 3 Æ or more.\n{power} Resolve the persistent effect of the pod with the most life four times.\n{or}\nBreeding Chamber gains 5 life and any player suffers 2 damage."
       },
       "power": 2
     },
@@ -12114,7 +12114,7 @@
         "en": "Exterminating Blade"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** The player with the lowest life suffers 5 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} The player with the lowest life suffers 5 damage."
       },
       "power": 3
     },
@@ -12155,7 +12155,7 @@
         "en": "Organic Forge"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Draw two cards from the pod deck and place them into play. (Do not resolve these minions' **Persistent** effects this turn.)"
+        "en": "{discard} Spend 8 Æ.\n{power} Draw two cards from the pod deck and place them into play. (Do not resolve these minions' **Persistent** effects this turn.)"
       },
       "power": 2
     },
@@ -12463,7 +12463,7 @@
         "en": "Inner Eye"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Place the bottom card of the concentrate deck on top of the spell deck. Then, Unleash twice."
+        "en": "{discard} Spend 9 Æ.\n{power} Place the bottom card of the concentrate deck on top of the spell deck. Then, Unleash twice."
       },
       "power": 2
     },
@@ -12477,7 +12477,7 @@
         "en": "Prelatus of Lore"
       },
       "text": {
-        "en": "**Immediately:** Xaxos: Ascended Concentrates.\n**Persistent:** Draw a card from Xaxos: Ascended's spell deck. Prep that card to Xaxos: Ascended's farthest right unoccupied breach."
+        "en": "{immediately} Xaxos: Ascended Concentrates.\n**Persistent:** Draw a card from Xaxos: Ascended's spell deck. Prep that card to Xaxos: Ascended's farthest right unoccupied breach."
       },
       "health": 15
     },
@@ -12518,7 +12518,7 @@
         "en": "Final Form"
       },
       "text": {
-        "en": "**To Discard:** Spend 10 Æ.\n**Power 2:** Xaxos: Ascended Concentrates four times. Shuffle Xaxos: Ascended's spell deck."
+        "en": "{discard} Spend 10 Æ.\n{power} Xaxos: Ascended Concentrates four times. Shuffle Xaxos: Ascended's spell deck."
       },
       "power": 2
     },
@@ -12557,7 +12557,7 @@
         "en": "Breach Tunnel"
       },
       "text": {
-        "en": "**Power 4:** If each player has at least one closed breach, the nemesis overwhelms them and the players lose."
+        "en": "{power} If each player has at least one closed breach, the nemesis overwhelms them and the players lose."
       },
       "power": 4
     },
@@ -12570,7 +12570,7 @@
         "en": "Depreciate"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. The player with the most expensive card in hand destroys that card and then gains a card of the same type that costs less from any supply pile. That player suffers 2 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The player with the most expensive card in hand destroys that card and then gains a card of the same type that costs less from any supply pile. That player suffers 2 damage."
       },
       "power": 2
     },
@@ -12595,7 +12595,7 @@
         "en": "Hex of Vulnerability"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Place this card next to the player with the most life. For the rest of the game, when that player suffers damage they suffer 1 additional damage. (This cannot be removed once resolved.)"
+        "en": "{discard} Spend 6 Æ.\n{power} Place this card next to the player with the most life. For the rest of the game, when that player suffers damage they suffer 1 additional damage. (This cannot be removed once resolved.)"
       },
       "power": 3
     },
@@ -12701,7 +12701,7 @@
         "en": "Carriode Colony"
       },
       "text": {
-        "en": "**Immediately:** This minion suffers damage equal to the number of players in the game.\n**Persistent:** Unleash."
+        "en": "{immediately} This minion suffers damage equal to the number of players in the game.\n**Persistent:** Unleash."
       },
       "health": 8
     },
@@ -12714,7 +12714,7 @@
         "en": "Chaos Orb"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gravehold suffers 4 damage."
       },
       "power": 3
     },
@@ -12727,7 +12727,7 @@
         "en": "Ceaseless Darkness"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Any player suffers 3 damage. Any player discards a card in hand."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Any player suffers 3 damage. Any player discards a card in hand."
       },
       "power": 2
     },
@@ -12752,7 +12752,7 @@
         "en": "Crushing Storm"
       },
       "text": {
-        "en": "**To Discard:** Destroy two opened breaches.\n**Power 1:** Unleash three times. Banish this."
+        "en": "{discard} Destroy two opened breaches.\n{power} Unleash three times. Banish this."
       },
       "power": 1
     },
@@ -12777,7 +12777,7 @@
         "en": "Culling Scythe"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash. The player with the lowest life suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the lowest life suffers 4 damage."
       },
       "power": 2
     },
@@ -12826,7 +12826,7 @@
         "en": "Doom Aegis"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Unleash. The player with the most charges suffers 4 damage and loses all of their charges."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the most charges suffers 4 damage and loses all of their charges."
       },
       "power": 1
     },
@@ -12865,7 +12865,7 @@
         "en": "Engulfing Madness"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. Any player suffers 4 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. Any player suffers 4 damage."
       },
       "power": 2
     },
@@ -12917,7 +12917,7 @@
         "en": "Flash of Decay"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, or no spell was destroyed, Unleash."
+        "en": "{power} Unleash twice. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, or no spell was destroyed, Unleash."
       },
       "power": 2
     },
@@ -12942,7 +12942,7 @@
         "en": "Gnashing Maw"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, Unleash and any player suffers 3 damage."
+        "en": "{power} Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, Unleash and any player suffers 3 damage."
       },
       "power": 2
     },
@@ -12955,7 +12955,7 @@
         "en": "Gravity Splinter"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. The player with the fewest opened breaches suffers 3 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The player with the fewest opened breaches suffers 3 damage."
       },
       "power": 2
     },
@@ -12968,7 +12968,7 @@
         "en": "Hex of Destruction"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
       },
       "power": 2
     },
@@ -12982,7 +12982,7 @@
         "en": "Hissing Acid"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Reveal the top card of the turn order deck. If it's a player turn order card, Unleash three times. Otherwise, any player suffers 5 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Reveal the top card of the turn order deck. If it's a player turn order card, Unleash three times. Otherwise, any player suffers 5 damage."
       },
       "power": 3
     },
@@ -13021,7 +13021,7 @@
         "en": "Obliterating Meteor"
       },
       "text": {
-        "en": "**To Discard:** Discard four cards in hand.\n**Power 1:** Unleash twice. Gravehold suffers 3 damage."
+        "en": "{discard} Discard four cards in hand.\n{power} Unleash twice. Gravehold suffers 3 damage."
       },
       "power": 1
     },
@@ -13073,7 +13073,7 @@
         "en": "Morbid Gyre"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Unleash twice. The players collectively discard three cards in hand."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The players collectively discard three cards in hand."
       },
       "power": 1
     },
@@ -13086,7 +13086,7 @@
         "en": "Planar Collision"
       },
       "text": {
-        "en": "**To Discard:** Discard two prepped spells.\n**Power 2:** Unleash twice."
+        "en": "{discard} Discard two prepped spells.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -13113,7 +13113,7 @@
         "en": "Ray of Desolation"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice. The players collectively destroy the two most expensive prepped spells."
+        "en": "{power} Unleash twice. The players collectively destroy the two most expensive prepped spells."
       },
       "power": 1
     },
@@ -13165,7 +13165,7 @@
         "en": "Sky Tremor"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Unleash twice. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Gravehold suffers 4 damage."
       },
       "power": 1
     },
@@ -13190,7 +13190,7 @@
         "en": "Spirit Snare"
       },
       "text": {
-        "en": "**To Discard:** Discard a card in hand that costs 5 Æ or more.\n**Power 3:** Unleash. Any player discards a spell in hand and suffers 2 damage."
+        "en": "{discard} Discard a card in hand that costs 5 Æ or more.\n{power} Unleash. Any player discards a spell in hand and suffers 2 damage."
       },
       "power": 3
     },
@@ -13229,7 +13229,7 @@
         "en": "Thunderous Tempest"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash. If there are two nemesis turn order cards in the turn order discard pile, any player suffers 8 damage. Otherwise, any player suffers 5 damage."
+        "en": "{discard} Spend 9 Æ.\n{power} Unleash. If there are two nemesis turn order cards in the turn order discard pile, any player suffers 8 damage. Otherwise, any player suffers 5 damage."
       },
       "power": 2
     },
@@ -13242,7 +13242,7 @@
         "en": "Unnerving Howl"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Any player discards two gems in hand."
+        "en": "{power} Unleash. Any player discards two gems in hand."
       },
       "power": 2
     },
@@ -13282,7 +13282,7 @@
         "en": "Fly Throng"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Place three maggots into play. Any player suffers 3 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Place three maggots into play. Any player suffers 3 damage."
       },
       "power": 3
     },
@@ -13296,7 +13296,7 @@
         "en": "Hive Surge"
       },
       "text": {
-        "en": "**To Discard:** Discard three cards in hand.\n**Power 1:** Place a maggot into play. Then, place two flies into play."
+        "en": "{discard} Discard three cards in hand.\n{power} Place a maggot into play. Then, place two flies into play."
       },
       "power": 1
     },
@@ -13336,7 +13336,7 @@
         "en": "Shape Death"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** If there are seven or less total flies and maggots, place three flies and one maggot into play. Otherwise, any player suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} If there are seven or less total flies and maggots, place three flies and one maggot into play. Otherwise, any player suffers 4 damage."
       },
       "power": 3
     },
@@ -13364,7 +13364,7 @@
         "en": "Egg Burst"
       },
       "text": {
-        "en": "**To Discard:** Destroy four cards in hand.\n**Power 1:** Place three flies into play. Any player suffers 3 damage."
+        "en": "{discard} Destroy four cards in hand.\n{power} Place three flies into play. Any player suffers 3 damage."
       },
       "power": 1
     },
@@ -13405,7 +13405,7 @@
         "en": "Breach Stabilizer"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Arachnos gains one nemesis token."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Arachnos gains one nemesis token."
       },
       "power": 2
     },
@@ -13446,7 +13446,7 @@
         "en": "Empower Ritual"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Arachnos gains one nemesis token. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Arachnos gains one nemesis token. Gravehold suffers 4 damage."
       },
       "power": 3
     },
@@ -13514,7 +13514,7 @@
         "en": "The End"
       },
       "text": {
-        "en": "**Immediately:** Arachnos gains 15 life.\n**Power 4:** The ritual is complete."
+        "en": "{immediately} Arachnos gains 15 life.\n{power} The ritual is complete."
       },
       "power": 4
     },
@@ -13528,7 +13528,7 @@
         "en": "World Devourer (Tier 0)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 5. At the start of each nemesis turn: Gravehold suffers 3 damage. Any player suffers 3 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 5. At the start of each nemesis turn: Gravehold suffers 3 damage. Any player suffers 3 damage."
       }
     },
     {
@@ -13541,7 +13541,7 @@
         "en": "World Devourer (Tier 1)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 10. At the start of each nemesis turn: Gravehold suffers 3 damage. Any player suffers 3 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 10. At the start of each nemesis turn: Gravehold suffers 3 damage. Any player suffers 3 damage."
       }
     },
     {
@@ -13554,7 +13554,7 @@
         "en": "World Devourer (Tier 2)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 10. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 3 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 10. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 3 damage."
       }
     },
     {
@@ -13567,7 +13567,7 @@
         "en": "World Devourer (Tier 3)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 15. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 15. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 4 damage."
       }
     },
     {
@@ -13580,7 +13580,7 @@
         "en": "World Devourer (Tier 4)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 20. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 20. At the start of each nemesis turn: Gravehold suffers 4 damage. Any player suffers 4 damage."
       }
     },
     {
@@ -13593,7 +13593,7 @@
         "en": "World Devourer (Tier 5)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 20. At the start of each nemesis turn: Gravehold suffers 5 damage. Any player suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 20. At the start of each nemesis turn: Gravehold suffers 5 damage. Any player suffers 4 damage."
       }
     },
     {
@@ -13606,7 +13606,7 @@
         "en": "World Devourer (Tier 6)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 25. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 25. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
       }
     },
     {
@@ -13619,7 +13619,7 @@
         "en": "World Devourer (Tier 7)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 30. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 30. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
       }
     },
     {
@@ -13632,7 +13632,7 @@
         "en": "World Devourer (Tier 8)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 35. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 35. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
       }
     },
     {
@@ -13645,7 +13645,7 @@
         "en": "World Devourer (Tier 9+)"
       },
       "text": {
-        "en": "**Immediately:** Set this minion's life equal to the current life of Arachnos plus 40. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
+        "en": "{immediately} Set this minion's life equal to the current life of Arachnos plus 40. At the start of each nemesis turn: Gravehold suffers 5 damage. The player with the lowest life suffers 4 damage."
       }
     },
     {
@@ -13685,7 +13685,7 @@
         "en": "Temporal Leap"
       },
       "text": {
-        "en": "**Power 3:** The players collectively exile two cards in hand."
+        "en": "{power} The players collectively exile two cards in hand."
       },
       "power": 3
     },
@@ -13699,7 +13699,7 @@
         "en": "Burden of Knowledge"
       },
       "text": {
-        "en": "**Power 3:** The players collectively exile two cards in hand or discard pile that costs 2 Æ or more."
+        "en": "{power} The players collectively exile two cards in hand or discard pile that costs 2 Æ or more."
       },
       "power": 3
     },
@@ -13713,7 +13713,7 @@
         "en": "Rush of Madness"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash twice. Exile a card from the most expensive supply pile. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Exile a card from the most expensive supply pile. Gravehold suffers 4 damage."
       },
       "power": 3
     },
@@ -13727,7 +13727,7 @@
         "en": "Timeless Serpent"
       },
       "text": {
-        "en": "**Immediately:** Any player exiles one card in hand.\n**Persistent:** Any player discards their most expensive card in hand."
+        "en": "{immediately} Any player exiles one card in hand.\n**Persistent:** Any player discards their most expensive card in hand."
       },
       "health": 12
     },
@@ -13754,7 +13754,7 @@
         "en": "Siege of Dust"
       },
       "text": {
-        "en": "**Power 1:** Unleash. If the top card of the exiled pile costs more than 0 Æ, Gravehold suffers 4 damage. Otherwise, Gravehold suffers 8 damage."
+        "en": "{power} Unleash. If the top card of the exiled pile costs more than 0 Æ, Gravehold suffers 4 damage. Otherwise, Gravehold suffers 8 damage."
       },
       "power": 1
     },
@@ -13768,7 +13768,7 @@
         "en": "Spire of Bone"
       },
       "text": {
-        "en": "**Immediately:** Destroy all of the cards in the exiled pile.\n**Persistent:** Any player exiles a card in hand and draws a card. Gravehold suffers 2 damage."
+        "en": "{immediately} Destroy all of the cards in the exiled pile.\n**Persistent:** Any player exiles a card in hand and draws a card. Gravehold suffers 2 damage."
       },
       "health": 16
     },
@@ -13795,7 +13795,7 @@
         "en": "Crazed Whelps"
       },
       "text": {
-        "en": "**Power 3:** Place two claws into play. Set the life of those minions to 2. Do not resolve these minions' **Persistent** effects this turn."
+        "en": "{power} Place two claws into play. Set the life of those minions to 2. Do not resolve these minions' **Persistent** effects this turn."
       },
       "power": 3
     },
@@ -13822,7 +13822,7 @@
         "en": "Rally the Pack"
       },
       "text": {
-        "en": "**Power 2:** If there are no claws in play, Unleash twice. Otherwise, Unleash, any player suffers 3 damage, and places their Position token on a claw."
+        "en": "{power} If there are no claws in play, Unleash twice. Otherwise, Unleash, any player suffers 3 damage, and places their Position token on a claw."
       },
       "power": 2
     },
@@ -13836,7 +13836,7 @@
         "en": "Hunting Claw"
       },
       "text": {
-        "en": "Prevent all damage dealt to this by players without a Position token on this. When this is discarded, place it in Fenrix's discard pile.\n**Immediately:** Any player may place a Position token on this.\n**Persistent:** Any player with a Position token on this claw suffers 2 damage or Gravehold suffers 2 damage."
+        "en": "Prevent all damage dealt to this by players without a Position token on this. When this is discarded, place it in Fenrix's discard pile.\n{immediately} Any player may place a Position token on this.\n**Persistent:** Any player with a Position token on this claw suffers 2 damage or Gravehold suffers 2 damage."
       },
       "health": 8
     },
@@ -13863,7 +13863,7 @@
         "en": "Spring of Fury"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash twice.\nPlace this next to the nemesis mat. For the rest of the game, when a claw is placed into play, place it into play with 1 additional life."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice.\nPlace this next to the nemesis mat. For the rest of the game, when a claw is placed into play, place it into play with 1 additional life."
       },
       "power": 3
     },
@@ -13877,7 +13877,7 @@
         "en": "Aether Blizzard"
       },
       "text": {
-        "en": "**To Discard:** Destroy three cards in hand that cost 3 Æ or more.\n**Power 2:** Unleash three times. Return one player's Position token on a minion to that player. Players cannot place Position tokens on claws this turn."
+        "en": "{discard} Destroy three cards in hand that cost 3 Æ or more.\n{power} Unleash three times. Return one player's Position token on a minion to that player. Players cannot place Position tokens on claws this turn."
       },
       "power": 2
     },
@@ -13904,7 +13904,7 @@
         "en": "Molten Alpha"
       },
       "text": {
-        "en": "**Immediately:** Place each player's Position token on this minion.\n**Persistent:** Gravehold suffers 4 damage."
+        "en": "{immediately} Place each player's Position token on this minion.\n**Persistent:** Gravehold suffers 4 damage."
       },
       "health": 15
     },
@@ -13918,7 +13918,7 @@
         "en": "Rending Claw"
       },
       "text": {
-        "en": "Prevent all damage dealt to this minion by players without a Position token on this minion.\n**Immediately:** Any player may place a Position token on this minion.\n**Persistent:** Any player with a Position token on this claw suffers 2 damage or Gravehold suffers 2 damage."
+        "en": "Prevent all damage dealt to this minion by players without a Position token on this minion.\n{immediately} Any player may place a Position token on this minion.\n**Persistent:** Any player with a Position token on this claw suffers 2 damage or Gravehold suffers 2 damage."
       },
       "health": 5
     },
@@ -13932,7 +13932,7 @@
         "en": "Furrow of Destruction"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 3 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Gravehold suffers 3 damage."
       },
       "power": 2
     },
@@ -14000,7 +14000,7 @@
         "en": "Channeled Focus"
       },
       "text": {
-        "en": "**Power 3:** If a pylon in play has 5 or less life, Gravehold suffers 3 damage. Otherwise, Gravehold suffers 6 damage."
+        "en": "{power} If a pylon in play has 5 or less life, Gravehold suffers 3 damage. Otherwise, Gravehold suffers 6 damage."
       },
       "power": 3
     },
@@ -14014,7 +14014,7 @@
         "en": "Regenerative Light"
       },
       "text": {
-        "en": "**Power 3:** The pylons collectively gain 5 life.\n{or}\nDiscard the top card of the nemesis deck."
+        "en": "{power} The pylons collectively gain 5 life.\n{or}\nDiscard the top card of the nemesis deck."
       },
       "power": 3
     },
@@ -14056,7 +14056,7 @@
         "en": "Protective Aura"
       },
       "text": {
-        "en": "**To Discard:** Discard two prepped spells that each cost 4 Æ or more.\n**Power 3:** Gravehold suffers 4 damage.\nPlace this next to the nemesis mat. For the rest of the game, when a player spends Æ to deal damage to The Wanderer, reduce that damage by 1."
+        "en": "{discard} Discard two prepped spells that each cost 4 Æ or more.\n{power} Gravehold suffers 4 damage.\nPlace this next to the nemesis mat. For the rest of the game, when a player spends Æ to deal damage to The Wanderer, reduce that damage by 1."
       },
       "power": 3
     },
@@ -14232,7 +14232,7 @@
         "en": "Arc of Destruction"
       },
       "text": {
-        "en": "**Power 2:** Any player suffers 3 damage. Remove two power tokens from Shatter. _(If this removes the last power token from Shatter, resolve it immediately.)_"
+        "en": "{power} Any player suffers 3 damage. Remove two power tokens from Shatter. _(If this removes the last power token from Shatter, resolve it immediately.)_"
       },
       "power": 2
     },
@@ -14246,7 +14246,7 @@
         "en": "Shatter"
       },
       "text": {
-        "en": "**Power 6:** For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
+        "en": "{power} For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
       },
       "power": 6,
       "playerCount": 1
@@ -14261,7 +14261,7 @@
         "en": "Shatter"
       },
       "text": {
-        "en": "**Power 8:** For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
+        "en": "{power} For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
       },
       "power": 8,
       "playerCount": 2
@@ -14276,7 +14276,7 @@
         "en": "Shatter"
       },
       "text": {
-        "en": "**Power 10:** For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 8 power tokens to this card.\n_Use this version for a 3-player game._"
+        "en": "{power} For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 8 power tokens to this card.\n_Use this version for a 3-player game._"
       },
       "power": 10,
       "playerCount": 3
@@ -14291,7 +14291,7 @@
         "en": "Shatter"
       },
       "text": {
-        "en": "**Power 13:** For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 11 power tokens to this card.\n_Use this version for a 4-player game._"
+        "en": "{power} For each nemesis token The Wailing has, Gravehold suffers 9 damage. Then, The Wailing gains one nemesis token.\nDo not discard this card from play. Instead, add 11 power tokens to this card.\n_Use this version for a 4-player game._"
       },
       "power": 13,
       "playerCount": 4
@@ -14320,7 +14320,7 @@
         "en": "March of Horror"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Move each bramble one space toward Gravehold. Any player suffers 3 damage."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Move each bramble one space toward Gravehold. Any player suffers 3 damage."
       },
       "power": 2
     },
@@ -14360,7 +14360,7 @@
         "en": "Frenzied Army"
       },
       "text": {
-        "en": "**Immediately:** Place all Brambles Rush 2 cards in the bramble movement discard pile on top of the bramble movement deck.\n**Persistent:** Any player suffers 3 damage."
+        "en": "{immediately} Place all Brambles Rush 2 cards in the bramble movement discard pile on top of the bramble movement deck.\n**Persistent:** Any player suffers 3 damage."
       },
       "health": 10
     },
@@ -14374,7 +14374,7 @@
         "en": "Sprawling Swamp"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice.\nSet this next to the Bramble Invasion Track. For the rest of the game, when a bramble enters play, it moves one space toward Gravehold."
+        "en": "{power} Unleash twice.\nSet this next to the Bramble Invasion Track. For the rest of the game, when a bramble enters play, it moves one space toward Gravehold."
       },
       "power": 2
     },
@@ -14388,7 +14388,7 @@
         "en": "To The Walls"
       },
       "text": {
-        "en": "**Power 3:** Unleash twice. The brambles rush Gravehold. Any player suffers 2 damage."
+        "en": "{power} Unleash twice. The brambles rush Gravehold. Any player suffers 2 damage."
       },
       "power": 3
     },
@@ -14429,7 +14429,7 @@
         "en": "Rapid Germination"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. Move all brambles to location 2."
+        "en": "{power} Unleash twice. Move all brambles to location 2."
       },
       "power": 2
     },
@@ -14481,7 +14481,7 @@
         "en": "Apocalypse Ritual"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile."
       },
       "power": 2
     },
@@ -14494,7 +14494,7 @@
         "en": "Aura Drain"
       },
       "text": {
-        "en": "When a power token is removed from this, any player suffers 2 damage.\n**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash."
+        "en": "When a power token is removed from this, any player suffers 2 damage.\n{discard} Spend 5 Æ.\n{power} Unleash."
       },
       "power": 2
     },
@@ -14508,7 +14508,7 @@
         "en": "Blackened Stars"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Any player suffers 7 damage."
+        "en": "{discard} Spend 9 Æ.\n{power} Any player suffers 7 damage."
       },
       "power": 2
     },
@@ -14534,7 +14534,7 @@
         "en": "Blighted Magic"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most expensive prepped spell destroys it. A different player destroys two cards in hand that cost 1 Æ or more."
+        "en": "{power} Unleash. The player with the most expensive prepped spell destroys it. A different player destroys two cards in hand that cost 1 Æ or more."
       },
       "power": 2
     },
@@ -14585,7 +14585,7 @@
         "en": "Darkening Depths"
       },
       "text": {
-        "en": "**To Discard:** Destroy a prepped spell that costs 3 Æ or more and a breach in which it was prepped.\n**Power 1:** Unleash. The player with the lowest life suffers 3 damage."
+        "en": "{discard} Destroy a prepped spell that costs 3 Æ or more and a breach in which it was prepped.\n{power} Unleash. The player with the lowest life suffers 3 damage."
       },
       "power": 1
     },
@@ -14598,7 +14598,7 @@
         "en": "Endless Torment"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash three times.\n{or}\nAny player suffers 6 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash three times.\n{or}\nAny player suffers 6 damage."
       },
       "power": 2
     },
@@ -14637,7 +14637,7 @@
         "en": "Haunted Force"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Gravehold suffers 2 damage. Any player gains a Cursed Bolt from the Curse deck."
+        "en": "{power} Unleash. Gravehold suffers 2 damage. Any player gains a Cursed Bolt from the Curse deck."
       },
       "power": 2
     },
@@ -14729,7 +14729,7 @@
         "en": "Noxious Winds"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Gravehold suffers 3 damage. Any player gains a Cursed Shard from the Curse deck. Any player gains a Cursed Bolt from the Curse deck."
+        "en": "{discard} Spend 5 Æ.\n{power} Gravehold suffers 3 damage. Any player gains a Cursed Shard from the Curse deck. Any player gains a Cursed Bolt from the Curse deck."
       },
       "power": 2
     },
@@ -14743,7 +14743,7 @@
         "en": "Rain of Devastation"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash twice. Any player suffers 3 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Any player suffers 3 damage."
       },
       "power": 2
     },
@@ -14757,7 +14757,7 @@
         "en": "Ray of Desolation"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice. The players collectively destroy the two most expensive prepped spells."
+        "en": "{power} Unleash twice. The players collectively destroy the two most expensive prepped spells."
       },
       "power": 1
     },
@@ -14823,7 +14823,7 @@
         "en": "Seeking Destruction"
       },
       "text": {
-        "en": "**Immediately:** Place the player number token of the player with the most opened breaches on this.\n**To Discard:** Spend 7 Æ.\n**Power 3:** If the player whose player token is on this has the most opened breaches, that player suffers 5 damage. Otherwise, Unleash twice."
+        "en": "{immediately} Place the player number token of the player with the most opened breaches on this.\n{discard} Spend 7 Æ.\n{power} If the player whose player token is on this has the most opened breaches, that player suffers 5 damage. Otherwise, Unleash twice."
       },
       "power": 3
     },
@@ -14850,7 +14850,7 @@
         "en": "Silent Decay"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 3 damage. Any player gains a Cursed Bolt from the Curse deck and places it on top of their deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. Gravehold suffers 3 damage. Any player gains a Cursed Bolt from the Curse deck and places it on top of their deck."
       },
       "power": 2
     },
@@ -14863,7 +14863,7 @@
         "en": "Suffocating Haze"
       },
       "text": {
-        "en": "Reduce by 1 all damage dealt to minions from the nemesis deck, to a minimum of 1.\n**Power 3:** Unleash twice. Gravehold suffers 2 damage."
+        "en": "Reduce by 1 all damage dealt to minions from the nemesis deck, to a minimum of 1.\n{power} Unleash twice. Gravehold suffers 2 damage."
       },
       "power": 3
     },
@@ -14900,7 +14900,7 @@
         "en": "Toxic Subterfuge"
       },
       "text": {
-        "en": "When a power token is removed from this, Gravehold suffers 2 damage.\n**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash."
+        "en": "When a power token is removed from this, Gravehold suffers 2 damage.\n{discard} Spend 7 Æ.\n{power} Unleash."
       },
       "power": 3
     },
@@ -14991,7 +14991,7 @@
         "en": "Cascading Casualties"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Move the maw token farthest from the start two spaces forward. If this causes an effect to resolve on the track, resolve that effect one additional time."
+        "en": "{discard} Spend 5 Æ.\n{power} Move the maw token farthest from the start two spaces forward. If this causes an effect to resolve on the track, resolve that effect one additional time."
       },
       "power": 2
     },
@@ -15032,7 +15032,7 @@
         "en": "Scaled Flesh"
       },
       "text": {
-        "en": "**Power 3:** Unleash twice.\nSet this card next to the Growth Mat. For the rest of the game, players must deal 4 damage instead of 3 to move a maw token back."
+        "en": "{power} Unleash twice.\nSet this card next to the Growth Mat. For the rest of the game, players must deal 4 damage instead of 3 to move a maw token back."
       },
       "power": 3
     },
@@ -15046,7 +15046,7 @@
         "en": "Restless Maws"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. The maw with the lowest life gains 10 life."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. The maw with the lowest life gains 10 life."
       },
       "power": 2
     },
@@ -15100,7 +15100,7 @@
         "en": "Deluge of Magic"
       },
       "text": {
-        "en": "**Power 3:** Reveal the top four cards of the Dream deck. Place two of the revealed cards on the bottom of the Dream deck. Return the rest to the top of the deck in any order. Unleash twice."
+        "en": "{power} Reveal the top four cards of the Dream deck. Place two of the revealed cards on the bottom of the Dream deck. Return the rest to the top of the deck in any order. Unleash twice."
       },
       "power": 3
     },
@@ -15114,7 +15114,7 @@
         "en": "Dream Devourer"
       },
       "text": {
-        "en": "**Immediately:** Place this card on space 1 of the Dream Mat.\nMove this forward as though it were a supply card. If this moves onto space 6 of the Dream Mat, discard it and Gravehold suffers 6 damage."
+        "en": "{immediately} Place this card on space 1 of the Dream Mat.\nMove this forward as though it were a supply card. If this moves onto space 6 of the Dream Mat, discard it and Gravehold suffers 6 damage."
       },
       "health": 8
     },
@@ -15142,7 +15142,7 @@
         "en": "Fool's Bargain"
       },
       "text": {
-        "en": "**To Discard:** Discard two cards in hand that costs 4 Æ or more.\n**Power 2:** Unleash twice.\nMove each card on the Dream Mat one space forward."
+        "en": "{discard} Discard two cards in hand that costs 4 Æ or more.\n{power} Unleash twice.\nMove each card on the Dream Mat one space forward."
       },
       "power": 2
     },
@@ -15156,7 +15156,7 @@
         "en": "Spiralling Nightmare"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Gravehold suffers 4 damage. If there is a card on space 5 of the Dream Mat, move it one space forward. For the rest of the game, cards on the Dream Mat skip space 5 of the track."
+        "en": "{power} Unleash. Gravehold suffers 4 damage. If there is a card on space 5 of the Dream Mat, move it one space forward. For the rest of the game, cards on the Dream Mat skip space 5 of the track."
       },
       "power": 2
     },
@@ -15223,7 +15223,7 @@
         "en": "Engulfing Hordes"
       },
       "text": {
-        "en": "When a player or Gravehold suffers damage at the beginning of the nemesis turn, that player or Gravehold suffers 1 damage.\n**Power 2:** Any player discards a card in hand and gains a Cursed Shard."
+        "en": "When a player or Gravehold suffers damage at the beginning of the nemesis turn, that player or Gravehold suffers 1 damage.\n{power} Any player discards a card in hand and gains a Cursed Shard."
       },
       "power": 2
     },
@@ -15264,7 +15264,7 @@
         "en": "Spiralling Illusion"
       },
       "text": {
-        "en": "It costs 3 Æ to flip over thralls instead of 2 Æ.\n**Immediately:** Unleash.\n**Power 3:** Any player discards three cards in hand."
+        "en": "It costs 3 Æ to flip over thralls instead of 2 Æ.\n{immediately} Unleash.\n{power} Any player discards three cards in hand."
       },
       "power": 3
     },
@@ -15318,7 +15318,7 @@
         "en": "Cutting Image"
       },
       "text": {
-        "en": "When a player flips over a thrall, that player suffers 2 damage.\n**Power 2:** Unleash three times."
+        "en": "When a player flips over a thrall, that player suffers 2 damage.\n{power} Unleash three times."
       },
       "power": 2
     },
@@ -15374,7 +15374,7 @@
         "en": "Loss of Will"
       },
       "text": {
-        "en": "**Power 2:** Any player discards a Soulfire in hand and suffers 2 damage."
+        "en": "{power} Any player discards a Soulfire in hand and suffers 2 damage."
       },
       "power": 2
     },
@@ -15415,7 +15415,7 @@
         "en": "Soul Frenzy"
       },
       "text": {
-        "en": "When a power token is removed from this, move two souls one space clockwise on the Fountain of Souls Track.\n**Power 3:** Unleash. The player with the most Soulfires in hand suffers 1 damage and returns a Soulfire in hand to the supply."
+        "en": "When a power token is removed from this, move two souls one space clockwise on the Fountain of Souls Track.\n{power} Unleash. The player with the most Soulfires in hand suffers 1 damage and returns a Soulfire in hand to the supply."
       },
       "power": 3
     },
@@ -15456,7 +15456,7 @@
         "en": "Rushing Tides"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. Move each soul on the starting space three spaces clockwise on the Fountain of Souls Track."
+        "en": "{power} Unleash twice. Move each soul on the starting space three spaces clockwise on the Fountain of Souls Track."
       },
       "power": 2
     },
@@ -15497,7 +15497,7 @@
         "en": "Unstable Ground"
       },
       "text": {
-        "en": "**Power 3:** Destroy the top card from the least expensive gem supply pile. Destroy the top card from the least expensive relic supply pile."
+        "en": "{power} Destroy the top card from the least expensive gem supply pile. Destroy the top card from the least expensive relic supply pile."
       },
       "power": 3
     },
@@ -15538,7 +15538,7 @@
         "en": "Targeted Disintegrate"
       },
       "text": {
-        "en": "When a power token is removed from this, destroy the top card of the least expensive supply pile.\n**Power 2:** Any player discards two prepped spells."
+        "en": "When a power token is removed from this, destroy the top card of the least expensive supply pile.\n{power} Any player discards two prepped spells."
       },
       "power": 2
     },
@@ -15593,7 +15593,7 @@
         "en": "Redeploy"
       },
       "text": {
-        "en": "**To Discard:** Destroy two prepped spells that cost 4 Æ or more.\n**Power 2:** Unleash. Reveal a discarded trap randomly and resolve its effect."
+        "en": "{discard} Destroy two prepped spells that cost 4 Æ or more.\n{power} Unleash. Reveal a discarded trap randomly and resolve its effect."
       },
       "power": 2
     },
@@ -15660,7 +15660,7 @@
         "en": "Crushing Weight"
       },
       "text": {
-        "en": "**Power 3:** Unleash. Any player suffers 3 damage. Any player destroys a prepped Spark."
+        "en": "{power} Unleash. Any player suffers 3 damage. Any player destroys a prepped Spark."
       },
       "power": 3
     },
@@ -15701,7 +15701,7 @@
         "en": "Plated in Stone"
       },
       "text": {
-        "en": "**Power 3:** Unleash. Any player suffers 2 damage. For the rest of the game, when Fortress moves to the 3p start space he gains an additional rubble token."
+        "en": "{power} Unleash. Any player suffers 2 damage. For the rest of the game, when Fortress moves to the 3p start space he gains an additional rubble token."
       },
       "power": 3
     },
@@ -15756,7 +15756,7 @@
         "en": "Scuttling Strike"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash until Fortress is one space away from dealing damage to Gravehold."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash until Fortress is one space away from dealing damage to Gravehold."
       },
       "power": 2
     },
@@ -15770,7 +15770,7 @@
         "en": "Voracious Ember"
       },
       "text": {
-        "en": "**Immediately:** Place a Voracious Ember token on a random ignition point. The Voracious Ember token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
+        "en": "{immediately} Place a Voracious Ember token on a random ignition point. The Voracious Ember token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
       },
       "health": 7
     },
@@ -15797,7 +15797,7 @@
         "en": "Obscuring Smog"
       },
       "text": {
-        "en": "Mages don't have a free movement on their turn.\n**Power 2:** Place three embers on a single random ignition point."
+        "en": "Mages don't have a free movement on their turn.\n{power} Place three embers on a single random ignition point."
       },
       "power": 2
     },
@@ -15811,7 +15811,7 @@
         "en": "Blazing Ember"
       },
       "text": {
-        "en": "**Immediately:** Place a Blazing Ember token on a random ignition point. The Blazing Ember token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
+        "en": "{immediately} Place a Blazing Ember token on a random ignition point. The Blazing Ember token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
       },
       "health": 12
     },
@@ -15838,7 +15838,7 @@
         "en": "All-Consuming Flame"
       },
       "text": {
-        "en": "Reduce to 0 all damage dealt to embers by spells that cost 0 Æ.\n**Power 2:** Unleash twice."
+        "en": "Reduce to 0 all damage dealt to embers by spells that cost 0 Æ.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -15852,7 +15852,7 @@
         "en": "Ember Lord"
       },
       "text": {
-        "en": "**Immediately:** Place an Ember Lord token on a random ignition point. The Ember Lord token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
+        "en": "{immediately} Place an Ember Lord token on a random ignition point. The Ember Lord token represents this card. That token moves, is dealt damage, and deals damage like an ember, but deals 3 damage instead of 1. When that token suffers damage, deal that damage to this card. When this minion is discarded, discard that token."
       },
       "health": 23
     },
@@ -15879,7 +15879,7 @@
         "en": "Spontaneous Combustion"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Place three embers each on two different spaces adjacent to Gravehold."
+        "en": "{discard} Spend 8 Æ.\n{power} Place three embers each on two different spaces adjacent to Gravehold."
       },
       "power": 2
     },
@@ -15906,7 +15906,7 @@
         "en": "Breach Shatter"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice.\nThe player with the lowest life suffers 4 damage.\nIf that player becomes exhausted because of this, that mage is severed and cross out this sentence."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice.\nThe player with the lowest life suffers 4 damage.\nIf that player becomes exhausted because of this, that mage is severed and cross out this sentence."
       },
       "power": 2
     },
@@ -15919,7 +15919,7 @@
         "en": "Chaos Orb"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gravehold suffers 4 damage."
       },
       "power": 3
     },
@@ -15932,7 +15932,7 @@
         "en": "Ceaseless Darkness"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Any player suffers 3 damage. Any player discards a card in hand."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Any player suffers 3 damage. Any player discards a card in hand."
       },
       "power": 2
     },
@@ -15974,7 +15974,7 @@
         "en": "Collapsing Comet"
       },
       "text": {
-        "en": "**To Discard:** Discard four cards in hand.\n**Power 1:** Unleash twice. Gravehold suffers 3 damage.\nBanish this."
+        "en": "{discard} Discard four cards in hand.\n{power} Unleash twice. Gravehold suffers 3 damage.\nBanish this."
       },
       "power": 1
     },
@@ -15999,7 +15999,7 @@
         "en": "Cosmopod Horror"
       },
       "text": {
-        "en": "When this is discarded, banish it.\n**Immediately:** This minion suffers damage equal to the number of players in the game.\n**Persistent:** Gravehold and any player each suffer 1 damage."
+        "en": "When this is discarded, banish it.\n{immediately} This minion suffers damage equal to the number of players in the game.\n**Persistent:** Gravehold and any player each suffer 1 damage."
       },
       "health": 8
     },
@@ -16026,7 +16026,7 @@
         "en": "Crushing Storm"
       },
       "text": {
-        "en": "**To Discard:** Destroy two opened breaches.\n**Power 1:** Unleash three times. Banish this."
+        "en": "{discard} Destroy two opened breaches.\n{power} Unleash three times. Banish this."
       },
       "power": 1
     },
@@ -16039,7 +16039,7 @@
         "en": "Demolishing Void"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or more, Unleash and any player suffers 3 damage.\nBanish this."
+        "en": "{power} Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or more, Unleash and any player suffers 3 damage.\nBanish this."
       },
       "power": 2
     },
@@ -16089,7 +16089,7 @@
         "en": "Dread Ignition"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice, and the player with the most charges suffers 3 damage and loses all of their charges.\n{or}\nGravehold suffers 5 damage, and add 2 fire tokens to your location on the map."
+        "en": "{power} Unleash twice, and the player with the most charges suffers 3 damage and loses all of their charges.\n{or}\nGravehold suffers 5 damage, and add 2 fire tokens to your location on the map."
       },
       "power": 1
     },
@@ -16139,7 +16139,7 @@
         "en": "Hex of Destruction"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
       },
       "power": 2
     },
@@ -16153,7 +16153,7 @@
         "en": "Inescapable Torment"
       },
       "text": {
-        "en": "**Power 2:** The player with the highest life suffers damage equal to their life."
+        "en": "{power} The player with the highest life suffers damage equal to their life."
       },
       "power": 2
     },
@@ -16179,7 +16179,7 @@
         "en": "Impending Immolation"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash. Gravehold suffers 3 damage. Add a fire token to your location on the map."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gravehold suffers 3 damage. Add a fire token to your location on the map."
       },
       "power": 2
     },
@@ -16233,7 +16233,7 @@
         "en": "Pale Reckoner"
       },
       "text": {
-        "en": "**Immediately:** This minion loses a shield token for each player in the game.\n**Persistent:** Any player suffers 2 damage. Add a fire token to your location on the map."
+        "en": "{immediately} This minion loses a shield token for each player in the game.\n**Persistent:** Any player suffers 2 damage. Add a fire token to your location on the map."
       },
       "health": 8,
       "shield": 4
@@ -16311,7 +16311,7 @@
         "en": "Soul Rend"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash three times, and add 2 fire tokens to your location on the map.\n{or}\nUnleash twice, the player with the lowest life suffers 1 damage, their mage becomes severed, and cross out this sentence."
+        "en": "{discard} Spend 9 Æ.\n{power} Unleash three times, and add 2 fire tokens to your location on the map.\n{or}\nUnleash twice, the player with the lowest life suffers 1 damage, their mage becomes severed, and cross out this sentence."
       },
       "power": 2
     },
@@ -16338,7 +16338,7 @@
         "en": "Spreading Brushfire"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 3 damage. Add a fire token to your location on the map."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Gravehold suffers 3 damage. Add a fire token to your location on the map."
       },
       "power": 2
     },
@@ -16351,7 +16351,7 @@
         "en": "Spreading Inferno"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash twice. If there are 3 or less fire tokens on your location on the map, add a fire token to your location on the map. Otherwise, Unleash."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. If there are 3 or less fire tokens on your location on the map, add a fire token to your location on the map. Otherwise, Unleash."
       },
       "power": 2
     },
@@ -16406,7 +16406,7 @@
         "en": "Fevered Scribe"
       },
       "text": {
-        "en": "**Immediately:** Unleash. This minion suffers damage equal to the number of players in the game.\n**Persistent:** Any player suffers 1 damage. Resolve the \"**Persistent:**\" effects of an unnamed in play twice."
+        "en": "{immediately} Unleash. This minion suffers damage equal to the number of players in the game.\n**Persistent:** Any player suffers 1 damage. Resolve the \"**Persistent:**\" effects of an unnamed in play twice."
       },
       "health": 6
     },
@@ -16420,7 +16420,7 @@
         "en": "Dire Proclamation"
       },
       "text": {
-        "en": "**Power 2:** Gravehold suffers 3 damage. If there are two or less unnamed in play, Unleash twice. Otherwise, resolve the \"**Persistent:**\" effects of two unnamed in play twice."
+        "en": "{power} Gravehold suffers 3 damage. If there are two or less unnamed in play, Unleash twice. Otherwise, resolve the \"**Persistent:**\" effects of two unnamed in play twice."
       },
       "power": 2
     },
@@ -16448,7 +16448,7 @@
         "en": "Memory Tithe"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Any player and Gravehold each suffer 2 damage. Resolve the \"**Persistent:**\" effects of an unnamed in play three times."
+        "en": "{discard} Spend 7 Æ.\n{power} Any player and Gravehold each suffer 2 damage. Resolve the \"**Persistent:**\" effects of an unnamed in play three times."
       },
       "power": 1
     },
@@ -16475,7 +16475,7 @@
         "en": "Brain Splinter"
       },
       "text": {
-        "en": "**Power 2:** Unleash three times. The players collectively discard two prepped spells."
+        "en": "{power} Unleash three times. The players collectively discard two prepped spells."
       },
       "power": 2
     },
@@ -16772,7 +16772,7 @@
         "en": "Guilt Shackle"
       },
       "text": {
-        "en": "**Power 2:** Destroy three cards from each supply pile that costs 3 Æ or less."
+        "en": "{power} Destroy three cards from each supply pile that costs 3 Æ or less."
       },
       "power": 2
     },
@@ -16814,7 +16814,7 @@
         "en": "Beseechment"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice.\nThe players collectively return two cards that cost 3 Æ or more from their hands to the supply."
+        "en": "{power} Unleash twice.\nThe players collectively return two cards that cost 3 Æ or more from their hands to the supply."
       },
       "power": 2
     },
@@ -16828,7 +16828,7 @@
         "en": "Eternal Obligation"
       },
       "text": {
-        "en": "When a player gains a card during an Unleash, that player must gain a card that costs 5 Æ or more if able.\n**Power 3:** Players collectively discard the two most expensive prepped spells."
+        "en": "When a player gains a card during an Unleash, that player must gain a card that costs 5 Æ or more if able.\n{power} Players collectively discard the two most expensive prepped spells."
       },
       "power": 3
     },
@@ -16896,7 +16896,7 @@
         "en": "Doom Cudgel"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** If there are four or more fetters in play, any player suffers damage equal to the number of fetters in play.\nOtherwise, Unleash twice."
+        "en": "{discard} Spend 6 Æ.\n{power} If there are four or more fetters in play, any player suffers damage equal to the number of fetters in play.\nOtherwise, Unleash twice."
       },
       "power": 2
     },
@@ -16924,7 +16924,7 @@
         "en": "Killing Embrace"
       },
       "text": {
-        "en": "**Immediately:** Unleash twice.\n**Power 2:** Gravehold suffers 2 damage. It suffers additional damage equal to the number of fetters in play."
+        "en": "{immediately} Unleash twice.\n{power} Gravehold suffers 2 damage. It suffers additional damage equal to the number of fetters in play."
       },
       "power": 2
     },
@@ -16938,7 +16938,7 @@
         "en": "Voracious Spell Fetter"
       },
       "text": {
-        "en": "**Immediately:** Destroy an uncovered supply pile. Any player suffers 2 damage. Then, place this on top of the most expensive uncovered spell supply pile. If you cannot, discard this and Gravehold suffers 4 damage."
+        "en": "{immediately} Destroy an uncovered supply pile. Any player suffers 2 damage. Then, place this on top of the most expensive uncovered spell supply pile. If you cannot, discard this and Gravehold suffers 4 damage."
       },
       "health": 7
     },
@@ -16952,7 +16952,7 @@
         "en": "Deadly Swing"
       },
       "text": {
-        "en": "**Power 2:** Destroy an uncovered supply pile. Any player destroys the most expensive prepped spell and suffers 3 damage."
+        "en": "{power} Destroy an uncovered supply pile. Any player destroys the most expensive prepped spell and suffers 3 damage."
       },
       "power": 2
     },
@@ -16993,7 +16993,7 @@
         "en": "Gem Fetter"
       },
       "text": {
-        "en": "**Immediately:** Place this on top of an uncovered gem supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
+        "en": "{immediately} Place this on top of an uncovered gem supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
       },
       "health": 4
     },
@@ -17007,7 +17007,7 @@
         "en": "Relic Fetter"
       },
       "text": {
-        "en": "**Immediately:** Place this on top of an uncovered relic supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
+        "en": "{immediately} Place this on top of an uncovered relic supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
       },
       "health": 4
     },
@@ -17021,7 +17021,7 @@
         "en": "Spell Fetter"
       },
       "text": {
-        "en": "**Immediately:** Place this on top of an uncovered spell supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
+        "en": "{immediately} Place this on top of an uncovered spell supply pile. If you cannot, discard this and Gravehold suffers 2 damage."
       },
       "health": 4
     },
@@ -17035,7 +17035,7 @@
         "en": "Spreading Chaos"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 1:** Unleash. Add a fire token to your location on the map."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. Add a fire token to your location on the map."
       },
       "power": 1
     },
@@ -17101,7 +17101,7 @@
         "en": "Aetherial Sutures"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash. The player with the most expensive card in hand discards that card and suffers 1 damage."
+        "en": "{discard} Spend 9 Æ.\n{power} Unleash. The player with the most expensive card in hand discards that card and suffers 1 damage."
       },
       "power": 2
     },
@@ -17115,7 +17115,7 @@
         "en": "The Point of No Return"
       },
       "text": {
-        "en": "When a power token is removed from this, Unleash twice and skip the nemesis draw phase this turn.\nThis card cannot be placed in the discard pile.\n**Power 6:** Mist assembles the ultimate Nameless. Players lose."
+        "en": "When a power token is removed from this, Unleash twice and skip the nemesis draw phase this turn.\nThis card cannot be placed in the discard pile.\n{power} Mist assembles the ultimate Nameless. Players lose."
       },
       "power": 6
     },
@@ -17129,7 +17129,7 @@
         "en": "Progenitor of Power"
       },
       "text": {
-        "en": "**To Discard:** Destroy five cards in hand.\n**Power 1:** Unleash twice."
+        "en": "{discard} Destroy five cards in hand.\n{power} Unleash twice."
       },
       "power": 1
     },
@@ -17182,7 +17182,7 @@
         "en": "Endless Amethyst"
       },
       "text": {
-        "en": "**To Discard:** Destroy two opened breaches or spend 12 Æ.\n**Power 2:** Unleash twice."
+        "en": "{discard} Destroy two opened breaches or spend 12 Æ.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -17209,7 +17209,7 @@
         "en": "Soul Sculpt"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash twice."
+        "en": "{discard} Spend 9 Æ.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -17419,7 +17419,7 @@
         "en": "Swarm Protocol"
       },
       "text": {
-        "en": "**To Discard:** Discard a prepped spell that costs 5 Æ or more.\n**Power 3:** Place three rustborn into play."
+        "en": "{discard} Discard a prepped spell that costs 5 Æ or more.\n{power} Place three rustborn into play."
       },
       "power": 3
     },
@@ -17433,7 +17433,7 @@
         "en": "Automaton Invasion"
       },
       "text": {
-        "en": "**Power 2:** If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
+        "en": "{power} If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
       },
       "power": 2
     },
@@ -17474,7 +17474,7 @@
         "en": "Clockwork Infection"
       },
       "text": {
-        "en": "**Power 2:** If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
+        "en": "{power} If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
       },
       "power": 2
     },
@@ -17612,7 +17612,7 @@
         "en": "Feral Judgement"
       },
       "text": {
-        "en": "**Power 2:** If the tokens are on the same space or one space away, any player suffers 5 damage and move either token two spaces forward on the track. Otherwise, any player suffers 3 damage."
+        "en": "{power} If the tokens are on the same space or one space away, any player suffers 5 damage and move either token two spaces forward on the track. Otherwise, any player suffers 3 damage."
       },
       "power": 2
     },
@@ -17640,7 +17640,7 @@
         "en": "Otherworldly Might"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash.\nSet this next to the Bone track. For the rest of the game, when a token would move forward on the track because of an Unleash, move it an additional space."
+        "en": "{discard} Spend 9 Æ.\n{power} Unleash.\nSet this next to the Bone track. For the rest of the game, when a token would move forward on the track because of an Unleash, move it an additional space."
       },
       "power": 2
     },
@@ -17682,7 +17682,7 @@
         "en": "Ritual of the Wild"
       },
       "text": {
-        "en": "**Power 1:** If the tokens are on the same space or one space away, Unleash three times. Otherwise, Unleash twice."
+        "en": "{power} If the tokens are on the same space or one space away, Unleash three times. Otherwise, Unleash twice."
       },
       "power": 1
     },
@@ -17737,7 +17737,7 @@
         "en": "Chain Whip"
       },
       "text": {
-        "en": "When a villager's \"**Persistent:**\" effect is resolved, that minion gains 1 life. This may cause it to have more than its starting life.\n**Immediately:** Place a villager into play.\n**Power 3:** Unleash. Any player suffers 2 damage or discards two cards in hand."
+        "en": "When a villager's \"**Persistent:**\" effect is resolved, that minion gains 1 life. This may cause it to have more than its starting life.\n{immediately} Place a villager into play.\n{power} Unleash. Any player suffers 2 damage or discards two cards in hand."
       },
       "power": 3
     },
@@ -17751,7 +17751,7 @@
         "en": "Compelled Force"
       },
       "text": {
-        "en": "When a power token is removed from this during the nemesis turn, resolve the \"**Persistent:**\" effect of the oldest villager in play.\n**Immediately:** Place a villager into play.\n**Power 2:** Unleash."
+        "en": "When a power token is removed from this during the nemesis turn, resolve the \"**Persistent:**\" effect of the oldest villager in play.\n{immediately} Place a villager into play.\n{power} Unleash."
       },
       "power": 2
     },
@@ -17765,7 +17765,7 @@
         "en": "Vengeful Solitude"
       },
       "text": {
-        "en": "When a power token is removed from this during the nemesis turn, any player suffers damage equal to the number of villagers in play.\n**Immediately:** Place a villager into play.\n**Power 2:** Unleash twice."
+        "en": "When a power token is removed from this during the nemesis turn, any player suffers damage equal to the number of villagers in play.\n{immediately} Place a villager into play.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -17779,7 +17779,7 @@
         "en": "Zealous Devotion"
       },
       "text": {
-        "en": "Reduce by 1 all damage dealt to villagers.\n**Immediately:** Place a villager into play.\n**Power 3:** Unleash twice."
+        "en": "Reduce by 1 all damage dealt to villagers.\n{immediately} Place a villager into play.\n{power} Unleash twice."
       },
       "power": 3
     },
@@ -17793,7 +17793,7 @@
         "en": "Blessing of Possession"
       },
       "text": {
-        "en": "When a power token is removed from this during the nemesis turn, Myth gains 4 life.\n**Immediately:** Place a villager into play.\n**Power 4:** Gravehold suffers 4 damage. Unleash."
+        "en": "When a power token is removed from this during the nemesis turn, Myth gains 4 life.\n{immediately} Place a villager into play.\n{power} Gravehold suffers 4 damage. Unleash."
       },
       "power": 4
     },
@@ -17807,7 +17807,7 @@
         "en": "Chain Snare"
       },
       "text": {
-        "en": "When a Villager's \"**Persistent:**\" effect causes a player or Gravehold to suffer damage, they suffer an additional 2 damage.\n**Immediately:** Place a villager into play.\n**Power 3:** Gravehold suffers 4 damage. Unleash."
+        "en": "When a Villager's \"**Persistent:**\" effect causes a player or Gravehold to suffer damage, they suffer an additional 2 damage.\n{immediately} Place a villager into play.\n{power} Gravehold suffers 4 damage. Unleash."
       },
       "power": 3
     },
@@ -17834,7 +17834,7 @@
         "en": "Glowing Immortality"
       },
       "text": {
-        "en": "When a power token is removed from this during the nemesis turn, Myth gains 5 life.\n**Immediately:** Place a villager into play.\n**Power 3:** Unleash three times."
+        "en": "When a power token is removed from this during the nemesis turn, Myth gains 5 life.\n{immediately} Place a villager into play.\n{power} Unleash three times."
       },
       "power": 3
     },
@@ -17933,7 +17933,7 @@
         "en": "Mythic Force"
       },
       "text": {
-        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n**Immediately:** Myth Unleashes.\n**Power 5:** Any player discards a card in hand."
+        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n{immediately} Myth Unleashes.\n{power} Any player discards a card in hand."
       },
       "power": 5
     },
@@ -17948,7 +17948,7 @@
         "en": "Stoic Judgement"
       },
       "text": {
-        "en": "When a minion's \"**Persistent:**\" effect is resolved, that minion gains 1 life. This may cause it to have more than its starting life.\n**Immediately:** Myth Unleashes.\n**Power 5:** If Bone has less life than Myth, Bone gains 4 life."
+        "en": "When a minion's \"**Persistent:**\" effect is resolved, that minion gains 1 life. This may cause it to have more than its starting life.\n{immediately} Myth Unleashes.\n{power} If Bone has less life than Myth, Bone gains 4 life."
       },
       "power": 5
     },
@@ -17978,7 +17978,7 @@
         "en": "Ritual of the Wise"
       },
       "text": {
-        "en": "When a power token is removed from this during the nemesis turn, Myth gains 2 life.\n**Immediately:** Myth Unleashes.\n**Power 3:** If Bone has less life than Myth, Gravehold suffers 5 damage. Otherwise, any player suffers 2 damage."
+        "en": "When a power token is removed from this during the nemesis turn, Myth gains 2 life.\n{immediately} Myth Unleashes.\n{power} If Bone has less life than Myth, Gravehold suffers 5 damage. Otherwise, any player suffers 2 damage."
       },
       "power": 3
     },
@@ -18025,7 +18025,7 @@
         "en": "Baleful Siege"
       },
       "text": {
-        "en": "Spells deal 2 less damage to Bone Myth.\n**Immediately:** Myth Unleashes twice. In the first effect of this card, cross out the name of the nemesis that has higher life and cross out this sentence.\n**Power 5:** Any player discards two cards in hand. Add a fire token to your location on the map."
+        "en": "Spells deal 2 less damage to Bone Myth.\n{immediately} Myth Unleashes twice. In the first effect of this card, cross out the name of the nemesis that has higher life and cross out this sentence.\n{power} Any player discards two cards in hand. Add a fire token to your location on the map."
       },
       "power": 5
     },
@@ -18055,7 +18055,7 @@
         "en": "Otherworldly Magic"
       },
       "text": {
-        "en": "When Bone Unleashes, you must choose Gravehold to suffer the damage.\n**Immediately:** Myth Unleashes twice.\n**Power 6:** Any player discards two cards in hand. Add a fire token to your location on the map."
+        "en": "When Bone Unleashes, you must choose Gravehold to suffer the damage.\n{immediately} Myth Unleashes twice.\n{power} Any player discards two cards in hand. Add a fire token to your location on the map."
       },
       "power": 6
     },
@@ -18070,7 +18070,7 @@
         "en": "Magical Assault"
       },
       "text": {
-        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n**Immediately:** Myth Unleashes twice.\n**Power 6:** Any player discards a card in hand."
+        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n{immediately} Myth Unleashes twice.\n{power} Any player discards a card in hand."
       },
       "power": 6
     },
@@ -18085,7 +18085,7 @@
         "en": "Woeful Dirge"
       },
       "text": {
-        "en": "Reduce to 0 all damage dealt to Bone.\nYou may spend 3 Æ to remove the last power token from this.\n**Immediately:** Myth Unleashes twice.\n**Power 3:** If it is the nemesis turn, add a fire token to your location on the map."
+        "en": "Reduce to 0 all damage dealt to Bone.\nYou may spend 3 Æ to remove the last power token from this.\n{immediately} Myth Unleashes twice.\n{power} If it is the nemesis turn, add a fire token to your location on the map."
       },
       "power": 3
     },
@@ -18100,7 +18100,7 @@
         "en": "Horrifying Majesty"
       },
       "text": {
-        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n**Immediately:** The player with the lowest life suffers 3 damage.\n**Power 3:** Any player discards two prepped spells."
+        "en": "When a player or Gravehold suffers damage during Bone's Unleash, they suffer an additional 1 damage.\n{immediately} The player with the lowest life suffers 3 damage.\n{power} Any player discards two prepped spells."
       },
       "power": 3
     },
@@ -18115,7 +18115,7 @@
         "en": "Threat of Annihilation"
       },
       "text": {
-        "en": "When a power token is removed from this during a nemesis turn, resolve the \"**Persistent:**\" effects of each minion Bone has in play.\n**Immediately:** Myth Unleashes twice.\n**Power 4:** Any player discards a prepped spell."
+        "en": "When a power token is removed from this during a nemesis turn, resolve the \"**Persistent:**\" effects of each minion Bone has in play.\n{immediately} Myth Unleashes twice.\n{power} Any player discards a prepped spell."
       },
       "power": 4
     },
@@ -18145,7 +18145,7 @@
         "en": "Golden Aura"
       },
       "text": {
-        "en": "When Bone Unleashes, the nemesis with the lowest life gains 2 life.\n**Immediately:** Myth Unleashes twice.\n**Power 3:** Any player discards four cards in hand."
+        "en": "When Bone Unleashes, the nemesis with the lowest life gains 2 life.\n{immediately} Myth Unleashes twice.\n{power} Any player discards four cards in hand."
       },
       "power": 3
     },
@@ -18378,7 +18378,7 @@
         "en": "Factory Nest"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Gravehold suffers 2 damage. The player with the target token draws two cards and discards three cards. Unleash."
+        "en": "{discard} Spend 6 Æ.\n{power} Gravehold suffers 2 damage. The player with the target token draws two cards and discards three cards. Unleash."
       },
       "power": 2
     },
@@ -18392,7 +18392,7 @@
         "en": "Manufacture"
       },
       "text": {
-        "en": "**Power 3:** The player with the target token places a parasite card into their hand and then passes the target token to the player on their left."
+        "en": "{power} The player with the target token places a parasite card into their hand and then passes the target token to the player on their left."
       },
       "power": 3
     },
@@ -18406,7 +18406,7 @@
         "en": "Inevitable Assimilation"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash twice. Place those parasites on top of the players' discard piles instead of the bottoms of their decks."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash twice. Place those parasites on top of the players' discard piles instead of the bottoms of their decks."
       },
       "power": 2
     },
@@ -18420,7 +18420,7 @@
         "en": "Encrusted Programming"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Immediately:** Unleash twice.\n**Power 3:** Set this next to the nemesis mat. For the rest of the game, when a player would place a parasite on the bottom of their deck, they place it on the top instead."
+        "en": "{discard} Spend 8 Æ.\n{immediately} Unleash twice.\n{power} Set this next to the nemesis mat. For the rest of the game, when a player would place a parasite on the bottom of their deck, they place it on the top instead."
       },
       "power": 3
     },
@@ -18462,7 +18462,7 @@
         "en": "Lifeless Hordes"
       },
       "text": {
-        "en": "**To Discard:** Discard two prepped spells that each costs 4 Æ or more.\n**Power 1:** Gravehold suffers 7 damage."
+        "en": "{discard} Discard two prepped spells that each costs 4 Æ or more.\n{power} Gravehold suffers 7 damage."
       },
       "power": 1
     },
@@ -18530,7 +18530,7 @@
         "en": "Oxidized Arsenal"
       },
       "text": {
-        "en": "**Power 2:** Draw two syphons and place them on an opened breach with no syphons on it."
+        "en": "{power} Draw two syphons and place them on an opened breach with no syphons on it."
       },
       "power": 2
     },
@@ -18557,7 +18557,7 @@
         "en": "Machines of War"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash. Gravehold suffers 1 damage. Gravehold suffers an additional 1 damage for each syphon in play."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gravehold suffers 1 damage. Gravehold suffers an additional 1 damage for each syphon in play."
       },
       "power": 2
     },
@@ -18571,7 +18571,7 @@
         "en": "Siege Machines"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** If there are three or more syphons in play, each player suffers damage equal to the number of syphons on their breaches. Otherwise, Unleash three times."
+        "en": "{discard} Spend 7 Æ.\n{power} If there are three or more syphons in play, each player suffers damage equal to the number of syphons on their breaches. Otherwise, Unleash three times."
       },
       "power": 2
     },
@@ -18613,7 +18613,7 @@
         "en": "Mindless Army"
       },
       "text": {
-        "en": "**Power 2:** If there are three or more opened breaches without syphons on them, Unleash three times. Otherwise, Gravehold suffers 5 damage."
+        "en": "{power} If there are three or more opened breaches without syphons on them, Unleash three times. Otherwise, Gravehold suffers 5 damage."
       },
       "power": 2
     },
@@ -18805,7 +18805,7 @@
         "en": "Allure of Avarice"
       },
       "text": {
-        "en": "**To Discard:** Discard three prepped spells.\n**Power 1:** Unleash four times.\nThen, any player discards their hand and destroys all gems in their discard pile."
+        "en": "{discard} Discard three prepped spells.\n{power} Unleash four times.\nThen, any player discards their hand and destroys all gems in their discard pile."
       },
       "power": 1
     },
@@ -18888,7 +18888,7 @@
         "en": "Avarice Seed"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Any player suffers 5 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} Any player suffers 5 damage."
       },
       "power": 2
     },
@@ -18902,7 +18902,7 @@
         "en": "Clawing Greed"
       },
       "text": {
-        "en": "**To Discard:** Spend 9 Æ.\n**Power 3:** Gravehold suffers 7 damage."
+        "en": "{discard} Spend 9 Æ.\n{power} Gravehold suffers 7 damage."
       },
       "power": 3
     },
@@ -18916,7 +18916,7 @@
         "en": "Drown in Excess"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** The player with the lowest life suffers 3 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} The player with the lowest life suffers 3 damage."
       },
       "power": 2
     },
@@ -18930,7 +18930,7 @@
         "en": "Magpie's Pursuit"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 3:** The player with the most expensive prepped spell destroys it. If that spell cost 4 Æ or less, Gravehold suffers 3 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} The player with the most expensive prepped spell destroys it. If that spell cost 4 Æ or less, Gravehold suffers 3 damage."
       },
       "power": 3
     },
@@ -19027,7 +19027,7 @@
         "en": "Spreading Mire"
       },
       "text": {
-        "en": "**Power 2:** If there is an ooze in play, any player discards three cards. Otherwise, add 5 globules to the Miasma Track."
+        "en": "{power} If there is an ooze in play, any player discards three cards. Otherwise, add 5 globules to the Miasma Track."
       },
       "power": 2
     },
@@ -19041,7 +19041,7 @@
         "en": "Brood Expansion"
       },
       "text": {
-        "en": "**Power 1:** Place globules on the Miasma Track until there is at least 1 globule on level 5 of the Miasma Track. Then, Unleash. If you placed 2 globules or less this way, Unleash again."
+        "en": "{power} Place globules on the Miasma Track until there is at least 1 globule on level 5 of the Miasma Track. Then, Unleash. If you placed 2 globules or less this way, Unleash again."
       },
       "power": 1
     },
@@ -19095,7 +19095,7 @@
         "en": "Fungal Bloom"
       },
       "text": {
-        "en": "**Immediately:** Place 5 globules on the Miasma Track.\n**Power 2:** Gravehold suffers damage equal to the number of globules on the Miasma Track."
+        "en": "{immediately} Place 5 globules on the Miasma Track.\n{power} Gravehold suffers damage equal to the number of globules on the Miasma Track."
       },
       "power": 2
     },
@@ -19235,7 +19235,7 @@
         "en": "Dissolve Magic"
       },
       "text": {
-        "en": "**Power 3:** If the current focus cost of the Mega Breach is 4 Æ or higher, Gravehold suffers 3 damage. Otherwise, Gravehold suffers 5 damage."
+        "en": "{power} If the current focus cost of the Mega Breach is 4 Æ or higher, Gravehold suffers 3 damage. Otherwise, Gravehold suffers 5 damage."
       },
       "power": 3
     },
@@ -19276,7 +19276,7 @@
         "en": "Unraveling Sky"
       },
       "text": {
-        "en": "When a power token is removed from this, rotate the Mega Breach counterclockwise once.\n**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice."
+        "en": "When a power token is removed from this, rotate the Mega Breach counterclockwise once.\n{discard} Spend 8 Æ.\n{power} Unleash twice."
       },
       "power": 2
     },
@@ -19397,7 +19397,7 @@
         "en": "Regrowth"
       },
       "text": {
-        "en": "**Immediately:** Unleash.\n**To Discard:** Spend 8 Æ.\n**Power 2:** Place a hydra card in the hydra discard pile onto the bottom of the hydra deck.\n{or}\nAny player suffers 5 damage."
+        "en": "{immediately} Unleash.\n{discard} Spend 8 Æ.\n{power} Place a hydra card in the hydra discard pile onto the bottom of the hydra deck.\n{or}\nAny player suffers 5 damage."
       },
       "power": 2
     },
@@ -19439,7 +19439,7 @@
         "en": "Circle of Fangs"
       },
       "text": {
-        "en": "**Power 2:** Herald of the End gains 4 nemesis tokens.\n{or}\nAny player suffers 5 damage.\n{or}\nGravehold suffers 6 damage."
+        "en": "{power} Herald of the End gains 4 nemesis tokens.\n{or}\nAny player suffers 5 damage.\n{or}\nGravehold suffers 6 damage."
       },
       "power": 2
     },
@@ -19573,7 +19573,7 @@
         "en": "Insidious Melody"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most prepped spells returns those spells to their hand."
+        "en": "{power} Unleash. The player with the most prepped spells returns those spells to their hand."
       },
       "power": 2
     },
@@ -19587,7 +19587,7 @@
         "en": "Murk Siren"
       },
       "text": {
-        "en": "**Immediately:** Any player returns a prepped spell to their hand.\n**Persistent:** If a cocoon in play has 5 life or less, it gains 3 life. Otherwise, Gravehold suffers 2 damage."
+        "en": "{immediately} Any player returns a prepped spell to their hand.\n**Persistent:** If a cocoon in play has 5 life or less, it gains 3 life. Otherwise, Gravehold suffers 2 damage."
       },
       "health": 5,
       "shield": 3
@@ -19629,7 +19629,7 @@
         "en": "Sleep Pollen"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 1:** Unleash. The player with the most expensive prepped spell returns that spell to their hand and then destroys four cards in hand."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash. The player with the most expensive prepped spell returns that spell to their hand and then destroys four cards in hand."
       },
       "power": 1
     },
@@ -19738,7 +19738,7 @@
         "en": "Black Blood Infusor"
       },
       "text": {
-        "en": "**Immediately:** The player with the most opened breaches places a Void token on their lowest numbered breach without a Void token.\n**Persistent:** Unleash."
+        "en": "{immediately} The player with the most opened breaches places a Void token on their lowest numbered breach without a Void token.\n**Persistent:** Unleash."
       },
       "health": 10
     },
@@ -19765,7 +19765,7 @@
         "en": "Supplant"
       },
       "text": {
-        "en": "**Power 2:** The player with the most expensive prepped spell in a breach without a Void token destroys that spell and places a Void token on that breach. If no Void token was placed this way, any player places a Void token on a breach without a Void token."
+        "en": "{power} The player with the most expensive prepped spell in a breach without a Void token destroys that spell and places a Void token on that breach. If no Void token was placed this way, any player places a Void token on a breach without a Void token."
       },
       "power": 2
     },
@@ -19806,7 +19806,7 @@
         "en": "The Darkness Consumes"
       },
       "text": {
-        "en": "**Power 1:** Unleash three times.\nSet this card next to the voidling deck.\n{hr}\nFor the rest of the game, all voidlings come into play with an additional 3 life."
+        "en": "{power} Unleash three times.\nSet this card next to the voidling deck.\n{hr}\nFor the rest of the game, all voidlings come into play with an additional 3 life."
       },
       "power": 1
     },
@@ -19920,7 +19920,7 @@
         "en": "Vitality Drain"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Remove 1 power token from Deteriorate. The players collectively discard three cards."
+        "en": "{discard} Spend 6 Æ.\n{power} Remove 1 power token from Deteriorate. The players collectively discard three cards."
       },
       "power": 3
     },
@@ -19934,7 +19934,7 @@
         "en": "Memory Decay"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash three times. Place 1 power token on Deteriorate."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash three times. Place 1 power token on Deteriorate."
       },
       "power": 2
     },
@@ -19962,7 +19962,7 @@
         "en": "Waste Away"
       },
       "text": {
-        "en": "**Power 2:** If there are no entropy cards in play, draw a card from the entropy deck and place it into play.\nOtherwise, place 1 power token on Deteriorate and Unleash three times."
+        "en": "{power} If there are no entropy cards in play, draw a card from the entropy deck and place it into play.\nOtherwise, place 1 power token on Deteriorate and Unleash three times."
       },
       "power": 2
     },
@@ -19976,7 +19976,7 @@
         "en": "Last Gasp"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ. **Power 2:** Remove 2 power tokens from Deteriorate. Gravehold or any player suffers 3 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Remove 2 power tokens from Deteriorate. Gravehold or any player suffers 3 damage."
       },
       "power": 2
     },
@@ -20017,7 +20017,7 @@
         "en": "Entangled Fate"
       },
       "text": {
-        "en": "When a power token is removed from this, remove a power token from Deteriorate. **Power 2:** Gravehold or any player suffers 5 damage."
+        "en": "When a power token is removed from this, remove a power token from Deteriorate.\n{power} Gravehold or any player suffers 5 damage."
       },
       "power": 2
     },
@@ -20031,7 +20031,7 @@
         "en": "Deteriorate"
       },
       "text": {
-        "en": "**Power 4:** Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 3 power tokens to this card.\n_Use this version for a 1-player game._"
+        "en": "{power} Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 3 power tokens to this card.\n_Use this version for a 1-player game._"
       },
       "power": 4,
       "playerCount": 1
@@ -20046,7 +20046,7 @@
         "en": "Deteriorate"
       },
       "text": {
-        "en": "**Power 6:** Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 4 power tokens to this card.\n_Use this version for a 2-player game._"
+        "en": "{power} Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 4 power tokens to this card.\n_Use this version for a 2-player game._"
       },
       "power": 6,
       "playerCount": 2
@@ -20061,7 +20061,7 @@
         "en": "Deteriorate"
       },
       "text": {
-        "en": "**Power 8:** Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 3-player game._"
+        "en": "{power} Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 3-player game._"
       },
       "power": 8,
       "playerCount": 3
@@ -20076,7 +20076,7 @@
         "en": "Deteriorate"
       },
       "text": {
-        "en": "**Power 10:** Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 4-player game._"
+        "en": "{power} Draw a card from the entropy deck and place it into play.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 4-player game._"
       },
       "power": 10,
       "playerCount": 4
@@ -20210,7 +20210,7 @@
         "en": "Saccharine Whisper"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Gravehold suffers 5 damage. Any player gains 2 life. Each player discards a gem."
+        "en": "{discard} Spend 7 Æ.\n{power} Gravehold suffers 5 damage. Any player gains 2 life. Each player discards a gem."
       },
       "power": 2
     },
@@ -20224,7 +20224,7 @@
         "en": "Hypnotic Burst"
       },
       "text": {
-        "en": "**To Discard:** Destroy a prepped spell that costs 3 Æ or more and the breach it was prepped to.\n**Power 1:** The players collectively gain four compulsion cards."
+        "en": "{discard} Destroy a prepped spell that costs 3 Æ or more and the breach it was prepped to.\n{power} The players collectively gain four compulsion cards."
       },
       "power": 1
     },
@@ -20252,7 +20252,7 @@
         "en": "Mind Siphon"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Gravehold suffers 3 damage. The player with the most compulsion cards loses 2 charges and discards two prepped spells."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 3 damage. The player with the most compulsion cards loses 2 charges and discards two prepped spells."
       },
       "power": 2
     },
@@ -20356,7 +20356,7 @@
         "en": "Anguish"
       },
       "text": {
-        "en": "**To Discard:** Destroy three prepped spells.\n**Power 1:** Unleash twice. Gravehold suffers 5 damage."
+        "en": "{discard} Destroy three prepped spells.\n{power} Unleash twice. Gravehold suffers 5 damage."
       },
       "power": 1
     },
@@ -20370,7 +20370,7 @@
         "en": "Acid Breath"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** If any player has a prepped spell that costs 5 Æ or more, Unleash three times. Otherwise, Gravehold suffers 7 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} If any player has a prepped spell that costs 5 Æ or more, Unleash three times. Otherwise, Gravehold suffers 7 damage."
       },
       "power": 2
     },
@@ -20462,7 +20462,7 @@
         "en": "Chaos Orb"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash. Gravehold suffers 4 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gravehold suffers 4 damage."
       },
       "power": 3
     },
@@ -20475,7 +20475,7 @@
         "en": "Ceaseless Darkness"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Any player suffers 3 damage. Any player discards a card in hand."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Any player suffers 3 damage. Any player discards a card in hand."
       },
       "power": 2
     },
@@ -20501,7 +20501,7 @@
         "en": "Crumbling Earth"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash twice. Any player discards a card in hand that costs 1 Æ or more and suffers 1 damage."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Any player discards a card in hand that costs 1 Æ or more and suffers 1 damage."
       },
       "power": 3
     },
@@ -20526,7 +20526,7 @@
         "en": "Culling Scythe"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Unleash. The player with the lowest life suffers 4 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the lowest life suffers 4 damage."
       },
       "power": 2
     },
@@ -20540,7 +20540,7 @@
         "en": "Descending Skies"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice.\nAny player suffers 2 damage. A different player discards their two most expensive cards in hand."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice.\nAny player suffers 2 damage. A different player discards their two most expensive cards in hand."
       },
       "power": 2
     },
@@ -20590,7 +20590,7 @@
         "en": "Entropy's Kiss"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most expensive gem in hand destroys all gems in hand. A different player suffers 3 damage."
+        "en": "{power} Unleash. The player with the most expensive gem in hand destroys all gems in hand. A different player suffers 3 damage."
       },
       "power": 2
     },
@@ -20615,7 +20615,7 @@
         "en": "Gathering Dread"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 4:** Unleash three times."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash three times."
       },
       "power": 4
     },
@@ -20628,7 +20628,7 @@
         "en": "Gnashing Maw"
       },
       "text": {
-        "en": "**Power 2:** Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, Unleash and any player suffers 3 damage."
+        "en": "{power} Unleash. The player with the most expensive prepped spell destroys it. If that spell costs 4 Æ or less, Unleash and any player suffers 3 damage."
       },
       "power": 2
     },
@@ -20641,7 +20641,7 @@
         "en": "Hex of Destruction"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash twice. Gravehold suffers 4 damage. Any player destroys the top four cards of their deck."
       },
       "power": 2
     },
@@ -20668,7 +20668,7 @@
         "en": "Lightning Surge"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice.\nThe player with the most charges suffers 2 damage for each charge they have."
+        "en": "{power} Unleash twice.\nThe player with the most charges suffers 2 damage for each charge they have."
       },
       "power": 1
     },
@@ -20682,7 +20682,7 @@
         "en": "Magic Siphon"
       },
       "text": {
-        "en": "**Power 1:** Unleash. The player with the most expensive prepped spell destroys it. Then, any player destroys an opened breach."
+        "en": "{power} Unleash. The player with the most expensive prepped spell destroys it. Then, any player destroys an opened breach."
       },
       "power": 1
     },
@@ -20695,7 +20695,7 @@
         "en": "Miasma of Rot"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 2:** Unleash. Any player gains a Scorched Pearl from the Curse deck."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Any player gains a Scorched Pearl from the Curse deck."
       },
       "power": 2
     },
@@ -20840,7 +20840,7 @@
         "en": "Bubbling Veins"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Reveal the top two cards of the infection deck. The players collectively gain those infections."
+        "en": "{discard} Spend 6 Æ.\n{power} Reveal the top two cards of the infection deck. The players collectively gain those infections."
       },
       "power": 3
     },
@@ -20869,7 +20869,7 @@
         "en": "Plague Bringer"
       },
       "text": {
-        "en": "**Immediately:** This minion suffers damage equal to the number of players in the game.\n**Persistent:** Gravehold suffers 2 damage.\n{or}\nReveal the top card of the infection deck. The player with the fewest infections gains that infection."
+        "en": "{immediately} This minion suffers damage equal to the number of players in the game.\n**Persistent:** Gravehold suffers 2 damage.\n{or}\nReveal the top card of the infection deck. The player with the fewest infections gains that infection."
       },
       "health": 7
     },
@@ -20897,7 +20897,7 @@
         "en": "Fetid Miasma"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash. Gravehold suffers 3 damage. Any player chooses one of their infections and resolves it twice."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. Gravehold suffers 3 damage. Any player chooses one of their infections and resolves it twice."
       },
       "power": 3
     },
@@ -20925,7 +20925,7 @@
         "en": "Fever Break"
       },
       "text": {
-        "en": "**To Discard:** Resolve each of your infections twice.\n**Power 1:** Any player destroys two opened breaches. Gravehold suffers 4 damage."
+        "en": "{discard} Resolve each of your infections twice.\n{power} Any player destroys two opened breaches. Gravehold suffers 4 damage."
       },
       "power": 1
     },
@@ -21084,7 +21084,7 @@
         "en": "Fatal Tempo"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Remove 2 barrier tokens from any power."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Remove 2 barrier tokens from any power."
       },
       "power": 2
     },
@@ -21111,7 +21111,7 @@
         "en": "Hissing Whisper"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Remove 1 power token from the power in play with the fewest power tokens, other than this card. Repeat this once. The player with the most expensive spell in hand discards it."
+        "en": "{discard} Spend 7 Æ.\n{power} Remove 1 power token from the power in play with the fewest power tokens, other than this card. Repeat this once. The player with the most expensive spell in hand discards it."
       },
       "power": 2
     },
@@ -21152,7 +21152,7 @@
         "en": "Final Chord"
       },
       "text": {
-        "en": "**Power 1:** Remove all power tokens from Diatribe of Despair or Melody of Madness."
+        "en": "{power} Remove all power tokens from Diatribe of Despair or Melody of Madness."
       },
       "power": 1
     },
@@ -21208,7 +21208,7 @@
         "en": "Melody of Madness"
       },
       "text": {
-        "en": "**Power 10:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
+        "en": "{power} Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
       },
       "power": 10,
       "playerCount": 1
@@ -21223,7 +21223,7 @@
         "en": "Diatribe of Despair"
       },
       "text": {
-        "en": "**Power 4:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
+        "en": "{power} Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
       },
       "power": 4,
       "playerCount": 1
@@ -21238,7 +21238,7 @@
         "en": "Melody of Madness"
       },
       "text": {
-        "en": "**Power 12:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
+        "en": "{power} Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
       },
       "power": 12,
       "playerCount": 2
@@ -21253,7 +21253,7 @@
         "en": "Diatribe of Despair"
       },
       "text": {
-        "en": "**Power 6:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
+        "en": "{power} Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
       },
       "power": 6,
       "playerCount": 2
@@ -21268,7 +21268,7 @@
         "en": "Melody of Madness"
       },
       "text": {
-        "en": "**Power 14:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
+        "en": "{power} Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
       },
       "power": 14,
       "playerCount": 3
@@ -21283,7 +21283,7 @@
         "en": "Diatribe of Despair"
       },
       "text": {
-        "en": "**Power 8:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
+        "en": "{power} Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
       },
       "power": 8,
       "playerCount": 3
@@ -21298,7 +21298,7 @@
         "en": "Melody of Madness"
       },
       "text": {
-        "en": "**Power 16:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
+        "en": "{power} Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
       },
       "power": 16,
       "playerCount": 4
@@ -21313,7 +21313,7 @@
         "en": "Diatribe of Despair"
       },
       "text": {
-        "en": "**Power 10:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
+        "en": "{power} Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
       },
       "power": 10,
       "playerCount": 4
@@ -21355,7 +21355,7 @@
         "en": "Swelling Prayer"
       },
       "text": {
-        "en": "**To Discard:** Lose 3 charges.\n**Power 3:** The Blight gains 2 nemesis tokens. Gravehold suffers 1 damage."
+        "en": "{discard} Lose 3 charges.\n{power} The Blight gains 2 nemesis tokens. Gravehold suffers 1 damage."
       },
       "power": 3
     },
@@ -21369,7 +21369,7 @@
         "en": "Descending Darkness"
       },
       "text": {
-        "en": "When a power token is removed from this, The Blight gains 1 nemesis token.\n**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash."
+        "en": "When a power token is removed from this, The Blight gains 1 nemesis token.\n{discard} Spend 7 Æ.\n{power} Unleash."
       },
       "power": 3
     },
@@ -21410,7 +21410,7 @@
         "en": "Choking Hunger"
       },
       "text": {
-        "en": "**To Discard:** Destroy three cards in hand that cost 2 Æ or more.\n**Power 1:** The player with the most charges loses all of their charges. Gravehold suffers 5 damage."
+        "en": "{discard} Destroy three cards in hand that cost 2 Æ or more.\n{power} The player with the most charges loses all of their charges. Gravehold suffers 5 damage."
       },
       "power": 1
     },
@@ -21548,7 +21548,7 @@
         "en": "Eye of the Storm"
       },
       "text": {
-        "en": "**Power 2:** Move the strike token back five spaces on the Wrath Track without resolving effects on the track.\n{or}\nUnleash twice."
+        "en": "{power} Move the strike token back five spaces on the Wrath Track without resolving effects on the track.\n{or}\nUnleash twice."
       },
       "power": 2
     },
@@ -21603,7 +21603,7 @@
         "en": "Slavering Maw"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. Set this next to the Wrath Track.\n{hr}\nFor the rest of the game, whenever a player resolves a red space on the Wrath Track, they resolve that effect an additional time."
+        "en": "{power} Unleash twice. Set this next to the Wrath Track.\n{hr}\nFor the rest of the game, whenever a player resolves a red space on the Wrath Track, they resolve that effect an additional time."
       },
       "power": 2
     },
@@ -21644,7 +21644,7 @@
         "en": "Descend"
       },
       "text": {
-        "en": "**Power 2:** The Wrath gains 1 life. Unleash twice."
+        "en": "{power} The Wrath gains 1 life. Unleash twice."
       },
       "power": 2
     },
@@ -21658,7 +21658,7 @@
         "en": "Energy Vacuum"
       },
       "text": {
-        "en": "**Power 3:** Remove all Æ tokens from the card in stasis with the most Æ tokens on it. If 2 or fewer Æ tokens were removed this way, any player suffers 4 damage."
+        "en": "{power} Remove all Æ tokens from the card in stasis with the most Æ tokens on it. If 2 or fewer Æ tokens were removed this way, any player suffers 4 damage."
       },
       "power": 3
     },
@@ -21726,7 +21726,7 @@
         "en": "Permafrost"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash twice. Place this next to the nemesis mat.\n{hr}\nFor the rest of the game, gaining a card in stasis costs an additional 4 Æ instead of an additional 2 Æ."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Place this next to the nemesis mat.\n{hr}\nFor the rest of the game, gaining a card in stasis costs an additional 4 Æ instead of an additional 2 Æ."
       },
       "power": 3
     },
@@ -21794,7 +21794,7 @@
         "en": "Quicken Ritual"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 3:** Remove 2 power tokens from the obsession with the fewest power tokens."
+        "en": "{discard} Spend 5 Æ.\n{power} Remove 2 power tokens from the obsession with the fewest power tokens."
       },
       "power": 3
     },
@@ -21808,7 +21808,7 @@
         "en": "Slash"
       },
       "text": {
-        "en": "**Power 2:** Remove 2 power tokens from the obsession with the most power tokens. Place 1 power token on a different obsession."
+        "en": "{power} Remove 2 power tokens from the obsession with the most power tokens. Place 1 power token on a different obsession."
       },
       "power": 2
     },
@@ -21836,7 +21836,7 @@
         "en": "Split Sky"
       },
       "text": {
-        "en": "**Power 2:** Draw an obsession and place it into play. Add additional power tokens equal to the number of players in the game to it. Do not remove power tokens from it this turn."
+        "en": "{power} Draw an obsession and place it into play. Add additional power tokens equal to the number of players in the game to it. Do not remove power tokens from it this turn."
       },
       "power": 2
     },
@@ -21864,7 +21864,7 @@
         "en": "Encroaching Stampede"
       },
       "text": {
-        "en": "**To Discard:** Destroy a prepped spell and the breach it was prepped to.\n**Power 1:** Draw a Cataclysm and place it into play."
+        "en": "{discard} Destroy a prepped spell and the breach it was prepped to.\n{power} Draw a Cataclysm and place it into play."
       },
       "power": 1
     },
@@ -21905,7 +21905,7 @@
         "en": "Obsession of Dominance"
       },
       "text": {
-        "en": "During any player's main phase, that player may discard a card in hand that costs 5 Æ or more to add 3 power tokens to this.\n**Power 5:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
+        "en": "During any player's main phase, that player may discard a card in hand that costs 5 Æ or more to add 3 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
       },
       "power": 5
     },
@@ -21919,7 +21919,7 @@
         "en": "Obsession of Intricacy"
       },
       "text": {
-        "en": "During any player's main phase, that player may discard a relic in hand that costs 2 Æ or more to add 3 power tokens to this.\n**Power 5:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
+        "en": "During any player's main phase, that player may discard a relic in hand that costs 2 Æ or more to add 3 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
       },
       "power": 5
     },
@@ -21933,7 +21933,7 @@
         "en": "Obsession of Perfection"
       },
       "text": {
-        "en": "During any player's main phase, that player may discard a gem in hand that costs 4 Æ or more to add 3 power tokens to this.\n**Power 5:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
+        "en": "During any player's main phase, that player may discard a gem in hand that costs 4 Æ or more to add 3 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 6."
       },
       "power": 5
     },
@@ -21947,7 +21947,7 @@
         "en": "Obsession of Precision"
       },
       "text": {
-        "en": "During any player's main phase, that player may discard a prepped spell that costs 2 Æ or more to add 2 power tokens to this.\n**Power 4:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 5."
+        "en": "During any player's main phase, that player may discard a prepped spell that costs 2 Æ or more to add 2 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 5."
       },
       "power": 4
     },
@@ -21961,7 +21961,7 @@
         "en": "Obsession of Strength"
       },
       "text": {
-        "en": "During any player's main phase, that player may lose 2 charges to add 3 power tokens to this.\n**Power 2:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 3."
+        "en": "During any player's main phase, that player may lose 2 charges to add 3 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 3."
       },
       "power": 2
     },
@@ -21975,7 +21975,7 @@
         "en": "Obsession of Wealth"
       },
       "text": {
-        "en": "During any player's main phase, that player may discard two prepped spells to add 2 power tokens to this.\n**Power 2:** Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 3."
+        "en": "During any player's main phase, that player may discard two prepped spells to add 2 power tokens to this.\n{power} Draw a cataclysm and put it into play.\nDo not discard this card from play. Instead, add power tokens equal to the number of players in the game plus 3."
       },
       "power": 2
     },
@@ -21989,7 +21989,7 @@
         "en": "Deadly Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** The player with the most charges loses all of their charges.\n**Persistent:** Gravehold suffers 3 damage."
+        "en": "{immediately} The player with the most charges loses all of their charges.\n**Persistent:** Gravehold suffers 3 damage."
       },
       "health": 4,
       "shield": 2
@@ -22004,7 +22004,7 @@
         "en": "Disarming Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** The nemesis gains 5 life. For each life the nemesis is unable to gain, Gravehold suffers 1 damage.\n**Persistent:** The players collectively discard two cards in hand. Gravehold suffers 2 damage."
+        "en": "{immediately} The nemesis gains 5 life. For each life the nemesis is unable to gain, Gravehold suffers 1 damage.\n**Persistent:** The players collectively discard two cards in hand. Gravehold suffers 2 damage."
       },
       "health": 8
     },
@@ -22018,7 +22018,7 @@
         "en": "Meteoric Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** Destroy all of the cards in the most expensive gem supply pile.\n**Persistent:** Unleash twice."
+        "en": "{immediately} Destroy all of the cards in the most expensive gem supply pile.\n**Persistent:** Unleash twice."
       },
       "health": 8
     },
@@ -22032,7 +22032,7 @@
         "en": "Monstrous Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** Destroy all of the cards in the most expensive relic supply pile.\n**Persistent:** Gravehold suffers damage equal to this minion's current number of shields. If this has no shields, it gains 1 shield."
+        "en": "{immediately} Destroy all of the cards in the most expensive relic supply pile.\n**Persistent:** Gravehold suffers damage equal to this minion's current number of shields. If this has no shields, it gains 1 shield."
       },
       "health": 1,
       "shield": 3
@@ -22047,7 +22047,7 @@
         "en": "Obliterating Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** Destroy all of the cards in the most expensive spell supply pile.\n**Persistent:** Any player suffers 3 damage."
+        "en": "{immediately} Destroy all of the cards in the most expensive spell supply pile.\n**Persistent:** Any player suffers 3 damage."
       },
       "health": 4,
       "shield": 2
@@ -22062,7 +22062,7 @@
         "en": "Skulking Cataclysm"
       },
       "text": {
-        "en": "**Immediately:** The player with the most expensive prepped spell discards that spell.\n**Persistent:** The player with the lowest life suffers 3 damage."
+        "en": "{immediately} The player with the most expensive prepped spell discards that spell.\n**Persistent:** The player with the lowest life suffers 3 damage."
       },
       "health": 8
     },
@@ -22138,7 +22138,7 @@
         "en": "Dark Conclusion"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Unleash twice. Set this next to the turn order deck.\nThe next time the turn order deck is empty, set aside the nemesis turn order cards. Shuffle the rest of the turn order cards facedown. Then, place the nemesis turn order cards on top of the turn order deck. Finally, discard this."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash twice. Set this next to the turn order deck.\nThe next time the turn order deck is empty, set aside the nemesis turn order cards. Shuffle the rest of the turn order cards facedown. Then, place the nemesis turn order cards on top of the turn order deck. Finally, discard this."
       },
       "power": 3
     },
@@ -22164,7 +22164,7 @@
         "en": "Dismal Outcome"
       },
       "text": {
-        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Any player or Gravehold suffers 5 damage."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Any player or Gravehold suffers 5 damage."
       },
       "power": 2
     },
@@ -22177,7 +22177,7 @@
         "en": "Devouring Wave"
       },
       "text": {
-        "en": "**Power 1:** Unleash three times.\nThe players collectively discard two cards in hand that cost 2 Æ or more. For each card discarded this way, that player gains a trinket and places it into their hand."
+        "en": "{power} Unleash three times.\nThe players collectively discard two cards in hand that cost 2 Æ or more. For each card discarded this way, that player gains a trinket and places it into their hand."
       },
       "power": 1
     },
@@ -22191,7 +22191,7 @@
         "en": "Doomscape"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 4:** The player with the most life suffers damage equal to their life."
+        "en": "{discard} Spend 8 Æ.\n{power} The player with the most life suffers damage equal to their life."
       },
       "power": 4
     },
@@ -22204,7 +22204,7 @@
         "en": "Elsewhere Invocation"
       },
       "text": {
-        "en": "**Power 1:** If there are two or fewer minions in the nemesis discard pile, Unleash three times.\nOtherwise, place three minions from the nemesis discard pile into play. Do not resolve their **Persistent:** effects this turn."
+        "en": "{power} If there are two or fewer minions in the nemesis discard pile, Unleash three times.\nOtherwise, place three minions from the nemesis discard pile into play. Do not resolve their **Persistent:** effects this turn."
       },
       "power": 1
     },
@@ -22230,7 +22230,7 @@
         "en": "Extraplanar Tomb"
       },
       "text": {
-        "en": "When a power token is removed from this, any player discards two cards in hand and gains a trinket.\n**To Discard:** Spend 9 Æ.\n**Power 2:** Unleash three times."
+        "en": "When a power token is removed from this, any player discards two cards in hand and gains a trinket.\n{discard} Spend 9 Æ.\n{power} Unleash three times."
       },
       "power": 2
     },
@@ -22346,7 +22346,7 @@
         "en": "Morbid Deed"
       },
       "text": {
-        "en": "**Power 2:** Unleash. Any player discards two cards in hand, gains two trinkets, and suffers 2 damage."
+        "en": "{power} Unleash. Any player discards two cards in hand, gains two trinkets, and suffers 2 damage."
       },
       "power": 2
     },
@@ -22360,7 +22360,7 @@
         "en": "Nullification"
       },
       "text": {
-        "en": "**Power 2:** Unleash twice. For each supply pile with five or more cards, Gravehold suffers 4 damage."
+        "en": "{power} Unleash twice. For each supply pile with five or more cards, Gravehold suffers 4 damage."
       },
       "power": 2
     },
@@ -22387,7 +22387,7 @@
         "en": "Persist"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Place a nemesis turn order card in the turn order discard pile on top of the turn order deck.\n{or}\nUnleash twice. Any player loses 3 charges."
+        "en": "{discard} Spend 7 Æ.\n{power} Place a nemesis turn order card in the turn order discard pile on top of the turn order deck.\n{or}\nUnleash twice. Any player loses 3 charges."
       },
       "power": 2
     },
@@ -22401,7 +22401,7 @@
         "en": "Paranoia"
       },
       "text": {
-        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** If any player has a prepped spell that costs 5 Æ or more, Unleash three times. Otherwise, Gravehold suffers 7 damage."
+        "en": "{discard} Spend 8 Æ.\n{power} If any player has a prepped spell that costs 5 Æ or more, Unleash three times. Otherwise, Gravehold suffers 7 damage."
       },
       "power": 2
     },
@@ -22439,7 +22439,7 @@
         "en": "Rising Twilight"
       },
       "text": {
-        "en": "**Power 3:** Unleash. Any player gains two trinkets and suffers 2 damage."
+        "en": "{power} Unleash. Any player gains two trinkets and suffers 2 damage."
       },
       "power": 3
     },
@@ -22504,7 +22504,7 @@
         "en": "Unblinking Wrath"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice.\nThe player with the most expensive spell destroys it and suffers 2 damage."
+        "en": "{power} Unleash twice.\nThe player with the most expensive spell destroys it and suffers 2 damage."
       },
       "power": 1
     },
@@ -22543,7 +22543,7 @@
         "en": "Violent Detonation"
       },
       "text": {
-        "en": "**To Discard:** Destroy a prepped spell that costs 6 Æ or more.\n**Power 2:** Unleash twice. Gravehold suffers 3 damage."
+        "en": "{discard} Destroy a prepped spell that costs 6 Æ or more.\n{power} Unleash twice. Gravehold suffers 3 damage."
       },
       "power": 2
     },
@@ -22571,7 +22571,7 @@
         "en": "Cruel Majesty"
       },
       "text": {
-        "en": "**Immediately:** Unleash.\n**To Discard:** Discard four cards in hand.\n**Power 3:** Set this next to The Terror in Brass's mat.\nFor the rest of the game, when the last power token is removed from Regeneration, advance the Worldsplitter Track."
+        "en": "{immediately} Unleash.\n{discard} Discard four cards in hand.\n{power} Set this next to The Terror in Brass's mat.\nFor the rest of the game, when the last power token is removed from Regeneration, advance the Worldsplitter Track."
       },
       "power": 3
     },
@@ -22627,7 +22627,7 @@
         "en": "Unbroken Reign"
       },
       "text": {
-        "en": "**Immediately:** Unleash twice.\n**Power 3:** Set this next to the Armor Chart.\n{hr}\nFor the rest of the game, when Gravehold would suffer damage from the Worldsplitter Track, Gravehold suffers 1 additional damage."
+        "en": "{immediately} Unleash twice.\n{power} Set this next to the Armor Chart.\n{hr}\nFor the rest of the game, when Gravehold would suffer damage from the Worldsplitter Track, Gravehold suffers 1 additional damage."
       },
       "power": 3
     },
@@ -22668,7 +22668,7 @@
         "en": "Feral Authority"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice. Remove two nemesis tokens from the Armor Chart."
+        "en": "{power} Unleash twice. Remove two nemesis tokens from the Armor Chart."
       },
       "power": 1
     },
@@ -22682,7 +22682,7 @@
         "en": "Regeneration"
       },
       "text": {
-        "en": "**Immediately:** Move The Terror in Brass token to the Start space of the Worldsplitter Track. If you are playing with more than two players, place an additional power token on this.\n**Power 3:** Remove each nemesis token covering a space on the Armor Chart. Then, set this aside."
+        "en": "{immediately} Move The Terror in Brass token to the Start space of the Worldsplitter Track. If you are playing with more than two players, place an additional power token on this.\n{power} Remove each nemesis token covering a space on the Armor Chart. Then, set this aside."
       },
       "power": 3
     },
@@ -22696,7 +22696,7 @@
         "en": "Deathless Return"
       },
       "text": {
-        "en": "**Power 3:** Twice-Dead Prophet gains three nemesis tokens."
+        "en": "{power} Twice-Dead Prophet gains three nemesis tokens."
       },
       "power": 3
     },
@@ -22737,7 +22737,7 @@
         "en": "Dreaded Rebirth"
       },
       "text": {
-        "en": "**Power 2:** If Twice-Dead Prophet has 50 or less life, Twice-Dead Prophet gains 10 life and Gravehold suffers 3 damage. Otherwise, any player suffers 4 damage and Twice-Dead Prophet gains two nemesis tokens."
+        "en": "{power} If Twice-Dead Prophet has 50 or less life, Twice-Dead Prophet gains 10 life and Gravehold suffers 3 damage. Otherwise, any player suffers 4 damage and Twice-Dead Prophet gains two nemesis tokens."
       },
       "power": 2
     },
@@ -22765,7 +22765,7 @@
         "en": "Vile Petition"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Draw a prophecy and remove 1 power token from it. Do not remove any more power tokens from that prophecy this turn."
+        "en": "{discard} Spend 7 Æ.\n{power} Draw a prophecy and remove 1 power token from it. Do not remove any more power tokens from that prophecy this turn."
       },
       "power": 2
     },
@@ -22819,7 +22819,7 @@
         "en": "Prophecy of Fire"
       },
       "text": {
-        "en": "**Immediately:** Place the bottom card of the nemesis deck faceup under this power.\n**To Discard:** Spend 8 Æ.\n**Power 3:** Place the card under this power into play as if it had been drawn."
+        "en": "{immediately} Place the bottom card of the nemesis deck faceup under this power.\n{discard} Spend 8 Æ.\n{power} Place the card under this power into play as if it had been drawn."
       },
       "power": 3
     },
@@ -22833,7 +22833,7 @@
         "en": "Prophecy of Ruin"
       },
       "text": {
-        "en": "**Immediately:** Place the bottom card of the nemesis deck faceup under this power.\n**To Discard:** Lose 4 charges.\n**Power 2:** Place the card under this power into play as if it had been drawn."
+        "en": "{immediately} Place the bottom card of the nemesis deck faceup under this power.\n{discard} Lose 4 charges.\n{power} Place the card under this power into play as if it had been drawn."
       },
       "power": 2
     },
@@ -22847,7 +22847,7 @@
         "en": "Prophecy of the Storm"
       },
       "text": {
-        "en": "**Immediately:** Place the bottom card of the nemesis deck faceup under this power.\n**To Discard:** Spend 7 Æ.\n**Power 2:** Place the card under this power into play as if it had been drawn."
+        "en": "{immediately} Place the bottom card of the nemesis deck faceup under this power.\n{discard} Spend 7 Æ.\n{power} Place the card under this power into play as if it had been drawn."
       },
       "power": 2
     },
@@ -22901,7 +22901,7 @@
         "en": "Foretold Terrors"
       },
       "text": {
-        "en": "**Power 3:** Oracle of Filth Expunges."
+        "en": "{power} Oracle of Filth Expunges."
       },
       "power": 3
     },
@@ -22915,7 +22915,7 @@
         "en": "The Doomed"
       },
       "text": {
-        "en": "**Immediately:** Place two cards from the vortex under this card. Those cards are no longer in the vortex.\n{hr}\n**Defeated:** Gain the cards underneath this.\n{hr}\n**Persistent:** Any player suffers 3 damage."
+        "en": "{immediately} Place two cards from the vortex under this card. Those cards are no longer in the vortex.\n{hr}\n**Defeated:** Gain the cards underneath this.\n{hr}\n**Persistent:** Any player suffers 3 damage."
       },
       "health": 10
     },
@@ -22942,7 +22942,7 @@
         "en": "Frighten"
       },
       "text": {
-        "en": "**Power 1:** Destroy each card in the vortex that costs 0 Æ. Unleash twice."
+        "en": "{power} Destroy each card in the vortex that costs 0 Æ. Unleash twice."
       },
       "power": 1
     },
@@ -22970,7 +22970,7 @@
         "en": "Unrelenting Fear"
       },
       "text": {
-        "en": "**Power 1:** Unleash twice. The players collectively gain the four most expensive cards in the vortex."
+        "en": "{power} Unleash twice. The players collectively gain the four most expensive cards in the vortex."
       },
       "power": 1
     },
@@ -23052,7 +23052,7 @@
         "en": "Fractal Schism"
       },
       "text": {
-        "en": "**To Discard:** Spend 6 Æ.\n**Power 3:** Any player suffers 4 damage. Any player discards an aligned spell."
+        "en": "{discard} Spend 6 Æ.\n{power} Any player suffers 4 damage. Any player discards an aligned spell."
       },
       "power": 3
     },
@@ -23080,7 +23080,7 @@
         "en": "Dimensional Strobe"
       },
       "text": {
-        "en": "**Power 2:** Any player discards a spell prepped to their IV breach or suffers 3 damage. Repeat this once. Then, move Wayward Reflection to Breach IV and add 2 power tokens to Final Awakening."
+        "en": "{power} Any player discards a spell prepped to their IV breach or suffers 3 damage. Repeat this once. Then, move Wayward Reflection to Breach IV and add 2 power tokens to Final Awakening."
       },
       "power": 2
     },
@@ -23094,7 +23094,7 @@
         "en": "Sliding Oblivion"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Any player destroys an opened breach. Gravehold suffers 4 damage. Remove a power token from Final Awakening."
+        "en": "{discard} Spend 7 Æ.\n{power} Any player destroys an opened breach. Gravehold suffers 4 damage. Remove a power token from Final Awakening."
       },
       "power": 2
     },
@@ -23121,7 +23121,7 @@
         "en": "Phase Recoil"
       },
       "text": {
-        "en": "**Power 2:** A player with two or more misaligned spells suffers 7 damage."
+        "en": "{power} A player with two or more misaligned spells suffers 7 damage."
       },
       "power": 2
     },
@@ -23149,7 +23149,7 @@
         "en": "Final Awakening"
       },
       "text": {
-        "en": "**Immediately:** Place power tokens on this equal to the number of players.\n**Power 2:** Unleash. Draw the top card of the shift deck. Do not discard this from play. Instead, add power tokens to this equal to the number of players plus 2."
+        "en": "{immediately} Place power tokens on this equal to the number of players.\n{power} Unleash. Draw the top card of the shift deck. Do not discard this from play. Instead, add power tokens to this equal to the number of players plus 2."
       },
       "power": 2
     },
@@ -23269,7 +23269,7 @@
         "en": "Twisting Madness"
       },
       "text": {
-        "en": "**To Discard:** Discard four cards in hand and draw one card.\n**Power 2:** Gravehold gain 3 life. Crooked Mask gain 13 life."
+        "en": "{discard} Discard four cards in hand and draw one card.\n{power} Gravehold gain 3 life. Crooked Mask gain 13 life."
       },
       "power": 2
     },
@@ -23520,7 +23520,7 @@
         "en": "Beyond Time and Space"
       },
       "text": {
-        "en": "**Power 3:** Place a Finality into play. Set this next to the nemesis mat.\n{hr}\nFor the rest of the game, when a Finality resolves its **Persistent:** effect, repeat that effect."
+        "en": "{power} Place a Finality into play. Set this next to the nemesis mat.\n{hr}\nFor the rest of the game, when a Finality resolves its **Persistent:** effect, repeat that effect."
       },
       "power": 3
     },
@@ -23534,7 +23534,7 @@
         "en": "Crushing Eventuality"
       },
       "text": {
-        "en": "**To Discard:** Spend 7 Æ.\n**Power 3:** Unleash twice. Exile a card from the most expensive supply pile. The player with the fewest cards in their deck suffers 3 damage."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Exile a card from the most expensive supply pile. The player with the fewest cards in their deck suffers 3 damage."
       },
       "power": 3
     },
@@ -23562,7 +23562,7 @@
         "en": "Ghastly Epoch"
       },
       "text": {
-        "en": "**Power 1:** If the top card of the exiled pile costs more than 0 Æ, Gravehold suffers 6 damage. Otherwise, Gravehold suffers 10 damage."
+        "en": "{power} If the top card of the exiled pile costs more than 0 Æ, Gravehold suffers 6 damage. Otherwise, Gravehold suffers 10 damage."
       },
       "power": 1
     },
@@ -23630,7 +23630,7 @@
         "en": "Dross Eater"
       },
       "text": {
-        "en": "**Immediately:** Place this on the board as far from Rampaging Vin as possible.\n**Persistent:** Gravehold suffers 2 damage."
+        "en": "{immediately} Place this on the board as far from Rampaging Vin as possible.\n**Persistent:** Gravehold suffers 2 damage."
       },
       "health": 5
     },
@@ -23644,7 +23644,7 @@
         "en": "Mycopod"
       },
       "text": {
-        "en": "**Immediately:** Rampaging Vin moves adjacent to the player furthest from Rampaging Vin.\n**Power 2:** A player in the same column as or in a column adjacent to Rampaging Vin suffers 4 damage and discards two prepped spells."
+        "en": "{immediately} Rampaging Vin moves adjacent to the player furthest from Rampaging Vin.\n{power} A player in the same column as or in a column adjacent to Rampaging Vin suffers 4 damage and discards two prepped spells."
       },
       "power": 2
     },
@@ -23658,7 +23658,7 @@
         "en": "Grubbite"
       },
       "text": {
-        "en": "**Immediately:** Place this on the board adjacent to Rampaging Vin.\n**Persistent:** Gravehold suffers 2 damage."
+        "en": "{immediately} Place this on the board adjacent to Rampaging Vin.\n**Persistent:** Gravehold suffers 2 damage."
       },
       "health": 6
     },
@@ -23672,7 +23672,7 @@
         "en": "Brutal Instinct"
       },
       "text": {
-        "en": "**Immediately:** Rampaging Vin moves adjacent to the player farthest from it.\n**Power 2:** If a player is in the same row as or in a row adjacent to Rampaging Vin, Gravehold suffers 7 damage."
+        "en": "{immediately} Rampaging Vin moves adjacent to the player farthest from it.\n{power} If a player is in the same row as or in a row adjacent to Rampaging Vin, Gravehold suffers 7 damage."
       },
       "power": 2
     },
@@ -23686,7 +23686,7 @@
         "en": "Pistil Cur"
       },
       "text": {
-        "en": "**Immediately:** Place this on the board adjacent to Rampaging Vin.\n**Persistent:** If a player is adjacent to this, an adjacent player suffers 3 damage. Otherwise, this moves two spaces toward the closest player."
+        "en": "{immediately} Place this on the board adjacent to Rampaging Vin.\n**Persistent:** If a player is adjacent to this, an adjacent player suffers 3 damage. Otherwise, this moves two spaces toward the closest player."
       },
       "health": 11
     },
@@ -23700,7 +23700,7 @@
         "en": "Slorg"
       },
       "text": {
-        "en": "**Immediately:** Place this on the board adjacent to Rampaging Vin.\n**Persistent:** Gravehold suffers 3 damage."
+        "en": "{immediately} Place this on the board adjacent to Rampaging Vin.\n**Persistent:** Gravehold suffers 3 damage."
       },
       "health": 9
     },
@@ -23714,7 +23714,7 @@
         "en": "Biting Rubble"
       },
       "text": {
-        "en": "**Immediately:** Place this on the board as far from players as possible.\n**Persistent:** Rampaging Vin moves one space toward the closest player. Any player adjacent to Rampaging Vin suffers 4 damage."
+        "en": "{immediately} Place this on the board as far from players as possible.\n**Persistent:** Rampaging Vin moves one space toward the closest player. Any player adjacent to Rampaging Vin suffers 4 damage."
       },
       "health": 12
     },
@@ -23741,7 +23741,7 @@
         "en": "Underearth Assault"
       },
       "text": {
-        "en": "When a player deals 2 damage or more in a single instance to Rampaging Vin, add 1 power token to this.\n{hr}\n**Immediately:** Any player destroys a relic attached to one of their breaches.\n**Power 2:** Gravehold suffers 9 damage."
+        "en": "When a player deals 2 damage or more in a single instance to Rampaging Vin, add 1 power token to this.\n{hr}\n{immediately} Any player destroys a relic attached to one of their breaches.\n{power} Gravehold suffers 9 damage."
       },
       "power": 2
     },
@@ -23755,7 +23755,7 @@
         "en": "Enrage"
       },
       "text": {
-        "en": "**Immediately:** Place 2 additional power tokens on this for each player in the game.\n**Power 1:** If a player is adjacent to Rampaging Vin, an adjacent player suffers 2 damage.\nOtherwise, Rampaging Vin moves one space toward the closest player. Repeat this.\nInstead of discarding this, place 5 power tokens on this."
+        "en": "{immediately} Place 2 additional power tokens on this for each player in the game.\n{power} If a player is adjacent to Rampaging Vin, an adjacent player suffers 2 damage.\nOtherwise, Rampaging Vin moves one space toward the closest player. Repeat this.\nInstead of discarding this, place 5 power tokens on this."
       },
       "power": 1
     },

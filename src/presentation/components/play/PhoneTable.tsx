@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import type { Nemesis } from '@domain/catalog/Nemesis';
 import { currentTurn } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -9,11 +8,13 @@ import { HeartIcon, HomeIcon } from '../icons';
 import { SettingsButton } from '../SettingsButton';
 import { Breaches } from './Breaches';
 import { ChargeBars } from './ChargeBars';
-import { DrawTurnButton } from './DrawTurnButton';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketStrip } from './MarketSummary';
+import { NemesisDeckBar } from './NemesisDeckBar';
+import { PhoneNemesisCards } from './PhoneNemesisCards';
 import { PlayerNumber } from './PlayerNumber';
 import { seatedMages, turnMessage, type SeatedMage, type TableProps } from './tableProps';
+import { TurnButton } from './TurnButton';
 import { TurnOrderTrack } from './TurnOrderTrack';
 
 /** A life total: a number for the eye, with its unit for a screen reader. */
@@ -37,37 +38,53 @@ function Life({
 }
 
 function NemesisPanel({
-  nemesis,
-  life,
-  playing,
-}: {
-  nemesis: Nemesis;
-  life: number | null;
-  playing: boolean;
-}) {
+  setup: { nemesis },
+  battle: { nemesisLife: life, nemesisCards, turnOrder },
+  onChangeCard,
+  onOpenCard,
+}: Pick<TableProps, 'setup' | 'battle' | 'onChangeCard' | 'onOpenCard'>) {
+  const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const t = useMessages();
   const name = useLocalize();
   return (
     <section
       aria-label={t.prepare.nemesis}
-      className={`flex items-center gap-2 rounded-xl bg-[#200618] px-3 ${playing ? 'flex-1 border-2 border-rose-400 py-3' : 'min-h-18 shrink-0 border border-rose-900 py-2'}`}
+      className={`flex shrink-0 flex-col gap-2 rounded-xl bg-[#200618] px-3 ${playing ? 'grow border-2 border-rose-400 py-3' : 'min-h-18 border border-rose-900 py-2'} ${playing && nemesisCards ? 'justify-start' : 'justify-center'}`}
     >
-      <div className="min-w-0 flex-1">
-        {playing && (
-          <p aria-hidden="true" className="text-[13px] font-semibold text-rose-300">
-            {t.play.nemesisTurn}
-          </p>
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          {playing && (
+            <p aria-hidden="true" className="text-[13px] font-semibold text-rose-300">
+              {t.play.nemesisTurn}
+            </p>
+          )}
+          <h2
+            className={`leading-tight font-bold text-rose-100 ${playing ? 'text-2xl' : 'text-[17px]'}`}
+          >
+            {name(nemesis.name)}
+          </h2>
+          {!nemesisCards && <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>}
+        </div>
+        {life === null ? (
+          <span className="shrink-0 text-sm font-semibold text-rose-200">
+            {t.game.specialHealth}
+          </span>
+        ) : (
+          <Life
+            value={life}
+            className={!playing ? 'text-[34px]' : nemesisCards ? 'text-[42px]' : 'text-6xl'}
+          />
         )}
-        <h2
-          className={`leading-tight font-bold text-rose-100 ${playing ? 'text-2xl' : 'text-[17px]'}`}
-        >
-          {name(nemesis.name)}
-        </h2>
       </div>
-      {life === null ? (
-        <span className="shrink-0 text-sm font-semibold text-rose-200">{t.game.specialHealth}</span>
-      ) : (
-        <Life value={life} className={playing ? 'text-6xl' : 'text-[34px]'} />
+      {nemesisCards && (
+        <>
+          <NemesisDeckBar play={nemesisCards} />
+          <PhoneNemesisCards
+            play={nemesisCards}
+            onChangeCard={onChangeCard}
+            onOpenCard={onOpenCard}
+          />
+        </>
       )}
     </section>
   );
@@ -118,7 +135,16 @@ function MageRow({ seated: { seat, mage, state } }: { seated: SeatedMage }) {
 }
 
 /** The table on a phone: whoever plays gets the room, the others keep one line each. */
-export function PhoneTable({ setup, battle, onDrawTurn, onChangeLife, onQuit }: TableProps) {
+export function PhoneTable({
+  setup,
+  battle,
+  onDrawTurn,
+  onNextCard,
+  onChangeLife,
+  onChangeCard,
+  onOpenCard,
+  onQuit,
+}: TableProps) {
   const t = useMessages();
   const turn = currentTurn(battle.turnOrder);
   const mages = seatedMages(setup, battle);
@@ -144,9 +170,10 @@ export function PhoneTable({ setup, battle, onDrawTurn, onChangeLife, onQuit }: 
         </div>
         <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2.5">
           <NemesisPanel
-            nemesis={setup.nemesis}
-            life={battle.nemesisLife}
-            playing={turn?.kind === 'nemesis'}
+            setup={setup}
+            battle={battle}
+            onChangeCard={onChangeCard}
+            onOpenCard={onOpenCard}
           />
           {(turn === null || turn.kind === 'wild') && (
             <p
@@ -171,7 +198,7 @@ export function PhoneTable({ setup, battle, onDrawTurn, onChangeLife, onQuit }: 
       </div>
       <div className="flex shrink-0 items-center gap-2.5 border-t border-slate-800 bg-[#0b1223] px-3 py-2">
         <TurnOrderTrack turnOrder={battle.turnOrder} />
-        <DrawTurnButton cardsLeft={battle.turnOrder.deck.length} onDraw={onDrawTurn} />
+        <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
       </div>
     </>
   );

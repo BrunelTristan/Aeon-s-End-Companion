@@ -64,6 +64,14 @@ export const nemesisCard = (id: string, overrides: Partial<NemesisCard> = {}): N
   ...overrides,
 });
 
+/** Enough basic cards of each tier for a nemesis deck with any number of players. */
+export const basicNemesisCards = (): NemesisCard[] =>
+  ([1, 2, 3] as const).flatMap((tier) =>
+    Array.from({ length: 8 }, (_, n) =>
+      nemesisCard(`basic-${String(tier)}-${String(n)}`, { tier }),
+    ),
+  );
+
 export const EXPANSIONS: readonly Expansion[] = [
   expansion('aeons-end', 1, 'standalone'),
   expansion('the-depths', 1),

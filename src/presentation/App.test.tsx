@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
-import { useGameStore } from '@presentation/state/gameStore';
+import { INITIAL_GAME, useGameStore } from '@presentation/state/gameStore';
 import { constantRandom, testCatalog } from '../test/catalogFixtures';
 import { renderApp } from '../test/renderApp';
 
@@ -74,7 +74,7 @@ describe('App', () => {
     if (!drawn.ok) throw new Error('Draw failed');
     const first = drawn.value.market[0];
     if (!first) throw new Error('Empty market');
-    // The first app version kept the whole game, with the card texts of the time.
+    // The card texts of the time, which the catalogue has changed since.
     const stale = {
       ...drawn.value,
       market: drawn.value.market.map((pile) => ({
@@ -82,7 +82,10 @@ describe('App', () => {
         card: { ...pile.card, text: { en: 'Gain 2 aether.' } },
       })),
     };
-    sessionStorage.setItem('aec-game', JSON.stringify({ state: { setup: stale }, version: 1 }));
+    useGameStore.getState().setSetup(stale);
+    const beforeReload = sessionStorage.getItem('aec-game') ?? '';
+    useGameStore.setState(INITIAL_GAME);
+    sessionStorage.setItem('aec-game', beforeReload);
     await useGameStore.persist.rehydrate();
     window.history.replaceState(null, '', '/#/game');
 

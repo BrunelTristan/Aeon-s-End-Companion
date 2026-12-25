@@ -12,6 +12,14 @@ describe('CardText', () => {
     expect(screen.queryByText(/Æ/)).not.toBeInTheDocument();
   });
 
+  it('keeps the amount, the symbol and the punctuation on one line', () => {
+    renderWithDependencies(<CardText text="It costs 3 Æ instead of 12 Æ." />);
+    const [first, second] = screen.getAllByRole('img', { name: 'aether' });
+    expect(first?.parentElement).toHaveClass('whitespace-nowrap');
+    expect(first?.parentElement).toHaveTextContent('3');
+    expect(second?.parentElement?.textContent).toBe('12 .');
+  });
+
   it('names the aether icon in French', () => {
     renderWithDependencies(<CardText text="Gagnez 2 Æ." />);
     act(() => {

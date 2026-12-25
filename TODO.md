@@ -114,9 +114,13 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] French texts: only the basic cards of Aeon's End and The Outer Dark have one
   - [x] Mother of Rust, The Coven and Experiment 153, with their cards: they have no life of their own, so the app shows "Special life"
   - [ ] Number of copies of the side cards (6 Spell Fetters, 4 Orps, …)
-  - [x] Build the deck by player count and tier; two decks for Paradox of Myth and Bone (rules only, no screen yet)
-  - [ ] Paradox of Myth and Bone: a life total for each half (40 each, 10 more for 1 or 2 players)
-  - [ ] Guided nemesis turn
+  - [x] Build the deck by player count and tier
+  - [ ] Paradox of Myth and Bone: play its two decks (already built by the domain), with a life total for each half (40 each, 10 more for 1 or 2 players); until then the players use their own cards
+  - [x] Guided nemesis turn: one card at a time, oldest first, then the new card; life, shields and power tokens of the cards in play
+  - [x] State of the deck in the main view: one tick per card, by tier
+  - [x] Empty nemesis deck: the nemesis unleashes three times instead of drawing
+  - [ ] Cards that use the nemesis discard pile or deck (Awaken, Engulf, Punish, Elsewhere Invocation, Infinite Enmity, …)
+  - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
 - [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)

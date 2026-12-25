@@ -1,6 +1,23 @@
+import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import type { RandomSource } from '@domain/shared/RandomSource';
-import { createTurnOrder, drawTurn, type TurnOrder } from '@domain/turn-order/TurnOrder';
+import {
+  createTurnOrder,
+  currentTurn,
+  drawTurn,
+  type TurnOrder,
+} from '@domain/turn-order/TurnOrder';
+import {
+  changeCounter,
+  createNemesisPlay,
+  discardFromPlay,
+  endNemesisTurn,
+  nemesisStep,
+  resolveNextCard,
+  startNemesisTurn,
+  type CardCounter,
+  type NemesisPlay,
+} from './NemesisPlay';
 
 export const GRAVEHOLD_LIFE = 30;
 export const MAGE_LIFE = 10;
@@ -26,6 +43,8 @@ export interface Battle {
   readonly graveholdLife: number;
   /** Null for a nemesis without a life total, which is beaten another way. */
   readonly nemesisLife: number | null;
+  /** Null when the players use their own nemesis deck. */
+  readonly nemesisCards: NemesisPlay | null;
   readonly mages: readonly MageState[];
   readonly turnOrder: TurnOrder;
 }
@@ -44,18 +63,47 @@ const STARTING_BREACHES: readonly Breach[] = [true, false, false, false].map((op
   quarterTurns: 0,
 }));
 
-/** The first moment of a game: full life, no charge, and a shuffled turn order deck. */
-export const startBattle = (setup: GameSetup, random: RandomSource): Battle => ({
+/**
+ * The first moment of a game: full life, no charge, and a shuffled turn order deck.
+ *
+ * @param nemesisDeck next card first; null when the players use their own
+ */
+export const startBattle = (
+  setup: GameSetup,
+  random: RandomSource,
+  nemesisDeck: readonly NemesisCard[] | null = null,
+): Battle => ({
   graveholdLife: GRAVEHOLD_LIFE,
   nemesisLife: setup.nemesis.health ?? null,
+  nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
   mages: setup.mages.map(() => ({ life: MAGE_LIFE, charges: 0, breaches: STARTING_BREACHES })),
   turnOrder: createTurnOrder(setup.choices.playerCount, random),
 });
 
-export const drawBattleTurn = (battle: Battle, random: RandomSource): Battle => ({
-  ...battle,
-  turnOrder: drawTurn(battle.turnOrder, random),
-});
+/** Draws the next turn. Changes nothing while the nemesis turn has a card left to resolve. */
+export function drawBattleTurn(battle: Battle, random: RandomSource): Battle {
+  const { nemesisCards } = battle;
+  if (nemesisCards && nemesisStep(nemesisCards)) return battle;
+  const turnOrder = drawTurn(battle.turnOrder, random);
+  const begin = currentTurn(turnOrder)?.kind === 'nemesis' ? startNemesisTurn : endNemesisTurn;
+  return { ...battle, turnOrder, nemesisCards: nemesisCards && begin(nemesisCards) };
+}
+
+const withCards = (battle: Battle, change: (play: NemesisPlay) => NemesisPlay): Battle =>
+  battle.nemesisCards ? { ...battle, nemesisCards: change(battle.nemesisCards) } : battle;
+
+/** Goes to the next card of the nemesis turn. */
+export const resolveBattleCard = (battle: Battle): Battle => withCards(battle, resolveNextCard);
+
+export const changeBattleCard = (
+  battle: Battle,
+  index: number,
+  counter: CardCounter,
+  change: number,
+): Battle => withCards(battle, (play) => changeCounter(play, index, counter, change));
+
+export const discardBattleCard = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => discardFromPlay(play, index));
 
 const changed = (life: number, change: number, max: number): number =>
   Math.min(max, Math.max(0, life + change));

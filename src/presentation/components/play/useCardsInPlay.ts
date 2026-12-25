@@ -1,0 +1,69 @@
+import { useMemo } from 'react';
+import {
+  activeCard,
+  currentCard,
+  EMPTY_DECK_ATTACK,
+  isSpent,
+  type CardInPlay,
+  type NemesisPlay,
+} from '@domain/battle/NemesisPlay';
+import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import { useMessages } from '@presentation/i18n/useMessages';
+import { useCatalog } from '@presentation/state/appDataStore';
+
+/** What is shown of a nemesis card. */
+type CardFace = Pick<NemesisCard, 'id' | 'name' | 'text' | 'shield' | 'power'>;
+
+/** A nemesis card in play, with its name and text. */
+export interface SeenCard {
+  /** Its place in play: what the use cases take. */
+  index: number;
+  card: CardFace;
+  state: CardInPlay;
+  /** `current` is the card the nemesis turn has reached; `resolved` only lasts for the nemesis turn. */
+  status: 'waiting' | 'current' | 'resolved';
+  /** To resolve now. A minion that has just been revealed is `current` but has no effect yet. */
+  active: boolean;
+  /** The new card of this nemesis turn. */
+  justRevealed: boolean;
+  /** A power without any token left: to resolve now. */
+  triggered: boolean;
+  /** A minion without life, which leaves play at the next step. */
+  dead: boolean;
+}
+
+/** The nemesis cards in play, oldest first. */
+export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
+  const { nemesisCards } = useCatalog();
+  const t = useMessages();
+  const byId = useMemo(() => {
+    // Not in the catalogue. The messages are already in the chosen language.
+    const emptyDeck: CardFace = {
+      id: EMPTY_DECK_ATTACK.cardId,
+      name: { en: t.play.emptyDeck },
+      text: { en: t.play.emptyDeckText },
+    };
+    return new Map<string, CardFace>([emptyDeck, ...nemesisCards].map((card) => [card.id, card]));
+  }, [nemesisCards, t]);
+  if (!play) return [];
+  const current = currentCard(play);
+  const active = activeCard(play);
+  const reached = play.turn?.current ?? 0;
+  return play.inPlay.flatMap((state, index): SeenCard[] => {
+    const card = byId.get(state.cardId);
+    if (!card) return [];
+    const spent = isSpent(state);
+    return [
+      {
+        index,
+        card,
+        state,
+        status: index === current ? 'current' : index < reached ? 'resolved' : 'waiting',
+        active: index === active,
+        justRevealed: index === current && play.turn?.revealed === true,
+        triggered: spent && state.type === 'power',
+        dead: spent && state.type === 'minion',
+      },
+    ];
+  });
+}

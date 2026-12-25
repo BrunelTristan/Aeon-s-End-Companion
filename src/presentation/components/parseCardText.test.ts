@@ -21,14 +21,14 @@ describe('parseCardText', () => {
     ]);
   });
 
-  it('reads the aether symbol, keeping an amount on the same line as its symbol', () => {
+  it('reads the aether symbol with its amount and punctuation, which stay on one line', () => {
     expect(parseCardText('Gain 2 Æ. Gain an Æ token.')).toEqual([
       {
         kind: 'line',
         spans: [
-          { text: 'Gain 2\u00A0', style: 'plain' },
-          { text: 'Æ', style: 'aether' },
-          { text: '. Gain an ', style: 'plain' },
+          { text: 'Gain ', style: 'plain' },
+          { text: '2 Æ.', style: 'aether' },
+          { text: ' Gain an ', style: 'plain' },
           { text: 'Æ', style: 'aether' },
           { text: ' token.', style: 'plain' },
         ],
@@ -41,8 +41,8 @@ describe('parseCardText', () => {
       {
         kind: 'line',
         spans: [
-          { text: 'Gain 1\u00A0', style: 'bold' },
-          { text: 'Æ', style: 'aether' },
+          { text: 'Gain ', style: 'bold' },
+          { text: '1 Æ', style: 'aether' },
         ],
       },
     ]);

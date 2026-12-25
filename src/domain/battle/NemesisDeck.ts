@@ -18,10 +18,10 @@ export interface NemesisDeckFailure {
   readonly available: number;
 }
 
-const DECK_TIERS = [1, 2, 3] as const;
-type DeckTier = (typeof DECK_TIERS)[number];
+export const DECK_TIERS = [1, 2, 3] as const;
+export type DeckTier = (typeof DECK_TIERS)[number];
 
-type CardsPerTier = Readonly<Record<DeckTier, number>>;
+export type CardsPerTier = Readonly<Record<DeckTier, number>>;
 
 /** Every nemesis brings this many of its own cards per tier; one with more uses some at random. */
 const OWN_CARDS_PER_TIER = 3;

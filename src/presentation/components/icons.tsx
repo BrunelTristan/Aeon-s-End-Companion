@@ -90,6 +90,18 @@ export const GearIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+export const CheckIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="m4 13 5 5L20 6" />
+  </Icon>
+);
+
+export const ShieldIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon fill="currentColor" {...props}>
+    <path d="M12 3 4.5 6v5.5c0 4.5 3 7.8 7.5 9.5 4.5-1.7 7.5-5 7.5-9.5V6z" />
+  </Icon>
+);
+
 export const HomeIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" />

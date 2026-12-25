@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import { currentTurn } from '@domain/turn-order/TurnOrder';
+import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { QuitSheet } from '@presentation/components/play/QuitSheet';
 import { turnMessage } from '@presentation/components/play/tableProps';
+import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { WideTable } from '@presentation/components/play/WideTable';
+import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { openOverlayEntry } from '@presentation/navigation/overlayHistory';
 import { goBackTo } from '@presentation/navigation/router';
 import { useGameStore } from '@presentation/state/gameStore';
 import { useBattleActions } from '@presentation/state/useBattleActions';
+import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-/** The game being played: turn order and life totals. The back button asks before leaving it. */
+/** The game being played: turn order, nemesis cards and life totals. The back button asks before leaving it. */
 export function PlayScreen() {
   const t = useMessages();
   const wide = useWideScreen();
@@ -19,6 +23,12 @@ export function PlayScreen() {
   const setup = useGameStore((state) => state.setup);
   const battle = useGameStore((state) => state.battle);
   const [quitting, setQuitting] = useState(false);
+  const [openCardId, setOpenCardId] = useState<string | null>(null);
+  const cards = useCardsInPlay(battle?.nemesisCards ?? null);
+  const localize = useLocalize();
+  const openCard = cards.find(({ card }) => card.id === openCardId);
+  // Only one overlay at a time can answer the back button.
+  const inSheet = quitting || openCard !== undefined;
   const started = setup !== null && battle !== null;
 
   // Also what leaves the screen after "Quit": the game is then over.
@@ -28,26 +38,40 @@ export function PlayScreen() {
 
   // While the game is on, "back" leads to the question instead of the previous screen.
   useEffect(
-    () => (started && !quitting ? openOverlayEntry(() => setQuitting(true)) : undefined),
-    [started, quitting],
+    () => (started && !inSheet ? openOverlayEntry(() => setQuitting(true)) : undefined),
+    [started, inSheet],
   );
 
   if (!started) return null;
 
+  const turn = turnMessage(currentTurn(battle.turnOrder), t);
+  const resolving = cards.find(({ status }) => status === 'current');
   const Table = wide ? WideTable : PhoneTable;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <h1 className="sr-only">{t.play.title}</h1>
       <p role="status" className="sr-only">
-        {turnMessage(currentTurn(battle.turnOrder), t)}
+        {resolving ? format(t.play.resolving, { turn, card: localize(resolving.card.name) }) : turn}
       </p>
       <Table
         setup={setup}
         battle={battle}
         onDrawTurn={actions.drawTurn}
+        onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
+        onChangeCard={actions.changeCard}
+        onDiscardCard={actions.discardCard}
+        onOpenCard={setOpenCardId}
         onQuit={() => setQuitting(true)}
       />
+      {openCard && (
+        <NemesisCardSheet
+          seen={openCard}
+          onChange={(counter, change) => actions.changeCard(openCard.index, counter, change)}
+          onDiscard={() => actions.discardCard(openCard.index)}
+          onClose={() => setOpenCardId(null)}
+        />
+      )}
       {quitting && <QuitSheet onQuit={actions.quit} onClose={() => setQuitting(false)} />}
     </div>
   );

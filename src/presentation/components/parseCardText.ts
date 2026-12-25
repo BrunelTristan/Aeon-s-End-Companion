@@ -1,4 +1,7 @@
-/** A piece of a text line: plain, bold (`**x**`), hint (`_x_`), or the aether symbol `Æ`. */
+/**
+ * A piece of a text line: plain, bold (`**x**`), hint (`_x_`), or the aether symbol `Æ` with its
+ * amount and the punctuation that follows, as in "2 Æ.", which must stay on one line.
+ */
 export interface TextSpan {
   readonly text: string;
   readonly style: 'plain' | 'bold' | 'hint' | 'aether';
@@ -9,15 +12,15 @@ export type TextBlock =
   | { readonly kind: 'or' }
   | { readonly kind: 'rule' };
 
-const AETHER = 'Æ';
+const AETHER = /((?:\b(?:\d+|X) )?Æ[.,;:)]*)/;
 const SPAN = /\*\*(.+?)\*\*|_(.+?)_/g;
 
 /** Splits the aether symbols out of a span, so they can be drawn as icons. */
 function splitAether(span: TextSpan): TextSpan[] {
   return span.text
-    .split(/(Æ)/)
+    .split(AETHER)
     .filter((part) => part.length > 0)
-    .map((part) => (part === AETHER ? { text: part, style: 'aether' } : { ...span, text: part }));
+    .map((part) => ({ text: part, style: part.includes('Æ') ? 'aether' : span.style }));
 }
 
 function parseSpans(line: string): TextSpan[] {
@@ -44,7 +47,6 @@ export function parseCardText(text: string): TextBlock[] {
     .map((line): TextBlock => {
       if (line === '{or}') return { kind: 'or' };
       if (line === '{hr}') return { kind: 'rule' };
-      // An amount stays on the same line as its aether symbol: "2 Æ" never wraps between the two.
-      return { kind: 'line', spans: parseSpans(line.replace(/(\d|X) Æ/g, `$1\u00A0${AETHER}`)) };
+      return { kind: 'line', spans: parseSpans(line) };
     });
 }

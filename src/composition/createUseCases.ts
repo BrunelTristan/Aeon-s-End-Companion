@@ -1,5 +1,6 @@
 import type { RandomSource } from '@domain/shared/RandomSource';
 import type { AppDependencies } from '@application/AppDependencies';
+import { BuildNemesisDecks } from '@application/battle/BuildNemesisDecks';
 import { ChangeLife } from '@application/battle/ChangeLife';
 import { StartGame } from '@application/battle/StartGame';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
@@ -47,6 +48,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     redrawMage: new RedrawMage(pool, random),
     redrawMarketPile: new RedrawMarketPile(pool, random),
     banMarketCard: new BanMarketCard(pool, bannedCards, random),
+    buildNemesisDecks: new BuildNemesisDecks(catalog, collections, random),
     startGame: new StartGame(random),
     drawTurn: new DrawTurn(random),
     changeLife: new ChangeLife(),

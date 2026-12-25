@@ -109,6 +109,8 @@ export const en = {
     chosen: 'Chosen',
     health: '{health} HP',
     healthLabel: 'Health',
+    specialHealth: 'Special life',
+    specialHealthValue: 'Special',
     charges: '{charges} charges',
     slotRule: 'This pile: {type}, {rule}.',
     redrawCard: 'Draw another',

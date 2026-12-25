@@ -7884,6 +7884,15 @@
       "health": 70
     },
     {
+      "id": "Experiment153",
+      "expansionId": "outcasts",
+      "name": {
+        "en": "Experiment 153",
+        "fr": "Expérience 153"
+      },
+      "difficulty": 3
+    },
+    {
       "id": "ThiefOfDreams",
       "expansionId": "outcasts",
       "name": {
@@ -7984,6 +7993,14 @@
       },
       "difficulty": 10,
       "health": 80
+    },
+    {
+      "id": "MotherOfRust",
+      "expansionId": "legacy-of-gravehold",
+      "name": {
+        "en": "Mother of Rust"
+      },
+      "difficulty": 4
     },
     {
       "id": "ParadoxOfBone",
@@ -8118,6 +8135,14 @@
       },
       "difficulty": 4,
       "health": 60
+    },
+    {
+      "id": "TheCoven",
+      "expansionId": "the-descent",
+      "name": {
+        "en": "The Coven"
+      },
+      "difficulty": 5
     },
     {
       "id": "TheBlight",
@@ -14930,6 +14955,129 @@
       }
     },
     {
+      "id": "CorruptingChitterer",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "minion",
+      "tier": 1,
+      "name": {
+        "en": "Corrupting Chitterer"
+      },
+      "text": {
+        "en": "**Persistent:** Move maw tokens on two different tracks one space forward."
+      },
+      "health": 6
+    },
+    {
+      "id": "Bound",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "attack",
+      "tier": 1,
+      "name": {
+        "en": "Bound"
+      },
+      "text": {
+        "en": "Any player gains two Cursed Shards from the Curse deck and places them on top of their deck.\n{or}\nMove 1 maw token three spaces forward."
+      }
+    },
+    {
+      "id": "CascadingCasualties",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "power",
+      "tier": 1,
+      "name": {
+        "en": "Cascading Casualties"
+      },
+      "text": {
+        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Move the maw token farthest from the start two spaces forward. If this causes an effect to resolve on the track, resolve that effect one additional time."
+      },
+      "power": 2
+    },
+    {
+      "id": "AuralCarnivore",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "minion",
+      "tier": 2,
+      "name": {
+        "en": "Aural Carnivore"
+      },
+      "text": {
+        "en": "Reduce to 0 all damage dealt to maws.\n**Persistent:** Any player suffers 2 damage."
+      },
+      "health": 10
+    },
+    {
+      "id": "LungingJaws",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "attack",
+      "tier": 2,
+      "name": {
+        "en": "Lunging Jaws"
+      },
+      "text": {
+        "en": "Move any maw token four spaces forward."
+      }
+    },
+    {
+      "id": "ScaledFlesh",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "power",
+      "tier": 2,
+      "name": {
+        "en": "Scaled Flesh"
+      },
+      "text": {
+        "en": "**Power 3:** Unleash twice.\nSet this card next to the Growth Mat. For the rest of the game, players must deal 4 damage instead of 3 to move a maw token back."
+      },
+      "power": 3
+    },
+    {
+      "id": "RestlessMaws",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "power",
+      "tier": 3,
+      "name": {
+        "en": "Restless Maws"
+      },
+      "text": {
+        "en": "**To Discard:** Spend 8 Æ.\n**Power 2:** Unleash twice. The maw with the lowest life gains 10 life."
+      },
+      "power": 2
+    },
+    {
+      "id": "VeinWorms",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "minion",
+      "tier": 3,
+      "name": {
+        "en": "Vein Worms"
+      },
+      "text": {
+        "en": "**Persistent:** Move any maw token three spaces forward."
+      },
+      "health": 16
+    },
+    {
+      "id": "DivideAndDevour",
+      "expansionId": "outcasts",
+      "nemesisId": "Experiment153",
+      "type": "attack",
+      "tier": 3,
+      "name": {
+        "en": "Divide and Devour"
+      },
+      "text": {
+        "en": "Unleash.\nMove any maw token three spaces forward.\nMove any maw token one space back."
+      }
+    },
+    {
       "id": "Backlash",
       "expansionId": "outcasts",
       "nemesisId": "ThiefOfDreams",
@@ -17234,6 +17382,212 @@
       },
       "health": 2,
       "shield": 1
+    },
+    {
+      "id": "Amass",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "attack",
+      "tier": 1,
+      "name": {
+        "en": "Amass"
+      },
+      "text": {
+        "en": "Place three rustborn into play with 2 life each."
+      }
+    },
+    {
+      "id": "Reconstruct",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "attack",
+      "tier": 1,
+      "name": {
+        "en": "Reconstruct"
+      },
+      "text": {
+        "en": "If there are three or more rustborn in play, resolve the \"**Rush:**\" effects of the two oldest rustborn in play. Otherwise, place two rustborn into play and any player discards two cards in hand."
+      }
+    },
+    {
+      "id": "SwarmProtocol",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "power",
+      "tier": 1,
+      "name": {
+        "en": "Swarm Protocol"
+      },
+      "text": {
+        "en": "**To Discard:** Discard a prepped spell that costs 5 Æ or more.\n**Power 3:** Place three rustborn into play."
+      },
+      "power": 3
+    },
+    {
+      "id": "AutomatonInvasion",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "power",
+      "tier": 2,
+      "name": {
+        "en": "Automaton Invasion"
+      },
+      "text": {
+        "en": "**Power 2:** If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
+      },
+      "power": 2
+    },
+    {
+      "id": "Augment",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "attack",
+      "tier": 2,
+      "name": {
+        "en": "Augment"
+      },
+      "text": {
+        "en": "The five oldest rustborn in play gain 2 life each. This may cause them to have more than their maximum life.\nIf there are three or fewer rustborn in play, the players collectively destroy two cards in hand that cost 3 Æ or more."
+      }
+    },
+    {
+      "id": "Replex",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 2,
+      "name": {
+        "en": "Replex"
+      },
+      "text": {
+        "en": "**Persistent:** Resolve the \"**Rush:**\" effect of the oldest rustborn in play."
+      },
+      "health": 10
+    },
+    {
+      "id": "ClockworkInfection",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "power",
+      "tier": 3,
+      "name": {
+        "en": "Clockwork Infection"
+      },
+      "text": {
+        "en": "**Power 2:** If there are four or more rustborn in play, Mother of Rust gains 5 nemesis tokens. Otherwise, place five rustborn into play."
+      },
+      "power": 2
+    },
+    {
+      "id": "Enervate",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "attack",
+      "tier": 3,
+      "name": {
+        "en": "Enervate"
+      },
+      "text": {
+        "en": "The five oldest rustborn in play gain 2 life each. This may cause them to have more than their maximum life.\nIf there are fewer than four rustborn in play, the players collectively destroy two cards in hand that cost 3 Æ or more."
+      }
+    },
+    {
+      "id": "Prodyga",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 3,
+      "name": {
+        "en": "Prodyga"
+      },
+      "text": {
+        "en": "**Persistent:** Resolve the \"**Rush:**\" effect of the oldest rustborn in play twice."
+      },
+      "health": 14
+    },
+    {
+      "id": "Coiler",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Coiler"
+      },
+      "text": {
+        "en": "**Rush:** The player with the lowest life discards a card in hand and suffers 1 damage."
+      },
+      "health": 3
+    },
+    {
+      "id": "Skittron",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Skittron"
+      },
+      "text": {
+        "en": "**Rush:** Any player suffers 2 damage."
+      },
+      "health": 3
+    },
+    {
+      "id": "Exopede",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Exopede"
+      },
+      "text": {
+        "en": "**Rush:** Any player discards a prepped spell."
+      },
+      "health": 3
+    },
+    {
+      "id": "Striddle",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Striddle"
+      },
+      "text": {
+        "en": "**Rush:** Gravehold suffers 1 damage. Any player suffers 1 damage."
+      },
+      "health": 3
+    },
+    {
+      "id": "Toxo",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Toxo"
+      },
+      "text": {
+        "en": "**Rush:** Gravehold suffers 2 damage."
+      },
+      "health": 3
+    },
+    {
+      "id": "Flit",
+      "expansionId": "legacy-of-gravehold",
+      "nemesisId": "MotherOfRust",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Flit"
+      },
+      "text": {
+        "en": "**Rush:** Any player loses a charge and Gravehold suffers 1 damage."
+      },
+      "health": 3
     },
     {
       "id": "Trample",
@@ -20692,6 +21046,277 @@
       "text": {
         "en": "Discard a relic in hand.\n{or}\nSuffer 1 damage."
       }
+    },
+    {
+      "id": "AbyssalPoet",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "minion",
+      "tier": 1,
+      "name": {
+        "en": "Abyssal Poet"
+      },
+      "text": {
+        "en": "**Persistent:** Remove a barrier token from a power in play.\n{or}\nUnleash."
+      },
+      "health": 7
+    },
+    {
+      "id": "Croon",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "attack",
+      "tier": 1,
+      "name": {
+        "en": "Croon"
+      },
+      "text": {
+        "en": "Remove 2 power tokens from Melody of Madness.\n{or}\nUnleash. Any player discards three gems in hand."
+      }
+    },
+    {
+      "id": "FatalTempo",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 1,
+      "name": {
+        "en": "Fatal Tempo"
+      },
+      "text": {
+        "en": "**To Discard:** Spend 5 Æ.\n**Power 2:** Unleash. Remove 2 barrier tokens from any power."
+      },
+      "power": 2
+    },
+    {
+      "id": "Crescendo",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "attack",
+      "tier": 2,
+      "name": {
+        "en": "Crescendo"
+      },
+      "text": {
+        "en": "Any witch gains 20 life. This may cause that witch to have more than its maximum life.\n{or}\nUnleash twice and remove 2 barrier tokens from any power."
+      }
+    },
+    {
+      "id": "HissingWhisper",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 2,
+      "name": {
+        "en": "Hissing Whisper"
+      },
+      "text": {
+        "en": "**To Discard:** Spend 7 Æ.\n**Power 2:** Remove 1 power token from the power in play with the fewest power tokens, other than this card. Repeat this once. The player with the most expensive spell in hand discards it."
+      },
+      "power": 2
+    },
+    {
+      "id": "ScaleSister",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "minion",
+      "tier": 2,
+      "name": {
+        "en": "Scale Sister"
+      },
+      "text": {
+        "en": "**Persistent:** Any player loses 2 charges.\n{or}\nAny player discards a prepped spell that costs 3 Æ or more."
+      },
+      "health": 9
+    },
+    {
+      "id": "Chant",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "attack",
+      "tier": 3,
+      "name": {
+        "en": "Chant"
+      },
+      "text": {
+        "en": "Remove a power token from the power in play with the fewest power tokens.\nRepeat this three times."
+      }
+    },
+    {
+      "id": "FinalChord",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 3,
+      "name": {
+        "en": "Final Chord"
+      },
+      "text": {
+        "en": "**Power 1:** Remove all power tokens from Diatribe of Despair or Melody of Madness."
+      },
+      "power": 1
+    },
+    {
+      "id": "Silversinger",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "minion",
+      "tier": 3,
+      "name": {
+        "en": "Silversinger"
+      },
+      "text": {
+        "en": "**Persistent:** Unleash twice. The witch with the lowest life gains 5 life."
+      },
+      "health": 13
+    },
+    {
+      "id": "MatronOfMalice",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Matron of Malice"
+      },
+      "text": {
+        "en": "When this is dealt 3 or more damage in a single instance, place a barrier token on Melody of Madness."
+      },
+      "health": 45
+    },
+    {
+      "id": "DaughterOfDoom",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "minion",
+      "tier": 0,
+      "name": {
+        "en": "Daughter of Doom"
+      },
+      "text": {
+        "en": "When this is dealt 2 or less damage in a single instance, place a barrier token on Diatribe of Despair."
+      },
+      "health": 35
+    },
+    {
+      "id": "MelodyOfMadness1Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Melody of Madness"
+      },
+      "text": {
+        "en": "**Power 10:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
+      },
+      "power": 10,
+      "playerCount": 1
+    },
+    {
+      "id": "DiatribeOfDespair1Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Diatribe of Despair"
+      },
+      "text": {
+        "en": "**Power 4:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 5 power tokens to this card.\n_Use this version for a 1-player game._"
+      },
+      "power": 4,
+      "playerCount": 1
+    },
+    {
+      "id": "MelodyOfMadness2Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Melody of Madness"
+      },
+      "text": {
+        "en": "**Power 12:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
+      },
+      "power": 12,
+      "playerCount": 2
+    },
+    {
+      "id": "DiatribeOfDespair2Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Diatribe of Despair"
+      },
+      "text": {
+        "en": "**Power 6:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 6 power tokens to this card.\n_Use this version for a 2-player game._"
+      },
+      "power": 6,
+      "playerCount": 2
+    },
+    {
+      "id": "MelodyOfMadness3Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Melody of Madness"
+      },
+      "text": {
+        "en": "**Power 14:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
+      },
+      "power": 14,
+      "playerCount": 3
+    },
+    {
+      "id": "DiatribeOfDespair3Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Diatribe of Despair"
+      },
+      "text": {
+        "en": "**Power 8:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 7 power tokens to this card.\n_Use this version for a 3-player game._"
+      },
+      "power": 8,
+      "playerCount": 3
+    },
+    {
+      "id": "MelodyOfMadness4Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Melody of Madness"
+      },
+      "text": {
+        "en": "**Power 16:** Any player suffers 9 damage. Reduce this damage by 3 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
+      },
+      "power": 16,
+      "playerCount": 4
+    },
+    {
+      "id": "DiatribeOfDespair4Player",
+      "expansionId": "the-descent",
+      "nemesisId": "TheCoven",
+      "type": "power",
+      "tier": 0,
+      "name": {
+        "en": "Diatribe of Despair"
+      },
+      "text": {
+        "en": "**Power 10:** Gravehold suffers 7 damage. Reduce this damage by 1 for each barrier token on this. Then, discard all barrier tokens on this.\nDo not discard this from play. Instead, add 8 power tokens to this card.\n_Use this version for a 4-player game._"
+      },
+      "power": 10,
+      "playerCount": 4
     },
     {
       "id": "Encase",

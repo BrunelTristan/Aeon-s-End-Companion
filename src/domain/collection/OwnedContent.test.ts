@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { card, mage, nemesis, testCatalog } from '../../test/catalogFixtures';
+import { card, mage, nemesis, nemesisCard, testCatalog } from '../../test/catalogFixtures';
 import { Collection } from './Collection';
-import { ownedContent } from './OwnedContent';
+import { ownedBasicNemesisCards, ownedContent } from './OwnedContent';
 
 describe('ownedContent', () => {
   const catalog = testCatalog({
@@ -42,5 +42,22 @@ describe('ownedContent', () => {
       Collection.of(['aeons-end', 'the-depths']),
     );
     expect(owned.mages.map(({ id }) => id)).toEqual(['xaxos', 'xaxos-void']);
+  });
+});
+
+describe('ownedBasicNemesisCards', () => {
+  it('keeps the basic cards of owned boxes, each name once', () => {
+    const catalog = testCatalog({
+      nemesisCards: [
+        nemesisCard('topple'),
+        nemesisCard('topple-reprint', { expansionId: 'the-depths', name: { en: 'topple' } }),
+        nemesisCard('upgraded', { upgraded: true }),
+        nemesisCard('cleave', { nemesisId: 'rageborne' }),
+        nemesisCard('not-owned', { expansionId: 'the-void' }),
+        nemesisCard('mutilate', { expansionId: 'the-depths', tier: 2 }),
+      ],
+    });
+    const owned = ownedBasicNemesisCards(catalog, Collection.of(['aeons-end', 'the-depths']));
+    expect(owned.map(({ id }) => id)).toEqual(['topple', 'mutilate']);
   });
 });

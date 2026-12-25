@@ -50,15 +50,19 @@ export function WideTable({ setup, battle, onDrawTurn, onChangeLife, onQuit }: T
             <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
             <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
           </div>
-          <LifeStepper
-            name={nemesisName}
-            life={battle.nemesisLife}
-            onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
-            buttonWidth="w-12"
-            className="shrink-0 gap-1"
-          >
-            <span className="min-w-21 text-center text-5xl">{battle.nemesisLife}</span>
-          </LifeStepper>
+          {battle.nemesisLife === null ? (
+            <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
+          ) : (
+            <LifeStepper
+              name={nemesisName}
+              life={battle.nemesisLife}
+              onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
+              buttonWidth="w-12"
+              className="shrink-0 gap-1"
+            >
+              <span className="min-w-21 text-center text-5xl">{battle.nemesisLife}</span>
+            </LifeStepper>
+          )}
         </section>
 
         <ul

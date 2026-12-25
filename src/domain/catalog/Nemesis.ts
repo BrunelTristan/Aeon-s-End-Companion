@@ -6,5 +6,6 @@ export interface Nemesis {
   readonly expansionId: string;
   readonly name: LocalizedText;
   readonly difficulty: number;
-  readonly health: number;
+  /** Starting life. Missing when the nemesis has no life of its own and is beaten another way. */
+  readonly health?: number | undefined;
 }

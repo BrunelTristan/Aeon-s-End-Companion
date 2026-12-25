@@ -2,15 +2,16 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
+import { lifelessNemesis, testCatalog } from '../../test/catalogFixtures';
 import { renderApp } from '../../test/renderApp';
 import { setWideScreen } from '../../test/wideScreen';
 
 const click = async (name: string | RegExp) =>
   userEvent.click(await screen.findByRole('button', { name }));
 
-const startGame = async ({ players = 2, wide = false } = {}) => {
+const startGame = async ({ players = 2, wide = false, catalog = testCatalog() } = {}) => {
   setWideScreen(wide);
-  const test = renderApp();
+  const test = renderApp({ catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
   await click('Draw the game');
@@ -103,10 +104,21 @@ describe('PlayScreen', () => {
     expect(buttons).toHaveLength(4);
     await userEvent.click(buttons[0] as HTMLElement);
     await userEvent.click(buttons[2] as HTMLElement);
-    expect(battle().nemesisLife).toBe(nemesisLife - 1);
+    expect(battle().nemesisLife).toBe((nemesisLife ?? 0) - 1);
     expect(battle().mages.map(({ life }) => life)).toEqual([10, 9]);
     expect(mages().getByText('9')).toBeInTheDocument();
   });
+
+  it.each([{ wide: false }, { wide: true }])(
+    'says that a nemesis has no life total (wide screen: $wide)',
+    async ({ wide }) => {
+      const catalog = testCatalog({ nemeses: [lifelessNemesis('the-coven', 5)] });
+      await startGame({ wide, catalog });
+      const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
+      expect(nemesis.getByText('Special life')).toBeInTheDocument();
+      expect(nemesis.queryByRole('button')).not.toBeInTheDocument();
+    },
+  );
 
   it('asks before quitting, and can go on playing', async () => {
     await startGame();

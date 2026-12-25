@@ -42,7 +42,7 @@ function NemesisPanel({
   playing,
 }: {
   nemesis: Nemesis;
-  life: number;
+  life: number | null;
   playing: boolean;
 }) {
   const t = useMessages();
@@ -64,7 +64,11 @@ function NemesisPanel({
           {name(nemesis.name)}
         </h2>
       </div>
-      <Life value={life} className={playing ? 'text-6xl' : 'text-[34px]'} />
+      {life === null ? (
+        <span className="shrink-0 text-sm font-semibold text-rose-200">{t.game.specialHealth}</span>
+      ) : (
+        <Life value={life} className={playing ? 'text-6xl' : 'text-[34px]'} />
+      )}
     </section>
   );
 }

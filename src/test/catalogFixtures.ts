@@ -45,6 +45,14 @@ export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end
   health: 70,
 });
 
+/** A nemesis without a life total. */
+export const lifelessNemesis = (id: string, difficulty: number): Nemesis => ({
+  id,
+  expansionId: 'aeons-end',
+  name: { en: id },
+  difficulty,
+});
+
 /** A basic attack of tier 1 unless told otherwise. */
 export const nemesisCard = (id: string, overrides: Partial<NemesisCard> = {}): NemesisCard => ({
   id,

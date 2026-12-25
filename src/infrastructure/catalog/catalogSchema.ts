@@ -59,7 +59,7 @@ const nemesisSchema = z.strictObject({
   expansionId: id,
   name: localizedText,
   difficulty: z.int().min(1).max(10),
-  health: z.int().positive(),
+  health: z.int().positive().optional(),
 });
 
 const nemesisCardSchema = z

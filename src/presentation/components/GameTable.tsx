@@ -35,7 +35,7 @@ export function GameTable({
   const { nemesis, mages, market, choices } = setup;
   const figures = [
     { label: t.difficulty.label, value: nemesis.difficulty },
-    { label: t.game.healthLabel, value: nemesis.health },
+    { label: t.game.healthLabel, value: nemesis.health ?? t.game.specialHealthValue },
   ];
 
   return (

@@ -107,7 +107,9 @@ export function GameScreen() {
                 <p className="text-xs text-slate-300">
                   {boxName(nemesis.expansionId)} ·{' '}
                   {format(t.difficulty.value, { value: nemesis.difficulty })} ·{' '}
-                  {format(t.game.health, { health: nemesis.health })}
+                  {nemesis.health === undefined
+                    ? t.game.specialHealth
+                    : format(t.game.health, { health: nemesis.health })}
                 </p>
               </div>
               <RedrawControl

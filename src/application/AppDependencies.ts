@@ -1,3 +1,4 @@
+import type { BuildNemesisDecks } from './battle/BuildNemesisDecks';
 import type { ChangeLife } from './battle/ChangeLife';
 import type { StartGame } from './battle/StartGame';
 import type { GetCatalog } from './catalog/GetCatalog';
@@ -32,6 +33,7 @@ export interface AppDependencies {
   readonly redrawMage: RedrawMage;
   readonly redrawMarketPile: RedrawMarketPile;
   readonly banMarketCard: BanMarketCard;
+  readonly buildNemesisDecks: BuildNemesisDecks;
   readonly startGame: StartGame;
   readonly drawTurn: DrawTurn;
   readonly changeLife: ChangeLife;

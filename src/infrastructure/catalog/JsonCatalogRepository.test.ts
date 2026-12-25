@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+import { buildNemesisDecks } from '@domain/battle/NemesisDeck';
 import type { Catalog } from '@domain/catalog/Catalog';
+import { Collection } from '@domain/collection/Collection';
+import { ownedBasicNemesisCards } from '@domain/collection/OwnedContent';
+import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import { JsonCatalogRepository } from './JsonCatalogRepository';
 
 /** Boxes whose upstream data has no mages or no nemeses (checked when the data was imported). */
@@ -97,13 +101,17 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
   });
 
-  it('has nemesis difficulties from 1 to 10 and positive health', async () => {
+  it('has nemesis difficulties from 1 to 10, and a life for all but three nemeses', async () => {
     const { nemeses } = await catalogPromise;
     for (const nemesis of nemeses) {
       expect(nemesis.difficulty).toBeGreaterThanOrEqual(1);
       expect(nemesis.difficulty).toBeLessThanOrEqual(10);
-      expect(nemesis.health).toBeGreaterThan(0);
     }
+    expect(nemeses.filter(({ health }) => health === undefined).map(({ id }) => id)).toEqual([
+      'Experiment153',
+      'MotherOfRust',
+      'TheCoven',
+    ]);
   });
 
   it('has the basic nemesis cards of every box', async () => {
@@ -131,6 +139,31 @@ describe('JsonCatalogRepository with the bundled data', () => {
             ? [10, 10, 10]
             : [3, 3, 3];
       expect(perTier, id).toEqual(expected);
+    }
+  });
+
+  it('lets every standalone box, alone, build the deck of each nemesis for 1 to 4 players', async () => {
+    const catalog = await catalogPromise;
+    const random = { next: () => 0.5 };
+    for (const { id: box } of catalog.expansions.filter(({ kind }) => kind === 'standalone')) {
+      const basics = ownedBasicNemesisCards(catalog, Collection.of([box]));
+      for (const { id } of catalog.nemeses) {
+        const own = catalog.nemesisCards.filter(({ nemesisId }) => nemesisId === id);
+        const sizes = PLAYER_COUNTS.map((playerCount) => {
+          const decks = buildNemesisDecks(own, basics, playerCount, random);
+          return decks.ok ? decks.value.map(({ cards }) => cards.length) : decks.error;
+        });
+        expect(sizes, `${id} with ${box}`).toEqual(
+          id === 'ParadoxOfMythAndBone'
+            ? [
+                [10, 10],
+                [12, 12],
+                [14, 14],
+                [15, 15],
+              ]
+            : [[20], [24], [27], [31]],
+        );
+      }
     }
   });
 

@@ -1,6 +1,7 @@
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { Mage } from '@domain/catalog/Mage';
 import type { Nemesis } from '@domain/catalog/Nemesis';
+import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Collection } from './Collection';
 
@@ -11,7 +12,7 @@ export interface OwnedContent {
   readonly nemeses: readonly Nemesis[];
 }
 
-/** Keeps the first card of each English name: a card reprinted in two owned boxes is one market pile. */
+/** Keeps the first card of each English name: a card reprinted in two owned boxes counts once. */
 function uniqueByName<T extends { readonly name: { readonly en: string } }>(
   items: readonly T[],
 ): T[] {
@@ -37,3 +38,12 @@ export function ownedContent(catalog: Catalog, collection: Collection): OwnedCon
     nemeses: owned(catalog.nemeses),
   };
 }
+
+/** The basic cards for the nemesis deck of a single game: upgraded ones are for expeditions. */
+export const ownedBasicNemesisCards = (catalog: Catalog, collection: Collection): NemesisCard[] =>
+  uniqueByName(
+    catalog.nemesisCards.filter(
+      ({ nemesisId, upgraded, expansionId }) =>
+        nemesisId === undefined && !upgraded && collection.has(expansionId),
+    ),
+  );

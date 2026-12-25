@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES, withPlayerCount } from '@domain/setup/SetupChoices';
-import { constantRandom, testCatalog } from '../../test/catalogFixtures';
+import { constantRandom, lifelessNemesis, testCatalog } from '../../test/catalogFixtures';
 import { changeLife, drawBattleTurn, startBattle } from './Battle';
 
 const random = constantRandom(0.5);
@@ -48,6 +48,18 @@ describe('Battle', () => {
     expect(changeLife(battle, { kind: 'nemesis' }, -5)).toEqual({ ...battle, nemesisLife: 65 });
     const hurt = changeLife(battle, { kind: 'mage', seat: 1 }, -3);
     expect(hurt.mages.map(({ life }) => life)).toEqual([10, 7]);
+  });
+
+  it('has no nemesis life to change when the nemesis is beaten another way', () => {
+    const drawn = drawGameSetup(
+      testCatalog({ nemeses: [lifelessNemesis('the-coven', 5)] }),
+      DEFAULT_SETUP_CHOICES,
+      random,
+    );
+    if (!drawn.ok) throw new Error('Draw failed');
+    const battle = startBattle(drawn.value, random);
+    expect(battle.nemesisLife).toBeNull();
+    expect(changeLife(battle, { kind: 'nemesis' }, -1)).toEqual(battle);
   });
 
   it('never goes below 0', () => {

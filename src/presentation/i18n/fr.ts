@@ -107,6 +107,8 @@ export const fr: Messages = {
     chosen: 'Votre choix',
     health: '{health} PV',
     healthLabel: 'Points de vie',
+    specialHealth: 'Vie spéciale',
+    specialHealthValue: 'Spécial',
     charges: '{charges} charges',
     slotRule: 'Cette pile : {type}, {rule}.',
     redrawCard: 'Tirer une autre carte',

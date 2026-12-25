@@ -24,7 +24,8 @@ export interface MageState {
  */
 export interface Battle {
   readonly graveholdLife: number;
-  readonly nemesisLife: number;
+  /** Null for a nemesis without a life total, which is beaten another way. */
+  readonly nemesisLife: number | null;
   readonly mages: readonly MageState[];
   readonly turnOrder: TurnOrder;
 }
@@ -46,7 +47,7 @@ const STARTING_BREACHES: readonly Breach[] = [true, false, false, false].map((op
 /** The first moment of a game: full life, no charge, and a shuffled turn order deck. */
 export const startBattle = (setup: GameSetup, random: RandomSource): Battle => ({
   graveholdLife: GRAVEHOLD_LIFE,
-  nemesisLife: setup.nemesis.health,
+  nemesisLife: setup.nemesis.health ?? null,
   mages: setup.mages.map(() => ({ life: MAGE_LIFE, charges: 0, breaches: STARTING_BREACHES })),
   turnOrder: createTurnOrder(setup.choices.playerCount, random),
 });
@@ -65,7 +66,9 @@ export function changeLife(battle: Battle, target: LifeTarget, change: number): 
     case 'gravehold':
       return { ...battle, graveholdLife: changed(battle.graveholdLife, change, GRAVEHOLD_LIFE) };
     case 'nemesis':
-      return { ...battle, nemesisLife: changed(battle.nemesisLife, change, Infinity) };
+      return battle.nemesisLife === null
+        ? battle
+        : { ...battle, nemesisLife: changed(battle.nemesisLife, change, Infinity) };
     case 'mage':
       return {
         ...battle,

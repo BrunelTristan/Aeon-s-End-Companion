@@ -6,6 +6,21 @@ import { JsonCatalogRepository } from './JsonCatalogRepository';
 const BOXES_WITHOUT_MAGES = ['legacy', 'buried-secrets', 'the-ruins'];
 const BOXES_WITHOUT_NEMESES = ['buried-secrets', 'the-ruins', 'tales-of-old-gravehold'];
 
+/** Basic nemesis cards printed in each box: tiers 1, 2 and 3, then the upgraded ones. */
+const BASIC_NEMESIS_CARDS = {
+  'aeons-end': [8, 7, 7, 0],
+  'war-eternal': [9, 8, 8, 0],
+  'the-outer-dark': [1, 1, 1, 0],
+  legacy: [8, 7, 7, 0],
+  'buried-secrets': [3, 3, 3, 0],
+  'the-new-age': [12, 11, 11, 15],
+  'the-ancients': [0, 0, 0, 4],
+  outcasts: [8, 7, 7, 15],
+  'legacy-of-gravehold': [8, 7, 7, 16],
+  'the-descent': [8, 7, 7, 15],
+  'beyond-the-breach': [8, 7, 7, 15],
+};
+
 describe('JsonCatalogRepository with the bundled data', () => {
   const catalogPromise: Promise<Catalog> = new JsonCatalogRepository().read();
 
@@ -40,7 +55,13 @@ describe('JsonCatalogRepository with the bundled data', () => {
 
   it('has unique ids in each list', async () => {
     const catalog = await catalogPromise;
-    for (const list of [catalog.expansions, catalog.cards, catalog.mages, catalog.nemeses]) {
+    for (const list of [
+      catalog.expansions,
+      catalog.cards,
+      catalog.mages,
+      catalog.nemeses,
+      catalog.nemesisCards,
+    ]) {
       const ids = list.map((item) => item.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
@@ -85,6 +106,67 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
   });
 
+  it('has the basic nemesis cards of every box', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const counts: Record<string, number[]> = {};
+    for (const { nemesisId, expansionId, tier, upgraded } of nemesisCards) {
+      if (nemesisId !== undefined) continue;
+      const count = (counts[expansionId] ??= [0, 0, 0, 0]);
+      const column = upgraded ? 3 : tier - 1;
+      count[column] = (count[column] ?? 0) + 1;
+    }
+    expect(counts).toEqual(BASIC_NEMESIS_CARDS);
+  });
+
+  it('has 3 own cards per tier for every nemesis, with two known exceptions', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    for (const { id } of nemeses) {
+      const perTier = [1, 2, 3].map(
+        (tier) => nemesisCards.filter((c) => c.nemesisId === id && c.tier === tier).length,
+      );
+      const expected =
+        id === 'MistRevealed'
+          ? [3, 3, 10]
+          : id === 'ParadoxOfMythAndBone'
+            ? [10, 10, 10]
+            : [3, 3, 3];
+      expect(perTier, id).toEqual(expected);
+    }
+  });
+
+  it('splits the cards of Paradox of Myth and Bone, and only them, into two equal decks', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const inHalf = (half: string) => nemesisCards.filter((card) => card.half === half);
+    expect(inHalf('myth')).toHaveLength(15);
+    expect(inHalf('bone')).toHaveLength(15);
+    for (const { nemesisId, half } of nemesisCards) {
+      expect(half !== undefined).toBe(nemesisId === 'ParadoxOfMythAndBone');
+    }
+  });
+
+  it('gives the powers the same number of tokens as their text', async () => {
+    const { nemesisCards } = await catalogPromise;
+    for (const { id, power, text } of nemesisCards) {
+      if (power !== undefined) expect(text.en, id).toContain(`**Power ${power}:**`);
+    }
+  });
+
+  it('gives every minion a starting life, unless its text sets it', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const withoutLife = nemesisCards.filter((c) => c.type === 'minion' && c.health === undefined);
+    expect(
+      withoutLife.filter(({ id }) => !id.startsWith('WorldDevourer')).map((c) => c.id),
+    ).toEqual(['MaggotEngine', 'Mindguzzler', 'BreedingChamber', 'PupilOfOblivion']);
+  });
+
+  it('gives every nemesis card a rule text, except the two minions printed without one', async () => {
+    const { nemesisCards } = await catalogPromise;
+    expect(nemesisCards.filter(({ text }) => text.en === '').map(({ id }) => id)).toEqual([
+      'GuardianBeacon',
+      'ProtectiveBeacon',
+    ]);
+  });
+
   it('has English text everywhere and French for most card texts', async () => {
     const { cards } = await catalogPromise;
     expect(cards.every((card) => card.name.en && card.text.en)).toBe(true);
@@ -93,9 +175,9 @@ describe('JsonCatalogRepository with the bundled data', () => {
   });
 
   it('uses only the documented text markup', async () => {
-    const { cards, mages } = await catalogPromise;
+    const { cards, mages, nemesisCards } = await catalogPromise;
     const texts = [
-      ...cards.flatMap((card) => [card.text.en, card.text.fr ?? '']),
+      ...[...cards, ...nemesisCards].flatMap((card) => [card.text.en, card.text.fr ?? '']),
       ...mages.flatMap((mage) => [mage.ability.en, mage.ability.fr ?? '']),
     ];
     for (const text of texts) {
@@ -112,6 +194,7 @@ describe('JsonCatalogRepository', () => {
     cards: [],
     mages: [],
     nemeses: [],
+    nemesisCards: [],
   };
 
   it('loads and parses the data once, then returns the same catalogue', async () => {

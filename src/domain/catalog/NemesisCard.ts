@@ -1,0 +1,59 @@
+import type { LocalizedText } from '@domain/shared/Language';
+
+/** The card types that make up a nemesis deck. */
+export const NEMESIS_DECK_CARD_TYPES = ['attack', 'minion', 'power'] as const;
+
+/** Every type printed on nemesis cards; those after the deck types only exist on side cards. */
+export const NEMESIS_CARD_TYPES = [
+  ...NEMESIS_DECK_CARD_TYPES,
+  'compulsion',
+  'corruption',
+  'curse',
+  'entropy',
+  'gem',
+  'hydra',
+  'infection',
+  'parasite',
+  'relic',
+  'rush',
+  'spell',
+  'strike',
+  'trap',
+] as const;
+export type NemesisCardType = (typeof NEMESIS_CARD_TYPES)[number];
+
+/**
+ * Tiers 1 to 3 are shuffled into the nemesis deck. Tier 0 marks a side card: a card of one nemesis
+ * that stays out of its deck, such as Rageborne's strikes or the acolytes of Hollow Crown.
+ */
+export type NemesisCardTier = 0 | 1 | 2 | 3;
+
+export const NEMESIS_DECK_HALVES = ['myth', 'bone'] as const;
+export type NemesisDeckHalf = (typeof NEMESIS_DECK_HALVES)[number];
+
+/** A card played against the players. `text` uses the markup described in SupplyCard.ts. */
+export interface NemesisCard {
+  readonly id: string;
+  readonly expansionId: string;
+  /** The only nemesis that uses this card. Without it, this is a basic card, for any nemesis. */
+  readonly nemesisId?: string | undefined;
+  readonly type: NemesisCardType;
+  readonly tier: NemesisCardTier;
+  /** Paradox of Myth and Bone plays two nemesis decks at once: the one this card goes in. */
+  readonly half?: NemesisDeckHalf | undefined;
+  /** Upgraded basic cards replace basic cards during an expedition, not in a single game. */
+  readonly upgraded?: boolean | undefined;
+  readonly name: LocalizedText;
+  /** Empty in English for the few minions printed without any rule. */
+  readonly text: LocalizedText;
+  /** Starting life of a minion; missing when its text sets it. */
+  readonly health?: number | undefined;
+  /** Shield tokens a minion starts with. */
+  readonly shield?: number | undefined;
+  /** Power tokens a power starts with: it resolves when the last one is removed. */
+  readonly power?: number | undefined;
+  /** Aether cost of the gems, relics and spells that a nemesis gives to the players. */
+  readonly cost?: number | undefined;
+  /** Only used with this number of players: such cards exist in one version per player count. */
+  readonly playerCount?: number | undefined;
+}

@@ -110,7 +110,12 @@ Everything is built and must work in **English** first. The **French translation
 ### At the table
 
 - [ ] Nemesis deck automation: tiered deck by player count, guided nemesis turn with attacks, powers and minions (_Némésis management_, full version; idea from L)
-  - Needs per-nemesis data; start with the base box
+  - [x] Card data: basic, upgraded basic and own cards of every nemesis of the catalogue, plus their side cards (strikes, acolytes, pods, …), in English
+  - [ ] French texts: only the basic cards of Aeon's End and The Outer Dark have one
+  - [ ] Add Mother of Rust, The Coven and Experiment 153, with their cards: they have no life of their own, which the catalogue requires
+  - [ ] Number of copies of the side cards (6 Spell Fetters, 4 Orps, …)
+  - [ ] Build the deck by player count and tier; two decks for Paradox of Myth and Bone
+  - [ ] Guided nemesis turn
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
 - [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)

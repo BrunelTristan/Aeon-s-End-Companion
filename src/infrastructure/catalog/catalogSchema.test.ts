@@ -51,7 +51,37 @@ const validFile = () => ({
       health: 60,
     },
   ],
+  nemesisCards: [
+    {
+      id: 'AgonyField',
+      expansionId: 'aeons-end',
+      type: 'power',
+      tier: 1,
+      name: { en: 'Agony Field' },
+      text: { en: '**Power 2:** Unleash.' },
+      power: 2,
+    },
+    {
+      id: 'Orp',
+      expansionId: 'the-depths',
+      nemesisId: 'HordeCrone',
+      type: 'minion',
+      tier: 0,
+      name: { en: 'Orp' },
+      text: { en: '**Persistent:** Unleash.' },
+      health: 2,
+    },
+  ],
 });
+
+/** The valid file with one field changed on its first nemesis card (basic) or its second (side card). */
+const withNemesisCard = (index: 0 | 1, change: object) => {
+  const file = validFile();
+  return {
+    ...file,
+    nemesisCards: file.nemesisCards.map((card, i) => (i === index ? { ...card, ...change } : card)),
+  };
+};
 
 describe('parseCatalog', () => {
   it('maps a valid file to the domain catalogue, without the sources', () => {
@@ -63,6 +93,7 @@ describe('parseCatalog', () => {
     expect(catalog.cards[0]).toEqual(validFile().cards[0]);
     expect(catalog.mages[0]?.title).toEqual({ en: '' });
     expect(catalog.nemeses[0]?.health).toBe(60);
+    expect(catalog.nemesisCards).toEqual(validFile().nemesisCards);
     expect(catalog).not.toHaveProperty('sources');
   });
 
@@ -116,6 +147,34 @@ describe('parseCatalog', () => {
     const noHealth = validFile();
     noHealth.nemeses[0]!.health = 0;
     expect(() => parseCatalog(noHealth)).toThrow(/health/);
+  });
+
+  it('rejects a nemesis card of an unknown nemesis, or of a nemesis from another box', () => {
+    expect(() => parseCatalog(withNemesisCard(1, { nemesisId: 'Rageborne' }))).toThrow(
+      /Unknown nemesis "Rageborne"/,
+    );
+    expect(() => parseCatalog(withNemesisCard(1, { expansionId: 'aeons-end' }))).toThrow(
+      /"HordeCrone" is in another box, "the-depths"/,
+    );
+  });
+
+  it('accepts only attacks, minions and powers in tiers 1 to 3', () => {
+    expect(() => parseCatalog(withNemesisCard(1, { type: 'strike' }))).not.toThrow();
+    expect(() => parseCatalog(withNemesisCard(1, { type: 'strike', tier: 1 }))).toThrow(
+      /Only attacks, minions and powers/,
+    );
+    expect(() => parseCatalog(withNemesisCard(0, { tier: 4 }))).toThrow(/tier/);
+  });
+
+  it('rejects a basic side card and an upgraded card of a nemesis', () => {
+    expect(() => parseCatalog(withNemesisCard(0, { tier: 0 }))).toThrow(/side card belongs/);
+    expect(() => parseCatalog(withNemesisCard(0, { upgraded: true }))).not.toThrow();
+    expect(() => parseCatalog(withNemesisCard(1, { upgraded: true }))).toThrow(/Only basic cards/);
+  });
+
+  it('requires a number of power tokens on powers, and only on them', () => {
+    expect(() => parseCatalog(withNemesisCard(0, { power: undefined }))).toThrow(/power tokens/);
+    expect(() => parseCatalog(withNemesisCard(1, { power: 2 }))).toThrow(/power tokens/);
   });
 
   it('rejects unknown fields and a wrong expansion kind', () => {

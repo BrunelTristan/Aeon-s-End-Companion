@@ -2,6 +2,7 @@ import type { Catalog } from '@domain/catalog/Catalog';
 import type { Expansion } from '@domain/catalog/Expansion';
 import type { Mage } from '@domain/catalog/Mage';
 import type { Nemesis } from '@domain/catalog/Nemesis';
+import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { CardType, SupplyCard } from '@domain/catalog/SupplyCard';
 import type { RandomSource } from '@domain/shared/RandomSource';
 
@@ -44,6 +45,17 @@ export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end
   health: 70,
 });
 
+/** A basic attack of tier 1 unless told otherwise. */
+export const nemesisCard = (id: string, overrides: Partial<NemesisCard> = {}): NemesisCard => ({
+  id,
+  expansionId: 'aeons-end',
+  type: 'attack',
+  tier: 1,
+  name: { en: id },
+  text: { en: 'Unleash.' },
+  ...overrides,
+});
+
 export const EXPANSIONS: readonly Expansion[] = [
   expansion('aeons-end', 1, 'standalone'),
   expansion('the-depths', 1),
@@ -68,6 +80,7 @@ export const testCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   cards: fullCardPool(),
   mages: ['adelheim', 'brama', 'jian', 'kadir', 'mist'].map((id) => mage(id)),
   nemeses: [nemesis('rageborne', 3), nemesis('crooked-mask', 5), nemesis('blight-lord', 7)],
+  nemesisCards: [nemesisCard('skewer'), nemesisCard('cleave', { nemesisId: 'rageborne' })],
   ...overrides,
 });
 

@@ -31,7 +31,7 @@ ESLint (`eslint.config.js`) fails the build if an inner layer imports an outer o
 src/
   domain/
     shared/          RandomSource port, shuffle, Result, Language
-    catalog/         Expansion, SupplyCard, Mage, Nemesis
+    catalog/         Expansion, SupplyCard, Mage, Nemesis, NemesisCard
     collection/      Collection, owned content
     market/          MarketPreset, official presets, MarketSolver, banned cards
     setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)

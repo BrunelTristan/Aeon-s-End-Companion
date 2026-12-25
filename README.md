@@ -1,6 +1,6 @@
 # Aeon's End Companion
 
-A mobile-first companion app for the cooperative deck-building board game **Aeon's End**. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. At-the-table tracking (turn order, health, minions) comes later. Available in English and French, and works offline once installed on a phone.
+A mobile-first companion app for the cooperative deck-building board game **Aeon's End**. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. It then starts to follow the game at the table: turn order and life totals. Minions and the other details come later. Available in English and French, and works offline once installed on a phone.
 
 > Status: project foundation only. The planned features are listed in [TODO.md](TODO.md).
 

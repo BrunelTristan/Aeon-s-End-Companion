@@ -15,7 +15,7 @@ interface ScreenProps {
 }
 
 /** On a very wide screen the bars reach the edges, but the content stops at 96rem. */
-const GUTTER = 'px-4 wide:px-[max(1.5rem,calc((100%-96rem)/2))]';
+export const GUTTER = 'px-4 wide:px-[max(1.5rem,calc((100%-96rem)/2))]';
 
 /** Page frame: title bar, scrolling content and main action. */
 export function Screen({ title, leading, children, action, alert, corner }: ScreenProps) {

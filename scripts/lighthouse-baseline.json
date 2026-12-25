@@ -15,6 +15,11 @@
       "accessibility": 100,
       "best-practices": 100
     },
+    "play": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100
+    },
     "settings": {
       "performance": 98,
       "accessibility": 100,
@@ -33,6 +38,11 @@
       "best-practices": 100
     },
     "game": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "play": {
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100

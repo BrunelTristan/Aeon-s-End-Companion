@@ -4,6 +4,7 @@ import { useMessages } from './i18n/useMessages';
 import { useRoute } from './navigation/router';
 import { FirstLaunchScreen } from './screens/FirstLaunchScreen';
 import { GameScreen } from './screens/GameScreen';
+import { PlayScreen } from './screens/PlayScreen';
 import { PrepareScreen } from './screens/PrepareScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { useAppDataStore } from './state/appDataStore';
@@ -77,6 +78,7 @@ export function App() {
     <Shell>
       {route === 'settings' && <SettingsScreen />}
       {route === 'game' && <GameScreen />}
+      {route === 'play' && <PlayScreen />}
       {route === 'prepare' && <PrepareScreen />}
     </Shell>
   );

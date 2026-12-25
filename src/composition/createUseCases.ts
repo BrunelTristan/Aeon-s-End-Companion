@@ -1,5 +1,7 @@
 import type { RandomSource } from '@domain/shared/RandomSource';
 import type { AppDependencies } from '@application/AppDependencies';
+import { ChangeLife } from '@application/battle/ChangeLife';
+import { StartGame } from '@application/battle/StartGame';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
 import type { CollectionRepository } from '@application/collection/CollectionRepository';
@@ -17,6 +19,7 @@ import { RedrawMarketPile } from '@application/setup/RedrawMarketPile';
 import { RedrawNemesis } from '@application/setup/RedrawNemesis';
 import { SaveSetupChoices } from '@application/setup/SaveSetupChoices';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
+import { DrawTurn } from '@application/turn-order/DrawTurn';
 
 /** The ports the use cases need. Whoever calls this chooses the adapters. */
 export interface Ports {
@@ -44,5 +47,8 @@ export function createUseCases(ports: Ports): AppDependencies {
     redrawMage: new RedrawMage(pool, random),
     redrawMarketPile: new RedrawMarketPile(pool, random),
     banMarketCard: new BanMarketCard(pool, bannedCards, random),
+    startGame: new StartGame(random),
+    drawTurn: new DrawTurn(random),
+    changeLife: new ChangeLife(),
   };
 }

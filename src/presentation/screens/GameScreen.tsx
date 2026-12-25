@@ -12,6 +12,7 @@ import { SettingsButton } from '@presentation/components/SettingsButton';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { goBackTo, navigate } from '@presentation/navigation/router';
+import { useBattleActions } from '@presentation/state/useBattleActions';
 import { useGameStore } from '@presentation/state/gameStore';
 import { useGameActions } from '@presentation/state/useGameActions';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
@@ -27,6 +28,7 @@ export function GameScreen() {
   const boxName = useExpansionName();
   const wide = useWideScreen();
   const actions = useGameActions();
+  const { start } = useBattleActions();
   const setup = useGameStore((state) => state.setup);
   const choices = useGameStore((state) => state.choices);
   const failure = useGameStore((state) => state.failure);
@@ -65,15 +67,26 @@ export function GameScreen() {
       corner={<SettingsButton />}
       alert={!opened && <FailureAlert failure={failure} />}
       action={
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void actions.draw(choices ?? setup.choices)}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-violet-600 text-base font-bold text-white disabled:opacity-60 wide:min-h-11 wide:px-6"
-        >
-          <DiceIcon />
-          {t.game.drawAgain}
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label={t.game.drawAgain}
+            title={t.game.drawAgain}
+            disabled={busy}
+            onClick={() => void actions.draw(choices ?? setup.choices)}
+            className="flex min-h-12 min-w-12 items-center justify-center rounded-2xl bg-slate-800 text-slate-100 disabled:opacity-60 wide:min-h-11 wide:min-w-11"
+          >
+            <DiceIcon />
+          </button>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={start}
+            className="min-h-12 flex-1 rounded-2xl bg-violet-600 text-base font-bold text-white disabled:opacity-60 wide:min-h-11 wide:px-6"
+          >
+            {t.game.start}
+          </button>
+        </div>
       }
     >
       {wide ? (

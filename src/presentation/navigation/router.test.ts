@@ -9,6 +9,7 @@ describe('router', () => {
     expect(routeFromHash('')).toBe('prepare');
     expect(routeFromHash('#/')).toBe('prepare');
     expect(routeFromHash('#/game')).toBe('game');
+    expect(routeFromHash('#/play')).toBe('play');
     expect(routeFromHash('#/settings')).toBe('settings');
     expect(routeFromHash('#/unknown')).toBe('prepare');
   });
@@ -30,6 +31,16 @@ describe('router', () => {
     await waitFor(() => expect(result.current).toBe('game'));
     act(() => window.history.back());
     await waitFor(() => expect(result.current).toBe('prepare'));
+  });
+
+  it('closes a screen that replaced another one to the screen below both', async () => {
+    const { result } = renderHook(() => useRoute());
+    act(() => navigate('game'));
+    act(() => navigate('play', { replace: true }));
+    const steps = window.history.length;
+    act(() => goBack());
+    await waitFor(() => expect(result.current).toBe('prepare'));
+    expect(window.history.length).toBe(steps);
   });
 
   it('closes a screen opened by its address to Prepare', () => {

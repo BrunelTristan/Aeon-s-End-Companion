@@ -35,8 +35,8 @@ src/
     collection/      Collection, owned content
     market/          MarketPreset, official presets, MarketSolver, banned cards
     setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)
-    turn-order/      TurnOrderDeck                                 (M5)
-    battle/          Battle state: health, minions, end of game    (M6)
+    turn-order/      TurnOrder: deck by player count, draw, new round
+    battle/          Battle: life totals, charges, breaches        (minions, end of game: M6)
   application/
     AppDependencies.ts   what the UI may obtain
     <feature>/           use cases and ports for that feature
@@ -67,7 +67,7 @@ Example: the player taps "Draw the game".
 
 ## State
 
-- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it, and a `GameRepository` port saves it, so a game survives closing the app.
+- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the session storage, so it survives a reload; a `GameRepository` port will save it, so that it also survives closing the app (M7).
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
 - **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
 

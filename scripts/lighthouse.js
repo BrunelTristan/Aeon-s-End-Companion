@@ -37,6 +37,7 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
 };
 const COMPRESSED = ['.html', '.js', '.css', '.json', '.webmanifest', '.svg'];
@@ -84,6 +85,14 @@ async function prepareGame(page, url) {
   await clickButton(page, 'Continue');
   await clickButton(page, 'Draw the game');
   await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
+}
+
+/** Starts the drawn game and draws a turn. The session keeps it when the audit reloads the page. */
+async function startGame(page, url) {
+  await page.goto(`${url}#/game`);
+  await clickButton(page, 'Start the game');
+  await page.waitForFunction(() => location.hash === '#/play', { timeout: STEP_TIMEOUT });
+  await clickButton(page, 'Draw turn');
 }
 
 async function audit(page, device, url, title) {
@@ -163,6 +172,8 @@ try {
     await prepareGame(page, url);
     await check('prepare', '#/', 'New game');
     await check('game', '#/game', 'Your game');
+    await startGame(page, url);
+    await check('play', '#/play', 'Game in progress');
     await check('settings', '#/settings', 'Settings');
     await context.close();
   }

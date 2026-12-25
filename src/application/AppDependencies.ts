@@ -1,3 +1,5 @@
+import type { ChangeLife } from './battle/ChangeLife';
+import type { StartGame } from './battle/StartGame';
 import type { GetCatalog } from './catalog/GetCatalog';
 import type { GetCollection } from './collection/GetCollection';
 import type { SaveCollection } from './collection/SaveCollection';
@@ -10,6 +12,7 @@ import type { RedrawMage } from './setup/RedrawMage';
 import type { RedrawMarketPile } from './setup/RedrawMarketPile';
 import type { RedrawNemesis } from './setup/RedrawNemesis';
 import type { SaveSetupChoices } from './setup/SaveSetupChoices';
+import type { DrawTurn } from './turn-order/DrawTurn';
 
 /**
  * Everything the presentation layer may obtain from the composition root.
@@ -29,4 +32,7 @@ export interface AppDependencies {
   readonly redrawMage: RedrawMage;
   readonly redrawMarketPile: RedrawMarketPile;
   readonly banMarketCard: BanMarketCard;
+  readonly startGame: StartGame;
+  readonly drawTurn: DrawTurn;
+  readonly changeLife: ChangeLife;
 }

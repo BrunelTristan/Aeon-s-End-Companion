@@ -79,24 +79,28 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M5. Turn order (`turn-order`)
 
-- [ ] Turn order deck by player count, following the official rules, including the solo variants (_Order Randomizer_)
+- [x] Turn order deck by player count, following the official rules, including solo with 3 turn cards (_Order Randomizer_)
 - [ ] Allow solo to have 3 or 4 turn order (for adjusting difficulty)
-- [ ] Draw, reshuffle at the end of the round, history of the round
+- [x] Draw, reshuffle at the end of the round, history of the round
 - [ ] Card-effect actions: put a card on top or bottom, reveal the next card, shuffle the remaining deck
 
 ### M6. Battle tracking (`battle`)
 
-- [ ] Health of Gravehold (30), the nemesis (from its data) and each mage (10) (_Némésis management_, basic version)
+- [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
+- [x] Health of Gravehold (30) on every device; of the nemesis (from its data) and each mage (10) on tablet and computer (_Némésis management_, basic version)
+- [ ] One view per zone (mage, nemesis, market), opened from the main view; on a phone, it is where the health of the nemesis and the mages changes
+- [ ] Starting breaches of each mage in the catalogue: until then, every mage starts with breach I open and the others closed
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
-- [ ] Large +/- buttons, long press for ±5
+- [ ] Large +/- buttons, long press for ±5, or double tap
 - [ ] End-of-game screen: victory or defeat
-- [ ] "Start the game" button on the setup summary screen
+- [x] "Start the game" button on the setup summary screen
 
 ### M7. Persistence and play UX
 
 - [ ] Save the game in progress automatically and resume it after closing the app (`GameRepository` port)
 - [ ] Keep the screen awake during a game (`WakeLock` port)
 - [ ] Undo the last action
+- [ ] On tablet/computer allow player orientations
 - [ ] "New version available" prompt for PWA updates
 
 ---
@@ -153,6 +157,11 @@ Everything is built and must work in **English** first. The **French translation
 ### Distribution
 
 - [ ] Optional: wrap with Capacitor for the Play Store / App Store
+
+### Multiplayers
+
+- [ ] allow multi player on same server
+- [ ] allow multi player on different server
 
 ---
 

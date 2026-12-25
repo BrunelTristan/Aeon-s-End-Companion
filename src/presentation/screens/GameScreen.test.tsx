@@ -82,6 +82,14 @@ describe('GameScreen', () => {
     expect(within(sheet).getByText('4 charges')).toBeInTheDocument();
   });
 
+  it('draws the whole game again', async () => {
+    await drawGame();
+    const before = marketCards();
+    await userEvent.click(screen.getByRole('button', { name: 'Draw again' }));
+    expect(marketCards()).toHaveLength(before.length);
+    expect(screen.getByRole('heading', { name: 'Your game' })).toBeInTheDocument();
+  });
+
   it('opens on Prepare when there is no drawn game', async () => {
     window.history.replaceState(null, '', '/#/game');
     renderApp();

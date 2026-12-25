@@ -90,6 +90,19 @@ export const GearIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+export const HomeIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" />
+  </Icon>
+);
+
+/** A player's life. Sized by the text around it. */
+export const HeartIcon = () => (
+  <Icon width="0.5em" height="0.5em" fill="currentColor" stroke="none" className="text-red-500">
+    <path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z" />
+  </Icon>
+);
+
 export const BoxIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="m12 3 9 5v8l-9 5-9-5V8z" />

@@ -2,20 +2,20 @@ import { useSyncExternalStore } from 'react';
 import { isOverlayEntry, whenHistorySettled } from './overlayHistory';
 
 /** The screens that have an address. Hash routing keeps the static build working on any host. */
-export type Route = 'prepare' | 'game' | 'settings';
+export type Route = 'prepare' | 'game' | 'play' | 'settings';
 
 const HASHES: Readonly<Record<Route, string>> = {
   prepare: '#/',
   game: '#/game',
+  play: '#/play',
   settings: '#/settings',
 };
 
 const NAVIGATE_EVENT = 'aec:navigate';
 
 export function routeFromHash(hash: string): Route {
-  if (hash === HASHES.game) return 'game';
-  if (hash === HASHES.settings) return 'settings';
-  return 'prepare';
+  const routes = Object.keys(HASHES) as Route[];
+  return routes.find((route) => HASHES[route] === hash) ?? 'prepare';
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -28,11 +28,15 @@ export function useRoute(): Route {
   return useSyncExternalStore(subscribe, () => routeFromHash(window.location.hash));
 }
 
-/** Opens a screen. `replace` swaps the current history entry instead of adding one. */
+/**
+ * Opens a screen. `replace` swaps the current history entry instead of adding one: the new screen
+ * then closes to the one that had opened the swapped one.
+ */
 export function navigate(route: Route, { replace = false } = {}): void {
   whenHistorySettled(() => {
     const url = `${window.location.pathname}${window.location.search}${HASHES[route]}`;
-    const state = { from: routeFromHash(window.location.hash) };
+    const from = replace ? openedFrom() : routeFromHash(window.location.hash);
+    const state = { from };
     if (replace) window.history.replaceState(state, '', url);
     else window.history.pushState(state, '', url);
     window.dispatchEvent(new Event(NAVIGATE_EVENT));
@@ -44,7 +48,7 @@ function openedFrom(): Route | null {
   const state: unknown = window.history.state;
   if (typeof state !== 'object' || state === null || !('from' in state)) return null;
   const { from } = state;
-  return from === 'prepare' || from === 'game' || from === 'settings' ? from : null;
+  return typeof from === 'string' && Object.hasOwn(HASHES, from) ? (from as Route) : null;
 }
 
 /**

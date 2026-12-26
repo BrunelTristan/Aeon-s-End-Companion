@@ -151,3 +151,44 @@ export const BoxIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="m12 3 9 5v8l-9 5-9-5V8z" />
   </Icon>
 );
+
+export const EyeIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </Icon>
+);
+
+export const ArrowUpIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M12 20V4M5.5 10.5 12 4l6.5 6.5" />
+  </Icon>
+);
+
+export const ArrowDownIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M12 4v16M5.5 13.5 12 20l6.5-6.5" />
+  </Icon>
+);
+
+/** A pile whose top card is filled: a card goes there. */
+export const PileTopIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="4" y="3" width="16" height="6" rx="1.5" fill="currentColor" />
+    <path d="M4 14.5h16M4 20h16" />
+  </Icon>
+);
+
+/** A pile whose bottom card is filled: a card goes there. */
+export const PileBottomIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="4" y="15" width="16" height="6" rx="1.5" fill="currentColor" />
+    <path d="M4 4h16M4 9.5h16" />
+  </Icon>
+);
+
+export const ShuffleIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M3 7h3.5c2 0 3.3 1 4.4 2.7l2.2 4.6c1.1 1.7 2.4 2.7 4.4 2.7H21M3 17h3.5c1.7 0 2.9-.7 3.9-2M13.6 9c1-1.3 2.2-2 3.9-2H21M18 4l3 3-3 3M18 14l3 3-3 3" />
+  </Icon>
+);

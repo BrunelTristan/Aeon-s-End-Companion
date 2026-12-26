@@ -9,17 +9,26 @@ export type TurnOrderCard =
   | { readonly kind: 'wild' }
   | { readonly kind: 'nemesis' };
 
-/** The turn order deck during a round. */
+/** A card of the draw pile. The players know a seen one until the next shuffle. */
+export type DeckCard = TurnOrderCard & { readonly seen?: boolean };
+
+/** The turn order deck during a round. TurnOrderPiles.ts holds what card effects do to it. */
 export interface TurnOrder {
-  /** Face down, next card first. */
-  readonly deck: readonly TurnOrderCard[];
-  /** Drawn this round, in order. The last one is the current turn. */
+  /** The draw pile, next card first. */
+  readonly deck: readonly DeckCard[];
+  /** The discard pile, in order. The last one is the current turn, unless it was put back. */
   readonly drawn: readonly TurnOrderCard[];
+  /** The card of the current turn once an effect put it back in the deck: the turn goes on. */
+  readonly putBack?: TurnOrderCard | null;
   /** The seat the players chose for the current turn; only during the turn of a wild card. */
   readonly wildSeat?: number;
 }
 
 const player = (seat: number): TurnOrderCard => ({ kind: 'player', seat });
+
+/** The card alone, forgetting whether it was seen in the deck. */
+export const plainCard = (card: DeckCard): TurnOrderCard =>
+  card.kind === 'player' ? player(card.seat) : { kind: card.kind };
 
 /** The players' cards of the official decks. */
 const PLAYER_CARDS: Readonly<Record<PlayerCount, readonly TurnOrderCard[]>> = {
@@ -42,11 +51,17 @@ export function drawTurn({ deck, drawn }: TurnOrder, random: RandomSource): Turn
   const newRound = deck.length === 0;
   const [next, ...rest] = newRound ? shuffle(drawn, random) : deck;
   if (!next) throw new RangeError('The turn order deck has no cards');
-  return { deck: rest, drawn: newRound ? [next] : [...drawn, next] };
+  const card = plainCard(next);
+  return { deck: rest, drawn: newRound ? [card] : [...drawn, card] };
 }
 
 /** Whose turn it is, or null before the first turn. */
-export const currentTurn = ({ drawn }: TurnOrder): TurnOrderCard | null => drawn.at(-1) ?? null;
+export const currentTurn = ({ drawn, putBack }: TurnOrder): TurnOrderCard | null =>
+  putBack ?? drawn.at(-1) ?? null;
+
+/** The place of the current turn's card in the discard pile, or -1 when it is not there. */
+export const currentTurnIndex = ({ drawn, putBack }: TurnOrder): number =>
+  putBack ? -1 : drawn.length - 1;
 
 /** The seat of the player who takes the current turn; null when nobody does, or not chosen yet. */
 export function playingSeat(turnOrder: TurnOrder): number | null {

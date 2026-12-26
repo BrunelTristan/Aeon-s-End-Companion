@@ -82,7 +82,7 @@ Everything is built and must work in **English** first. The **French translation
 - [x] Turn order deck by player count, following the official rules, including solo with 3 turn cards (_Order Randomizer_)
 - [ ] Allow solo to have 3 or 4 turn order (for adjusting difficulty)
 - [x] Draw, reshuffle at the end of the round, history of the round
-- [ ] Card-effect actions: put a card on top or bottom, reveal the next card, shuffle the remaining deck
+- [x] Card-effect actions, behind a tap on the turn order: show the cards of the draw pile, move them or discard the next one; put a discarded card back on top, at the bottom or shuffled in
 
 ### M6. Battle tracking (`battle`)
 
@@ -155,9 +155,14 @@ Everything is built and must work in **English** first. The **French translation
 ### Content and visuals
 
 - [ ] Card display styled by type and cost (_Card visuals_)
-  - Use real card images
+  - Use real card images (for back and front)
 - [ ] Browser for cards, mages and nemeses, with search and filters
 - [ ] Favourites and personal notes
+- [ ] Help page
+  - explain mecanics
+  - show interractions
+  - link to github for thanks
+  - link to github for contribution
 - [x] Better display on tablet and computer screens: whole cards, nothing to open
 
 ### Languages

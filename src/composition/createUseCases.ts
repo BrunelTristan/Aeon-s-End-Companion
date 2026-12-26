@@ -27,7 +27,11 @@ import { RedrawNemesis } from '@application/setup/RedrawNemesis';
 import { SaveSetupChoices } from '@application/setup/SaveSetupChoices';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
 import { ChoosePlayer } from '@application/turn-order/ChoosePlayer';
+import { DiscardTurnCard } from '@application/turn-order/DiscardTurnCard';
 import { DrawTurn } from '@application/turn-order/DrawTurn';
+import { MoveTurnCard } from '@application/turn-order/MoveTurnCard';
+import { ReturnTurnCard } from '@application/turn-order/ReturnTurnCard';
+import { ShowTurnCards } from '@application/turn-order/ShowTurnCards';
 
 /** The ports the use cases need. Whoever calls this chooses the adapters. */
 export interface Ports {
@@ -58,6 +62,10 @@ export function createUseCases(ports: Ports): AppDependencies {
     startGame: new StartGame(new BuildNemesisDecks(catalog, collections, random), random),
     drawTurn: new DrawTurn(random),
     choosePlayer: new ChoosePlayer(),
+    showTurnCards: new ShowTurnCards(),
+    moveTurnCard: new MoveTurnCard(),
+    discardTurnCard: new DiscardTurnCard(),
+    returnTurnCard: new ReturnTurnCard(random),
     changeLife: new ChangeLife(),
     changeCharges: new ChangeCharges(),
     activatePower: new ActivatePower(),

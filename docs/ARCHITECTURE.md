@@ -35,7 +35,8 @@ src/
     collection/      Collection, owned content
     market/          MarketPreset, official presets, MarketSolver, banned cards
     setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)
-    turn-order/      TurnOrder: deck by player count, draw, new round
+    turn-order/      TurnOrder: deck by player count, draw, new round; TurnOrderPiles: what card
+                     effects do to the draw and discard piles
     battle/          Battle: life totals, charges; Breach: positions and costs; NemesisDeck;
                      NemesisPlay: cards in play and the steps of the nemesis turn
                      (end of game: M6)

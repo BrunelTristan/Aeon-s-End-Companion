@@ -19,7 +19,11 @@ import type { RedrawMarketPile } from './setup/RedrawMarketPile';
 import type { RedrawNemesis } from './setup/RedrawNemesis';
 import type { SaveSetupChoices } from './setup/SaveSetupChoices';
 import type { ChoosePlayer } from './turn-order/ChoosePlayer';
+import type { DiscardTurnCard } from './turn-order/DiscardTurnCard';
 import type { DrawTurn } from './turn-order/DrawTurn';
+import type { MoveTurnCard } from './turn-order/MoveTurnCard';
+import type { ReturnTurnCard } from './turn-order/ReturnTurnCard';
+import type { ShowTurnCards } from './turn-order/ShowTurnCards';
 
 /**
  * Everything the presentation layer may obtain from the composition root.
@@ -42,6 +46,10 @@ export interface AppDependencies {
   readonly startGame: StartGame;
   readonly drawTurn: DrawTurn;
   readonly choosePlayer: ChoosePlayer;
+  readonly showTurnCards: ShowTurnCards;
+  readonly moveTurnCard: MoveTurnCard;
+  readonly discardTurnCard: DiscardTurnCard;
+  readonly returnTurnCard: ReturnTurnCard;
   readonly changeLife: ChangeLife;
   readonly changeCharges: ChangeCharges;
   readonly activatePower: ActivatePower;

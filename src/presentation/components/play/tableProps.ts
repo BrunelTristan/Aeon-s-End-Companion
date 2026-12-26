@@ -32,6 +32,8 @@ export interface TableProps extends CardActions, PowerActions, BreachActions {
   onOpenCard: (cardId: string) => void;
   /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
   onOpenPower: (seat: number) => void;
+  /** Shows the turn order cards, and what card effects can do to them. */
+  onOpenTurnOrder: () => void;
   onDrawTurn: () => void;
   /** Gives the turn of a wild card to the player at this seat. */
   onChoosePlayer: (seat: number) => void;

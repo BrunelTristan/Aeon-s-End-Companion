@@ -229,6 +229,91 @@ describe('PlayScreen', () => {
     });
   });
 
+  describe.each([{ wide: false }, { wide: true }])('turn order cards (wide: $wide)', ({ wide }) => {
+    /** Player 2 is playing. */
+    const open = async () => {
+      await startGame({ players: 4, wide });
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          turnOrder: {
+            deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }, { kind: 'player', seat: 2 }],
+            drawn: [{ kind: 'player', seat: 3 }, { kind: 'nemesis' }, { kind: 'player', seat: 1 }],
+          },
+        }),
+      );
+      await click(/^Turn order/);
+    };
+    const lines = (pile: string) =>
+      within(within(screen.getByRole('dialog')).getByRole('region', { name: pile }))
+        .queryAllByRole('listitem')
+        .map(
+          (item) => item.querySelector(':scope > span:not([aria-hidden])')?.firstChild?.textContent,
+        );
+    const inDiscardPile = (name: string) =>
+      userEvent.click(
+        within(screen.getByRole('region', { name: 'Discard pile' })).getByRole('button', { name }),
+      );
+
+    it('shows the cards of the draw pile, which stay seen on the table', async () => {
+      await open();
+      expect(lines('Draw pile')).toEqual(['Hidden', 'Hidden', 'Hidden']);
+      await click('Show this card: card 2');
+      expect(lines('Draw pile')).toEqual(['Hidden', 'Player 1', 'Hidden']);
+      await click('Close');
+      expect(
+        screen.getByRole('button', {
+          name: 'Turn order. Draw pile: Hidden, Player 1, Hidden. Discard pile: Player 4, Nemesis, Player 2',
+        }),
+      ).toBeInTheDocument();
+    });
+
+    it('puts the draw pile in another order', async () => {
+      await open();
+      await click('Show all');
+      expect(screen.queryByRole('button', { name: 'Show all' })).not.toBeInTheDocument();
+      await click('Move down: Nemesis');
+      expect(lines('Draw pile')).toEqual(['Player 1', 'Nemesis', 'Player 3']);
+      await click('Move up: Player 3');
+      expect(lines('Draw pile')).toEqual(['Player 1', 'Player 3', 'Nemesis']);
+      expect(screen.getByRole('button', { name: 'Move down: Nemesis' })).toBeDisabled();
+      await click('Put at the bottom of the draw pile: Player 1');
+      // The discard pile has the same button for its own cards.
+      expect(lines('Draw pile')).toEqual(['Player 3', 'Nemesis', 'Player 1']);
+    });
+
+    it('discards the next card without changing the turn', async () => {
+      await open();
+      await click('Show this card: card 1');
+      await click('Discard: Nemesis');
+      expect(lines('Discard pile')).toEqual(['Player 2', 'Nemesis', 'Nemesis', 'Player 4']);
+      expect(status()).toBe('Player 2 is playing');
+    });
+
+    it('puts discarded cards back, and goes on with the turn', async () => {
+      await open();
+      await inDiscardPile('Put on top of the draw pile: Player 4');
+      await inDiscardPile('Put at the bottom of the draw pile: Player 2');
+      expect(lines('Draw pile')).toEqual(['Player 4', 'Hidden', 'Hidden', 'Hidden', 'Player 2']);
+      expect(lines('Discard pile')).toEqual(['Nemesis']);
+      expect(status()).toBe('Player 2 is playing');
+
+      await inDiscardPile('Shuffle into the draw pile: Nemesis');
+      expect(lines('Draw pile')).toEqual(Array(6).fill('Hidden'));
+      expect(screen.getByText('No card drawn this round.')).toBeInTheDocument();
+      await click('Close');
+      expect(status()).toBe('Player 2 is playing');
+      expect(screen.getByRole('button', { name: 'Draw turn 6 cards left' })).toBeInTheDocument();
+    });
+  });
+
+  it('cannot discard a turn order card before the first turn', async () => {
+    await startGame();
+    await click(/^Turn order/);
+    await click('Show all');
+    expect(screen.queryByRole('button', { name: /^Discard/ })).not.toBeInTheDocument();
+  });
+
   describe('wild card', () => {
     const drawWild = async (wide: boolean) => {
       await startGame({ players: 3, wide });

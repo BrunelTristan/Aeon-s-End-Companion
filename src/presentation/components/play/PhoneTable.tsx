@@ -13,7 +13,7 @@ import { PhoneMage } from './PhoneMage';
 import { PhoneNemesisCards } from './PhoneNemesisCards';
 import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
-import { TurnOrderTrack } from './TurnOrderTrack';
+import { TurnOrderZone } from './TurnOrderZone';
 
 interface NemesisPanelProps extends Pick<
   TableProps,
@@ -107,6 +107,7 @@ function NemesisPanel({
 export function PhoneTable({
   setup,
   battle,
+  onOpenTurnOrder,
   onDrawTurn,
   onChoosePlayer,
   onNextCard,
@@ -199,7 +200,7 @@ export function PhoneTable({
         </main>
       </div>
       <div className="flex shrink-0 items-center gap-2.5 border-t border-slate-800 bg-[#0b1223] px-3 py-2">
-        <TurnOrderTrack turnOrder={turnOrder} />
+        <TurnOrderZone turnOrder={turnOrder} onOpen={onOpenTurnOrder} />
         <TurnButton battle={battle} onDrawTurn={goOn(onDrawTurn)} onNextCard={goOn(onNextCard)} />
       </div>
     </>

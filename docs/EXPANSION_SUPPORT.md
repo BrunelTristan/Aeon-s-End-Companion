@@ -81,5 +81,5 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 
 - **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
 - **Breaches**: every mage starts with breach I open and the others closed, at the usual costs. The starting and special breaches of each mage are not in the catalogue yet.
-- **Nemesis cards, manual**: the turn order deck cannot be changed yet.
+- **Nemesis cards, manual**: the turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet. The players can reorder the deck, and discard or put back its cards.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

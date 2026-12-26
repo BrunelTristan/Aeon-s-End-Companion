@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { Battle, LifeTarget } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
+import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { navigate } from '@presentation/navigation/router';
 import { useGameStore } from './gameStore';
@@ -12,6 +13,10 @@ export function useBattleActions() {
     startGame,
     drawTurn,
     choosePlayer,
+    showTurnCards,
+    moveTurnCard,
+    discardTurnCard,
+    returnTurnCard,
     changeLife,
     changeCharges,
     activatePower,
@@ -43,6 +48,14 @@ export function useBattleActions() {
       },
       drawTurn: () => update((battle) => drawTurn.execute(battle)),
       choosePlayer: (seat: number) => update((battle) => choosePlayer.execute(battle, seat)),
+      showTurnCards: (which: number | 'all') =>
+        update((battle) => showTurnCards.execute(battle, which)),
+      moveTurnCard: (from: number, to: number) =>
+        update((battle) => moveTurnCard.execute(battle, from, to)),
+      discardTurnCard: (index: number) =>
+        update((battle) => discardTurnCard.execute(battle, index)),
+      returnTurnCard: (index: number, place: DeckPlace) =>
+        update((battle) => returnTurnCard.execute(battle, index, place)),
       changeLife: (target: LifeTarget, change: number) =>
         update((battle) => changeLife.execute(battle, target, change)),
       changeCharges: (seat: number, change: number) =>
@@ -60,6 +73,10 @@ export function useBattleActions() {
     startGame,
     drawTurn,
     choosePlayer,
+    showTurnCards,
+    moveTurnCard,
+    discardTurnCard,
+    returnTurnCard,
     changeLife,
     changeCharges,
     activatePower,

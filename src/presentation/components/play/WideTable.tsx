@@ -19,13 +19,14 @@ import { NemesisDeckBar } from './NemesisDeckBar';
 import { PlayerNumber } from './PlayerNumber';
 import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
-import { TurnOrderTrack } from './TurnOrderTrack';
+import { TurnOrderZone } from './TurnOrderZone';
 import { WideNemesisCards } from './WideNemesisCards';
 
 /** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
 export function WideTable({
   setup,
   battle,
+  onOpenTurnOrder,
   onDrawTurn,
   onChoosePlayer,
   onNextCard,
@@ -49,8 +50,8 @@ export function WideTable({
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
       <header className="flex shrink-0 items-center gap-1">
-        <div className="mr-2 flex min-h-15 flex-1 items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 py-1.5 pr-1.5 pl-3">
-          <TurnOrderTrack turnOrder={turnOrder} />
+        <div className="mr-2 flex min-h-15 flex-1 items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 p-1.5">
+          <TurnOrderZone turnOrder={turnOrder} onOpen={onOpenTurnOrder} />
           <p aria-hidden="true" className="min-w-0 flex-1 text-lg font-semibold text-violet-200">
             {turnMessage(turnOrder, t)}
           </p>

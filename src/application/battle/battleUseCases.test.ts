@@ -81,6 +81,21 @@ describe('battle use cases', () => {
     expect(dependencies.choosePlayer.execute(wild, 1).turnOrder.wildSeat).toBe(1);
   });
 
+  it('shows, moves, discards and puts back turn order cards', async () => {
+    const { dependencies, battle } = await startedGame();
+    const turn = dependencies.drawTurn.execute(battle);
+    const [next] = turn.turnOrder.deck;
+
+    const shown = dependencies.showTurnCards.execute(turn, 0);
+    expect(shown.turnOrder.deck[0]).toEqual({ ...next, seen: true });
+    const moved = dependencies.moveTurnCard.execute(shown, 0, 1);
+    expect(moved.turnOrder.deck[1]).toEqual({ ...next, seen: true });
+    const discarded = dependencies.discardTurnCard.execute(moved, 1);
+    expect(discarded.turnOrder.drawn).toEqual([next, ...turn.turnOrder.drawn]);
+    const back = dependencies.returnTurnCard.execute(discarded, 0, 'top');
+    expect(back.turnOrder.deck).toEqual(shown.turnOrder.deck);
+  });
+
   it('adds charges, then activates the power', async () => {
     const { dependencies, setup, battle } = await startedGame();
     const needed = setup.mages[0]?.charges ?? 0;

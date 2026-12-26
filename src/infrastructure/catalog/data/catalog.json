@@ -9858,10 +9858,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Apocalypse Ritual"
+        "en": "Apocalypse Ritual",
+        "fr": "Rituel Apocalyptique"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 5 damage for each nemesis turn order card in the turn order discard pile.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Gravehold subit 5 dégâts pour chaque carte Ordre du tour de la némésis dans la défausse des cartes Ordre du tour."
       },
       "power": 2
     },
@@ -9871,10 +9873,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Aphotic Sun"
+        "en": "Aphotic Sun",
+        "fr": "Soleil Aphotique"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the most charges suffers 3 damages and loses all of their charges."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. The player with the most charges suffers 3 damages and loses all of their charges.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Déchaîné. Le joueur ayant le plus grand nombre de charges subit 3 dégâts et perd toutes ses charges."
       },
       "power": 2
     },
@@ -9884,10 +9888,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Afflict"
+        "en": "Afflict",
+        "fr": "Affliction"
       },
       "text": {
-        "en": "Unleash.\nAny player suffers 3 damage and may place a card in their discard pile into their hand."
+        "en": "Unleash.\nAny player suffers 3 damage and may place a card in their discard pile into their hand.",
+        "fr": "Déchaîné.\nUn joueur subit 3 dégâts et peut placer dans sa main une carte de sa défausse."
       }
     },
     {
@@ -9896,10 +9902,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Banish"
+        "en": "Banish",
+        "fr": "Bannissement"
       },
       "text": {
-        "en": "Unleash twice.\nThe player with the most prepped spells suffers 1 damage for each of their prepped spells."
+        "en": "Unleash twice.\nThe player with the most prepped spells suffers 1 damage for each of their prepped spells.",
+        "fr": "Déchaîné deux fois.\nLe joueur ayant le plus grand nombre de sorts préparés subit 1 dégât par sort préparé."
       }
     },
     {
@@ -9908,10 +9916,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Catacomb Drone"
+        "en": "Catacomb Drone",
+        "fr": "Drone des Catacombes"
       },
       "text": {
-        "en": "**Persistent:** Unleash. Gravehold suffers 1 damage."
+        "en": "**Persistent:** Unleash. Gravehold suffers 1 damage.",
+        "fr": "**Durable :** Déchaîné. Gravehold subit 1 dégât."
       },
       "health": 5
     },
@@ -9921,10 +9931,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Chaos Flail"
+        "en": "Chaos Flail",
+        "fr": "Fléau du Chaos"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Any player places their discard pile on top of their deck and shuffles it. Then, that player reveals the top two cards of their deck and destroys the most expensive card revealed."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. Any player places their discard pile on top of their deck and shuffles it. Then, that player reveals the top two cards of their deck and destroys the most expensive card revealed.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Déchaîné deux fois. Un joueur place sa défausse sur sa pioche, mélange le tout, puis révèle les deux premières cartes de son paquet et détruit la carte révélée ayant le coût le plus élevé."
       },
       "power": 2
     },
@@ -9934,10 +9946,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Cataclysmic Fate"
+        "en": "Cataclysmic Fate",
+        "fr": "Destin Cataclysmique"
       },
       "text": {
-        "en": "{discard} Destroy a prepped spell that costs 5 Æ or more and a breach in which it was prepped.\n{power} The player with the lowest life suffers 4 damage."
+        "en": "{discard} Destroy a prepped spell that costs 5 Æ or more and a breach in which it was prepped.\n{power} The player with the lowest life suffers 4 damage.",
+        "fr": "{discard} Détruisez un sort préparé coûtant 5 Æ ou plus ainsi que la brèche sur laquelle il était préparé.\n{power} Le joueur ayant le moins de points de vie subit 4 dégâts."
       },
       "power": 1
     },
@@ -9947,10 +9961,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Encroach"
+        "en": "Encroach",
+        "fr": "Empiètement"
       },
       "text": {
-        "en": "Unleash.\nReveal the top card of the turn order deck. If a player turn order card was revealed, that player suffers 2 damage. Otherwise, Gravehold suffers 3 damage."
+        "en": "Unleash.\nReveal the top card of the turn order deck. If a player turn order card was revealed, that player suffers 2 damage. Otherwise, Gravehold suffers 3 damage.",
+        "fr": "Déchaîné.\nRévélez la première carte du paquet d'ordre du tour. Si la carte Ordre du tour d'un joueur est révélée, ce joueur subit 2 dégâts. Sinon, Gravehold subit 3 dégâts."
       }
     },
     {
@@ -9959,10 +9975,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Engulf"
+        "en": "Engulf",
+        "fr": "Engloutissement"
       },
       "text": {
-        "en": "Resolve the most recently discarded attack card in the nemesis discard pile."
+        "en": "Resolve the most recently discarded attack card in the nemesis discard pile.",
+        "fr": "Résolvez la dernière carte Attaque placée dans la défausse de cartes Némésis."
       }
     },
     {
@@ -9971,10 +9989,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Heart of Nothing"
+        "en": "Heart of Nothing",
+        "fr": "Cœur du Néant"
       },
       "text": {
-        "en": "{discard} Discard four cards in hand.\n{power} Unleash twice.\n{or}\nAny player suffers 4 damage."
+        "en": "{discard} Discard four cards in hand.\n{power} Unleash twice.\n{or}\nAny player suffers 4 damage.",
+        "fr": "{discard} Défaussez quatre cartes de votre main.\n{power} Déchaîné deux fois.\n{or}\nUn joueur subit 4 dégâts."
       },
       "power": 2
     },
@@ -9984,10 +10004,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Howling Spinners"
+        "en": "Howling Spinners",
+        "fr": "Fileuse Hurlante"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers 2 damage."
+        "en": "**Persistent:** Any player suffers 2 damage.",
+        "fr": "**Durable :** Un joueur subit 2 dégâts."
       },
       "health": 5
     },
@@ -9997,10 +10019,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Mage Ender"
+        "en": "Mage Ender",
+        "fr": "Terreur des Mages"
       },
       "text": {
-        "en": "**Persistent:** The player with the most opened breaches suffers 2 damage."
+        "en": "**Persistent:** The player with the most opened breaches suffers 2 damage.",
+        "fr": "**Durable :** Le joueur ayant le plus grand nombre de brèches ouvertes subit 2 dégâts."
       },
       "health": 9
     },
@@ -10010,10 +10034,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Mangleroot"
+        "en": "Mangleroot",
+        "fr": "Racines Estropiantes"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers 3 damage. This minion suffers 2 damage."
+        "en": "**Persistent:** Gravehold suffers 3 damage. This minion suffers 2 damage.",
+        "fr": "**Durable :** Gravehold subit 3 dégâts. Ce serviteur subit 2 dégâts."
       },
       "health": 12
     },
@@ -10023,10 +10049,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Monstrosity of Omens"
+        "en": "Monstrosity of Omens",
+        "fr": "Monstruosité des Augures"
       },
       "text": {
-        "en": "When damage is dealt to this minion, reduce that damage to 1.\n**Persistent:** Gravehold suffers damage equal to this minion's current life."
+        "en": "When damage is dealt to this minion, reduce that damage to 1.\n**Persistent:** Gravehold suffers damage equal to this minion's current life.",
+        "fr": "Lorsque ce serviteur subit des dégâts, ces dégâts sont réduits à 1.\n**Durable :** Gravehold subit autant de dégâts que le nombre de points de vie de ce serviteur."
       },
       "health": 5
     },
@@ -10036,10 +10064,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Null Scion"
+        "en": "Null Scion",
+        "fr": "Alpha-Scion"
       },
       "text": {
-        "en": "**Persistent:** Unleash."
+        "en": "**Persistent:** Unleash.",
+        "fr": "**Durable :** Déchaîné."
       },
       "health": 11
     },
@@ -10049,10 +10079,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Mutilate"
+        "en": "Mutilate",
+        "fr": "Mutilation"
       },
       "text": {
-        "en": "Unleash.\nThe players collectively discard two prepped spells. Any player suffers 2 damage."
+        "en": "Unleash.\nThe players collectively discard two prepped spells. Any player suffers 2 damage.",
+        "fr": "Déchaîné.\nLes joueurs défaussent collectivement deux sorts préparés. Un joueur subit 2 dégâts."
       }
     },
     {
@@ -10061,10 +10093,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Night Unending"
+        "en": "Night Unending",
+        "fr": "Nuit Sans Fin"
       },
       "text": {
-        "en": "{power} Gravehold suffers 2 damage for each spell prepped by the player with the most prepped spells."
+        "en": "{power} Gravehold suffers 2 damage for each spell prepped by the player with the most prepped spells.",
+        "fr": "{power} Gravehold subit 2 dégâts pour chaque sort préparé par le joueur ayant le plus grand nombre de sorts préparés."
       },
       "power": 3
     },
@@ -10074,10 +10108,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Nix"
+        "en": "Nix",
+        "fr": "Annulation"
       },
       "text": {
-        "en": "Unleash.\nAny player suffers 1 damage and discards their most expensive card in hand."
+        "en": "Unleash.\nAny player suffers 1 damage and discards their most expensive card in hand.",
+        "fr": "Déchaîné.\nUn joueur subit 1 dégât et défausse la carte de sa main ayant le coût le plus élevé."
       }
     },
     {
@@ -10086,10 +10122,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Morbid Gyre"
+        "en": "Morbid Gyre",
+        "fr": "Gyre Morbide"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The players collectively discard three cards in hand."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash twice. The players collectively discard three cards in hand.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Déchaîné deux fois. Les joueurs défaussent collectivement trois cartes de leurs mains."
       },
       "power": 1
     },
@@ -10099,10 +10137,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Planar Collision"
+        "en": "Planar Collision",
+        "fr": "Collision des Plans"
       },
       "text": {
-        "en": "{discard} Discard two prepped spells.\n{power} Unleash twice."
+        "en": "{discard} Discard two prepped spells.\n{power} Unleash twice.",
+        "fr": "{discard} Défaussez deux sorts préparés.\n{power} Déchaîné deux fois."
       },
       "power": 2
     },
@@ -10112,10 +10152,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Quell"
+        "en": "Quell",
+        "fr": "Réprimande"
       },
       "text": {
-        "en": "Gravehold suffers 7 damage.\n{or}\nUnleash three times."
+        "en": "Gravehold suffers 7 damage.\n{or}\nUnleash three times.",
+        "fr": "Gravehold subit 7 dégâts.\n{or}\nDéchaîné trois fois."
       }
     },
     {
@@ -10124,10 +10166,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Smite"
+        "en": "Smite",
+        "fr": "Châtiment"
       },
       "text": {
-        "en": "Unleash twice.\nGravehold suffers 2 damage."
+        "en": "Unleash twice.\nGravehold suffers 2 damage.",
+        "fr": "Déchaîné deux fois.\nGravehold subit 2 dégâts."
       }
     },
     {
@@ -10136,10 +10180,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Throttle"
+        "en": "Throttle",
+        "fr": "Étranglement"
       },
       "text": {
-        "en": "Unleash twice.\nAny player destroys their three most expensive cards in hand."
+        "en": "Unleash twice.\nAny player destroys their three most expensive cards in hand.",
+        "fr": "Déchaîné deux fois.\nUn joueur détruit les trois cartes de sa main coûtant le plus cher."
       }
     },
     {
@@ -10148,10 +10194,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Thrash"
+        "en": "Thrash",
+        "fr": "Détritus"
       },
       "text": {
-        "en": "Unleash.\nThe players collectively discard two cards in hand."
+        "en": "Unleash.\nThe players collectively discard two cards in hand.",
+        "fr": "Déchaîné.\nLes joueurs défaussent collectivement deux cartes de leurs mains."
       }
     },
     {
@@ -10160,10 +10208,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Withering Beam"
+        "en": "Withering Beam",
+        "fr": "Rayon Flétrissant"
       },
       "text": {
-        "en": "{power} Unleash twice. The players collectively destroy the two most expensive prepped spells."
+        "en": "{power} Unleash twice. The players collectively destroy the two most expensive prepped spells.",
+        "fr": "{power} Déchaîné deux fois. Les joueurs détruisent collectivement les deux sorts préparés coûtant le plus cher."
       },
       "power": 2
     },
@@ -10174,10 +10224,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Deep Abomination"
+        "en": "Deep Abomination",
+        "fr": "Abomination Profonde"
       },
       "text": {
-        "en": "**Persistent:** Each player suffers 1 damage for each turn order card that player has in the turn order discard pile."
+        "en": "**Persistent:** Each player suffers 1 damage for each turn order card that player has in the turn order discard pile.",
+        "fr": "**Durable :** Chaque joueur subit 1 dégât pour chaque carte Ordre du tour de ce joueur présente dans la défausse des cartes Ordre du tour."
       },
       "health": 6
     },
@@ -10188,10 +10240,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Hasten"
+        "en": "Hasten",
+        "fr": "Empressement"
       },
       "text": {
-        "en": "Any player suffers damage equal to the number of nemesis tokens Gate Witch has.\nUnleash.\nPlace this card on the bottom of the nemesis deck."
+        "en": "Any player suffers damage equal to the number of nemesis tokens Gate Witch has.\nUnleash.\nPlace this card on the bottom of the nemesis deck.",
+        "fr": "Un joueur subit autant de dégâts que le nombre de jetons Némésis possédés par la Sorcière du Portail.\nDéchaîné.\nPlacez cette carte en dessous de la pioche de la Némésis."
       }
     },
     {
@@ -10201,10 +10255,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Temporal Nimbus"
+        "en": "Temporal Nimbus",
+        "fr": "Nimbus Temporel"
       },
       "text": {
-        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gate Witch draws an additional card during the nemesis draw phase this turn."
+        "en": "{discard} Spend 6 Æ.\n{power} Unleash. Gate Witch draws an additional card during the nemesis draw phase this turn.",
+        "fr": "{discard} Dépensez 6 Æ.\n{power} Déchaîné. La Sorcière du Portail pioche une carte supplémentaire pendant la phase de pioche de la némésis de ce tour."
       },
       "power": 3
     },
@@ -10215,10 +10271,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Nether Spiral"
+        "en": "Nether Spiral",
+        "fr": "Spirale du Néant"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Choose any player's turn order card in the turn order discard pile. Shuffle the rest of the turn order cards into the turn order deck."
+        "en": "{discard} Spend 7 Æ.\n{power} Choose any player's turn order card in the turn order discard pile. Shuffle the rest of the turn order cards into the turn order deck.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Choisissez la carte Ordre du tour d'un joueur dans la défausse des cartes Ordre du tour. Mélangez les autres cartes Ordre du tour dans le paquet d'ordre du tour."
       },
       "power": 3
     },
@@ -10229,10 +10287,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Paradox Beast"
+        "en": "Paradox Beast",
+        "fr": "Bête Paradoxale"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers damage equal to the number of nemesis tokens Gate Witch has."
+        "en": "**Persistent:** Gravehold suffers damage equal to the number of nemesis tokens Gate Witch has.",
+        "fr": "**Durable :** Gravehold subit autant de dégâts que le nombre de jetons Némésis possédés par la Sorcière du Portail."
       },
       "health": 8
     },
@@ -10243,10 +10303,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Portal Wretch"
+        "en": "Portal Wretch",
+        "fr": "Misérable Portier"
       },
       "text": {
-        "en": "When this minion is discarded from play, shuffle a nemesis turn order card into the turn order deck.\n**Persistent:** The player with the most charges suffers 2 damage."
+        "en": "When this minion is discarded from play, shuffle a nemesis turn order card into the turn order deck.\n**Persistent:** The player with the most charges suffers 2 damage.",
+        "fr": "Lorsque ce serviteur est défaussé du jeu, remélangez une carte Ordre du tour de la némésis dans le paquet d'ordre du tour.\n**Durable :** Le joueur ayant le plus grand nombre de charges subit 2 dégâts."
       },
       "health": 8
     },
@@ -10257,10 +10319,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Distort"
+        "en": "Distort",
+        "fr": "Distorsion"
       },
       "text": {
-        "en": "Unleash.\nReveal the top card of the turn order deck. If a player turn order card is revealed, discard it. Otherwise, Gravehold suffers 5 damage.\nPlace this card on the bottom of the nemesis deck."
+        "en": "Unleash.\nReveal the top card of the turn order deck. If a player turn order card is revealed, discard it. Otherwise, Gravehold suffers 5 damage.\nPlace this card on the bottom of the nemesis deck.",
+        "fr": "Déchaîné.\nRévélez la première carte du paquet d'ordre du tour. Si la carte Ordre du tour d'un joueur est révélée, défaussez-la. Sinon, Gravehold subit 5 dégâts.\nPlacez cette carte en dessous de la pioche de la Némésis."
       }
     },
     {
@@ -10270,10 +10334,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Infinite Enmity"
+        "en": "Infinite Enmity",
+        "fr": "Inimité Infinie"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Unleash until Gate Witch has six nemesis tokens. Place this card on the bottom of the nemesis deck."
+        "en": "{discard} Spend 8 Æ.\n{power} Unleash until Gate Witch has six nemesis tokens. Place this card on the bottom of the nemesis deck.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Déchaîné jusqu'à ce que la Sorcière du Portail possède six jetons Némésis. Placez cette carte en dessous de la pioche de la Némésis."
       },
       "power": 2
     },
@@ -10284,10 +10350,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Rift Scourge"
+        "en": "Rift Scourge",
+        "fr": "Fléau du Rift"
       },
       "text": {
-        "en": "When this minion is discarded from play or the nemesis deck, place it on the bottom of the nemesis deck.\n**Persistent:** Any player suffers 4 damage."
+        "en": "When this minion is discarded from play or the nemesis deck, place it on the bottom of the nemesis deck.\n**Persistent:** Any player suffers 4 damage.",
+        "fr": "Lorsque ce serviteur est défaussé du jeu ou de la pioche de la Némésis, placez-le en dessous de la pioche de la Némésis.\n**Durable :** Un joueur subit 4 dégâts."
       },
       "health": 13
     },
@@ -10298,10 +10366,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Beseech"
+        "en": "Beseech",
+        "fr": "Supplications"
       },
       "text": {
-        "en": "Place the acolyte in play with the lowest life on the bottom of the acolyte deck. Draw an acolyte.\nUnleash."
+        "en": "Place the acolyte in play with the lowest life on the bottom of the acolyte deck. Draw an acolyte.\nUnleash.",
+        "fr": "Placez l'acolyte avec le moins de points de vie au-dessous de la pioche des acolytes. Piochez un acolyte.\nDéchaîné."
       }
     },
     {
@@ -10311,10 +10381,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Enslave"
+        "en": "Enslave",
+        "fr": "Asservissement"
       },
       "text": {
-        "en": "Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
+        "en": "Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects.",
+        "fr": "Résolvez l'effet Magie du Sang de chaque acolyte en jeu sans que ces acolytes ne subissent de dégâts de leur effet Magie du Sang."
       }
     },
     {
@@ -10324,10 +10396,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Thronewatch"
+        "en": "Thronewatch",
+        "fr": "Veilleur"
       },
       "text": {
-        "en": "**Persistent:** Resolve the Blood Magic effect of the acolyte with the lowest life. That acolyte suffers 1 damage."
+        "en": "**Persistent:** Resolve the Blood Magic effect of the acolyte with the lowest life. That acolyte suffers 1 damage.",
+        "fr": "**Durable :** Résolvez l'effet Magie du Sang de l'acolyte ayant le moins de points de vie. Cet acolyte subit 1 dégât."
       },
       "health": 6
     },
@@ -10338,10 +10412,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Ascend"
+        "en": "Ascend",
+        "fr": "Ascension"
       },
       "text": {
-        "en": "Unleash.\nThe acolyte with the lowest life gains 10 life. Resolve that acolyte's Blood Effect."
+        "en": "Unleash.\nThe acolyte with the lowest life gains 10 life. Resolve that acolyte's Blood Effect.",
+        "fr": "Déchaîné.\nL'acolyte ayant le moins de points de vie gagne 10 points de vie. Résolvez l'effet Magie du Sang de cet acolyte."
       }
     },
     {
@@ -10351,10 +10427,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Infernal Domain"
+        "en": "Infernal Domain",
+        "fr": "Domaine des Enfers"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Draw an acolyte. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
+        "en": "{discard} Spend 8 Æ.\n{power} Draw an acolyte. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Piochez un acolyte. Résolvez l'effet Magie du Sang de chaque acolyte en jeu sans que ces acolytes ne subissent de dégâts de leur effet Magie du Sang."
       },
       "power": 2
     },
@@ -10365,10 +10443,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Reign"
+        "en": "Reign",
+        "fr": "Règne"
       },
       "text": {
-        "en": "Resolve the Blood Magic effect of the acolyte with the most life. The acolyte suffers 6 damage.\nUnleash twice."
+        "en": "Resolve the Blood Magic effect of the acolyte with the most life. The acolyte suffers 6 damage.\nUnleash twice.",
+        "fr": "Résolvez l'effet Magie du Sang de l'acolyte ayant le plus de points de vie. Cet acolyte subit 6 dégâts.\nDéchaîné deux fois."
       }
     },
     {
@@ -10378,10 +10458,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Dominate"
+        "en": "Dominate",
+        "fr": "Domination"
       },
       "text": {
-        "en": "Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects. Repeat this one additional time."
+        "en": "Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects. Repeat this one additional time.",
+        "fr": "Résolvez l'effet Magie du Sang de chaque acolyte en jeu sans que ces acolytes ne subissent de dégâts de leur effet Magie du Sang. Répétez cet effet une fois."
       }
     },
     {
@@ -10391,10 +10473,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Nameless Faith"
+        "en": "Nameless Faith",
+        "fr": "Foi Sans Nom"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Shuffle the two most recently discarded acolytes in the acolyte discard pile into the acolyte deck. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects."
+        "en": "{discard} Spend 8 Æ.\n{power} Shuffle the two most recently discarded acolytes in the acolyte discard pile into the acolyte deck. Resolve the Blood Magic effect of each acolyte in play without those acolytes suffering damage from their Blood Magic effects.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Mélangez dans la pioche des acolytes les deux derniers acolytes ayant été défaussés. Résolvez l'effet Magie du Sang de chaque acolyte en jeu sans que ces acolytes ne subissent de dégâts de leur effet Magie du Sang."
       },
       "power": 1
     },
@@ -10405,10 +10489,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Viscera Bride"
+        "en": "Viscera Bride",
+        "fr": "Reine des Viscères"
       },
       "text": {
-        "en": "**Persistent:** The acolyte with the lowest life gains 10 life. Resolve that acolyte's Blood Magic effect twice."
+        "en": "**Persistent:** The acolyte with the lowest life gains 10 life. Resolve that acolyte's Blood Magic effect twice.",
+        "fr": "**Durable :** L'acolyte ayant le moins de points de vie gagne 10 points de vie. Résolvez l'effet Magie du Sang de cet acolyte deux fois."
       },
       "health": 18
     },
@@ -10419,10 +10505,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Bezu"
+        "en": "Bezu",
+        "fr": "Bezu"
       },
       "text": {
-        "en": "**Blood Magic:** Gravehold and this minion suffer 1 damage for each spell prepped by the player with the most prepped spells."
+        "en": "**Blood Magic:** Gravehold and this minion suffer 1 damage for each spell prepped by the player with the most prepped spells.",
+        "fr": "**Magie du Sang :** Gravehold et ce serviteur subissent 1 dégât pour chaque sort préparé par le joueur ayant le plus grand nombre de sorts préparés."
       },
       "health": 11
     },
@@ -10433,10 +10521,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Edryss Tragg"
+        "en": "Edryss Tragg",
+        "fr": "Edryss Tragg"
       },
       "text": {
-        "en": "**Blood Magic:** Any player suffers 2 damage. Then, if that player has 5 life or less, this minion suffers 2 damage."
+        "en": "**Blood Magic:** Any player suffers 2 damage. Then, if that player has 5 life or less, this minion suffers 2 damage.",
+        "fr": "**Magie du Sang :** Un joueur subit 2 dégâts. Puis, si ce joueur a 5 points de vie ou moins, ce serviteur subit 2 dégâts."
       },
       "health": 11
     },
@@ -10447,10 +10537,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Holadran"
+        "en": "Holadran",
+        "fr": "Holadran"
       },
       "text": {
-        "en": "**Blood Magic:** Two different players each suffer 1 damage."
+        "en": "**Blood Magic:** Two different players each suffer 1 damage.",
+        "fr": "**Magie du Sang :** Deux joueurs différents subissent chacun 1 dégât."
       },
       "health": 11
     },
@@ -10461,10 +10553,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Kurgax"
+        "en": "Kurgax",
+        "fr": "Kurgax"
       },
       "text": {
-        "en": "**Blood Magic:** Gravehold suffers 1 damage. Any player suffers 1 damage."
+        "en": "**Blood Magic:** Gravehold suffers 1 damage. Any player suffers 1 damage.",
+        "fr": "**Magie du Sang :** Gravehold subit 1 dégât. Un joueur subit 1 dégât."
       },
       "health": 11
     },
@@ -10475,10 +10569,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Lurzan"
+        "en": "Lurzan",
+        "fr": "Lurzan"
       },
       "text": {
-        "en": "**Blood Magic:** The player with the lowest life suffers 1 damage."
+        "en": "**Blood Magic:** The player with the lowest life suffers 1 damage.",
+        "fr": "**Magie du Sang :** Le joueur ayant le moins de points de vie subit 1 dégât."
       },
       "health": 11
     },
@@ -10489,10 +10585,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Mord"
+        "en": "Mord",
+        "fr": "Mord"
       },
       "text": {
-        "en": "**Blood Magic:** Gravehold suffers 3 damage.\n{or}\nAny player loses 1 charge, Gravehold suffers 1 damage, and this minion suffers 1 damage."
+        "en": "**Blood Magic:** Gravehold suffers 3 damage.\n{or}\nAny player loses 1 charge, Gravehold suffers 1 damage, and this minion suffers 1 damage.",
+        "fr": "**Magie du Sang :** Gravehold subit 3 dégâts.\n{or}\nUn joueur perd 1 charge, Gravehold subit 1 dégât et ce serviteur subit 1 dégât."
       },
       "health": 11
     },
@@ -10503,10 +10601,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Nhavkalas"
+        "en": "Nhavkalas",
+        "fr": "Nhavkalas"
       },
       "text": {
-        "en": "**Blood Magic:** Gravehold suffers 3 damage. This minion suffers 1 damage."
+        "en": "**Blood Magic:** Gravehold suffers 3 damage. This minion suffers 1 damage.",
+        "fr": "**Magie du Sang :** Gravehold subit 3 dégâts. Ce serviteur subit 1 dégât."
       },
       "health": 11
     },
@@ -10517,10 +10617,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Ren-Goda"
+        "en": "Ren-Goda",
+        "fr": "Ren-Goda"
       },
       "text": {
-        "en": "**Blood Magic:** Any player suffers 2 damage.\n{or}\nAny player suffers 1 damage and discards their most expensive card in hand."
+        "en": "**Blood Magic:** Any player suffers 2 damage.\n{or}\nAny player suffers 1 damage and discards their most expensive card in hand.",
+        "fr": "**Magie du Sang :** Un joueur subit 2 dégâts.\n{or}\nUn joueur subit 1 dégât et défausse la carte de sa main ayant le coût le plus élevé."
       },
       "health": 11
     },
@@ -10531,10 +10633,12 @@
       "type": "minion",
       "tier": 0,
       "name": {
-        "en": "Solara"
+        "en": "Solara",
+        "fr": "Solara"
       },
       "text": {
-        "en": "**Blood Magic:** Any player discards 2 cards in hand. This minions suffers 3 damage."
+        "en": "**Blood Magic:** Any player discards 2 cards in hand. This minions suffers 3 damage.",
+        "fr": "**Magie du Sang :** Un joueur défausse 2 cartes de sa main. Ce serviteur subit 3 dégâts."
       },
       "health": 11
     },
@@ -10545,10 +10649,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Dusk Spawn"
+        "en": "Dusk Spawn",
+        "fr": "Crépuscula"
       },
       "text": {
-        "en": "When this minion is dealt damage, Magus of Cloaks gains one nemesis token.\n**Persistent:** Any player loses 1 charge or suffers 2 damage."
+        "en": "When this minion is dealt damage, Magus of Cloaks gains one nemesis token.\n**Persistent:** Any player loses 1 charge or suffers 2 damage.",
+        "fr": "Lorsque ce serviteur subit des dégâts, le Démon des Voiles gagne un jeton Némésis.\n**Durable :** Un joueur perd 1 charge ou subit 2 dégâts."
       },
       "health": 5
     },
@@ -10559,10 +10665,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Rising Dark"
+        "en": "Rising Dark",
+        "fr": "Obscurité Naissante"
       },
       "text": {
-        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash. Any player suffers 3 damage. Any player destroys a prepped spell that costs 0 Æ."
+        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash. Any player suffers 3 damage. Any player destroys a prepped spell that costs 0 Æ.",
+        "fr": "Lorsque le Démon des Voiles subit des dégâts, défaussez cette carte.\n{power} Déchaîné. Un joueur subit 3 dégâts. Un joueur détruit un sort préparé coûtant 0 Æ."
       },
       "power": 3
     },
@@ -10573,10 +10681,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Twilight Empire"
+        "en": "Twilight Empire",
+        "fr": "Empire du Crépuscule"
       },
       "text": {
-        "en": "{power} Gravehold suffers damage equal to the number of nemesis tokens Magus of Cloaks has. Then, Magus of Cloaks gains one nemesis token."
+        "en": "{power} Gravehold suffers damage equal to the number of nemesis tokens Magus of Cloaks has. Then, Magus of Cloaks gains one nemesis token.",
+        "fr": "{power} Gravehold subit autant de dégâts que le nombre de jetons Némésis possédés par le Démon des Voiles. Puis, le Démon des Voiles gagne un jeton Némésis."
       },
       "power": 3
     },
@@ -10587,10 +10697,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Ashen Haruspex"
+        "en": "Ashen Haruspex",
+        "fr": "Ashen Haruspex"
       },
       "text": {
-        "en": "When this minion is dealt damage, prevent 2 of that damage.\n**Persistent:** Any player suffers damage equal to half the number of nemesis tokens Magus of Cloaks has, rounded up."
+        "en": "When this minion is dealt damage, prevent 2 of that damage.\n**Persistent:** Any player suffers damage equal to half the number of nemesis tokens Magus of Cloaks has, rounded up.",
+        "fr": "Lorsque ce serviteur subit des dégâts, ces dégâts sont réduits de 2.\n**Durable :** Un joueur subit autant de dégâts que la moitié du nombre de jetons Némésis possédés par le Démon des Voiles, arrondie au supérieur."
       },
       "health": 5
     },
@@ -10601,10 +10713,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Black Solstice"
+        "en": "Black Solstice",
+        "fr": "Solstice Noir"
       },
       "text": {
-        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash twice. Any player suffers 3 damage and discards a prepped spell."
+        "en": "When Magus of Cloaks is dealt damage, discard this.\n{power} Unleash twice. Any player suffers 3 damage and discards a prepped spell.",
+        "fr": "Lorsque le Démon des Voiles subit des dégâts, défaussez cette carte.\n{power} Déchaîné deux fois. Un joueur subit 3 dégâts et défausse un sort préparé."
       },
       "power": 2
     },
@@ -10615,10 +10729,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Enshroud"
+        "en": "Enshroud",
+        "fr": "Ensevelissement"
       },
       "text": {
-        "en": "Magus of Cloaks gains four nemesis tokens. The players collectively destroy two prepped spells that cost 0 Æ."
+        "en": "Magus of Cloaks gains four nemesis tokens. The players collectively destroy two prepped spells that cost 0 Æ.",
+        "fr": "Le Démon des Voiles gagne quatre jetons Némésis. Les joueurs détruisent collectivement 2 sorts préparés coûtant 0 Æ."
       }
     },
     {
@@ -10628,10 +10744,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Eclipse"
+        "en": "Eclipse",
+        "fr": "Éclipse"
       },
       "text": {
-        "en": "Magus of Cloaks gains five nemesis tokens. The player with the most expensive prepped spell destroys that spell and suffers 2 damage."
+        "en": "Magus of Cloaks gains five nemesis tokens. The player with the most expensive prepped spell destroys that spell and suffers 2 damage.",
+        "fr": "Le Démon des Voiles gagne cinq jetons Némésis. Le joueur ayant préparé le sort le plus cher détruit ce sort et subit 2 dégâts."
       }
     },
     {
@@ -10641,10 +10759,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Shadow's Reach"
+        "en": "Shadow's Reach",
+        "fr": "Ombre Portée"
       },
       "text": {
-        "en": "{immediately} Magus of Cloaks gain four nemesis tokens.\n{power} Magus of Cloaks reaches its final form. Humanity is wiped out. The players lose the game."
+        "en": "{immediately} Magus of Cloaks gain four nemesis tokens.\n{power} Magus of Cloaks reaches its final form. Humanity is wiped out. The players lose the game.",
+        "fr": "{immediately} Le Démon des Voiles gagne quatre jetons Némésis.\n{power} Le Démon des Voiles atteint sa forme définitive. L'humanité est anéantie. Les joueurs perdent la partie."
       },
       "power": 9
     },
@@ -10655,10 +10775,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Veil Daughter"
+        "en": "Veil Daughter",
+        "fr": "Fille du Voile"
       },
       "text": {
-        "en": "When this minion is dealt damage, reduce that damage by the number of nemesis tokens Magus of Cloaks has.\n**Persistent:** The player with the most charges suffers 4 damage."
+        "en": "When this minion is dealt damage, reduce that damage by the number of nemesis tokens Magus of Cloaks has.\n**Persistent:** The player with the most charges suffers 4 damage.",
+        "fr": "Lorsque ce serviteur subit des dégâts, ces dégâts sont réduits du nombre de jetons Némésis possédés par le Démon des Voiles.\n**Durable :** Le joueur ayant le plus grand nombre de charges subit 4 dégâts."
       },
       "health": 11
     },
@@ -10669,10 +10791,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Cryptid"
+        "en": "Cryptid",
+        "fr": "Cryptide"
       },
       "text": {
-        "en": "**Persistent:** The player with the most expensive prepped spell discards that spell.\n{or}\nUmbra Titan loses one nemesis token."
+        "en": "**Persistent:** The player with the most expensive prepped spell discards that spell.\n{or}\nUmbra Titan loses one nemesis token.",
+        "fr": "**Durable :** Le joueur ayant le sort préparé le plus cher défausse ce sort.\n{or}\nLe Titan de l'Ombre perd un jeton Némésis."
       },
       "health": 6
     },
@@ -10683,10 +10807,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Grubber"
+        "en": "Grubber",
+        "fr": "Fouilleur"
       },
       "text": {
-        "en": "**Persistent:** If the nemesis has two turn order cards in the turn order discard pile, Umbra Titan loses one nemesis token. Otherwise, Gravehold suffers 2 damage."
+        "en": "**Persistent:** If the nemesis has two turn order cards in the turn order discard pile, Umbra Titan loses one nemesis token. Otherwise, Gravehold suffers 2 damage.",
+        "fr": "**Durable :** S'il y a deux cartes Ordre du tour de la némésis dans la défausse des cartes Ordre du tour, le Titan de l'Ombre perd un jeton Némésis. Sinon, Gravehold subit 2 dégâts."
       },
       "health": 5
     },
@@ -10697,10 +10823,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Seismic Roar"
+        "en": "Seismic Roar",
+        "fr": "Rugissement Sismique"
       },
       "text": {
-        "en": "{discard} Spend 6 Æ.\n{power} Umbra Titan loses two nemesis tokens."
+        "en": "{discard} Spend 6 Æ.\n{power} Umbra Titan loses two nemesis tokens.",
+        "fr": "{discard} Dépensez 6 Æ.\n{power} Le Titan de l'Ombre perd deux jetons Némésis."
       },
       "power": 3
     },
@@ -10711,10 +10839,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Maul"
+        "en": "Maul",
+        "fr": "Mêlée"
       },
       "text": {
-        "en": "The players collectively destroy the two most expensive prepped spells.\n{or}\nUmbra Titan loses two nemesis tokens."
+        "en": "The players collectively destroy the two most expensive prepped spells.\n{or}\nUmbra Titan loses two nemesis tokens.",
+        "fr": "Les joueurs détruisent collectivement les deux sorts préparés coûtant le plus cher.\n{or}\nLe Titan de l'Ombre perd deux jetons Némésis."
       }
     },
     {
@@ -10724,10 +10854,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Tombfright"
+        "en": "Tombfright",
+        "fr": "Frayeur des Tombes"
       },
       "text": {
-        "en": "**Persistent:** If Umbra Titan has 5 or more nemesis tokens, it loses a nemesis token. Otherwise, Gravehold suffers 3 damage."
+        "en": "**Persistent:** If Umbra Titan has 5 or more nemesis tokens, it loses a nemesis token. Otherwise, Gravehold suffers 3 damage.",
+        "fr": "**Durable :** Si le Titan de l'Ombre possède 5 jetons Némésis ou plus, il perd un jeton Némésis. Sinon, Gravehold subit 3 dégâts."
       },
       "health": 8
     },
@@ -10738,10 +10870,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Vault Behemoth"
+        "en": "Vault Behemoth",
+        "fr": "Béhémoth Cryptique"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers 2 damage. If this minion has 8 or less life, Umbra Titan loses one nemesis token."
+        "en": "**Persistent:** Any player suffers 2 damage. If this minion has 8 or less life, Umbra Titan loses one nemesis token.",
+        "fr": "**Durable :** Un joueur subit 2 dégâts. Si les points de vie de ce serviteur sont de 8 ou moins, le Titan de l'Ombre perd un jeton Némésis."
       },
       "health": 9
     },
@@ -10752,10 +10886,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Crumble"
+        "en": "Crumble",
+        "fr": "Ruines"
       },
       "text": {
-        "en": "Umbra Titan loses three nemesis tokens.\n{or}\nUnleash. Place the most recently discarded minion in the nemesis discard pile back into play."
+        "en": "Umbra Titan loses three nemesis tokens.\n{or}\nUnleash. Place the most recently discarded minion in the nemesis discard pile back into play.",
+        "fr": "Le Titan de l'Ombre perd trois jetons Némésis.\n{or}\nDéchaîné. Mettez en jeu le dernier serviteur placé dans la défausse de la némésis."
       }
     },
     {
@@ -10765,10 +10901,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Demi-Ancient"
+        "en": "Demi-Ancient",
+        "fr": "Demi-Ancien"
       },
       "text": {
-        "en": "**Persistent:** Umbra Titan loses one nemesis token."
+        "en": "**Persistent:** Umbra Titan loses one nemesis token.",
+        "fr": "**Durable :** Le Titan de l'Ombre perd un jeton Némésis."
       },
       "health": 18
     },
@@ -10779,10 +10917,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Yawning Black"
+        "en": "Yawning Black",
+        "fr": "Bâillement Obscur"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Any player suffers 6 damage.\n{or}\nUmbra Titan loses three nemesis tokens."
+        "en": "{discard} Spend 8 Æ.\n{power} Any player suffers 6 damage.\n{or}\nUmbra Titan loses three nemesis tokens.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Un joueur subit 6 dégâts.\n{or}\nLe Titan de l'Ombre perd trois jetons Némésis."
       },
       "power": 2
     },

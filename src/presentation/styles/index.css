@@ -6,6 +6,15 @@
  */
 @custom-variant wide (@media (min-width: 768px) and (min-height: 480px));
 
+@theme {
+  /* Sampled from the turn order cards in the rulebook. */
+  --color-player-1: #b5ae40;
+  --color-player-2: #a87631;
+  --color-player-3: #058db1;
+  --color-player-4: #a45091;
+  --background-image-silver: linear-gradient(145deg, #f8fafc, #94a3b8 48%, #e2e8f0 56%, #a3b1c4);
+}
+
 @layer base {
   html {
     color-scheme: dark;

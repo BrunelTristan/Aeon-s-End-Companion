@@ -10933,10 +10933,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Fellblade"
+        "en": "Fellblade",
+        "fr": "Gangrelame"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers 3 damage.\n{or}\nKnight of Shackles focuses its breach II."
+        "en": "**Persistent:** Gravehold suffers 3 damage.\n{or}\nKnight of Shackles focuses its breach II.",
+        "fr": "**Durable :** Gravehold subit 3 dégâts.\n{or}\nChevalier des Entraves stabilise sa brèche II."
       },
       "health": 6
     },
@@ -10947,10 +10949,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "March on Gravehold"
+        "en": "March on Gravehold",
+        "fr": "Marche sur Gravehold"
       },
       "text": {
-        "en": "{discard} Lose 4 charges.\n{power} If Knight of Shackles's breach I is open, any player suffers 4 damage. Otherwise, Unleash twice."
+        "en": "{discard} Lose 4 charges.\n{power} If Knight of Shackles's breach I is open, any player suffers 4 damage. Otherwise, Unleash twice.",
+        "fr": "{discard} Perdez 4 charges.\n{power} Si la brèche I de Chevalier des Entraves est ouverte, un joueur subit 4 dégâts. Sinon, Déchaîné deux fois."
       },
       "power": 2
     },
@@ -10961,10 +10965,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Siege"
+        "en": "Siege",
+        "fr": "Siège"
       },
       "text": {
-        "en": "Unleash twice.\nAny player focuses their breach III."
+        "en": "Unleash twice.\nAny player focuses their breach III.",
+        "fr": "Déchaîné deux fois.\nUn joueur stabilise sa brèche III."
       }
     },
     {
@@ -10974,10 +10980,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Chainsworn"
+        "en": "Chainsworn",
+        "fr": "Enchaîné"
       },
       "text": {
-        "en": "{immediately} Knight of Shackles focuses its breach III.\n**Persistent:** Any player suffers 1 damage. That player suffers 1 additional damage for each opened breach Knight of Shackles has."
+        "en": "{immediately} Knight of Shackles focuses its breach III.\n**Persistent:** Any player suffers 1 damage. That player suffers 1 additional damage for each opened breach Knight of Shackles has.",
+        "fr": "{immediately} Chevalier des Entraves stabilise sa brèche III.\n**Durable :** Un joueur subit 1 dégât. Ce joueur subit 1 dégât supplémentaire par brèche ouverte que possède Chevalier des Entraves."
       },
       "health": 10
     },
@@ -10988,10 +10996,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Engine of War"
+        "en": "Engine of War",
+        "fr": "Machine de Guerre"
       },
       "text": {
-        "en": "{discard} Discard three prepped spells.\n{power} Any player suffers 1 damage. That player suffers 2 additional damage for each opened breach Knight of Shackles has. Unleash."
+        "en": "{discard} Discard three prepped spells.\n{power} Any player suffers 1 damage. That player suffers 2 additional damage for each opened breach Knight of Shackles has. Unleash.",
+        "fr": "{discard} Défaussez trois sorts préparés.\n{power} Un joueur subit 1 dégât. Ce joueur subit 2 dégâts supplémentaires par brèche ouverte que possède Chevalier des Entraves. Déchaîné."
       },
       "power": 2
     },
@@ -11002,10 +11012,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Rout"
+        "en": "Rout",
+        "fr": "Déroute"
       },
       "text": {
-        "en": "If Knight of Shackles's breach I is open, Gravehold suffers 6 damage. Otherwise, Knight of Shackles opens its breach I."
+        "en": "If Knight of Shackles's breach I is open, Gravehold suffers 6 damage. Otherwise, Knight of Shackles opens its breach I.",
+        "fr": "Si la brèche I de Chevalier des Entraves est ouverte, Gravehold subit 6 dégâts. Sinon, Chevalier des Entraves ouvre sa brèche I."
       }
     },
     {
@@ -11015,10 +11027,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Deathless Legion"
+        "en": "Deathless Legion",
+        "fr": "Légion Mort-vivante"
       },
       "text": {
-        "en": "Players cannot rotate Knight of Shackles's breaches.\n**Persistent:** Gravehold suffers 1 damage. Gravehold suffers 1 additional damage for each opened breach Knight of Shackles has."
+        "en": "Players cannot rotate Knight of Shackles's breaches.\n**Persistent:** Gravehold suffers 1 damage. Gravehold suffers 1 additional damage for each opened breach Knight of Shackles has.",
+        "fr": "Les joueurs ne peuvent pas faire tourner les brèches de Chevalier des Entraves.\n**Durable :** Gravehold subit 1 dégât. Gravehold subit 1 dégât supplémentaire par brèche ouverte que possède Chevalier des Entraves."
       },
       "health": 18
     },
@@ -11029,10 +11043,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "End of All"
+        "en": "End of All",
+        "fr": "La Fin de Tout"
       },
       "text": {
-        "en": "{discard} Destroy three cards in hand that each cost 3 Æ or more.\n{power} Knight of Shackles opens its closed breach with the lowest focus cost."
+        "en": "{discard} Destroy three cards in hand that each cost 3 Æ or more.\n{power} Knight of Shackles opens its closed breach with the lowest focus cost.",
+        "fr": "{discard} Détruisez trois cartes de votre main ayant un coût de 3 Æ ou plus.\n{power} Chevalier des Entraves ouvre sa brèche fermée ayant le coût de stabilisation le plus faible."
       },
       "power": 2
     },
@@ -11043,10 +11059,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Invade"
+        "en": "Invade",
+        "fr": "Envahir"
       },
       "text": {
-        "en": "If Knight of Shackles's breach II is closed, Knight of Shackles opens that breach. Otherwise, for each opened breach Knight of Shackles has, place the most recently discarded power card into play with the number of power tokens indicated on the card."
+        "en": "If Knight of Shackles's breach II is closed, Knight of Shackles opens that breach. Otherwise, for each opened breach Knight of Shackles has, place the most recently discarded power card into play with the number of power tokens indicated on the card.",
+        "fr": "Si la brèche II de Chevalier des Entraves est fermée, Chevalier des Entraves ouvre cette brèche. Sinon, pour chaque brèche ouverte que possède Chevalier des Entraves, placez en jeu la carte Pouvoir ayant été défaussée le plus récemment avec le nombre de jetons Puissance indiqué sur la carte."
       }
     },
     {
@@ -11056,10 +11074,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Nettlewing"
+        "en": "Nettlewing",
+        "fr": "Orties Ailées"
       },
       "text": {
-        "en": "**Persistent:** If the Thorn supply pile is a spell, Advance. Otherwise, Gravehold suffers 2 damage."
+        "en": "**Persistent:** If the Thorn supply pile is a spell, Advance. Otherwise, Gravehold suffers 2 damage.",
+        "fr": "**Durable :** Si la pile Épines est un sort, Avancez. Sinon, Gravehold subit 2 dégâts."
       },
       "health": 6
     },
@@ -11070,10 +11090,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Puncture"
+        "en": "Puncture",
+        "fr": "Perforer"
       },
       "text": {
-        "en": "Unleash.\nIf the Thorn supply pile is a spell, Advance. Otherwise, the player with the most expensive prepped spell discards that spell."
+        "en": "Unleash.\nIf the Thorn supply pile is a spell, Advance. Otherwise, the player with the most expensive prepped spell discards that spell.",
+        "fr": "Déchaîné.\nSi la pile Épines est un sort, Avancez. Sinon, le joueur possédant le sort préparé le plus cher défausse ce sort."
       }
     },
     {
@@ -11083,10 +11105,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Aether Barb"
+        "en": "Aether Barb",
+        "fr": "Pointe d'Éther"
       },
       "text": {
-        "en": "{power} Unleash. The players collectively discard cards in hand equal to the number of cards in the Thorn supply pile. Advance."
+        "en": "{power} Unleash. The players collectively discard cards in hand equal to the number of cards in the Thorn supply pile. Advance.",
+        "fr": "{power} Déchaîné. Les joueurs défaussent collectivement un nombre de cartes de leur main égal au nombre de cartes de la pile Épines. Avancez."
       },
       "power": 2
     },
@@ -11097,10 +11121,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Dreadwind Horrors"
+        "en": "Dreadwind Horrors",
+        "fr": "Horreurs Vent-d'Effroi"
       },
       "text": {
-        "en": "**Persistent:** Flip the Thorn marker over. Unleash."
+        "en": "**Persistent:** Flip the Thorn marker over. Unleash.",
+        "fr": "**Durable :** Retournez le marqueur Épines. Déchaîné."
       },
       "health": 10
     },
@@ -11111,10 +11137,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Gruesome Feast"
+        "en": "Gruesome Feast",
+        "fr": "Festin Macabre"
       },
       "text": {
-        "en": "{power} Unleash. Destroy all of the cards in the two supply piles with the fewest cards."
+        "en": "{power} Unleash. Destroy all of the cards in the two supply piles with the fewest cards.",
+        "fr": "{power} Déchaîné. Détruisez toutes les cartes des deux piles de la réserve ayant le moins de cartes."
       },
       "power": 2
     },
@@ -11125,10 +11153,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Quillfiend"
+        "en": "Quillfiend",
+        "fr": "Monstre Piquant"
       },
       "text": {
-        "en": "**Persistent:** The player with the most expensive gem in hand discards that gem and suffers 2 damage."
+        "en": "**Persistent:** The player with the most expensive gem in hand discards that gem and suffers 2 damage.",
+        "fr": "**Durable :** Le joueur ayant en main la gemme la plus chère défausse cette gemme et subit 2 dégâts."
       },
       "health": 8
     },
@@ -11139,10 +11169,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Molecular Razor"
+        "en": "Molecular Razor",
+        "fr": "Rasoir Moléculaire"
       },
       "text": {
-        "en": "{discard} Destroy two opened breaches.\n{power} Unleash twice. Any player draws two cards and then destroys all cards in hand that cost 2 Æ or more."
+        "en": "{discard} Destroy two opened breaches.\n{power} Unleash twice. Any player draws two cards and then destroys all cards in hand that cost 2 Æ or more.",
+        "fr": "{discard} Détruisez deux brèches ouvertes.\n{power} Déchaîné deux fois. Un joueur pioche deux cartes puis détruit toutes les cartes de sa main coûtant 2 Æ ou plus."
       },
       "power": 1
     },
@@ -11153,10 +11185,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Shrapnel Storm"
+        "en": "Shrapnel Storm",
+        "fr": "Orage à Fragmentation"
       },
       "text": {
-        "en": "Destroy all of the cards in the two supply piles with the fewest cards.\nUnleash twice."
+        "en": "Destroy all of the cards in the two supply piles with the fewest cards.\nUnleash twice.",
+        "fr": "Détruisez toutes les cartes des deux piles de la réserve ayant le moins de cartes.\nDéchaîné deux fois."
       }
     },
     {
@@ -11166,10 +11200,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Writhing Obelisk"
+        "en": "Writhing Obelisk",
+        "fr": "Obélisque Tordant"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers damage equal to the cost of the top card of the Thorn supply pile."
+        "en": "**Persistent:** Any player suffers damage equal to the cost of the top card of the Thorn supply pile.",
+        "fr": "**Durable :** Un joueur subit des dégâts égaux au coût de la carte du dessus de la pile Épines."
       },
       "health": 16
     },

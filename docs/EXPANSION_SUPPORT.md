@@ -51,7 +51,7 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 | ---- | ---------------------- | ----------- | -------------- |
 | 1    | Aeon's End             | ❌          | ✅             |
 | 1    | The Depths             | ❌          | ❌             |
-| 1    | The Nameless           | ❌          | ❌             |
+| 1    | The Nameless           | ❌          | ✅             |
 | 2    | War Eternal            | ❌          | ❌             |
 | 2    | The Void               | ❌          | ❌             |
 | 2    | The Outer Dark         | ❌          | ❌ (3/21)      |

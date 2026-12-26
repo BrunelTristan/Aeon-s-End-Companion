@@ -7674,7 +7674,7 @@
       "expansionId": "the-nameless",
       "name": {
         "en": "Wayward One",
-        "fr": "L'Egaré"
+        "fr": "L'Égaré"
       },
       "difficulty": 7,
       "health": 60
@@ -9561,10 +9561,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Creeping Viridian"
+        "en": "Creeping Viridian",
+        "fr": "Viride Grimpant"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Any player gains a Tainted Jade and places it in their hand. Advance the Tainted Track."
+        "en": "{discard} Spend 7 Æ.\n{power} Any player gains a Tainted Jade and places it in their hand. Advance the Tainted Track.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Un joueur gagne un Jade Impur et le place dans sa main. Avancez d'une case sur la Piste de Corruption."
       },
       "power": 3
     },
@@ -9575,10 +9577,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Shard Spitter"
+        "en": "Shard Spitter",
+        "fr": "Cracheur de Pointes"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers 2 damage. Any player gains a Tainted Jade and places it on top of their deck."
+        "en": "**Persistent:** Gravehold suffers 2 damage. Any player gains a Tainted Jade and places it on top of their deck.",
+        "fr": "**Durable :** Gravehold subit 2 dégâts. Un joueur gagne un Jade Impur et le place au-dessus de sa pioche."
       },
       "health": 5
     },
@@ -9589,10 +9593,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Vitrify"
+        "en": "Vitrify",
+        "fr": "Vitrifier"
       },
       "text": {
-        "en": "The players collectively gain two Tainted Jades and place them into their hands."
+        "en": "The players collectively gain two Tainted Jades and place them into their hands.",
+        "fr": "Les joueurs gagnent collectivement deux Jades Impurs et les placent dans leur main."
       }
     },
     {
@@ -9602,10 +9608,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Dread Plinth"
+        "en": "Dread Plinth",
+        "fr": "Piédestal de la Mort"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Advance the Tainted Track twice."
+        "en": "{discard} Spend 8 Æ.\n{power} Advance the Tainted Track twice.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Avancez de deux cases sur la Piste de Corruption."
       },
       "power": 2
     },
@@ -9616,10 +9624,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Ossify"
+        "en": "Ossify",
+        "fr": "Ossifier"
       },
       "text": {
-        "en": "The players collectively gain three Tainted Jades and place them on top of their decks."
+        "en": "The players collectively gain three Tainted Jades and place them on top of their decks.",
+        "fr": "Les joueurs gagnent collectivement trois Jades Impurs et les placent au-dessus de leur pioche."
       }
     },
     {
@@ -9629,10 +9639,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Verdigra"
+        "en": "Verdigra",
+        "fr": "Verdigra"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers 3 damage. If this minion has 8 or less life, advance the Tainted Track."
+        "en": "**Persistent:** Any player suffers 3 damage. If this minion has 8 or less life, advance the Tainted Track.",
+        "fr": "**Durable :** Un joueur subit 3 dégâts. Si ce serviteur a 8 points de vie ou moins, avancez d'une case sur la Piste de Corruption."
       },
       "health": 9
     },
@@ -9643,10 +9655,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Glittering Doom"
+        "en": "Glittering Doom",
+        "fr": "Ruine Scintillante"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Any player discards three cards in hand and then gains three Tainted Jades and places them into their hand."
+        "en": "{discard} Spend 8 Æ.\n{power} Any player discards three cards in hand and then gains three Tainted Jades and places them into their hand.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Un joueur défausse trois cartes de sa main et gagne trois Jades Impurs qu'il place dans sa main."
       },
       "power": 2
     },
@@ -9657,10 +9671,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Petrify"
+        "en": "Petrify",
+        "fr": "Pétrifier"
       },
       "text": {
-        "en": "Advance the Tainted Track twice.\n{or}\nGravehold suffers 8 damage."
+        "en": "Advance the Tainted Track twice.\n{or}\nGravehold suffers 8 damage.",
+        "fr": "Avancez de deux cases sur la Piste de Corruption.\n{or}\nGravehold subit 8 dégâts."
       }
     },
     {
@@ -9670,10 +9686,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Slag Horror"
+        "en": "Slag Horror",
+        "fr": "Scorie de l'Horreur"
       },
       "text": {
-        "en": "**Persistent:** Any player gains two Tainted Jades. Advance the Tainted Track."
+        "en": "**Persistent:** Any player gains two Tainted Jades. Advance the Tainted Track.",
+        "fr": "**Durable :** Un joueur gagne deux Jades Impurs. Avancez d'une case sur la Piste de Corruption."
       },
       "health": 18
     },
@@ -9684,10 +9702,12 @@
       "type": "gem",
       "tier": 0,
       "name": {
-        "en": "Tainted Jade"
+        "en": "Tainted Jade",
+        "fr": "Jade Impur"
       },
       "text": {
-        "en": "Gain 2 Æ. Suffer 1 damage.\n{or}\nSpend 2 Æ to destroy this. If you destroy this card in any other way, suffer 1 damage."
+        "en": "Gain 2 Æ. Suffer 1 damage.\n{or}\nSpend 2 Æ to destroy this. If you destroy this card in any other way, suffer 1 damage.",
+        "fr": "Gagnez 2 Æ. Subissez 1 dégât.\n{or}\nDépensez 2 Æ pour détruire cette carte. Si vous détruisez cette carte par un autre moyen, subissez 1 dégât."
       }
     },
     {
@@ -9697,10 +9717,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Blinking Terror"
+        "en": "Blinking Terror",
+        "fr": "Terreur Masquée"
       },
       "text": {
-        "en": "This minion is aligned to III.\n**Persistent:** Any player loses 1 charge or suffers 2 damage."
+        "en": "This minion is aligned to III.\n**Persistent:** Any player loses 1 charge or suffers 2 damage.",
+        "fr": "Ce serviteur est aligné avec III.\n**Durable :** Un joueur perd 1 charge ou subit 2 dégâts."
       },
       "health": 6
     },
@@ -9711,10 +9733,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Irradiate"
+        "en": "Irradiate",
+        "fr": "Irradier"
       },
       "text": {
-        "en": "Any player suffers 2 damage.\nAny player discards a misaligned prepped spell."
+        "en": "Any player suffers 2 damage.\nAny player discards a misaligned prepped spell.",
+        "fr": "Un joueur subit 2 dégâts.\nUn joueur défausse un sort préparé désaligné."
       }
     },
     {
@@ -9724,10 +9748,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "Quantum Maze"
+        "en": "Quantum Maze",
+        "fr": "Labyrinthe Quantique"
       },
       "text": {
-        "en": "{power} If any player has an aligned spell, a player with an aligned spell suffers 5 damage."
+        "en": "{power} If any player has an aligned spell, a player with an aligned spell suffers 5 damage.",
+        "fr": "{power} Si un joueur possède un sort aligné, il subit 5 dégâts."
       },
       "power": 2
     },
@@ -9738,10 +9764,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Feedback Coil"
+        "en": "Feedback Coil",
+        "fr": "Bobine de Réaction"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} The player with the most misaligned prepped spells suffers 3 damage and discards two cards."
+        "en": "{discard} Spend 7 Æ.\n{power} The player with the most misaligned prepped spells suffers 3 damage and discards two cards.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Le joueur ayant le plus grand nombre de sorts préparés désalignés subit 3 dégâts et défausse deux cartes."
       },
       "power": 2
     },
@@ -9752,10 +9780,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Fractured Nebula"
+        "en": "Fractured Nebula",
+        "fr": "Nébuleuse Fracturée"
       },
       "text": {
-        "en": "{power} Shift Wayward One to IV. Gravehold suffers 8 damage. The players may collectively discard up to 2 aligned spells. For each spell discarded this way, prevent 4 of that damage."
+        "en": "{power} Shift Wayward One to IV. Gravehold suffers 8 damage. The players may collectively discard up to 2 aligned spells. For each spell discarded this way, prevent 4 of that damage.",
+        "fr": "{power} Déplacez L'Égaré sur IV. Gravehold subit 8 dégâts. Les joueurs peuvent collectivement défausser jusqu'à 2 sorts alignés. Pour chaque sort ainsi défaussé, Gravehold subit 4 dégâts de moins."
       },
       "power": 2
     },
@@ -9766,10 +9796,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Warper"
+        "en": "Warper",
+        "fr": "Déformateur"
       },
       "text": {
-        "en": "This minion is aligned to IV.\nWhen a player deals damage, that player must deal damage to this minion."
+        "en": "This minion is aligned to IV.\nWhen a player deals damage, that player must deal damage to this minion.",
+        "fr": "Ce serviteur est aligné avec IV.\nLorsqu'un joueur inflige des dégâts, ce joueur doit infliger ces dégâts à ce serviteur."
       },
       "health": 9
     },
@@ -9780,10 +9812,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Aether Flux"
+        "en": "Aether Flux",
+        "fr": "Flux d'Éther"
       },
       "text": {
-        "en": "{power} If any player has two or more misaligned spells, a player with two or more misaligned prepped spells suffers 7 damage."
+        "en": "{power} If any player has two or more misaligned spells, a player with two or more misaligned prepped spells suffers 7 damage.",
+        "fr": "{power} Si un joueur possède au moins deux sorts préparés désalignés, il subit 7 dégâts."
       },
       "power": 2
     },
@@ -9794,10 +9828,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Netherspawn"
+        "en": "Netherspawn",
+        "fr": "Rejeton du Néant"
       },
       "text": {
-        "en": "This minion is aligned to II.\nPrevent all damage to Wayward One.\n**Persistent:** Any player destroys a breach. Gravehold suffers 4 damage."
+        "en": "This minion is aligned to II.\nPrevent all damage to Wayward One.\n**Persistent:** Any player destroys a breach. Gravehold suffers 4 damage.",
+        "fr": "Ce serviteur est aligné avec II.\nTous les dégâts infligés à L'Égaré sont annulés.\n**Durable :** Un joueur détruit une de ses brèches. Gravehold subit 4 dégâts."
       },
       "health": 15
     },
@@ -9808,10 +9844,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Shunt"
+        "en": "Shunt",
+        "fr": "Dériver"
       },
       "text": {
-        "en": "Any player suffers 5 damage.\n{or}\nThe player with the most prepped spells destroys all of their prepped spells."
+        "en": "Any player suffers 5 damage.\n{or}\nThe player with the most prepped spells destroys all of their prepped spells.",
+        "fr": "Un joueur subit 5 dégâts.\n{or}\nLe joueur ayant le plus grand nombre de sorts préparés détruit tous ses sorts préparés."
       }
     },
     {

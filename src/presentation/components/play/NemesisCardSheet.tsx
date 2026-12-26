@@ -7,7 +7,8 @@ import type { SeenCard } from './useCardsInPlay';
 interface NemesisCardSheetProps {
   seen: SeenCard;
   onChange: (counter: CardCounter, change: number) => void;
-  onDiscard: () => void;
+  /** Only when the players may discard the card, which is not during the nemesis turn. */
+  onDiscard: (() => void) | undefined;
   onClose: () => void;
 }
 
@@ -21,7 +22,7 @@ export function NemesisCardSheet({ seen, onChange, onDiscard, onClose }: Nemesis
         tokenRemoved={false}
         onChange={onChange}
         onDiscard={
-          seen.state.type === 'power'
+          onDiscard && seen.state.type === 'power'
             ? () => {
                 onDiscard();
                 onClose();

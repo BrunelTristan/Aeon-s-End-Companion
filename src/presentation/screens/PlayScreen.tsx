@@ -68,7 +68,9 @@ export function PlayScreen() {
         <NemesisCardSheet
           seen={openCard}
           onChange={(counter, change) => actions.changeCard(openCard.index, counter, change)}
-          onDiscard={() => actions.discardCard(openCard.index)}
+          onDiscard={
+            battle.nemesisCards?.turn ? undefined : () => actions.discardCard(openCard.index)
+          }
           onClose={() => setOpenCardId(null)}
         />
       )}

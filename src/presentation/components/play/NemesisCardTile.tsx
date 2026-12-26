@@ -3,7 +3,7 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CounterBadge } from './CounterStepper';
-import { NEMESIS_CARD_STYLES, TRIGGERED } from './nemesisCardStyles';
+import { NEMESIS_CARD_STYLES, RESOLVED, TRIGGERED } from './nemesisCardStyles';
 import type { SeenCard } from './useCardsInPlay';
 
 const HALF =
@@ -46,17 +46,19 @@ interface NemesisCardTileProps {
 }
 
 /**
- * A nemesis card during the players' turns, on a phone. The name opens the card; below it, the left
+ * A nemesis card on a phone, when the nemesis does not have the room. The name opens the card; below it, the left
  * half removes life from a minion and the right half adds some.
  */
 export function NemesisCardTile({
-  seen: { card, state, triggered, dead },
+  seen: { card, state, status, active, triggered, dead },
   onChange,
   onOpen,
 }: NemesisCardTileProps) {
   const t = useMessages();
   const name = useLocalize()(card.name);
-  const look = triggered ? TRIGGERED : `text-slate-50 ${NEMESIS_CARD_STYLES[state.type].tile}`;
+  const style = NEMESIS_CARD_STYLES[state.type];
+  const plain = active ? style.current : status === 'resolved' ? RESOLVED : style.tile;
+  const look = triggered ? TRIGGERED : `text-slate-50 ${plain}`;
 
   if (state.type !== 'minion') {
     return (
@@ -69,6 +71,8 @@ export function NemesisCardTile({
         <span className="flex h-11 items-center text-xs leading-tight font-bold">
           {triggered ? (
             t.play.powerTriggers
+          ) : state.type === 'attack' ? (
+            <span className={style.accent}>{t.nemesisCardType.attack}</span>
           ) : (
             <TokenDots tokens={state.tokens ?? 0} max={card.power ?? 0} />
           )}

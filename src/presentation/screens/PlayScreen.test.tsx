@@ -115,6 +115,90 @@ describe('PlayScreen', () => {
     expect(mages().getByText('9')).toBeInTheDocument();
   });
 
+  describe('life on a phone', () => {
+    /** A game where it is the turn of the first mage, of the nemesis, or of nobody yet. */
+    const startTurn = async (kind: 'player' | 'nemesis' | null, players = 3) => {
+      await startGame({ players });
+      const deck = [
+        { kind: 'player', seat: 0 },
+        { kind: 'nemesis' },
+        { kind: 'player', seat: 1 },
+      ] as const;
+      const drawn = deck.filter((card) => card.kind === kind).slice(0, 1);
+      act(() =>
+        useGameStore.getState().setBattle({ ...battle(), turnOrder: { deck: [...deck], drawn } }),
+      );
+    };
+    const item = (seat: number) => {
+      const found = mages()
+        .getAllByRole('listitem')
+        .filter(
+          ({ parentElement }) => parentElement === screen.getByRole('list', { name: 'Mages' }),
+        )[seat];
+      if (!found) throw new Error('No such mage');
+      return within(found);
+    };
+    const toggle = (seat: number) => item(seat).getByRole('button', { expanded: false });
+    const removeLife = (seat: number) => item(seat).queryByRole('button', { name: /^Remove 1/ });
+
+    it("changes the nemesis' life, whoever plays", async () => {
+      await startTurn(null);
+      const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
+      const { nemesisLife } = battle();
+      await userEvent.click(nemesis.getByRole('button', { name: /^Remove 1 life/ }));
+      expect(battle().nemesisLife).toBe((nemesisLife ?? 0) - 1);
+      await userEvent.click(nemesis.getByRole('button', { name: /^Add 1 life/ }));
+      expect(battle().nemesisLife).toBe(nemesisLife);
+    });
+
+    it('changes the life of the mage who plays; the others keep one line', async () => {
+      await startTurn('player');
+      await userEvent.click(removeLife(0) as HTMLElement);
+      expect(battle().mages.map(({ life }) => life)).toEqual([9, 10, 10]);
+      expect(removeLife(1)).not.toBeInTheDocument();
+      expect(item(0).queryByRole('button', { expanded: true })).not.toBeInTheDocument();
+    });
+
+    it.each(['player', 'nemesis', null] as const)(
+      'opens another mage to change their life (turn: %s)',
+      async (kind) => {
+        await startTurn(kind);
+        const turn = status();
+        await userEvent.click(toggle(1));
+        await userEvent.click(removeLife(1) as HTMLElement);
+        expect(battle().mages.map(({ life }) => life)).toEqual([10, 9, 10]);
+        expect(status()).toBe(turn);
+        // Whoever plays gives the room.
+        expect(removeLife(0)).not.toBeInTheDocument();
+
+        await userEvent.click(item(1).getByRole('button', { expanded: true }));
+        expect(removeLife(1)).not.toBeInTheDocument();
+        expect(item(1).getByText('9 life')).toBeInTheDocument();
+        if (kind === 'player') expect(removeLife(0)).toBeInTheDocument();
+      },
+    );
+
+    it('goes back to the mage who plays with a tap on their line', async () => {
+      await startTurn('player');
+      await userEvent.click(toggle(2));
+      await userEvent.click(toggle(0));
+      expect(removeLife(0)).toBeInTheDocument();
+      expect(removeLife(2)).not.toBeInTheDocument();
+    });
+
+    it('opens one mage at a time, until the next turn', async () => {
+      await startTurn(null);
+      await userEvent.click(toggle(1));
+      await userEvent.click(toggle(2));
+      expect(removeLife(1)).not.toBeInTheDocument();
+      expect(removeLife(2)).toBeInTheDocument();
+      // The first card of the deck is the first mage's.
+      await click(/^Draw turn/);
+      expect(removeLife(0)).toBeInTheDocument();
+      expect(removeLife(2)).not.toBeInTheDocument();
+    });
+  });
+
   it.each([{ wide: false }, { wide: true }])(
     'says that a nemesis has no life total (wide screen: $wide)',
     async ({ wide }) => {
@@ -256,6 +340,47 @@ describe('PlayScreen', () => {
         expect(battle().nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['haze', 'sky']);
       },
     );
+
+    describe('when a mage is open on a phone, during the nemesis turn', () => {
+      const openMage = async () => {
+        await playing();
+        await click('Draw turn 2 cards left');
+        const [mage] = mages().getAllByRole('button', { expanded: false });
+        await userEvent.click(mage as HTMLElement);
+      };
+      const text = () => cards().queryByText('Persistent:');
+
+      it('reduces the cards, and keeps the place of the new one', async () => {
+        await openMage();
+        expect(text()).not.toBeInTheDocument();
+        expect(cards().getAllByRole('listitem')).toHaveLength(3);
+        expect(cards().getByText('New card')).toBeInTheDocument();
+        await click('Remove 1 life from haze');
+        expect(battle().nemesisCards?.inPlay[0]).toMatchObject({ life: 4 });
+      });
+
+      it('does not discard a power', async () => {
+        await openMage();
+        await click(/^sky/);
+        expect(screen.getByRole('dialog', { name: 'Nemesis card' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Discard sky' })).not.toBeInTheDocument();
+      });
+
+      it('gives the room back to the nemesis with a tap on its name', async () => {
+        await openMage();
+        const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
+        await userEvent.click(nemesis.getByRole('button', { expanded: false }));
+        expect(text()).toBeInTheDocument();
+        expect(current()).toEqual(['haze']);
+      });
+
+      it('shows the next card in full', async () => {
+        await openMage();
+        await click('Next card Card 1 of 3');
+        expect(current()).toEqual(['sky']);
+        expect(mages().queryByRole('button', { expanded: true })).not.toBeInTheDocument();
+      });
+    });
 
     it("changes a minion's life from its tile on a phone, and opens its card", async () => {
       await playing();

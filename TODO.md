@@ -87,8 +87,8 @@ Everything is built and must work in **English** first. The **French translation
 ### M6. Battle tracking (`battle`)
 
 - [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
-- [x] Health of Gravehold (30) on every device; of the nemesis (from its data) and each mage (10) on tablet and computer (_Némésis management_, basic version)
-- [ ] One view per zone (mage, nemesis, market), opened from the main view; on a phone, it is where the health of the nemesis and the mages changes
+- [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
+- [ ] One view per zone (mage, nemesis, market), opened from the main view
 - [ ] Starting breaches of each mage in the catalogue: until then, every mage starts with breach I open and the others closed
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
 - [ ] Large +/- buttons, long press for ±5, or double tap

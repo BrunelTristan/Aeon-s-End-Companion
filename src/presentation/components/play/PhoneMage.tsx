@@ -1,0 +1,122 @@
+import { useEffect, useRef } from 'react';
+import { MAGE_LIFE } from '@domain/battle/Battle';
+import { format } from '@presentation/i18n/format';
+import { useMessages } from '@presentation/i18n/useMessages';
+import { useLocalize } from '@presentation/state/useLocalize';
+import { ChevronDownIcon, HeartIcon } from '../icons';
+import { Breaches } from './Breaches';
+import { ChargeBars } from './ChargeBars';
+import { PlayerNumber } from './PlayerNumber';
+import { SplitLife } from './SplitLife';
+import type { SeatedMage } from './tableProps';
+
+interface PhoneMageProps {
+  seated: SeatedMage;
+  /** It is this mage's turn: highlighted, even when another mage is open. */
+  playing: boolean;
+  /** Shown in full: the mage who plays, unless the players opened another one. */
+  open: boolean;
+  /** Opens this mage, or goes back to whoever plays. */
+  onToggle: () => void;
+  onChangeLife: (change: number) => void;
+}
+
+/**
+ * A mage on a phone: one line, or a full panel where life can change. The mage who plays has the
+ * panel; a tap on another one opens theirs instead. Only the highlight tells whose turn it is.
+ */
+export function PhoneMage({
+  seated: { seat, mage, state },
+  playing,
+  open,
+  onToggle,
+  onChangeLife,
+}: PhoneMageProps) {
+  const t = useMessages();
+  const localize = useLocalize();
+  const item = useRef<HTMLLIElement>(null);
+  const name = localize(mage.name);
+  const opened = open && !playing;
+
+  // Once open, the panel may go past the bottom of the screen.
+  useEffect(() => {
+    if (opened) item.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [opened]);
+
+  const highlight = playing ? 'border-2 border-violet-400' : 'border border-slate-700';
+  const layout = open
+    ? 'flex-1 justify-between gap-2 py-2.5'
+    : 'min-h-13 shrink-0 justify-center py-1 has-[h2>button:hover]:bg-slate-800/70';
+
+  return (
+    <li
+      ref={item}
+      className={`relative flex flex-col rounded-xl bg-slate-900 px-3 ${highlight} ${layout}`}
+    >
+      <div className="flex items-center gap-2">
+        {!open && <PlayerNumber seat={seat} className="size-5.5 rounded-md text-sm" />}
+        {/* The button covers the whole line, but only the name's side of an open panel. */}
+        <div className={`min-w-0 flex-1 ${open ? 'relative' : 'space-y-1.25'}`}>
+          {open && (
+            <p
+              aria-hidden={playing}
+              className={`flex items-center gap-1 text-[13px] font-semibold ${playing ? 'text-violet-300' : 'text-slate-300'}`}
+            >
+              {format(playing ? t.play.playerTurn : t.prepare.player, { n: seat + 1 })}
+              {!playing && <ChevronDownIcon className="size-4 rotate-180" />}
+            </p>
+          )}
+          <h2
+            className={`leading-tight font-bold wrap-break-word text-slate-50 ${open ? 'text-2xl' : 'text-sm'}`}
+          >
+            {playing && open ? (
+              name
+            ) : (
+              <button
+                type="button"
+                aria-expanded={open}
+                onClick={onToggle}
+                className="max-w-full text-left after:absolute after:inset-0"
+              >
+                {name}
+              </button>
+            )}
+          </h2>
+          {!open && (
+            <ChargeBars charges={state.charges} max={mage.charges} barSize="h-1.75 w-3.5" />
+          )}
+        </div>
+        {open ? (
+          <div className="relative flex h-14 w-34 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-600 bg-slate-800">
+            <SplitLife
+              name={name}
+              life={state.life}
+              max={MAGE_LIFE}
+              onChange={onChangeLife}
+              className="text-[38px]"
+              icon={<HeartIcon />}
+            />
+          </div>
+        ) : (
+          <>
+            <Breaches breaches={state.breaches} compact />
+            <strong className="flex w-11.5 shrink-0 items-center justify-end gap-1 text-[23px] leading-none font-bold">
+              <HeartIcon />
+              <span aria-hidden="true">{state.life}</span>
+              <span className="sr-only">{format(t.play.life, { n: state.life })}</span>
+            </strong>
+          </>
+        )}
+      </div>
+      {open && (
+        <>
+          <div className="flex items-center justify-between gap-2 text-sm">
+            <span>{localize(mage.abilityName)}</span>
+            <ChargeBars charges={state.charges} max={mage.charges} barSize="h-3 w-6" />
+          </div>
+          <Breaches breaches={state.breaches} />
+        </>
+      )}
+    </li>
+  );
+}

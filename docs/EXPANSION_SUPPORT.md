@@ -80,5 +80,5 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 ## What is missing
 
 - **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
-- **Nemesis cards, manual**: on a phone, the life of the mages and the nemesis cannot be changed yet. On every device, neither can charges, breaches or the turn order deck.
+- **Nemesis cards, manual**: breaches and the turn order deck cannot be changed yet.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

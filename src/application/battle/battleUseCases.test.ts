@@ -75,6 +75,14 @@ describe('battle use cases', () => {
     expect(dependencies.drawTurn.execute(battle).turnOrder.drawn).toHaveLength(1);
   });
 
+  it('adds charges, then activates the power', async () => {
+    const { dependencies, setup, battle } = await startedGame();
+    const needed = setup.mages[0]?.charges ?? 0;
+    const full = dependencies.changeCharges.execute(battle, 0, needed);
+    expect(full.mages[0]?.charges).toBe(needed);
+    expect(dependencies.activatePower.execute(full, 0).mages[0]?.charges).toBe(0);
+  });
+
   it('changes a life total', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.changeLife.execute(battle, { kind: 'gravehold' }, -2).graveholdLife).toBe(

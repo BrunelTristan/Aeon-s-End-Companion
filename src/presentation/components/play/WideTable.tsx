@@ -3,14 +3,14 @@ import { currentTurn } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
+import { CardText } from '../CardText';
 import { HeaderButton } from '../HeaderButton';
 import { HeartIcon, HomeIcon } from '../icons';
-import { MageAbility } from '../MageAbility';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { GUTTER } from '../Screen';
 import { SettingsButton } from '../SettingsButton';
 import { Breaches } from './Breaches';
-import { ChargeBars } from './ChargeBars';
+import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketSummary';
@@ -28,6 +28,8 @@ export function WideTable({
   onDrawTurn,
   onNextCard,
   onChangeLife,
+  onChangeCharges,
+  onActivatePower,
   onChangeCard,
   onDiscardCard,
   onQuit,
@@ -104,7 +106,8 @@ export function WideTable({
           aria-label={t.prepare.mages}
           className={`grid flex-1 grid-cols-2 gap-3 ${MAGE_COLUMNS[setup.choices.playerCount]}`}
         >
-          {seatedMages(setup, battle).map(({ seat, mage, state }) => {
+          {seatedMages(setup, battle).map((seated) => {
+            const { seat, mage, state } = seated;
             const mageName = name(mage.name);
             const playing = turn?.kind === 'player' && turn.seat === seat;
             return (
@@ -129,13 +132,15 @@ export function WideTable({
                   numberSize="text-4xl"
                   icon={<HeartIcon />}
                 />
+                <ChargeBox
+                  seated={seated}
+                  onChangeCharges={onChangeCharges}
+                  onActivatePower={onActivatePower}
+                  className="h-12 max-w-90! shrink-0"
+                />
                 <div className="flex-1 space-y-1.5 min-[1100px]:min-h-25 min-[1100px]:flex-none">
-                  <MageAbility
-                    mage={mage}
-                    charges={
-                      <ChargeBars charges={state.charges} max={mage.charges} barSize="h-3 w-5.5" />
-                    }
-                  />
+                  <h3 className="font-bold">{name(mage.abilityName)}</h3>
+                  <CardText text={name(mage.ability)} />
                 </div>
                 <Breaches breaches={state.breaches} />
               </li>

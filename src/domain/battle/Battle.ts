@@ -31,6 +31,8 @@ export interface Breach {
 export interface MageState {
   readonly life: number;
   readonly charges: number;
+  /** Charges the mage's power needs, which are also the most they can have. */
+  readonly maxCharges: number;
   /** Breaches I to IV. */
   readonly breaches: readonly Breach[];
 }
@@ -76,7 +78,12 @@ export const startBattle = (
   graveholdLife: GRAVEHOLD_LIFE,
   nemesisLife: setup.nemesis.health ?? null,
   nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
-  mages: setup.mages.map(() => ({ life: MAGE_LIFE, charges: 0, breaches: STARTING_BREACHES })),
+  mages: setup.mages.map((mage) => ({
+    life: MAGE_LIFE,
+    charges: 0,
+    maxCharges: mage.charges,
+    breaches: STARTING_BREACHES,
+  })),
   turnOrder: createTurnOrder(setup.choices.playerCount, random),
 });
 
@@ -105,8 +112,17 @@ export const changeBattleCard = (
 export const discardBattleCard = (battle: Battle, index: number): Battle =>
   withCards(battle, (play) => discardFromPlay(play, index));
 
-const changed = (life: number, change: number, max: number): number =>
-  Math.min(max, Math.max(0, life + change));
+const changed = (value: number, change: number, max: number): number =>
+  Math.min(max, Math.max(0, value + change));
+
+const withMage = (
+  battle: Battle,
+  seat: number,
+  change: (mage: MageState) => MageState,
+): Battle => ({
+  ...battle,
+  mages: battle.mages.map((mage, index) => (index === seat ? change(mage) : mage)),
+});
 
 /** Adds or removes life. Never below 0; players and Gravehold never exceed their starting life. */
 export function changeLife(battle: Battle, target: LifeTarget, change: number): Battle {
@@ -118,11 +134,24 @@ export function changeLife(battle: Battle, target: LifeTarget, change: number): 
         ? battle
         : { ...battle, nemesisLife: changed(battle.nemesisLife, change, Infinity) };
     case 'mage':
-      return {
-        ...battle,
-        mages: battle.mages.map((mage, seat) =>
-          seat === target.seat ? { ...mage, life: changed(mage.life, change, MAGE_LIFE) } : mage,
-        ),
-      };
+      return withMage(battle, target.seat, (mage) => ({
+        ...mage,
+        life: changed(mage.life, change, MAGE_LIFE),
+      }));
   }
 }
+
+/** Adds or removes charges of a mage. Never below 0, nor more than their power needs. */
+export const changeCharges = (battle: Battle, seat: number, change: number): Battle =>
+  withMage(battle, seat, (mage) => ({
+    ...mage,
+    charges: changed(mage.charges, change, mage.maxCharges),
+  }));
+
+/** The mage has every charge their power needs. */
+export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
+  maxCharges > 0 && charges >= maxCharges;
+
+/** Uses a mage's power, which spends all its charges. Changes nothing while charges are missing. */
+export const activatePower = (battle: Battle, seat: number): Battle =>
+  withMage(battle, seat, (mage) => (isPowerReady(mage) ? { ...mage, charges: 0 } : mage));

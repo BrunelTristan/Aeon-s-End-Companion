@@ -102,6 +102,24 @@ export const ShieldIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** A charge of a mage's power, filled once gained. The only place that draws the symbol. */
+export const ChargeIcon = ({
+  filled = true,
+  className,
+}: {
+  filled?: boolean;
+  className: string;
+}) => (
+  <Icon
+    viewBox="0 0 14 20"
+    fill={filled ? 'currentColor' : 'none'}
+    strokeWidth="1.6"
+    className={className}
+  >
+    <path d="M8.5 1 1.5 11.5H6L5 19l7.5-11H8z" />
+  </Icon>
+);
+
 export const HomeIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" />

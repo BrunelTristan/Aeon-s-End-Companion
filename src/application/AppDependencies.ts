@@ -1,3 +1,5 @@
+import type { ActivatePower } from './battle/ActivatePower';
+import type { ChangeCharges } from './battle/ChangeCharges';
 import type { ChangeLife } from './battle/ChangeLife';
 import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
@@ -38,6 +40,8 @@ export interface AppDependencies {
   readonly startGame: StartGame;
   readonly drawTurn: DrawTurn;
   readonly changeLife: ChangeLife;
+  readonly changeCharges: ChangeCharges;
+  readonly activatePower: ActivatePower;
   readonly resolveNemesisCard: ResolveNemesisCard;
   readonly changeNemesisCard: ChangeNemesisCard;
   readonly discardNemesisCard: DiscardNemesisCard;

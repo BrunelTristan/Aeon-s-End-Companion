@@ -110,7 +110,10 @@ export function PhoneTable({
   onNextCard,
   onChangeLife,
   onChangeCard,
+  onChangeCharges,
+  onActivatePower,
   onOpenCard,
+  onOpenPower,
   onQuit,
 }: TableProps) {
   const t = useMessages();
@@ -179,6 +182,9 @@ export function PhoneTable({
                   open={open}
                   onToggle={() => setOpenedSeat(open || seat === playingSeat ? null : seat)}
                   onChangeLife={(change) => onChangeLife({ kind: 'mage', seat }, change)}
+                  onChangeCharges={onChangeCharges}
+                  onActivatePower={onActivatePower}
+                  onOpenPower={() => onOpenPower(seat)}
                 />
               );
             })}

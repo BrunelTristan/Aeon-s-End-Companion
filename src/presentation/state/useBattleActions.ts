@@ -11,6 +11,8 @@ export function useBattleActions() {
     startGame,
     drawTurn,
     changeLife,
+    changeCharges,
+    activatePower,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,
@@ -39,11 +41,23 @@ export function useBattleActions() {
       drawTurn: () => update((battle) => drawTurn.execute(battle)),
       changeLife: (target: LifeTarget, change: number) =>
         update((battle) => changeLife.execute(battle, target, change)),
+      changeCharges: (seat: number, change: number) =>
+        update((battle) => changeCharges.execute(battle, seat, change)),
+      activatePower: (seat: number) => update((battle) => activatePower.execute(battle, seat)),
       nextCard: () => update((battle) => resolveNemesisCard.execute(battle)),
       changeCard: (index: number, counter: CardCounter, change: number) =>
         update((battle) => changeNemesisCard.execute(battle, index, counter, change)),
       discardCard: (index: number) => update((battle) => discardNemesisCard.execute(battle, index)),
       quit: () => store().setBattle(null),
     };
-  }, [startGame, drawTurn, changeLife, resolveNemesisCard, changeNemesisCard, discardNemesisCard]);
+  }, [
+    startGame,
+    drawTurn,
+    changeLife,
+    changeCharges,
+    activatePower,
+    resolveNemesisCard,
+    changeNemesisCard,
+    discardNemesisCard,
+  ]);
 }

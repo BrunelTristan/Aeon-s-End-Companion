@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { currentTurn } from '@domain/turn-order/TurnOrder';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
+import { PowerSheet } from '@presentation/components/play/PowerSheet';
 import { QuitSheet } from '@presentation/components/play/QuitSheet';
 import { turnMessage } from '@presentation/components/play/tableProps';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
@@ -15,7 +16,7 @@ import { useBattleActions } from '@presentation/state/useBattleActions';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-/** The game being played: turn order, nemesis cards and life totals. The back button asks before leaving it. */
+/** The game being played: turn order, nemesis cards, life totals and charges. The back button asks before leaving it. */
 export function PlayScreen() {
   const t = useMessages();
   const wide = useWideScreen();
@@ -24,11 +25,14 @@ export function PlayScreen() {
   const battle = useGameStore((state) => state.battle);
   const [quitting, setQuitting] = useState(false);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
+  const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const cards = useCardsInPlay(battle?.nemesisCards ?? null);
   const localize = useLocalize();
   const openCard = cards.find(({ card }) => card.id === openCardId);
+  // A wide screen already shows the text of every power.
+  const openPower = wide || openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
   // Only one overlay at a time can answer the back button.
-  const inSheet = quitting || openCard !== undefined;
+  const inSheet = quitting || openCard !== undefined || openPower !== undefined;
   const started = setup !== null && battle !== null;
 
   // Also what leaves the screen after "Quit": the game is then over.
@@ -59,9 +63,12 @@ export function PlayScreen() {
         onDrawTurn={actions.drawTurn}
         onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
+        onChangeCharges={actions.changeCharges}
+        onActivatePower={actions.activatePower}
         onChangeCard={actions.changeCard}
         onDiscardCard={actions.discardCard}
         onOpenCard={setOpenCardId}
+        onOpenPower={setOpenPowerSeat}
         onQuit={() => setQuitting(true)}
       />
       {openCard && (
@@ -74,6 +81,7 @@ export function PlayScreen() {
           onClose={() => setOpenCardId(null)}
         />
       )}
+      {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}
       {quitting && <QuitSheet onQuit={actions.quit} onClose={() => setQuitting(false)} />}
     </div>
   );

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { HALF } from './counterStyles';
 
 interface SplitCounterProps {
   /** Whose life, shields or tokens they are, for the names of the buttons. */
@@ -17,10 +18,6 @@ interface SplitCounterProps {
   /** Shown before the number. */
   icon?: ReactNode;
 }
-
-/** At a limit only the symbol fades: both halves of the tile must keep the same look. */
-const HALF =
-  'absolute inset-y-0 flex w-1/2 items-center from-slate-950/72 to-transparent to-85% px-2 text-2xl font-bold text-white -outline-offset-2 aria-disabled:cursor-default aria-disabled:text-white/30 aria-disabled:text-shadow-none text-shadow-[0_0_5px_#000] wide:px-3.5 wide:text-3xl';
 
 /**
  * The inside of a tile showing a number, a life total by default: the left half removes 1, the right

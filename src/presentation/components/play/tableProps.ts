@@ -12,12 +12,20 @@ export interface CardActions {
   onDiscardCard: (index: number) => void;
 }
 
+/** What the players can do with the power of a mage, given their seat. */
+export interface PowerActions {
+  onChangeCharges: (seat: number, change: number) => void;
+  onActivatePower: (seat: number) => void;
+}
+
 /** What both versions of the table (phone and wide screen) need. */
-export interface TableProps extends CardActions {
+export interface TableProps extends CardActions, PowerActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */
   onOpenCard: (cardId: string) => void;
+  /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
+  onOpenPower: (seat: number) => void;
   onDrawTurn: () => void;
   /** The current card of the nemesis turn is resolved. */
   onNextCard: () => void;

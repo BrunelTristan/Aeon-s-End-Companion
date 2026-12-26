@@ -8,10 +8,13 @@ import {
   testCatalog,
 } from '../../test/catalogFixtures';
 import {
+  activatePower,
   changeBattleCard,
+  changeCharges,
   changeLife,
   discardBattleCard,
   drawBattleTurn,
+  isPowerReady,
   resolveBattleCard,
   startBattle,
   type Battle,
@@ -48,6 +51,36 @@ describe('Battle', () => {
       false,
     ]);
     expect(battle.turnOrder.deck).toHaveLength(6);
+  });
+
+  describe('charges', () => {
+    const charges = (battle: Battle) => battle.mages.map((mage) => mage.charges);
+
+    it('changes the charges of one mage, between 0 and what their power needs', () => {
+      const battle = battleFor(2);
+      expect(battle.mages.map(({ maxCharges }) => maxCharges)).toEqual([4, 4]);
+      expect(charges(changeCharges(battle, 1, 3))).toEqual([0, 3]);
+      expect(charges(changeCharges(battle, 1, 9))).toEqual([0, 4]);
+      expect(charges(changeCharges(battle, 1, -1))).toEqual([0, 0]);
+    });
+
+    it('spends every charge to activate a power', () => {
+      const battle = changeCharges(changeCharges(battleFor(2), 0, 4), 1, 4);
+      expect(battle.mages.map(isPowerReady)).toEqual([true, true]);
+      expect(charges(activatePower(battle, 0))).toEqual([0, 4]);
+    });
+
+    it('does not activate a power that misses a charge', () => {
+      const battle = changeCharges(battleFor(1), 0, 3);
+      expect(battle.mages.map(isPowerReady)).toEqual([false]);
+      expect(activatePower(battle, 0)).toEqual(battle);
+    });
+
+    it('is never ready when the power needs no charge', () => {
+      const [mage] = battleFor(1).mages;
+      if (!mage) throw new Error('No mage');
+      expect(isPowerReady({ ...mage, maxCharges: 0 })).toBe(false);
+    });
   });
 
   it('draws the next turn and changes nothing else', () => {

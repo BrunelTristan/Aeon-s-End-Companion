@@ -5,12 +5,13 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { ChevronDownIcon, HeartIcon } from '../icons';
 import { Breaches } from './Breaches';
-import { ChargeBars } from './ChargeBars';
+import { ChargeBox } from './ChargeBox';
+import { Charges } from './Charges';
 import { CounterBox } from './CounterBox';
 import { PlayerNumber } from './PlayerNumber';
-import type { SeatedMage } from './tableProps';
+import type { PowerActions, SeatedMage } from './tableProps';
 
-interface PhoneMageProps {
+interface PhoneMageProps extends PowerActions {
   seated: SeatedMage;
   /** It is this mage's turn: highlighted, even when another mage is open. */
   playing: boolean;
@@ -19,19 +20,24 @@ interface PhoneMageProps {
   /** Opens this mage, or goes back to whoever plays. */
   onToggle: () => void;
   onChangeLife: (change: number) => void;
+  /** Shows the text of the mage's power. */
+  onOpenPower: () => void;
 }
 
 /**
- * A mage on a phone: one line, or a full panel where life can change. The mage who plays has the
+ * A mage on a phone: one line, or a full panel where life and charges can change. The mage who plays has the
  * panel; a tap on another one opens theirs instead. Only the highlight tells whose turn it is.
  */
 export function PhoneMage({
-  seated: { seat, mage, state },
+  seated,
   playing,
   open,
   onToggle,
   onChangeLife,
+  onOpenPower,
+  ...powerActions
 }: PhoneMageProps) {
+  const { seat, mage, state } = seated;
   const t = useMessages();
   const localize = useLocalize();
   const item = useRef<HTMLLIElement>(null);
@@ -82,9 +88,7 @@ export function PhoneMage({
               </button>
             )}
           </h2>
-          {!open && (
-            <ChargeBars charges={state.charges} max={mage.charges} barSize="h-1.75 w-3.5" />
-          )}
+          {!open && <Charges state={state} compact />}
         </div>
         {open ? (
           <CounterBox
@@ -93,7 +97,7 @@ export function PhoneMage({
             value={state.life}
             max={MAGE_LIFE}
             onChange={onChangeLife}
-            className="h-14 w-34 shrink-0"
+            className="h-14 w-42 shrink-0"
             numberSize="text-[38px]"
             icon={<HeartIcon />}
           />
@@ -110,9 +114,17 @@ export function PhoneMage({
       </div>
       {open && (
         <>
-          <div className="flex items-center justify-between gap-2 text-sm">
-            <span>{localize(mage.abilityName)}</span>
-            <ChargeBars charges={state.charges} max={mage.charges} barSize="h-3 w-6" />
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={onOpenPower}
+              className="flex min-h-11 min-w-0 flex-1 items-center gap-0.5 text-left text-sm leading-tight font-semibold"
+            >
+              <span className="min-w-0 wrap-break-word">{localize(mage.abilityName)}</span>
+              <ChevronDownIcon className="size-4 shrink-0 -rotate-90 text-violet-300" />
+            </button>
+            <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
           <Breaches breaches={state.breaches} />
         </>

@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, createEvent, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
@@ -139,7 +139,8 @@ describe('PlayScreen', () => {
       return within(found);
     };
     const toggle = (seat: number) => item(seat).getByRole('button', { expanded: false });
-    const removeLife = (seat: number) => item(seat).queryByRole('button', { name: /^Remove 1/ });
+    const removeLife = (seat: number) =>
+      item(seat).queryByRole('button', { name: /^Remove 1 life/ });
 
     it("changes the nemesis' life, whoever plays", async () => {
       await startTurn(null);
@@ -196,6 +197,78 @@ describe('PlayScreen', () => {
       await click(/^Draw turn/);
       expect(removeLife(0)).toBeInTheDocument();
       expect(removeLife(2)).not.toBeInTheDocument();
+    });
+  });
+
+  describe('charges', () => {
+    /** A game where the first mage plays, with some charges. */
+    const withCharges = async (charges: number, wide = false) => {
+      await startGame({ wide });
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          mages: battle().mages.map((mage, seat) => (seat === 0 ? { ...mage, charges } : mage)),
+          turnOrder: { deck: [{ kind: 'nemesis' }], drawn: [{ kind: 'player', seat: 0 }] },
+        }),
+      );
+    };
+    const charges = () => battle().mages.map((mage) => mage.charges);
+    /** The first mage's button; a wide screen shows one for every mage. */
+    const button = (name: RegExp) => mages().getAllByRole('button', { name })[0] as HTMLElement;
+
+    it.each([{ wide: false }, { wide: true }])(
+      'adds and removes charges (wide screen: $wide)',
+      async ({ wide }) => {
+        await withCharges(0, wide);
+        expect(button(/^Remove 1 charge/)).toHaveAttribute('aria-disabled', 'true');
+        await userEvent.click(button(/^Add 1 charge/));
+        await userEvent.click(button(/^Add 1 charge/));
+        await userEvent.click(button(/^Remove 1 charge/));
+        expect(charges()).toEqual([1, 0]);
+        expect(mages().getByText('1 of 4 charges')).toBeInTheDocument();
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'activates a power with all its charges, which empties them (wide screen: $wide)',
+      async ({ wide }) => {
+        await withCharges(4, wide);
+        await userEvent.click(button(/^Activate .* ability$/));
+        expect(charges()).toEqual([0, 0]);
+        expect(mages().queryByRole('button', { name: /^Activate/ })).not.toBeInTheDocument();
+      },
+    );
+
+    it('removes a charge from a power that is ready', async () => {
+      await withCharges(4);
+      await userEvent.click(button(/^Remove 1 charge/));
+      expect(charges()).toEqual([3, 0]);
+    });
+
+    it('does not activate the power when "+" is tapped once too often', async () => {
+      await withCharges(3);
+      const add = button(/^Add 1 charge/);
+      const tap = (timeStamp: number) => {
+        const event = createEvent.click(add);
+        Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+        fireEvent(add, event);
+      };
+      tap(1000);
+      tap(1200);
+      expect(charges()).toEqual([4, 0]);
+      tap(1600);
+      expect(charges()).toEqual([0, 0]);
+    });
+
+    it("shows the power's text from its name on a phone", async () => {
+      await withCharges(0);
+      expect(screen.queryByText('Do something.')).not.toBeInTheDocument();
+      await userEvent.click(button(/ ability$/));
+      const sheet = within(screen.getByRole('dialog', { name: / ability$/ }));
+      expect(sheet.getByText('Do something.')).toBeInTheDocument();
+      await userEvent.click(sheet.getByRole('button', { name: 'Close' }));
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
     });
   });
 

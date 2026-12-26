@@ -75,6 +75,12 @@ describe('battle use cases', () => {
     expect(dependencies.drawTurn.execute(battle).turnOrder.drawn).toHaveLength(1);
   });
 
+  it('gives the turn of a wild card to a player', async () => {
+    const { dependencies, battle } = await startedGame();
+    const wild = { ...battle, turnOrder: { deck: [], drawn: [{ kind: 'wild' }] as const } };
+    expect(dependencies.choosePlayer.execute(wild, 1).turnOrder.wildSeat).toBe(1);
+  });
+
   it('adds charges, then activates the power', async () => {
     const { dependencies, setup, battle } = await startedGame();
     const needed = setup.mages[0]?.charges ?? 0;

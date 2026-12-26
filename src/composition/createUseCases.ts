@@ -26,6 +26,7 @@ import { RedrawMarketPile } from '@application/setup/RedrawMarketPile';
 import { RedrawNemesis } from '@application/setup/RedrawNemesis';
 import { SaveSetupChoices } from '@application/setup/SaveSetupChoices';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
+import { ChoosePlayer } from '@application/turn-order/ChoosePlayer';
 import { DrawTurn } from '@application/turn-order/DrawTurn';
 
 /** The ports the use cases need. Whoever calls this chooses the adapters. */
@@ -56,6 +57,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     banMarketCard: new BanMarketCard(pool, bannedCards, random),
     startGame: new StartGame(new BuildNemesisDecks(catalog, collections, random), random),
     drawTurn: new DrawTurn(random),
+    choosePlayer: new ChoosePlayer(),
     changeLife: new ChangeLife(),
     changeCharges: new ChangeCharges(),
     activatePower: new ActivatePower(),

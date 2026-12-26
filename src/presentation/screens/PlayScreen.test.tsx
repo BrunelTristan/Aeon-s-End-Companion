@@ -229,6 +229,50 @@ describe('PlayScreen', () => {
     });
   });
 
+  describe('wild card', () => {
+    const drawWild = async (wide: boolean) => {
+      await startGame({ players: 3, wide });
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          turnOrder: { deck: [{ kind: 'wild' }, { kind: 'nemesis' }], drawn: [] },
+        }),
+      );
+      await click(/^Draw turn/);
+      expect(status()).toBe('Wild card: choose who plays');
+    };
+    const nameButton = (seat: number) =>
+      within(mages().getAllByRole('heading', { level: 2 })[seat] as HTMLElement).queryByRole(
+        'button',
+      );
+    const choose = (seat: number) => userEvent.click(nameButton(seat) as HTMLElement);
+
+    it('gives the turn to the first mage opened on a phone, not to the next ones', async () => {
+      await drawWild(false);
+      await choose(1);
+      expect(status()).toBe('Player 2 is playing');
+      expect(screen.queryByText('Wild card: choose who plays')).not.toBeInTheDocument();
+      // Only the mage who plays is open without a button to close them.
+      expect(nameButton(1)).not.toBeInTheDocument();
+      expect(mages().getAllByRole('button', { name: /^Remove 1 life/ })).toHaveLength(1);
+
+      await choose(2);
+      expect(nameButton(2)).toHaveAttribute('aria-expanded', 'true');
+      expect(status()).toBe('Player 2 is playing');
+      await click(/^Draw turn/);
+      expect(status()).toBe('The nemesis is playing');
+    });
+
+    it('gives the turn to the mage chosen on a wide screen', async () => {
+      await drawWild(true);
+      await userEvent.click(mages().getAllByRole('button', { name: /^Remove 1 life/ })[2]!);
+      expect(status()).toBe('Wild card: choose who plays');
+      await choose(1);
+      expect(status()).toBe('Player 2 is playing');
+      expect(nameButton(0)).not.toBeInTheDocument();
+    });
+  });
+
   describe('charges', () => {
     /** A game where the first mage plays, with some charges. */
     const withCharges = async (charges: number, wide = false) => {

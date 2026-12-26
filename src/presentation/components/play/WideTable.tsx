@@ -1,5 +1,5 @@
 import { MAGE_LIFE } from '@domain/battle/Battle';
-import { currentTurn } from '@domain/turn-order/TurnOrder';
+import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
@@ -22,11 +22,12 @@ import { TurnButton } from './TurnButton';
 import { TurnOrderTrack } from './TurnOrderTrack';
 import { WideNemesisCards } from './WideNemesisCards';
 
-/** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. */
+/** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
 export function WideTable({
   setup,
   battle,
   onDrawTurn,
+  onChoosePlayer,
   onNextCard,
   onChangeLife,
   onChangeCharges,
@@ -41,17 +42,17 @@ export function WideTable({
   const computer = useComputerScreen();
   // Up to three cards in a row are always wide enough for every action on the breaches.
   const complete = useLargeScreen() || setup.mages.length < 4;
-  const turn = currentTurn(battle.turnOrder);
-  const { nemesisCards } = battle;
+  const { nemesisCards, turnOrder } = battle;
+  const choosing = awaitsPlayer(turnOrder);
   const nemesisName = name(setup.nemesis.name);
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
       <header className="flex shrink-0 items-center gap-1">
         <div className="mr-2 flex min-h-15 flex-1 items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 py-1.5 pr-1.5 pl-3">
-          <TurnOrderTrack turnOrder={battle.turnOrder} />
+          <TurnOrderTrack turnOrder={turnOrder} />
           <p aria-hidden="true" className="min-w-0 flex-1 text-lg font-semibold text-violet-200">
-            {turnMessage(turn, t)}
+            {turnMessage(turnOrder, t)}
           </p>
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
         </div>
@@ -64,7 +65,7 @@ export function WideTable({
       <main className="flex flex-1 flex-col gap-3">
         <section
           aria-label={t.prepare.nemesis}
-          className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${turn?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
+          className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
           <div className="flex items-center gap-7">
             <div>
@@ -114,16 +115,29 @@ export function WideTable({
           {seatedMages(setup, battle).map((seated) => {
             const { seat, mage, state } = seated;
             const mageName = name(mage.name);
-            const playing = turn?.kind === 'player' && turn.seat === seat;
+            const playing = seat === playingSeat(turnOrder);
             return (
               <li
                 key={seat}
-                className={`flex flex-col gap-2.5 rounded-xl border bg-slate-900 px-4 py-3 text-slate-200 *:max-w-160 ${playing ? 'border-violet-400 ring-1 ring-violet-400' : 'border-slate-700'}`}
+                className={`relative flex flex-col gap-2.5 rounded-xl border bg-slate-900 px-4 py-3 text-slate-200 *:max-w-160 has-[h2>button:hover]:bg-slate-800/70 ${playing ? 'border-violet-400 ring-1 ring-violet-400' : 'border-slate-700'}`}
               >
                 <div className="flex items-center gap-2.5">
                   <PlayerNumber seat={seat} className="size-7 rounded-md text-[17px]" />
                   <div className="min-w-0">
-                    <h2 className="text-xl leading-tight font-bold text-slate-50">{mageName}</h2>
+                    <h2 className="text-xl leading-tight font-bold text-slate-50">
+                      {choosing ? (
+                        // Covers the whole card, under the counters and the breaches.
+                        <button
+                          type="button"
+                          onClick={() => onChoosePlayer(seat)}
+                          className="text-left after:absolute after:inset-0 after:rounded-xl"
+                        >
+                          {mageName}
+                        </button>
+                      ) : (
+                        mageName
+                      )}
+                    </h2>
                     <p className="text-[13px] text-slate-300">{name(mage.title)}</p>
                   </div>
                 </div>

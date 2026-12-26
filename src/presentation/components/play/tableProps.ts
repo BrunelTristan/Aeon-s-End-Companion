@@ -3,7 +3,7 @@ import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { Mage } from '@domain/catalog/Mage';
 import type { GameSetup } from '@domain/setup/GameSetup';
-import type { TurnOrderCard } from '@domain/turn-order/TurnOrder';
+import { currentTurn, playingSeat, type TurnOrder } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import type { Messages } from '@presentation/i18n/en';
 
@@ -33,6 +33,8 @@ export interface TableProps extends CardActions, PowerActions, BreachActions {
   /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
   onOpenPower: (seat: number) => void;
   onDrawTurn: () => void;
+  /** Gives the turn of a wild card to the player at this seat. */
+  onChoosePlayer: (seat: number) => void;
   /** The current card of the nemesis turn is resolved. */
   onNextCard: () => void;
   onChangeLife: (target: LifeTarget, change: number) => void;
@@ -52,16 +54,11 @@ export const seatedMages = (setup: GameSetup, battle: Battle): SeatedMage[] =>
     return state ? [{ seat, mage, state }] : [];
   });
 
-/** Says whose turn it is; null means that the first turn is not drawn yet. */
-export function turnMessage(turn: TurnOrderCard | null, t: Messages): string {
-  switch (turn?.kind) {
-    case undefined:
-      return t.play.firstTurn;
-    case 'player':
-      return format(t.play.playerTurn, { n: turn.seat + 1 });
-    case 'nemesis':
-      return t.play.nemesisTurn;
-    case 'wild':
-      return t.play.wildTurn;
-  }
+/** Says whose turn it is, or what the players have to do first. */
+export function turnMessage(turnOrder: TurnOrder, t: Messages): string {
+  const seat = playingSeat(turnOrder);
+  if (seat !== null) return format(t.play.playerTurn, { n: seat + 1 });
+  const turn = currentTurn(turnOrder);
+  if (!turn) return t.play.firstTurn;
+  return turn.kind === 'nemesis' ? t.play.nemesisTurn : t.play.wildTurn;
 }

@@ -9,11 +9,11 @@ interface BreachesProps extends BreachActions {
   seated: SeatedMage;
 }
 
-/** Small rings only, for a mage who is reduced to one line. */
+/** Small rings only, for a mage who is reduced to one line. Taps go through, to open the mage. */
 export function CompactBreaches({ breaches }: { breaches: readonly Breach[] }) {
   const t = useMessages();
   return (
-    <ul aria-label={t.play.breaches} className="flex shrink-0 gap-1.25">
+    <ul aria-label={t.play.breaches} className="pointer-events-none flex shrink-0 gap-1.25">
       {breaches.map((breach, index) => (
         <li key={index}>
           <BreachRing breach={breach} index={index} compact />
@@ -31,7 +31,7 @@ export function BreachRow({ seated: { seat, state }, onChangeBreach }: BreachesP
   const t = useMessages();
   const { list, selected, toggle, act } = useSelectedBreach(seat, onChangeBreach);
   return (
-    <ul ref={list} aria-label={t.play.breaches} className="flex min-h-19 wide:max-w-90!">
+    <ul ref={list} aria-label={t.play.breaches} className="relative flex min-h-19 wide:max-w-90!">
       {state.breaches.map((breach, index) => {
         const open = selected === index;
         if (selected !== null && !open) return null;
@@ -87,7 +87,11 @@ export function BreachList({
   const t = useMessages();
   const { list, selected, toggle, act } = useSelectedBreach(seat, onChangeBreach);
   return (
-    <ul ref={list} aria-label={t.play.breaches} className="flex max-w-90! flex-col gap-2 text-sm">
+    <ul
+      ref={list}
+      aria-label={t.play.breaches}
+      className="relative flex max-w-90! flex-col gap-2 text-sm"
+    >
       {state.breaches.map((breach, index) => {
         const open = selected === index;
         const closed = !breach.opened && !breach.destroyed;

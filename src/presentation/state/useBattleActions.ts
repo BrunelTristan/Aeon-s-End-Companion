@@ -11,6 +11,7 @@ export function useBattleActions() {
   const {
     startGame,
     drawTurn,
+    choosePlayer,
     changeLife,
     changeCharges,
     activatePower,
@@ -41,6 +42,7 @@ export function useBattleActions() {
         navigate('play', { replace: true });
       },
       drawTurn: () => update((battle) => drawTurn.execute(battle)),
+      choosePlayer: (seat: number) => update((battle) => choosePlayer.execute(battle, seat)),
       changeLife: (target: LifeTarget, change: number) =>
         update((battle) => changeLife.execute(battle, target, change)),
       changeCharges: (seat: number, change: number) =>
@@ -57,6 +59,7 @@ export function useBattleActions() {
   }, [
     startGame,
     drawTurn,
+    choosePlayer,
     changeLife,
     changeCharges,
     activatePower,

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { currentTurn } from '@domain/turn-order/TurnOrder';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
@@ -48,7 +47,7 @@ export function PlayScreen() {
 
   if (!started) return null;
 
-  const turn = turnMessage(currentTurn(battle.turnOrder), t);
+  const turn = turnMessage(battle.turnOrder, t);
   const resolving = cards.find(({ status }) => status === 'current');
   const Table = wide ? WideTable : PhoneTable;
   return (
@@ -61,6 +60,7 @@ export function PlayScreen() {
         setup={setup}
         battle={battle}
         onDrawTurn={actions.drawTurn}
+        onChoosePlayer={actions.choosePlayer}
         onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
         onChangeCharges={actions.changeCharges}

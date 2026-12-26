@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { currentTurn } from '@domain/turn-order/TurnOrder';
+import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { HeaderButton } from '../HeaderButton';
@@ -102,12 +102,13 @@ function NemesisPanel({
 /**
  * The table on a phone: whoever plays gets the room, the others keep one line each. The mages
  * always stay in seat order. The players can open another mage instead, until they go on with the
- * turn.
+ * turn. After a wild card, the first mage they open is the one who plays.
  */
 export function PhoneTable({
   setup,
   battle,
   onDrawTurn,
+  onChoosePlayer,
   onNextCard,
   onChangeLife,
   onChangeCard,
@@ -119,18 +120,23 @@ export function PhoneTable({
   onQuit,
 }: TableProps) {
   const t = useMessages();
-  const turn = currentTurn(battle.turnOrder);
+  const { turnOrder } = battle;
   const mages = seatedMages(setup, battle);
-  const playingSeat = turn?.kind === 'player' ? turn.seat : null;
-  const playing = mages.find(({ seat }) => seat === playingSeat);
+  const turnSeat = playingSeat(turnOrder);
+  const choosing = awaitsPlayer(turnOrder);
   const [openedSeat, setOpenedSeat] = useState<number | null>(null);
 
-  const openSeat = openedSeat ?? playingSeat;
+  const openSeat = openedSeat ?? turnSeat;
 
   /** Whoever plays gets the room back, so that nobody misses the next turn or nemesis card. */
   const goOn = (action: () => void) => () => {
     setOpenedSeat(null);
     action();
+  };
+
+  const toggle = (seat: number) => {
+    if (choosing) onChoosePlayer(seat);
+    else setOpenedSeat(seat === openSeat || seat === turnSeat ? null : seat);
   };
 
   return (
@@ -160,12 +166,12 @@ export function PhoneTable({
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
           />
-          {(turn === null || turn.kind === 'wild') && (
+          {(currentTurn(turnOrder) === null || choosing) && (
             <p
               aria-hidden="true"
               className={`flex items-center justify-center rounded-xl border-2 border-dashed border-violet-400/60 px-6 text-center font-semibold text-balance text-violet-200 ${openSeat === null ? 'min-h-20 flex-1 text-lg' : 'min-h-11 shrink-0'}`}
             >
-              {turnMessage(turn, t)}
+              {turnMessage(turnOrder, t)}
             </p>
           )}
           <ul
@@ -174,14 +180,13 @@ export function PhoneTable({
           >
             {mages.map((seated) => {
               const { seat } = seated;
-              const open = seat === openSeat;
               return (
                 <PhoneMage
                   key={seat}
                   seated={seated}
-                  playing={seated === playing}
-                  open={open}
-                  onToggle={() => setOpenedSeat(open || seat === playingSeat ? null : seat)}
+                  playing={seat === turnSeat}
+                  open={seat === openSeat}
+                  onToggle={() => toggle(seat)}
                   onChangeLife={(change) => onChangeLife({ kind: 'mage', seat }, change)}
                   onChangeCharges={onChangeCharges}
                   onActivatePower={onActivatePower}
@@ -194,7 +199,7 @@ export function PhoneTable({
         </main>
       </div>
       <div className="flex shrink-0 items-center gap-2.5 border-t border-slate-800 bg-[#0b1223] px-3 py-2">
-        <TurnOrderTrack turnOrder={battle.turnOrder} />
+        <TurnOrderTrack turnOrder={turnOrder} />
         <TurnButton battle={battle} onDrawTurn={goOn(onDrawTurn)} onNextCard={goOn(onNextCard)} />
       </div>
     </>

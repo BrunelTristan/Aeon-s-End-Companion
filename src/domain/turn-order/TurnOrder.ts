@@ -15,6 +15,8 @@ export interface TurnOrder {
   readonly deck: readonly TurnOrderCard[];
   /** Drawn this round, in order. The last one is the current turn. */
   readonly drawn: readonly TurnOrderCard[];
+  /** The seat the players chose for the current turn; only during the turn of a wild card. */
+  readonly wildSeat?: number;
 }
 
 const player = (seat: number): TurnOrderCard => ({ kind: 'player', seat });
@@ -45,3 +47,18 @@ export function drawTurn({ deck, drawn }: TurnOrder, random: RandomSource): Turn
 
 /** Whose turn it is, or null before the first turn. */
 export const currentTurn = ({ drawn }: TurnOrder): TurnOrderCard | null => drawn.at(-1) ?? null;
+
+/** The seat of the player who takes the current turn; null when nobody does, or not chosen yet. */
+export function playingSeat(turnOrder: TurnOrder): number | null {
+  const turn = currentTurn(turnOrder);
+  if (turn?.kind === 'wild') return turnOrder.wildSeat ?? null;
+  return turn?.kind === 'player' ? turn.seat : null;
+}
+
+/** A wild card was drawn, and the players have yet to choose who takes the turn. */
+export const awaitsPlayer = (turnOrder: TurnOrder): boolean =>
+  currentTurn(turnOrder)?.kind === 'wild' && playingSeat(turnOrder) === null;
+
+/** Gives the turn of a wild card to a player. Changes nothing when there is no choice to make. */
+export const choosePlayer = (turnOrder: TurnOrder, seat: number): TurnOrder =>
+  awaitsPlayer(turnOrder) ? { ...turnOrder, wildSeat: seat } : turnOrder;

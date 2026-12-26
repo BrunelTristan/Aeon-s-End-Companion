@@ -18,6 +18,7 @@ import type { RedrawMage } from './setup/RedrawMage';
 import type { RedrawMarketPile } from './setup/RedrawMarketPile';
 import type { RedrawNemesis } from './setup/RedrawNemesis';
 import type { SaveSetupChoices } from './setup/SaveSetupChoices';
+import type { ChoosePlayer } from './turn-order/ChoosePlayer';
 import type { DrawTurn } from './turn-order/DrawTurn';
 
 /**
@@ -40,6 +41,7 @@ export interface AppDependencies {
   readonly banMarketCard: BanMarketCard;
   readonly startGame: StartGame;
   readonly drawTurn: DrawTurn;
+  readonly choosePlayer: ChoosePlayer;
   readonly changeLife: ChangeLife;
   readonly changeCharges: ChangeCharges;
   readonly activatePower: ActivatePower;

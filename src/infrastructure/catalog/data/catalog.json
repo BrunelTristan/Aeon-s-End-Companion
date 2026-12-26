@@ -14637,10 +14637,12 @@
       "type": "power",
       "tier": 1,
       "name": {
-        "en": "March of Horror"
+        "en": "March of Horror",
+        "fr": "Marche Horrifique"
       },
       "text": {
-        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Move each bramble one space toward Gravehold. Any player suffers 3 damage."
+        "en": "{discard} Spend 5 Æ.\n{power} Unleash. Move each bramble one space toward Gravehold. Any player suffers 3 damage.",
+        "fr": "{discard} Dépensez 5 Æ.\n{power} Déchaîné. Faites avancer chaque ronstre d'une case vers Gravehold. Un joueur subit 3 dégâts."
       },
       "power": 2
     },
@@ -14651,10 +14653,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Regroup"
+        "en": "Regroup",
+        "fr": "Regroupement"
       },
       "text": {
-        "en": "Unleash twice.\nMove brambles at locations 2 and 3 to location 4."
+        "en": "Unleash twice.\nMove brambles at locations 2 and 3 to location 4.",
+        "fr": "Déchaîné deux fois.\nDéplacez les ronstres présents sur les cases 2 et 3 vers la case 4."
       }
     },
     {
@@ -14664,10 +14668,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Scorched Advance"
+        "en": "Scorched Advance",
+        "fr": "Progression Ardente"
       },
       "text": {
-        "en": "Place a bramble into play at location 3.\nAny player suffers 2 damage."
+        "en": "Place a bramble into play at location 3.\nAny player suffers 2 damage.",
+        "fr": "Placez un ronstre en jeu sur la case 3.\nUn joueur subit 2 dégâts."
       }
     },
     {
@@ -14677,10 +14683,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Frenzied Army"
+        "en": "Frenzied Army",
+        "fr": "Armée Impétueuse"
       },
       "text": {
-        "en": "{immediately} Place all Brambles Rush 2 cards in the bramble movement discard pile on top of the bramble movement deck.\n**Persistent:** Any player suffers 3 damage."
+        "en": "{immediately} Place all Brambles Rush 2 cards in the bramble movement discard pile on top of the bramble movement deck.\n**Persistent:** Any player suffers 3 damage.",
+        "fr": "{immediately} Placez toutes les cartes Ruée des Ronstres 2 de la défausse sur le paquet Ruée.\n**Durable :** Un joueur subit 3 dégâts."
       },
       "health": 10
     },
@@ -14691,10 +14699,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Sprawling Swamp"
+        "en": "Sprawling Swamp",
+        "fr": "Marécage Tentaculaire"
       },
       "text": {
-        "en": "{power} Unleash twice.\nSet this next to the Bramble Invasion Track. For the rest of the game, when a bramble enters play, it moves one space toward Gravehold."
+        "en": "{power} Unleash twice.\nSet this next to the Bramble Invasion Track. For the rest of the game, when a bramble enters play, it moves one space toward Gravehold.",
+        "fr": "{power} Déchaîné deux fois.\nPlacez cette carte à côté de la piste d'invasion. Pour le reste de la partie, lorsqu'un ronstre entre en jeu, il se déplace d'une case vers Gravehold."
       },
       "power": 2
     },
@@ -14705,10 +14715,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "To The Walls"
+        "en": "To The Walls",
+        "fr": "Élan Funeste"
       },
       "text": {
-        "en": "{power} Unleash twice. The brambles rush Gravehold. Any player suffers 2 damage."
+        "en": "{power} Unleash twice. The brambles rush Gravehold. Any player suffers 2 damage.",
+        "fr": "{power} Déchaîné deux fois. Les ronstres se ruent sur Gravehold. Un joueur subit 2 dégâts."
       },
       "power": 3
     },
@@ -14719,10 +14731,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Entwined General"
+        "en": "Entwined General",
+        "fr": "Général Écorcien"
       },
       "text": {
-        "en": "When a bramble is placed into play, it immediately moves one space toward Gravehold.\n**Persistent:** Unleash. Any player suffers 3 damage."
+        "en": "When a bramble is placed into play, it immediately moves one space toward Gravehold.\n**Persistent:** Unleash. Any player suffers 3 damage.",
+        "fr": "Lorsqu'un ronstre est placé en jeu, il se déplace immédiatement d'une case vers Gravehold.\n**Durable :** Déchaîné. Un joueur subit 3 dégâts."
       },
       "health": 15
     },
@@ -14733,10 +14747,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Mob"
+        "en": "Mob",
+        "fr": "Assaut Végétal"
       },
       "text": {
-        "en": "Any player suffers 2 damage.\nPlace a bramble into play at locations 1, 2, and 3."
+        "en": "Any player suffers 2 damage.\nPlace a bramble into play at locations 1, 2, and 3.",
+        "fr": "Un joueur subit 2 dégâts.\nPlacez un ronstre en jeu sur les cases 1, 2 et 3."
       }
     },
     {
@@ -14746,10 +14762,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Rapid Germination"
+        "en": "Rapid Germination",
+        "fr": "Germination Fulgurante"
       },
       "text": {
-        "en": "{power} Unleash twice. Move all brambles to location 2."
+        "en": "{power} Unleash twice. Move all brambles to location 2.",
+        "fr": "{power} Déchaîné deux fois. Déplacez tous les ronstres sur la case 2."
       },
       "power": 2
     },
@@ -14760,10 +14778,12 @@
       "type": "rush",
       "tier": 0,
       "name": {
-        "en": "Brambles Rush 0"
+        "en": "Brambles Rush 0",
+        "fr": "Ruée des Ronstres 0"
       },
       "text": {
-        "en": "The brambles do not move toward Gravehold."
+        "en": "The brambles do not move toward Gravehold.",
+        "fr": "Les ronstres ne se déplacent pas vers Gravehold."
       }
     },
     {
@@ -14773,10 +14793,12 @@
       "type": "rush",
       "tier": 0,
       "name": {
-        "en": "Brambles Rush 1"
+        "en": "Brambles Rush 1",
+        "fr": "Ruée des Ronstres 1"
       },
       "text": {
-        "en": "The brambles move one space toward Gravehold."
+        "en": "The brambles move one space toward Gravehold.",
+        "fr": "Les ronstres se déplacent d'une case vers Gravehold."
       }
     },
     {
@@ -14786,10 +14808,12 @@
       "type": "rush",
       "tier": 0,
       "name": {
-        "en": "Brambles Rush 2"
+        "en": "Brambles Rush 2",
+        "fr": "Ruée des Ronstres 2"
       },
       "text": {
-        "en": "The brambles move two space toward Gravehold."
+        "en": "The brambles move two spaces toward Gravehold.",
+        "fr": "Les ronstres se déplacent de deux cases vers Gravehold."
       }
     },
     {

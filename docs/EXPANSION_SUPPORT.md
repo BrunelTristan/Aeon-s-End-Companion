@@ -60,7 +60,7 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 | 4    | The New Age            | ❌          | ❌             |
 | 4    | The Ancients           | ❌          | ❌             |
 | 4    | Shattered Dreams       | ❌          | ❌             |
-| 4    | Into the Wild          | ❌          | ❌             |
+| 4    | Into the Wild          | ❌          | ✅             |
 | 5    | Outcasts               | ❌          | ❌             |
 | 5    | Return to Gravehold    | ❌          | ❌             |
 | 5    | Southern Village       | ❌          | ❌             |

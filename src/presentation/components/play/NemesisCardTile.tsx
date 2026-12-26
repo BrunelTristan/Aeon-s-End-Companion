@@ -2,12 +2,10 @@ import type { CardCounter } from '@domain/battle/NemesisPlay';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
-import { CounterBadge } from './CounterStepper';
+import { CounterBadge } from './CounterBadge';
+import { CounterBox } from './CounterBox';
 import { NEMESIS_CARD_STYLES, RESOLVED, TRIGGERED } from './nemesisCardStyles';
 import type { SeenCard } from './useCardsInPlay';
-
-const HALF =
-  'flex h-11 flex-1 items-center px-3 text-2xl leading-none font-bold text-white aria-disabled:cursor-default aria-disabled:text-white/30';
 
 /** With more tokens than this, a number is easier to read than dots. */
 const MAX_DOTS = 5;
@@ -46,8 +44,8 @@ interface NemesisCardTileProps {
 }
 
 /**
- * A nemesis card on a phone, when the nemesis does not have the room. The name opens the card; below it, the left
- * half removes life from a minion and the right half adds some.
+ * A nemesis card on a phone, when the nemesis does not have the room. The name opens the card;
+ * below it, a minion has a box to change its life.
  */
 export function NemesisCardTile({
   seen: { card, state, status, active, triggered, dead },
@@ -93,31 +91,14 @@ export function NemesisCardTile({
           <CounterBadge counter="shield" value={state.shield} className="text-sm" />
         )}
       </button>
-      <div className="relative flex">
-        <button
-          type="button"
-          aria-label={format(t.play.removeLife, { name })}
-          aria-disabled={!state.life}
-          onClick={() => onChange('life', -1)}
-          className={`${HALF} justify-start`}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          aria-label={format(t.play.addLife, { name })}
-          onClick={() => onChange('life', 1)}
-          className={`${HALF} justify-end`}
-        >
-          +
-        </button>
-        <span
-          aria-live="polite"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        >
-          <CounterBadge counter="life" value={state.life} className="text-[28px]" />
-        </span>
-      </div>
+      <CounterBox
+        look="minion"
+        name={name}
+        value={state.life}
+        onChange={(change) => onChange('life', change)}
+        className="mx-1.5 mb-1.5 h-11.5"
+        numberSize="text-[28px]"
+      />
     </div>
   );
 }

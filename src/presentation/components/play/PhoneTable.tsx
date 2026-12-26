@@ -6,11 +6,11 @@ import { HeaderButton } from '../HeaderButton';
 import { HomeIcon } from '../icons';
 import { SettingsButton } from '../SettingsButton';
 import { GraveholdTile } from './GraveholdTile';
+import { CounterBox } from './CounterBox';
 import { MarketStrip } from './MarketSummary';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { PhoneMage } from './PhoneMage';
 import { PhoneNemesisCards } from './PhoneNemesisCards';
-import { SplitLife } from './SplitLife';
 import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderTrack } from './TurnOrderTrack';
@@ -74,14 +74,14 @@ function NemesisPanel({
             {t.game.specialHealth}
           </span>
         ) : (
-          <div className="relative flex h-13 w-33 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-rose-800 bg-[#3a0d2c]">
-            <SplitLife
-              name={name}
-              life={life}
-              onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
-              className="text-[34px]"
-            />
-          </div>
+          <CounterBox
+            look="nemesis"
+            name={name}
+            value={life}
+            onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
+            className="h-13 w-33 shrink-0"
+            numberSize="text-[34px]"
+          />
         )}
       </div>
       {nemesisCards && (

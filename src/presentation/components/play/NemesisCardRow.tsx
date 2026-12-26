@@ -1,5 +1,5 @@
 import { useLocalize } from '@presentation/state/useLocalize';
-import { CounterBadge } from './CounterStepper';
+import { CounterBadge } from './CounterBadge';
 import { NEMESIS_CARD_STYLES, RESOLVED } from './nemesisCardStyles';
 import { ResolvedMark } from './ResolvedMark';
 import type { SeenCard } from './useCardsInPlay';

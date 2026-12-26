@@ -3,7 +3,9 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CardText } from '../CardText';
-import { CounterBadge, CounterStepper } from './CounterStepper';
+import { ShieldIcon } from '../icons';
+import { CounterBadge } from './CounterBadge';
+import { CounterBox } from './CounterBox';
 import { NEMESIS_CARD_STYLES, RESOLVED, TRIGGERED, TRIGGERED_BADGE } from './nemesisCardStyles';
 import { NemesisCardText } from './NemesisCardText';
 import { ResolvedMark } from './ResolvedMark';
@@ -18,6 +20,9 @@ interface NemesisCardPanelProps {
   /** Only when the players may discard the card, which is not during the nemesis turn. */
   onDiscard?: (() => void) | undefined;
 }
+
+/** The same size for every counter of a card, so that they line up. */
+const CARD_BOX = 'h-11.5 w-33 shrink-0';
 
 /** A nemesis card in full: its text, and what is counted on it. */
 export function NemesisCardPanel({
@@ -48,22 +53,25 @@ export function NemesisCardPanel({
           {triggered && <p className="text-sm font-bold">{t.play.powerTriggers}</p>}
         </div>
         {state.type === 'minion' && (
-          <CounterStepper
+          <CounterBox
+            look="minion"
             name={name}
-            counter="life"
             value={state.life}
-            badge={badge}
             onChange={(change) => onChange('life', change)}
+            className={CARD_BOX}
+            numberSize="text-[28px]"
           />
         )}
         {state.type === 'power' &&
           (onDiscard ? (
-            <CounterStepper
+            <CounterBox
+              look={triggered ? 'triggered' : 'power'}
               name={name}
               counter="tokens"
               value={state.tokens}
-              badge={badge}
               onChange={(change) => onChange('tokens', change)}
+              className={CARD_BOX}
+              numberSize="text-[28px]"
             />
           ) : (
             <CounterBadge
@@ -74,14 +82,17 @@ export function NemesisCardPanel({
           ))}
       </div>
       {(state.shield > 0 || card.shield !== undefined) && (
-        <div className="flex items-center justify-between text-sm">
+        <div className="mt-1 flex items-center justify-between text-sm">
           <span>{t.play.shieldLabel}</span>
-          <CounterStepper
+          <CounterBox
+            look="shield"
             name={name}
             counter="shield"
             value={state.shield}
-            badge="rounded-lg bg-slate-200 text-slate-950"
             onChange={(change) => onChange('shield', change)}
+            className={CARD_BOX}
+            numberSize="text-[28px]"
+            icon={<ShieldIcon width="0.8em" height="0.8em" />}
           />
         </div>
       )}

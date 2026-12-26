@@ -6,8 +6,8 @@ import { useLocalize } from '@presentation/state/useLocalize';
 import { ChevronDownIcon, HeartIcon } from '../icons';
 import { Breaches } from './Breaches';
 import { ChargeBars } from './ChargeBars';
+import { CounterBox } from './CounterBox';
 import { PlayerNumber } from './PlayerNumber';
-import { SplitLife } from './SplitLife';
 import type { SeatedMage } from './tableProps';
 
 interface PhoneMageProps {
@@ -87,16 +87,16 @@ export function PhoneMage({
           )}
         </div>
         {open ? (
-          <div className="relative flex h-14 w-34 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-600 bg-slate-800">
-            <SplitLife
-              name={name}
-              life={state.life}
-              max={MAGE_LIFE}
-              onChange={onChangeLife}
-              className="text-[38px]"
-              icon={<HeartIcon />}
-            />
-          </div>
+          <CounterBox
+            look="mage"
+            name={name}
+            value={state.life}
+            max={MAGE_LIFE}
+            onChange={onChangeLife}
+            className="h-14 w-34 shrink-0"
+            numberSize="text-[38px]"
+            icon={<HeartIcon />}
+          />
         ) : (
           <>
             <Breaches breaches={state.breaches} compact />

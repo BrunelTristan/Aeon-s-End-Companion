@@ -1,7 +1,7 @@
 import { GRAVEHOLD_LIFE } from '@domain/battle/Battle';
 import graveholdPicture from '@presentation/assets/gravehold.webp';
 import { useMessages } from '@presentation/i18n/useMessages';
-import { SplitLife } from './SplitLife';
+import { SplitCounter } from './SplitCounter';
 
 interface GraveholdTileProps {
   life: number;
@@ -25,9 +25,9 @@ export function GraveholdTile({ life, onChange, className }: GraveholdTileProps)
         height="320"
         className="absolute inset-0 size-full object-cover brightness-140"
       />
-      <SplitLife
+      <SplitCounter
         name={name}
-        life={life}
+        value={life}
         max={GRAVEHOLD_LIFE}
         onChange={onChange}
         className="text-[26px] text-shadow-[0_0_6px_#000,0_1px_3px_#000] wide:text-5xl"

@@ -11,8 +11,8 @@ import { GUTTER } from '../Screen';
 import { SettingsButton } from '../SettingsButton';
 import { Breaches } from './Breaches';
 import { ChargeBars } from './ChargeBars';
+import { CounterBox } from './CounterBox';
 import { GraveholdTile } from './GraveholdTile';
-import { LifeStepper } from './LifeStepper';
 import { MarketBand } from './MarketSummary';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { PlayerNumber } from './PlayerNumber';
@@ -67,15 +67,14 @@ export function WideTable({
             {battle.nemesisLife === null ? (
               <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
             ) : (
-              <LifeStepper
+              <CounterBox
+                look="nemesis"
                 name={nemesisName}
-                life={battle.nemesisLife}
+                value={battle.nemesisLife}
                 onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
-                buttonWidth="w-12"
-                className="shrink-0 gap-1"
-              >
-                <span className="min-w-21 text-center text-5xl">{battle.nemesisLife}</span>
-              </LifeStepper>
+                className="h-15 w-50 shrink-0"
+                numberSize="text-5xl"
+              />
             )}
             <div className="ml-auto max-w-118 min-w-0 flex-1 text-right text-sm text-rose-200">
               {nemesisCards ? (
@@ -120,19 +119,16 @@ export function WideTable({
                     <p className="text-[13px] text-slate-300">{name(mage.title)}</p>
                   </div>
                 </div>
-                <LifeStepper
+                <CounterBox
+                  look="mage"
                   name={mageName}
-                  life={state.life}
+                  value={state.life}
                   max={MAGE_LIFE}
                   onChange={(change) => onChangeLife({ kind: 'mage', seat }, change)}
-                  buttonWidth="w-14 min-[1100px]:w-16"
-                  className="max-w-90! justify-between"
-                >
-                  <span className="flex items-center gap-1.5 text-4xl">
-                    <HeartIcon />
-                    {state.life}
-                  </span>
-                </LifeStepper>
+                  className="h-14 max-w-90! shrink-0"
+                  numberSize="text-4xl"
+                  icon={<HeartIcon />}
+                />
                 <div className="flex-1 space-y-1.5 min-[1100px]:min-h-25 min-[1100px]:flex-none">
                   <MageAbility
                     mage={mage}

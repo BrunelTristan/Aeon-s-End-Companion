@@ -43,12 +43,11 @@ export function PhoneMage({
   const localize = useLocalize();
   const item = useRef<HTMLLIElement>(null);
   const name = localize(mage.name);
-  const opened = open && !playing;
 
-  // Once open, the panel may go past the bottom of the screen.
+  // Once open, by a tap or by a new turn, the panel may go past the bottom of the screen.
   useEffect(() => {
-    if (opened) item.current?.scrollIntoView?.({ block: 'nearest' });
-  }, [opened]);
+    if (open) item.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [open]);
 
   const highlight = playing ? 'border-2 border-violet-400' : 'border border-slate-700';
   const layout = open

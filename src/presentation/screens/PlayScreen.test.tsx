@@ -1,6 +1,6 @@
 import { act, createEvent, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
 import { createNemesisPlay } from '@domain/battle/NemesisPlay';
 import {
@@ -178,6 +178,35 @@ describe('PlayScreen', () => {
         if (kind === 'player') expect(removeLife(0)).toBeInTheDocument();
       },
     );
+
+    describe('when a mage plays who is not the first one', () => {
+      // jsdom has no scrollIntoView.
+      afterEach(() => Reflect.deleteProperty(Element.prototype, 'scrollIntoView'));
+
+      it('opens them in their place, and scrolls to them', async () => {
+        await startTurn(null);
+        const scrolledTo: unknown[] = [];
+        Element.prototype.scrollIntoView = vi.fn(function (this: Element) {
+          scrolledTo.push(this);
+        });
+        const names = () =>
+          mages()
+            .getAllByRole('heading')
+            .map(({ textContent }) => textContent);
+        const before = names();
+        act(() =>
+          useGameStore.getState().setBattle({
+            ...battle(),
+            turnOrder: { deck: [], drawn: [{ kind: 'player', seat: 2 }] },
+          }),
+        );
+
+        expect(names()).toEqual(before);
+        expect(removeLife(2)).toBeInTheDocument();
+        expect(removeLife(0)).not.toBeInTheDocument();
+        expect(scrolledTo).toEqual([mages().getAllByRole('heading')[2]?.closest('li')]);
+      });
+    });
 
     it('goes back to the mage who plays with a tap on their line', async () => {
       await startTurn('player');

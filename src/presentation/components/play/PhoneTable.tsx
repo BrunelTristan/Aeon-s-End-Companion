@@ -100,8 +100,9 @@ function NemesisPanel({
 }
 
 /**
- * The table on a phone: whoever plays gets the room, the others keep one line each. The players
- * can open another mage instead, until they go on with the turn.
+ * The table on a phone: whoever plays gets the room, the others keep one line each. The mages
+ * always stay in seat order. The players can open another mage instead, until they go on with the
+ * turn.
  */
 export function PhoneTable({
   setup,
@@ -122,7 +123,6 @@ export function PhoneTable({
   const mages = seatedMages(setup, battle);
   const playingSeat = turn?.kind === 'player' ? turn.seat : null;
   const playing = mages.find(({ seat }) => seat === playingSeat);
-  const inOrder = playing ? [playing, ...mages.filter((seated) => seated !== playing)] : mages;
   const [openedSeat, setOpenedSeat] = useState<number | null>(null);
 
   const openSeat = openedSeat ?? playingSeat;
@@ -172,7 +172,7 @@ export function PhoneTable({
             aria-label={t.prepare.mages}
             className={`flex flex-col gap-2 ${openSeat === null ? 'shrink-0' : 'flex-1'}`}
           >
-            {inOrder.map((seated) => {
+            {mages.map((seated) => {
               const { seat } = seated;
               const open = seat === openSeat;
               return (

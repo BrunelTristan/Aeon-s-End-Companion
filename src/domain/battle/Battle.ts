@@ -8,6 +8,13 @@ import {
   type TurnOrder,
 } from '@domain/turn-order/TurnOrder';
 import {
+  changeBreach,
+  endBreachTurn,
+  STARTING_BREACHES,
+  type Breach,
+  type BreachAction,
+} from './Breach';
+import {
   changeCounter,
   createNemesisPlay,
   discardFromPlay,
@@ -21,12 +28,6 @@ import {
 
 export const GRAVEHOLD_LIFE = 30;
 export const MAGE_LIFE = 10;
-
-export interface Breach {
-  readonly opened: boolean;
-  /** How many times a closed breach was focused; each focus turns it by a quarter. */
-  readonly quarterTurns: number;
-}
 
 export interface MageState {
   readonly life: number;
@@ -57,15 +58,6 @@ export type LifeTarget =
   | { readonly kind: 'mage'; readonly seat: number };
 
 /**
- * The most common starting breaches: only the first is open. The catalogue does not have the
- * starting breaches of each mage yet.
- */
-const STARTING_BREACHES: readonly Breach[] = [true, false, false, false].map((opened) => ({
-  opened,
-  quarterTurns: 0,
-}));
-
-/**
  * The first moment of a game: full life, no charge, and a shuffled turn order deck.
  *
  * @param nemesisDeck next card first; null when the players use their own
@@ -93,7 +85,12 @@ export function drawBattleTurn(battle: Battle, random: RandomSource): Battle {
   if (nemesisCards && nemesisStep(nemesisCards)) return battle;
   const turnOrder = drawTurn(battle.turnOrder, random);
   const begin = currentTurn(turnOrder)?.kind === 'nemesis' ? startNemesisTurn : endNemesisTurn;
-  return { ...battle, turnOrder, nemesisCards: nemesisCards && begin(nemesisCards) };
+  return {
+    ...battle,
+    turnOrder,
+    nemesisCards: nemesisCards && begin(nemesisCards),
+    mages: battle.mages.map((mage) => ({ ...mage, breaches: mage.breaches.map(endBreachTurn) })),
+  };
 }
 
 const withCards = (battle: Battle, change: (play: NemesisPlay) => NemesisPlay): Battle =>
@@ -155,3 +152,17 @@ export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
 /** Uses a mage's power, which spends all its charges. Changes nothing while charges are missing. */
 export const activatePower = (battle: Battle, seat: number): Battle =>
   withMage(battle, seat, (mage) => (isPowerReady(mage) ? { ...mage, charges: 0 } : mage));
+
+/** Focuses, opens or destroys a breach of a mage, or undoes it. Breach I has the index 0. */
+export const changeMageBreach = (
+  battle: Battle,
+  seat: number,
+  index: number,
+  action: BreachAction,
+): Battle =>
+  withMage(battle, seat, (mage) => ({
+    ...mage,
+    breaches: mage.breaches.map((breach, at) =>
+      at === index ? changeBreach(breach, action) : breach,
+    ),
+  }));

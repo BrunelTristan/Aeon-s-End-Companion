@@ -1,4 +1,5 @@
 import type { Battle, LifeTarget, MageState } from '@domain/battle/Battle';
+import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { Mage } from '@domain/catalog/Mage';
 import type { GameSetup } from '@domain/setup/GameSetup';
@@ -18,8 +19,13 @@ export interface PowerActions {
   onActivatePower: (seat: number) => void;
 }
 
+/** What the players can do with a breach of a mage, given their seat. Breach I has the index 0. */
+export interface BreachActions {
+  onChangeBreach: (seat: number, index: number, action: BreachAction) => void;
+}
+
 /** What both versions of the table (phone and wide screen) need. */
-export interface TableProps extends CardActions, PowerActions {
+export interface TableProps extends CardActions, PowerActions, BreachActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */

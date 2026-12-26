@@ -127,7 +127,10 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Mage board
   - [x] Charges: add or remove them, and activate the power once they are full
   - [ ] Final charge symbol: the lightning bolt (`ChargeIcon`) is a placeholder
-  - [ ] Opened breaches
+  - [x] Breaches: focus, open, destroy or undo it, with the usual costs; a breach focused this turn glows
+  - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
+  - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell
+  - [ ] Special breaches and their costs (Gygar, Lucien, Stake, Raven, …) in the catalogue
 - [ ] Unique cards of the mages
   - [x] Card data: starting cards and side cards (swap zone, facet deck, …) of every mage of the catalogue, in English
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)

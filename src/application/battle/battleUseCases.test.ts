@@ -83,6 +83,12 @@ describe('battle use cases', () => {
     expect(dependencies.activatePower.execute(full, 0).mages[0]?.charges).toBe(0);
   });
 
+  it('focuses a breach', async () => {
+    const { dependencies, battle } = await startedGame();
+    const focused = dependencies.changeBreach.execute(battle, 0, 1, 'focus');
+    expect(focused.mages[0]?.breaches[1]?.quarterTurns).toBe(1);
+  });
+
   it('changes a life total', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.changeLife.execute(battle, { kind: 'gravehold' }, -2).graveholdLife).toBe(

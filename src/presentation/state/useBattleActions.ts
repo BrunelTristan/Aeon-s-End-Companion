@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import type { Battle, LifeTarget } from '@domain/battle/Battle';
+import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { navigate } from '@presentation/navigation/router';
@@ -13,6 +14,7 @@ export function useBattleActions() {
     changeLife,
     changeCharges,
     activatePower,
+    changeBreach,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,
@@ -44,6 +46,8 @@ export function useBattleActions() {
       changeCharges: (seat: number, change: number) =>
         update((battle) => changeCharges.execute(battle, seat, change)),
       activatePower: (seat: number) => update((battle) => activatePower.execute(battle, seat)),
+      changeBreach: (seat: number, index: number, action: BreachAction) =>
+        update((battle) => changeBreach.execute(battle, seat, index, action)),
       nextCard: () => update((battle) => resolveNemesisCard.execute(battle)),
       changeCard: (index: number, counter: CardCounter, change: number) =>
         update((battle) => changeNemesisCard.execute(battle, index, counter, change)),
@@ -56,6 +60,7 @@ export function useBattleActions() {
     changeLife,
     changeCharges,
     activatePower,
+    changeBreach,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,

@@ -112,6 +112,7 @@ export function PhoneTable({
   onChangeCard,
   onChangeCharges,
   onActivatePower,
+  onChangeBreach,
   onOpenCard,
   onOpenPower,
   onQuit,
@@ -184,6 +185,7 @@ export function PhoneTable({
                   onChangeLife={(change) => onChangeLife({ kind: 'mage', seat }, change)}
                   onChangeCharges={onChangeCharges}
                   onActivatePower={onActivatePower}
+                  onChangeBreach={onChangeBreach}
                   onOpenPower={() => onOpenPower(seat)}
                 />
               );

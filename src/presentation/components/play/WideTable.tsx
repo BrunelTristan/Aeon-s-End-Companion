@@ -3,13 +3,14 @@ import { currentTurn } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
+import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideScreen';
 import { CardText } from '../CardText';
 import { HeaderButton } from '../HeaderButton';
 import { HeartIcon, HomeIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { GUTTER } from '../Screen';
 import { SettingsButton } from '../SettingsButton';
-import { Breaches } from './Breaches';
+import { BreachList, BreachRow } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { GraveholdTile } from './GraveholdTile';
@@ -30,12 +31,16 @@ export function WideTable({
   onChangeLife,
   onChangeCharges,
   onActivatePower,
+  onChangeBreach,
   onChangeCard,
   onDiscardCard,
   onQuit,
 }: TableProps) {
   const t = useMessages();
   const name = useLocalize();
+  const computer = useComputerScreen();
+  // Up to three cards in a row are always wide enough for every action on the breaches.
+  const complete = useLargeScreen() || setup.mages.length < 4;
   const turn = currentTurn(battle.turnOrder);
   const { nemesisCards } = battle;
   const nemesisName = name(setup.nemesis.name);
@@ -142,7 +147,11 @@ export function WideTable({
                   <h3 className="font-bold">{name(mage.abilityName)}</h3>
                   <CardText text={name(mage.ability)} />
                 </div>
-                <Breaches breaches={state.breaches} />
+                {computer ? (
+                  <BreachList seated={seated} onChangeBreach={onChangeBreach} complete={complete} />
+                ) : (
+                  <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
+                )}
               </li>
             );
           })}

@@ -120,6 +120,19 @@ export const ChargeIcon = ({
   </Icon>
 );
 
+/** Destroying a breach. A placeholder, and the only place that draws the symbol. */
+export const DestroyIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />
+  </Icon>
+);
+
+export const UndoIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4" />
+  </Icon>
+);
+
 export const HomeIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" />

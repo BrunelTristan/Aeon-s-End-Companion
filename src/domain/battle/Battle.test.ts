@@ -12,6 +12,7 @@ import {
   changeBattleCard,
   changeCharges,
   changeLife,
+  changeMageBreach,
   discardBattleCard,
   drawBattleTurn,
   isPowerReady,
@@ -19,6 +20,7 @@ import {
   startBattle,
   type Battle,
 } from './Battle';
+import { isFocusedThisTurn } from './Breach';
 
 const random = constantRandom(0.5);
 
@@ -51,6 +53,30 @@ describe('Battle', () => {
       false,
     ]);
     expect(battle.turnOrder.deck).toHaveLength(6);
+  });
+
+  describe('breaches', () => {
+    const turns = (battle: Battle) =>
+      battle.mages.map(({ breaches }) => breaches.map(({ quarterTurns }) => quarterTurns));
+
+    it('changes one breach of one mage', () => {
+      expect(turns(changeMageBreach(battleFor(2), 1, 2, 'focus'))).toEqual([
+        [0, 0, 0, 0],
+        [0, 0, 1, 0],
+      ]);
+    });
+
+    it('forgets which breaches were focused when the next turn is drawn', () => {
+      const focused = changeMageBreach(
+        changeMageBreach(battleFor(2), 0, 1, 'focus'),
+        1,
+        2,
+        'focus',
+      );
+      const next = drawBattleTurn(focused, random);
+      expect(turns(next)).toEqual(turns(focused));
+      expect(next.mages.flatMap(({ breaches }) => breaches).some(isFocusedThisTurn)).toBe(false);
+    });
   });
 
   describe('charges', () => {

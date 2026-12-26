@@ -16,7 +16,7 @@ import { useBattleActions } from '@presentation/state/useBattleActions';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-/** The game being played: turn order, nemesis cards, life totals and charges. The back button asks before leaving it. */
+/** The game being played: turn order, nemesis cards, life totals, charges and breaches. The back button asks before leaving it. */
 export function PlayScreen() {
   const t = useMessages();
   const wide = useWideScreen();
@@ -65,6 +65,7 @@ export function PlayScreen() {
         onChangeLife={actions.changeLife}
         onChangeCharges={actions.changeCharges}
         onActivatePower={actions.activatePower}
+        onChangeBreach={actions.changeBreach}
         onChangeCard={actions.changeCard}
         onDiscardCard={actions.discardCard}
         onOpenCard={setOpenCardId}

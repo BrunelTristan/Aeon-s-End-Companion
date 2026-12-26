@@ -4,14 +4,14 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { ChevronDownIcon, HeartIcon } from '../icons';
-import { Breaches } from './Breaches';
+import { BreachRow, CompactBreaches } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { Charges } from './Charges';
 import { CounterBox } from './CounterBox';
 import { PlayerNumber } from './PlayerNumber';
-import type { PowerActions, SeatedMage } from './tableProps';
+import type { BreachActions, PowerActions, SeatedMage } from './tableProps';
 
-interface PhoneMageProps extends PowerActions {
+interface PhoneMageProps extends PowerActions, BreachActions {
   seated: SeatedMage;
   /** It is this mage's turn: highlighted, even when another mage is open. */
   playing: boolean;
@@ -25,7 +25,7 @@ interface PhoneMageProps extends PowerActions {
 }
 
 /**
- * A mage on a phone: one line, or a full panel where life and charges can change. The mage who plays has the
+ * A mage on a phone: one line, or a full panel where life, charges and breaches can change. The mage who plays has the
  * panel; a tap on another one opens theirs instead. Only the highlight tells whose turn it is.
  */
 export function PhoneMage({
@@ -35,6 +35,7 @@ export function PhoneMage({
   onToggle,
   onChangeLife,
   onOpenPower,
+  onChangeBreach,
   ...powerActions
 }: PhoneMageProps) {
   const { seat, mage, state } = seated;
@@ -103,7 +104,7 @@ export function PhoneMage({
           />
         ) : (
           <>
-            <Breaches breaches={state.breaches} compact />
+            <CompactBreaches breaches={state.breaches} />
             <strong className="flex w-11.5 shrink-0 items-center justify-end gap-1 text-[23px] leading-none font-bold">
               <HeartIcon />
               <span aria-hidden="true">{state.life}</span>
@@ -126,7 +127,7 @@ export function PhoneMage({
             </button>
             <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
-          <Breaches breaches={state.breaches} />
+          <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
         </>
       )}
     </li>

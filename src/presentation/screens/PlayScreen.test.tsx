@@ -10,7 +10,7 @@ import {
   testCatalog,
 } from '../../test/catalogFixtures';
 import { renderApp } from '../../test/renderApp';
-import { setWideScreen } from '../../test/wideScreen';
+import { setScreen, setWideScreen } from '../../test/wideScreen';
 
 const click = async (name: string | RegExp) =>
   userEvent.click(await screen.findByRole('button', { name }));
@@ -112,7 +112,7 @@ describe('PlayScreen', () => {
     await userEvent.click(buttons[2] as HTMLElement);
     expect(battle().nemesisLife).toBe((nemesisLife ?? 0) - 1);
     expect(battle().mages.map(({ life }) => life)).toEqual([10, 9]);
-    expect(mages().getByText('9')).toBeInTheDocument();
+    expect(mages().getByText('9 life')).toBeInTheDocument();
   });
 
   describe('life on a phone', () => {
@@ -559,6 +559,139 @@ describe('PlayScreen', () => {
     it('asks for the physical deck when the app cannot build one', async () => {
       await startGame();
       expect(screen.getByText('Use your own nemesis deck')).toBeInTheDocument();
+    });
+  });
+
+  describe('breaches', () => {
+    /** Starts a game and draws turns until a player has theirs. */
+    const playing = async () => {
+      await startGame();
+      while (!/^Player/.test(status() ?? '')) await click(/^Draw turn/);
+      const seat = Number(/\d/.exec(status() ?? '')?.[0]) - 1;
+      return { seat, breach: (index: number) => battle().mages[seat]?.breaches[index] };
+    };
+    const rings = (seat: number) => {
+      const item = mages()
+        .getAllByRole('list', { name: 'Breaches' })
+        .map((list) => within(list));
+      return item[seat]!;
+    };
+
+    it('focuses a breach with two taps, which lowers its cost and makes it glow', async () => {
+      const { breach } = await playing();
+      expect(screen.getByRole('button', { name: /^Breach II: Closed.*5/ })).toBeInTheDocument();
+      await click(/^Breach II:/);
+      expect(screen.queryByRole('button', { name: /^Breach III:/ })).not.toBeInTheDocument();
+      await click(/^Focus breach II 2/);
+      expect(breach(1)).toMatchObject({ quarterTurns: 1, opened: false });
+      const focused = screen.getByRole('button', {
+        name: /^Breach II: Closed, focused this turn.*4/,
+      });
+      expect(focused).toHaveFocus();
+      expect(screen.getByRole('button', { name: /^Breach III:/ })).toBeInTheDocument();
+    });
+
+    it('goes back to the breaches with another tap, without changing anything', async () => {
+      await playing();
+      const before = battle();
+      await click(/^Breach II:/);
+      await click(/^Breach II:/);
+      expect(screen.getByRole('button', { name: /^Breach IV:/ })).toBeInTheDocument();
+      expect(battle()).toBe(before);
+    });
+
+    it('opens a breach, then undoes it', async () => {
+      const { breach } = await playing();
+      await click(/^Breach III:/);
+      await click(/^Open breach III 9/);
+      expect(breach(2)?.opened).toBe(true);
+      await click('Breach III: Open');
+      expect(screen.queryByRole('button', { name: /^Focus/ })).not.toBeInTheDocument();
+      await click('Turn back breach III');
+      expect(breach(2)?.opened).toBe(false);
+    });
+
+    it('only offers to open a breach in its last position', async () => {
+      await playing();
+      for (let turn = 0; turn < 3; turn++) {
+        await click(/^Breach II:/);
+        await click(/^Focus breach II/);
+      }
+      await click(/^Breach II:/);
+      expect(screen.queryByRole('button', { name: /^Focus/ })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^Open breach II 2/ })).toBeInTheDocument();
+    });
+
+    it('destroys a breach, then restores it', async () => {
+      const { breach } = await playing();
+      await click('Breach I: Open');
+      expect(screen.queryByRole('button', { name: /^Turn back/ })).not.toBeInTheDocument();
+      await click('Destroy breach I');
+      expect(breach(0)?.destroyed).toBe(true);
+      await click('Breach I: Destroyed');
+      await click('Restore breach I');
+      expect(screen.getByRole('button', { name: 'Breach I: Open' })).toBeInTheDocument();
+    });
+
+    it('keeps the glow of every mage on their line, until the next turn', async () => {
+      await playing();
+      await click(/^Breach II:/);
+      await click(/^Focus/);
+      const other = mages()
+        .getAllByRole('button', { expanded: false })
+        .find(({ textContent }) => !/Breach/.test(textContent));
+      if (!other) throw new Error('No other mage');
+      await userEvent.click(other);
+      // The other mage is open now: whoever plays is reduced, and still glows.
+      expect(rings(0).getByText('Breach II: Closed, focused this turn')).toBeInTheDocument();
+      await click(/^Breach III:/);
+      await click(/^Focus/);
+      expect(rings(1).getByText('Breach III: Closed, focused this turn')).toBeInTheDocument();
+      await click(/^Draw turn/);
+      expect(screen.queryByText(/focused this turn/)).not.toBeInTheDocument();
+    });
+
+    const firstMage = () =>
+      within(mages().getAllByRole('list', { name: 'Breaches' })[0] as HTMLElement);
+
+    it.each([
+      { players: 3, screen: 'computer' },
+      { players: 4, screen: 'large' },
+    ] as const)(
+      'shows every action when there is room ($players players, $screen)',
+      async ({ players, screen: size }) => {
+        await startGame({ players });
+        act(() => setScreen(size));
+        const press = (name: RegExp | string) =>
+          userEvent.click(firstMage().getByRole('button', { name }));
+        await press(/^Focus breach III/);
+        await press('Turn back breach III');
+        await press('Destroy breach IV');
+        expect(battle().mages[0]?.breaches[2]?.quarterTurns).toBe(0);
+        expect(battle().mages[0]?.breaches[3]?.destroyed).toBe(true);
+        await press('Restore breach IV');
+        expect(battle().mages[0]?.breaches[3]?.destroyed).toBe(false);
+        expect(firstMage().queryByRole('button', { name: /^Breach/ })).not.toBeInTheDocument();
+      },
+    );
+
+    it('keeps the rarer actions behind the breach with four mages on a small computer', async () => {
+      await startGame({ players: 4 });
+      act(() => setScreen('computer'));
+      const press = (name: RegExp | string) =>
+        userEvent.click(firstMage().getByRole('button', { name }));
+      await press(/^Focus breach III/);
+      await press(/^Open breach II /);
+      expect(battle().mages[0]?.breaches.map(({ opened }) => opened)).toEqual([
+        true,
+        true,
+        false,
+        false,
+      ]);
+      expect(screen.queryByRole('button', { name: /^Destroy/ })).not.toBeInTheDocument();
+      await press(/^Breach III:/);
+      await press('Turn back breach III');
+      expect(battle().mages[0]?.breaches[2]?.quarterTurns).toBe(0);
     });
   });
 

@@ -80,5 +80,6 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 ## What is missing
 
 - **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
-- **Nemesis cards, manual**: breaches and the turn order deck cannot be changed yet.
+- **Breaches**: every mage starts with breach I open and the others closed, at the usual costs. The starting and special breaches of each mage are not in the catalogue yet.
+- **Nemesis cards, manual**: the turn order deck cannot be changed yet.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

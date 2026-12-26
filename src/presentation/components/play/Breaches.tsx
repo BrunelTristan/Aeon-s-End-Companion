@@ -1,63 +1,127 @@
-import type { Breach } from '@domain/battle/Battle';
+import type { Breach, BreachAction } from '@domain/battle/Breach';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { BreachLabel, PaidBreachActions, RareBreachActions } from './BreachActions';
+import { BreachRing } from './BreachRing';
+import type { BreachActions, SeatedMage } from './tableProps';
+import { useSelectedBreach } from './useSelectedBreach';
 
-const NUMERALS = ['I', 'II', 'III', 'IV'];
-
-/** The gold quarter of a closed breach, for each focus position. */
-const GOLD_QUARTER = [
-  'border-t-amber-300',
-  'border-r-amber-300',
-  'border-b-amber-300',
-  'border-l-amber-300',
-];
-
-/** An open breach is a gold ring; a closed one is grey, with a gold quarter showing its position. */
-const ringColor = ({ opened, quarterTurns }: Breach) =>
-  opened
-    ? 'border-amber-300'
-    : `border-slate-300 ${GOLD_QUARTER[quarterTurns % GOLD_QUARTER.length] ?? ''}`;
-
-interface BreachesProps {
-  breaches: readonly Breach[];
-  /** Small rings only, for a mage who is not playing. */
-  compact?: boolean;
+interface BreachesProps extends BreachActions {
+  seated: SeatedMage;
 }
 
-/** A mage's breaches. A computer stacks them, to leave room for spells beside each one. */
-export function Breaches({ breaches, compact = false }: BreachesProps) {
+/** Small rings only, for a mage who is reduced to one line. */
+export function CompactBreaches({ breaches }: { breaches: readonly Breach[] }) {
   const t = useMessages();
   return (
-    <ul
-      aria-label={t.play.breaches}
-      className={
-        compact
-          ? 'flex shrink-0 gap-1.25'
-          : 'flex min-[1100px]:wide:flex-col min-[1100px]:wide:gap-2'
-      }
-    >
-      {breaches.map((breach, index) => {
-        const status = breach.opened ? t.play.breachOpen : t.play.breachClosed;
-        const color = ringColor(breach);
-        if (compact) {
-          return (
-            <li key={index} className={`size-5.5 rounded-full border-3 ${color}`}>
-              <span className="sr-only">
-                {NUMERALS[index]}: {status}
-              </span>
-            </li>
-          );
-        }
+    <ul aria-label={t.play.breaches} className="flex shrink-0 gap-1.25">
+      {breaches.map((breach, index) => (
+        <li key={index}>
+          <BreachRing breach={breach} index={index} compact />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The breaches of a mage in one row, on a phone or a tablet. A tap on one gives the whole row to its
+ * actions, and another tap on it gives the row back.
+ */
+export function BreachRow({ seated: { seat, state }, onChangeBreach }: BreachesProps) {
+  const t = useMessages();
+  const { list, selected, toggle, act } = useSelectedBreach(seat, onChangeBreach);
+  return (
+    <ul ref={list} aria-label={t.play.breaches} className="flex min-h-19 wide:max-w-90!">
+      {state.breaches.map((breach, index) => {
+        const open = selected === index;
+        if (selected !== null && !open) return null;
+        const props = {
+          breach,
+          index,
+          onAction: (action: BreachAction) => act(index, action),
+        };
         return (
           <li
             key={index}
-            className="flex flex-1 flex-col items-center gap-1.5 text-xs min-[1100px]:wide:flex-row min-[1100px]:wide:gap-3 min-[1100px]:wide:text-sm"
+            className={`flex min-w-0 flex-1 ${open ? 'flex-wrap items-center gap-1.5' : ''}`}
           >
-            <span
-              className={`flex size-11.5 items-center justify-center rounded-full border-4 text-sm font-extrabold text-slate-50 min-[1100px]:wide:size-10.5 ${color}`}
+            <button
+              type="button"
+              data-breach={index}
+              aria-expanded={open}
+              onClick={() => toggle(index)}
+              className={`flex flex-col items-center rounded-[10px] text-xs ${open ? 'min-h-13 w-13 shrink-0 justify-center' : 'flex-1 gap-1.5 py-1 hover:bg-slate-800/70'}`}
             >
-              {NUMERALS[index]}
-            </span>{' '}
-            <span className={breach.opened ? 'text-amber-300' : 'text-slate-400'}>{status}</span>
+              <BreachRing breach={breach} index={index} />
+              {!open && <BreachLabel breach={breach} index={index} />}
+            </button>
+            {open && (
+              <>
+                {breach.opened || breach.destroyed ? (
+                  <span className="flex-1 text-sm">
+                    <BreachLabel breach={breach} index={index} />
+                  </span>
+                ) : (
+                  <PaidBreachActions {...props} />
+                )}
+                <RareBreachActions {...props} />
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * The breaches of a mage on a computer, stacked. Focusing and opening are always shown. So is the
+ * rest when there is room; otherwise a click on the breach shows it.
+ */
+export function BreachList({
+  seated: { seat, state },
+  onChangeBreach,
+  complete,
+}: BreachesProps & { complete: boolean }) {
+  const ring = 'mr-1 flex size-11 shrink-0 items-center justify-center rounded-full';
+  const t = useMessages();
+  const { list, selected, toggle, act } = useSelectedBreach(seat, onChangeBreach);
+  return (
+    <ul ref={list} aria-label={t.play.breaches} className="flex max-w-90! flex-col gap-2 text-sm">
+      {state.breaches.map((breach, index) => {
+        const open = selected === index;
+        const closed = !breach.opened && !breach.destroyed;
+        const props = {
+          breach,
+          index,
+          onAction: (action: BreachAction) => act(index, action),
+        };
+        return (
+          <li key={index} className="flex items-center gap-1.5">
+            {complete ? (
+              // Takes the focus when the button used disappears.
+              <span data-breach={index} tabIndex={-1} className={ring}>
+                <BreachRing breach={breach} index={index} />
+              </span>
+            ) : (
+              <button
+                type="button"
+                data-breach={index}
+                aria-expanded={open}
+                onClick={() => toggle(index)}
+                className={`${ring} hover:bg-slate-800`}
+              >
+                <BreachRing breach={breach} index={index} />
+              </button>
+            )}
+            {closed && !open ? (
+              <PaidBreachActions {...props} />
+            ) : (
+              <span className="flex-1">
+                <BreachLabel breach={breach} index={index} />
+              </span>
+            )}
+            {(complete || open) && <RareBreachActions {...props} aligned={complete} />}
           </li>
         );
       })}

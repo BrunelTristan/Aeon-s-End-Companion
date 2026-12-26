@@ -111,7 +111,7 @@ Everything is built and must work in **English** first. The **French translation
 
 - [ ] Nemesis deck automation: tiered deck by player count, guided nemesis turn with attacks, powers and minions (_Némésis management_, full version; idea from L)
   - [x] Card data: basic, upgraded basic and own cards of every nemesis of the catalogue, plus their side cards (strikes, acolytes, pods, …), in English
-  - [ ] French texts: only the basic cards of Aeon's End and The Outer Dark have one
+  - [ ] French texts: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
   - [x] Mother of Rust, The Coven and Experiment 153, with their cards: they have no life of their own, so the app shows "Special life"
   - [ ] Number of copies of the side cards (6 Spell Fetters, 4 Orps, …)
   - [x] Build the deck by player count and tier

@@ -8280,7 +8280,7 @@
       },
       "text": {
         "en": "Unleash twice and Gravehold suffers 3 damage.\n{or}\nPlace the most recently discarded minion card in the nemesis discard pile back into play.",
-        "fr": "Déchaîné, deux fois. Puis Gravehold subit 3 dégâts.\n{or}\nRemettez en jeu le serviteur ayant été défaussé le plus récemment."
+        "fr": "Déchaîné deux fois. Puis Gravehold subit 3 dégâts.\n{or}\nRemettez en jeu le serviteur ayant été défaussé le plus récemment."
       }
     },
     {
@@ -8339,7 +8339,7 @@
       },
       "text": {
         "en": "Unleash twice.\nThe player with the most prepped spells discards their most expensive prepped spell.",
-        "fr": "Déchaîné, deux fois. Le joueur ayant le plus grand nombre de sorts préparés défausse son sort préparé le plus cher."
+        "fr": "Déchaîné deux fois.\nLe joueur ayant le plus grand nombre de sorts préparés défausse son sort préparé le plus cher."
       }
     },
     {
@@ -8368,7 +8368,7 @@
       },
       "text": {
         "en": "{discard} Spend 6 Æ.\n{power} Unleash twice.",
-        "fr": "{discard} Dépensez 6 Æ.\n{power} Déchaîné, deux fois."
+        "fr": "{discard} Dépensez 6 Æ.\n{power} Déchaîné deux fois."
       },
       "power": 2
     },
@@ -8383,7 +8383,7 @@
       },
       "text": {
         "en": "Any player places their discard pile on top of their deck, shuffles it, and then destroys the top four cards of their deck.\nThen, Unleash twice.",
-        "fr": "Un joueur place sa défausse sur sa pioche, mélange le tout, puis détruit les quatre premières cartes de son paquet. Puis, Déchaîné, deux fois."
+        "fr": "Un joueur place sa défausse sur sa pioche, mélange le tout, puis détruit les quatre premières cartes de son paquet.\nPuis, Déchaîné deux fois."
       }
     },
     {
@@ -8412,7 +8412,7 @@
       },
       "text": {
         "en": "Unleash twice.\nAny player suffers 2 damage.",
-        "fr": "Déchaîné, deux fois. Un joueur subit 2 dégâts."
+        "fr": "Déchaîné deux fois.\nUn joueur subit 2 dégâts."
       }
     },
     {
@@ -8426,7 +8426,7 @@
       },
       "text": {
         "en": "**Persistent:** Unleash twice.",
-        "fr": "**Durable :** Déchaîné, deux fois."
+        "fr": "**Durable :** Déchaîné deux fois."
       },
       "health": 14
     },
@@ -8456,7 +8456,7 @@
       },
       "text": {
         "en": "Unleash twice.\nThe player with the most opened breaches destroys four cards in hand or suffers 4 damage.",
-        "fr": "Déchaîné, deux fois. Le joueur ayant le plus grand nombre de brèches ouvertes doit détruire quatre cartes de sa main ou subit 4 dégâts."
+        "fr": "Déchaîné deux fois.\nLe joueur ayant le plus grand nombre de brèches ouvertes doit détruire quatre cartes de sa main ou subit 4 dégâts."
       }
     },
     {
@@ -8485,7 +8485,7 @@
       },
       "text": {
         "en": "{discard} Destroy two prepped spells that each cost 3 Æ or more.\n{power} Unleash three times.",
-        "fr": "{discard} Détruisez deux sorts préparés coûtant chacun 3 Æ ou plus.\n{power} Déchaîné, trois fois."
+        "fr": "{discard} Détruisez deux sorts préparés coûtant chacun 3 Æ ou plus.\n{power} Déchaîné trois fois."
       },
       "power": 1
     },
@@ -8500,7 +8500,7 @@
       },
       "text": {
         "en": "Unleash.\nAny player suffers 3 damage and draws a card.",
-        "fr": "Déchaîné. Un joueur subit 3 dégâts puis pioche une carte."
+        "fr": "Déchaîné.\nUn joueur subit 3 dégâts puis pioche une carte."
       }
     },
     {
@@ -8514,7 +8514,7 @@
       },
       "text": {
         "en": "Unleash.\nGravehold suffers 3 damage.",
-        "fr": "Déchaîné. Gravehold subit 3 dégâts."
+        "fr": "Déchaîné.\nGravehold subit 3 dégâts."
       }
     },
     {
@@ -8542,7 +8542,7 @@
       },
       "text": {
         "en": "Unleash twice.\nGravehold suffers 4 damage.",
-        "fr": "Déchaîné, deux fois. Gravehold subit 4 dégâts."
+        "fr": "Déchaîné deux fois.\nGravehold subit 4 dégâts."
       }
     },
     {
@@ -8582,10 +8582,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Broodwomb"
+        "en": "Broodwomb",
+        "fr": "Matrice de Croissance"
       },
       "text": {
-        "en": "If there is at least one husk in play, prevent all damage dealt to this minion.\n**Persistent:** Place a husk into play."
+        "en": "If there is at least one husk in play, prevent all damage dealt to this minion.\n**Persistent:** Place a husk into play.",
+        "fr": "S'il y a au moins une bogue en jeu, tous les dégâts infligés à ce serviteur sont annulés.\n**Durable :** Placez une bogue en jeu."
       },
       "health": 5
     },
@@ -8596,10 +8598,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Endless Throng"
+        "en": "Endless Throng",
+        "fr": "Nuée Sans Fin"
       },
       "text": {
-        "en": "Carapace Queen Swarms."
+        "en": "Carapace Queen Swarms.",
+        "fr": "Reine Carapace Essaime."
       }
     },
     {
@@ -8609,10 +8613,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Hatch"
+        "en": "Hatch",
+        "fr": "Éclosion"
       },
       "text": {
-        "en": "Place a husk into play for each turn order card in the turn order discard pile."
+        "en": "Place a husk into play for each turn order card in the turn order discard pile.",
+        "fr": "Placez une bogue en jeu pour chaque carte Ordre du tour dans la défausse d'ordre du tour."
       }
     },
     {
@@ -8622,10 +8628,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Blot the Sun"
+        "en": "Blot the Sun",
+        "fr": "Cacher le Soleil"
       },
       "text": {
-        "en": "{discard} Lose 4 charges.\n{power} Carapace Queen Swarms. Unleash. Carapace Queen Swarms."
+        "en": "{discard} Lose 4 charges.\n{power} Carapace Queen Swarms. Unleash. Carapace Queen Swarms.",
+        "fr": "{discard} Perdez 4 charges.\n{power} Reine Carapace Essaime. Déchaîné. Reine Carapace Essaime."
       },
       "power": 2
     },
@@ -8636,10 +8644,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Foul Multitudes"
+        "en": "Foul Multitudes",
+        "fr": "Multitudes Immondes"
       },
       "text": {
-        "en": "Husks have 2 life.\nDamaged husks heal to full life at the end of each turn.\n{immediately} Unleash.\n{power} Carapace Queen Swarm."
+        "en": "Husks have 2 life.\nDamaged husks heal to full life at the end of each turn.\n{immediately} Unleash.\n{power} Carapace Queen Swarm.",
+        "fr": "Les bogues ont 2 points de vie.\nLes bogues ayant subi des dégâts récupèrent tous leurs points de vie à la fin de chaque tour.\n{immediately} Déchaîné.\n{power} Reine Carapace Essaime."
       },
       "power": 3
     },
@@ -8650,10 +8660,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Infest"
+        "en": "Infest",
+        "fr": "Infester"
       },
       "text": {
-        "en": "Carapace Queen Swarms twice.\n{or}\nAny player suffers 4 damage."
+        "en": "Carapace Queen Swarms twice.\n{or}\nAny player suffers 4 damage.",
+        "fr": "Reine Carapace Essaime deux fois.\n{or}\nUn joueur subit 4 dégâts."
       }
     },
     {
@@ -8663,10 +8675,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Legion Beacon"
+        "en": "Legion Beacon",
+        "fr": "Signal de la Légion"
       },
       "text": {
-        "en": "{immediately} Unleash twice.\n{power} Discard half of the husks in play, rounded up. Gravehold suffers 2 damage for each husk discarded this way. Carapace Queen Swarms."
+        "en": "{immediately} Unleash twice.\n{power} Discard half of the husks in play, rounded up. Gravehold suffers 2 damage for each husk discarded this way. Carapace Queen Swarms.",
+        "fr": "{immediately} Déchaîné deux fois.\n{power} Défaussez la moitié des bogues en jeu, arrondie au supérieur. Gravehold subit 2 dégâts par bogue ainsi défaussée. Reine Carapace Essaime."
       },
       "power": 2
     },
@@ -8677,10 +8691,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Maggot Engine"
+        "en": "Maggot Engine",
+        "fr": "Fabrique à Asticots"
       },
       "text": {
-        "en": "{immediately} Unleash three times. Then, set this minion's life equal to twice the number of husks in play.\n**Persistent:** Swarm."
+        "en": "{immediately} Unleash three times. Then, set this minion's life equal to twice the number of husks in play.\n**Persistent:** Swarm.",
+        "fr": "{immediately} Déchaîné trois fois. Puis ajustez la vie de ce serviteur au double du nombre de bogues en jeu.\n**Durable :** Reine Carapace Essaime."
       }
     },
     {
@@ -8690,10 +8706,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Spawn"
+        "en": "Spawn",
+        "fr": "Pondre"
       },
       "text": {
-        "en": "Carapace Queen Swarms.\nUnleash.\nCarapace Queen Swarms."
+        "en": "Carapace Queen Swarms.\nUnleash.\nCarapace Queen Swarms.",
+        "fr": "Reine Carapace Essaime.\nDéchaîné.\nReine Carapace Essaime."
       }
     },
     {
@@ -8703,10 +8721,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Burden"
+        "en": "Burden",
+        "fr": "Fardeau"
       },
       "text": {
-        "en": "The players collectively gain two corruptions and place them on top of their decks.\nAny player focuses a breach."
+        "en": "The players collectively gain two corruptions and place them on top of their decks.\nAny player focuses a breach.",
+        "fr": "Les joueurs gagnent collectivement deux corruptions et les placent au-dessus de leur pioche.\nUn joueur stabilise une brèche."
       }
     },
     {
@@ -8716,10 +8736,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Corrupter"
+        "en": "Corrupter",
+        "fr": "Corrupteur"
       },
       "text": {
-        "en": "When this minion suffers damage, the player who dealt that damage gains a corruption and places it on top of their deck.\n**Persistent:** Gravehold suffers 1 damage."
+        "en": "When this minion suffers damage, the player who dealt that damage gains a corruption and places it on top of their deck.\n**Persistent:** Gravehold suffers 1 damage.",
+        "fr": "Lorsque ce serviteur subit des dégâts, le joueur qui les a infligés reçoit une corruption et la place au-dessus de sa pioche.\n**Durable :** Gravehold subit 1 dégât."
       },
       "health": 6
     },
@@ -8730,10 +8752,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Tempt"
+        "en": "Tempt",
+        "fr": "Tentation"
       },
       "text": {
-        "en": "The player with the most Crystals in hand discards all of their Crystals, suffers 3 damage, and gains a card from any supply pile that costs 4 Æ or less."
+        "en": "The player with the most Crystals in hand discards all of their Crystals, suffers 3 damage, and gains a card from any supply pile that costs 4 Æ or less.",
+        "fr": "Le joueur ayant le plus de Cristaux en main défausse tous ses Cristaux, subit 3 dégâts, puis gagne une carte d'une pile de la réserve coûtant 4 Æ ou moins."
       }
     },
     {
@@ -8743,10 +8767,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Pain Sower"
+        "en": "Pain Sower",
+        "fr": "Semeur de Douleur"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers 2 damage.\nA different player focuses a breach."
+        "en": "**Persistent:** Any player suffers 2 damage.\nA different player focuses a breach.",
+        "fr": "**Durable :** Un joueur subit 2 dégâts.\nUn autre joueur stabilise une brèche."
       },
       "health": 11
     },
@@ -8757,10 +8783,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Twisting Madness"
+        "en": "Twisting Madness",
+        "fr": "Folie Entortillée"
       },
       "text": {
-        "en": "{discard} Discard four cards in hand and draw one card.\n{power} Gravehold gain 3 life. Crooked Mask gain 13 life."
+        "en": "{discard} Discard four cards in hand and draw one card.\n{power} Gravehold gain 3 life. Crooked Mask gain 13 life.",
+        "fr": "{discard} Défaussez quatre cartes de votre main, puis piochez une carte.\n{power} Gravehold gagne 3 points de vie. Masque Tordu gagne 13 points de vie."
       },
       "power": 2
     },
@@ -8771,10 +8799,12 @@
       "type": "attack",
       "tier": 2,
       "name": {
-        "en": "Vex"
+        "en": "Vex",
+        "fr": "Vexer"
       },
       "text": {
-        "en": "Discard the top two cards of the nemesis deck.\nFor each tier 3 nemesis card discarded this way, Gravehold suffers 4 damage."
+        "en": "Discard the top two cards of the nemesis deck.\nFor each tier 3 nemesis card discarded this way, Gravehold suffers 4 damage.",
+        "fr": "Défaussez les deux premières cartes du paquet de la némésis.\nPour chaque carte de palier 3 ainsi défaussée, Gravehold subit 4 dégâts."
       }
     },
     {
@@ -8784,10 +8814,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Afflict"
+        "en": "Afflict",
+        "fr": "Handicaper"
       },
       "text": {
-        "en": "Two different players each gain two corruptions and place them on top of their decks.\nEach of those players gains 1 life."
+        "en": "Two different players each gain two corruptions and place them on top of their decks.\nEach of those players gains 1 life.",
+        "fr": "Deux joueurs différents gagnent deux corruptions chacun et les placent au-dessus de leur pioche.\nChacun de ces joueurs gagne 1 point de vie."
       }
     },
     {
@@ -8797,10 +8829,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Bedlam Sage"
+        "en": "Bedlam Sage",
+        "fr": "Sage du Vacarme"
       },
       "text": {
-        "en": "**Persistent:** Gravehold gains 2 life. The player with the most life suffers 3 damage."
+        "en": "**Persistent:** Gravehold gains 2 life. The player with the most life suffers 3 damage.",
+        "fr": "**Durable :** Gravehold gagne 2 points de vie. Le joueur ayant le plus de vie subit 3 dégâts."
       },
       "health": 14
     },
@@ -8811,10 +8845,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Ruin Priest"
+        "en": "Ruin Priest",
+        "fr": "Prêtre de la Ruine"
       },
       "text": {
-        "en": "**Persistent:** Any player discards three non-corruption cards. That player gains three corruptions and places them into their hand."
+        "en": "**Persistent:** Any player discards three non-corruption cards. That player gains three corruptions and places them into their hand.",
+        "fr": "**Durable :** Un joueur défausse trois cartes autres que des corruptions. Ce joueur gagne trois corruptions et les place dans sa main."
       },
       "health": 17
     },
@@ -8825,10 +8861,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Blind Abandon"
+        "en": "Blind Abandon",
+        "fr": "Abandon Aveugle"
       },
       "text": {
-        "en": "Suffer 1 damage.\nYou may destroy a non-corruption card in hand.\nDestroy this."
+        "en": "Suffer 1 damage.\nYou may destroy a non-corruption card in hand.\nDestroy this.",
+        "fr": "Subissez 1 dégât.\nVous pouvez détruire une carte de votre main, excepté une corruption.\nDétruisez cette carte."
       }
     },
     {
@@ -8838,10 +8876,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Contagion"
+        "en": "Contagion",
+        "fr": "Contagion"
       },
       "text": {
-        "en": "Suffer 1 damage.\nReturn any card that costs 0 Æ in your discard pile to your hand.\nDestroy this."
+        "en": "Suffer 1 damage.\nReturn any card that costs 0 Æ in your discard pile to your hand.\nDestroy this.",
+        "fr": "Subissez 1 dégât.\nChoisissez une carte de votre défausse coûtant 0 Æ et reprenez-la en main.\nDétruisez cette carte."
       }
     },
     {
@@ -8851,10 +8891,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Delirium Veil"
+        "en": "Delirium Veil",
+        "fr": "Voile de Délire"
       },
       "text": {
-        "en": "Gravehold suffers 2 damage.\nFocus a breach.\nDestroy this."
+        "en": "Gravehold suffers 2 damage.\nFocus a breach.\nDestroy this.",
+        "fr": "Gravehold subit 2 dégâts.\nStabilisez une brèche.\nDétruisez cette carte."
       }
     },
     {
@@ -8864,10 +8906,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Dire Wisdom"
+        "en": "Dire Wisdom",
+        "fr": "Sagesse Viciée"
       },
       "text": {
-        "en": "Gain a spell from any spell supply pile.\nGain three corruptions and place them on top of your deck.\nDestroy this."
+        "en": "Gain a spell from any spell supply pile.\nGain three corruptions and place them on top of your deck.\nDestroy this.",
+        "fr": "Gagnez un sort de n'importe quelle pile de sorts de la réserve.\nGagnez trois corruptions et placez-les au-dessus de votre pioche.\nDétruisez cette carte."
       }
     },
     {
@@ -8877,10 +8921,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Endless Hunger"
+        "en": "Endless Hunger",
+        "fr": "Faim Insatiable"
       },
       "text": {
-        "en": "Gravehold suffers 3 damage.\nGain 2 life.\nDestroy this."
+        "en": "Gravehold suffers 3 damage.\nGain 2 life.\nDestroy this.",
+        "fr": "Gravehold subit 3 dégâts.\nGagnez 2 points de vie.\nDétruisez cette carte."
       }
     },
     {
@@ -8890,10 +8936,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Fever of War"
+        "en": "Fever of War",
+        "fr": "Fièvre de la Guerre"
       },
       "text": {
-        "en": "Suffer 1 damage.\nDeal 2 damage.\nDestroy this."
+        "en": "Suffer 1 damage.\nDeal 2 damage.\nDestroy this.",
+        "fr": "Subissez 1 dégât.\nInfligez 2 dégâts.\nDétruisez cette carte."
       }
     },
     {
@@ -8903,10 +8951,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Grim Sight"
+        "en": "Grim Sight",
+        "fr": "Sinistre Vision"
       },
       "text": {
-        "en": "Gravehold suffers 2 damage.\nLook at the top card of your deck. You may destroy it.\nDestroy this."
+        "en": "Gravehold suffers 2 damage.\nLook at the top card of your deck. You may destroy it.\nDestroy this.",
+        "fr": "Gravehold subit 2 dégâts.\nRegardez la première carte de votre pioche. Vous pouvez la détruire.\nDétruisez cette carte."
       }
     },
     {
@@ -8916,10 +8966,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Insatiable Avarice"
+        "en": "Insatiable Avarice",
+        "fr": "Avarice Insatiable"
       },
       "text": {
-        "en": "Suffer 2 damage.\nPlace a gem from the least expensive gem supply pile and place it into your hand.\nDestroy this."
+        "en": "Suffer 2 damage.\nPlace a gem from the least expensive gem supply pile and place it into your hand.\nDestroy this.",
+        "fr": "Subissez 2 dégâts.\nPrenez une gemme de la pile de gemmes la moins chère de la réserve et placez-la dans votre main.\nDétruisez cette carte."
       }
     },
     {
@@ -8929,10 +8981,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Lust for Power"
+        "en": "Lust for Power",
+        "fr": "Soif de Pouvoir"
       },
       "text": {
-        "en": "Suffer 1 damage.\nGain 1 charge.\nDestroy this."
+        "en": "Suffer 1 damage.\nGain 1 charge.\nDestroy this.",
+        "fr": "Subissez 1 dégât.\nGagnez 1 charge.\nDétruisez cette carte."
       }
     },
     {
@@ -8942,10 +8996,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Nothingness"
+        "en": "Nothingness",
+        "fr": "Néant"
       },
       "text": {
-        "en": "Discard two non-corruption cards. Suffer 2 damage.\nShuffle any player's turn order card into the turn order deck.\nDestroy this."
+        "en": "Discard two non-corruption cards. Suffer 2 damage.\nShuffle any player's turn order card into the turn order deck.\nDestroy this.",
+        "fr": "Défaussez deux cartes autres que des corruptions. Subissez 2 dégâts.\nChoisissez une carte Ordre du tour d'un joueur dans la défausse et mélangez-la dans le paquet d'ordre du tour.\nDétruisez cette carte."
       }
     },
     {
@@ -8955,10 +9011,12 @@
       "type": "corruption",
       "tier": 0,
       "name": {
-        "en": "Reckless Might"
+        "en": "Reckless Might",
+        "fr": "Force Insouciante"
       },
       "text": {
-        "en": "Gain a relic from any relic supply pile and place it on top of your deck.\nSuffer damage equal to half its cost, rounded up.\nDestroy this."
+        "en": "Gain a relic from any relic supply pile and place it on top of your deck.\nSuffer damage equal to half its cost, rounded up.\nDestroy this.",
+        "fr": "Gagnez une relique de n'importe quelle pile de reliques de la réserve et placez-la au-dessus de votre pioche.\nSubissez des dégâts égaux à la moitié de son coût, arrondie au supérieur.\nDétruisez cette carte."
       }
     },
     {
@@ -8968,10 +9026,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Gorge"
+        "en": "Gorge",
+        "fr": "Gaver"
       },
       "text": {
-        "en": "Devour two cards from the second most expensive gem supply pile.\nAny player suffers 2 damage."
+        "en": "Devour two cards from the second most expensive gem supply pile.\nAny player suffers 2 damage.",
+        "fr": "Dévorez deux cartes de la deuxième pile de gemmes la plus chère de la réserve.\nUn joueur subit 2 dégâts."
       }
     },
     {
@@ -8981,10 +9041,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Lobotomize"
+        "en": "Lobotomize",
+        "fr": "Lobotomiser"
       },
       "text": {
-        "en": "Any player suffers 3 damage.\n{or}\nDevour three spells from any spell supply pile."
+        "en": "Any player suffers 3 damage.\n{or}\nDevour three spells from any spell supply pile.",
+        "fr": "Un joueur subit 3 dégâts.\n{or}\nDévorez trois sorts de n'importe quelle pile de sorts de la réserve."
       }
     },
     {
@@ -8994,10 +9056,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Thought Biter"
+        "en": "Thought Biter",
+        "fr": "Dévoreur de Pensée"
       },
       "text": {
-        "en": "**Persistent:** Any player suffers 2 damage.\n{or}\nDevour two relics from the least expensive relic supply pile."
+        "en": "**Persistent:** Any player suffers 2 damage.\n{or}\nDevour two relics from the least expensive relic supply pile.",
+        "fr": "**Durable :** Un joueur subit 2 dégâts.\n{or}\nDévorez deux reliques de la pile de reliques la moins chère de la réserve."
       },
       "health": 6
     },
@@ -9008,10 +9072,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Cerephage"
+        "en": "Cerephage",
+        "fr": "Encéphalophage"
       },
       "text": {
-        "en": "**Persistent:** Devour cards equal to this minion's life from one supply pile. Then, this minion suffers 2 damage."
+        "en": "**Persistent:** Devour cards equal to this minion's life from one supply pile. Then, this minion suffers 2 damage.",
+        "fr": "**Durable :** Dévorez autant de cartes d'une pile de la réserve que le nombre de points de vie de ce serviteur. Puis, ce serviteur subit 2 dégâts."
       },
       "health": 7
     },
@@ -9022,10 +9088,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Godfeeders"
+        "en": "Godfeeders",
+        "fr": "Gave-Dieu"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers 3 damage. Devour a gem from the most expensive gem supply pile."
+        "en": "**Persistent:** Gravehold suffers 3 damage. Devour a gem from the most expensive gem supply pile.",
+        "fr": "**Durable :** Gravehold subit 3 dégâts. Dévorez une gemme de la pile de gemmes la plus chère de la réserve."
       },
       "health": 8
     },
@@ -9036,10 +9104,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Mindguzzler"
+        "en": "Mindguzzler",
+        "fr": "Bouffe-Esprit"
       },
       "text": {
-        "en": "{immediately} Set this minion's life equal to 8 plus the number of empty supply piles.\n**Persistent:** Unleash."
+        "en": "{immediately} Set this minion's life equal to 8 plus the number of empty supply piles.\n**Persistent:** Unleash.",
+        "fr": "{immediately} Ajustez la vie de ce serviteur à 8 plus le nombre de piles vides dans la réserve.\n**Durable :** Déchaîné."
       }
     },
     {
@@ -9049,10 +9119,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Digest"
+        "en": "Digest",
+        "fr": "Digérer"
       },
       "text": {
-        "en": "Unleash three times.\n{or}\nAny player suffers damage equal to the number of empty supply piles."
+        "en": "Unleash three times.\n{or}\nAny player suffers damage equal to the number of empty supply piles.",
+        "fr": "Déchaîné trois fois.\n{or}\nUn joueur subit des dégâts égaux au nombre de piles vides dans la réserve."
       }
     },
     {
@@ -9062,10 +9134,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Memory Eater"
+        "en": "Memory Eater",
+        "fr": "Mangeur de Mémoire"
       },
       "text": {
-        "en": "**Persistent:** The player with the lowest life suffers damage equal to the number of empty supply piles."
+        "en": "**Persistent:** The player with the lowest life suffers damage equal to the number of empty supply piles.",
+        "fr": "**Durable :** Le joueur ayant le moins de points de vie subit autant de dégâts que le nombre de piles vides dans la réserve."
       },
       "health": 16
     },
@@ -9076,10 +9150,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Vile Feast"
+        "en": "Vile Feast",
+        "fr": "Festin Cruel"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 2 damage for each empty supply pile."
+        "en": "{discard} Spend 8 Æ.\n{power} Gravehold suffers 2 damage for each empty supply pile.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Gravehold subit 2 dégâts par pile vide dans la réserve."
       },
       "power": 2
     },
@@ -9090,10 +9166,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Cleave"
+        "en": "Cleave",
+        "fr": "Fendre"
       },
       "text": {
-        "en": "Rageborne Strikes."
+        "en": "Rageborne Strikes.",
+        "fr": "Rage Incarnée Frappe."
       }
     },
     {
@@ -9103,10 +9181,12 @@
       "type": "minion",
       "tier": 1,
       "name": {
-        "en": "Provoker"
+        "en": "Provoker",
+        "fr": "Provocateurs"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers damage equal to the number of Fury tokens Rageborne has."
+        "en": "**Persistent:** Gravehold suffers damage equal to the number of Fury tokens Rageborne has.",
+        "fr": "**Durable :** Gravehold subit autant de dégâts que le nombre de jetons Furie que possède Rage Incarnée."
       },
       "health": 5
     },
@@ -9117,10 +9197,12 @@
       "type": "attack",
       "tier": 1,
       "name": {
-        "en": "Unrelenting Ire"
+        "en": "Unrelenting Ire",
+        "fr": "Colère Infléchissable"
       },
       "text": {
-        "en": "Unleash.\nIf there are two nemesis turn order cards in the turn order discard pile, Unleash two additional times."
+        "en": "Unleash.\nIf there are two nemesis turn order cards in the turn order discard pile, Unleash two additional times.",
+        "fr": "Déchaîné.\nS'il y a deux cartes Ordre du tour de la némésis dans la défausse d'ordre du tour, appliquez Déchaîné deux fois de plus."
       }
     },
     {
@@ -9130,10 +9212,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Blood Cry"
+        "en": "Blood Cry",
+        "fr": "Cri du Sang"
       },
       "text": {
-        "en": "{discard} Lose 4 charges.\n{power} Unleash four times."
+        "en": "{discard} Lose 4 charges.\n{power} Unleash four times.",
+        "fr": "{discard} Perdez 4 charges.\n{power} Déchaîné quatre fois."
       },
       "power": 2
     },
@@ -9144,10 +9228,12 @@
       "type": "power",
       "tier": 2,
       "name": {
-        "en": "Invoke Carnage"
+        "en": "Invoke Carnage",
+        "fr": "Invoquer le Carnage"
       },
       "text": {
-        "en": "{discard} Spend 7 Æ.\n{power} Unleash. Any player suffers 1 damage. That player suffers 1 additional damage for each Fury token Rageborne has."
+        "en": "{discard} Spend 7 Æ.\n{power} Unleash. Any player suffers 1 damage. That player suffers 1 additional damage for each Fury token Rageborne has.",
+        "fr": "{discard} Dépensez 7 Æ.\n{power} Déchaîné. Un joueur subit 1 dégât. Ce joueur subit 1 dégât de plus par jeton Furie que possède Rage Incarnée."
       },
       "power": 2
     },
@@ -9158,10 +9244,12 @@
       "type": "minion",
       "tier": 2,
       "name": {
-        "en": "Scorn"
+        "en": "Scorn",
+        "fr": "Mépris"
       },
       "text": {
-        "en": "**Persistent:** Gravehold suffers 3 damage.\n{or}\nUnleash twice."
+        "en": "**Persistent:** Gravehold suffers 3 damage.\n{or}\nUnleash twice.",
+        "fr": "**Durable :** Gravehold subit 3 dégâts.\n{or}\nDéchaîné deux fois."
       },
       "health": 9
     },
@@ -9172,10 +9260,12 @@
       "type": "minion",
       "tier": 3,
       "name": {
-        "en": "Avatar of Wrath"
+        "en": "Avatar of Wrath",
+        "fr": "Avatar de la Colère"
       },
       "text": {
-        "en": "**Persistent:** Rageborne Strikes."
+        "en": "**Persistent:** Rageborne Strikes.",
+        "fr": "**Durable :** Rage Incarnée Frappe."
       },
       "health": 16
     },
@@ -9186,10 +9276,12 @@
       "type": "attack",
       "tier": 3,
       "name": {
-        "en": "Onslaught"
+        "en": "Onslaught",
+        "fr": "Assaut"
       },
       "text": {
-        "en": "Unleash three times.\nThe player collectively discard cards in hand equal to the number of Fury tokens Rageborne has."
+        "en": "Unleash three times.\nThe player collectively discard cards in hand equal to the number of Fury tokens Rageborne has.",
+        "fr": "Déchaîné trois fois.\nLes joueurs défaussent collectivement autant de cartes de leur main que le nombre de jetons Furie que possède Rage Incarnée."
       }
     },
     {
@@ -9199,10 +9291,12 @@
       "type": "power",
       "tier": 3,
       "name": {
-        "en": "Rolling Death"
+        "en": "Rolling Death",
+        "fr": "Mort Inarrêtable"
       },
       "text": {
-        "en": "{discard} Spend 8 Æ.\n{power} Rageborne Strikes twice."
+        "en": "{discard} Spend 8 Æ.\n{power} Rageborne Strikes twice.",
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Rage Incarnée Frappe deux fois."
       },
       "power": 2
     },
@@ -9213,10 +9307,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Convoke"
+        "en": "Convoke",
+        "fr": "Invoquer"
       },
       "text": {
-        "en": "Any player suffers 4 damage."
+        "en": "Any player suffers 4 damage.",
+        "fr": "Un joueur subit 4 dégâts."
       }
     },
     {
@@ -9226,10 +9322,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Devastate"
+        "en": "Devastate",
+        "fr": "Dévaster"
       },
       "text": {
-        "en": "Gravehold suffers 5 damage."
+        "en": "Gravehold suffers 5 damage.",
+        "fr": "Gravehold subit 5 dégâts."
       }
     },
     {
@@ -9239,10 +9337,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Eviscerate"
+        "en": "Eviscerate",
+        "fr": "Éviscérer"
       },
       "text": {
-        "en": "The player with the lowest life suffers 2 damage."
+        "en": "The player with the lowest life suffers 2 damage.",
+        "fr": "Le joueur ayant le moins de points de vie subit 2 dégâts."
       }
     },
     {
@@ -9252,10 +9352,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Frenzy"
+        "en": "Frenzy",
+        "fr": "Frénésie"
       },
       "text": {
-        "en": "The player with the most opened breaches suffers 3 damage."
+        "en": "The player with the most opened breaches suffers 3 damage.",
+        "fr": "Le joueur ayant le plus de brèches ouvertes subit 3 dégâts."
       }
     },
     {
@@ -9265,10 +9367,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Raze"
+        "en": "Raze",
+        "fr": "Raser"
       },
       "text": {
-        "en": "Gravehold suffers 3 damage.\nAny player suffers 1 damage."
+        "en": "Gravehold suffers 3 damage.\nAny player suffers 1 damage.",
+        "fr": "Gravehold subit 3 dégâts.\nUn joueur subit 1 dégât."
       }
     },
     {
@@ -9278,10 +9382,12 @@
       "type": "strike",
       "tier": 0,
       "name": {
-        "en": "Seize"
+        "en": "Seize",
+        "fr": "Attraper"
       },
       "text": {
-        "en": "The players collectively discard the two most expensive prepped spells."
+        "en": "The players collectively discard the two most expensive prepped spells.",
+        "fr": "Les joueurs défaussent collectivement les deux sorts préparés les plus chers."
       }
     },
     {
@@ -10900,7 +11006,7 @@
       },
       "text": {
         "en": "Unleash twice.\nThe player with the most expensive prepped spell places that spell on the top of their deck.",
-        "fr": "Déchaîné, deux fois. Le joueur ayant le sort préparé le plus cher place ce sort au-dessus de sa pioche."
+        "fr": "Déchaîné deux fois.\nLe joueur ayant le sort préparé le plus cher place ce sort au-dessus de sa pioche."
       }
     },
     {
@@ -10914,7 +11020,7 @@
       },
       "text": {
         "en": "{discard} Spend 8 Æ.\n{power} The player with the most life suffers damage equal to their current life.",
-        "fr": "{discard} Dépensez 8 Æ.\n{power} Le joueur ayant le plus de points de vie subit autant de dégats que son nombre de points de vie actuelle."
+        "fr": "{discard} Dépensez 8 Æ.\n{power} Le joueur ayant le plus de points de vie subit autant de dégâts que son nombre de points de vie actuels."
       },
       "power": 2
     },

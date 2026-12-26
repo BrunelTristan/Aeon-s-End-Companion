@@ -6,7 +6,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 - ❌ does not, or not for all of them (the number of cards done is given when some are)
 - – the catalogue has no such card or mage for this box
 
-**Mage cards** are the unique cards each mage starts with, not the ability printed on the mage board. **Nemesis cards** are the basic cards, the own cards of each nemesis and their side cards.
+**Mage cards** are the unique cards of each mage: those they start with and their side cards (swap zone, facet deck, …), not the ability printed on the mage board. **Nemesis cards** are the basic cards, the own cards of each nemesis and their side cards.
 
 ## Mechanics
 
@@ -49,9 +49,9 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 
 | Wave | Box                    | French Mage | French Nemesis |
 | ---- | ---------------------- | ----------- | -------------- |
-| 1    | Aeon's End             | ❌          | ✅             |
-| 1    | The Depths             | ❌          | ❌             |
-| 1    | The Nameless           | ❌          | ✅             |
+| 1    | Aeon's End             | ✅          | ✅             |
+| 1    | The Depths             | ✅          | ❌             |
+| 1    | The Nameless           | ✅          | ✅             |
 | 2    | War Eternal            | ❌          | ✅             |
 | 2    | The Void               | ❌          | ✅             |
 | 2    | The Outer Dark         | ❌          | ❌ (3/21)      |
@@ -79,6 +79,6 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 
 ## What is missing
 
-- **Mage cards**: the catalogue does not have them yet, only the abilities.
+- **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
 - **Nemesis cards, manual**: on a phone, the life of the mages and the nemesis cannot be changed yet. On every device, neither can charges, breaches or the turn order deck.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

@@ -1,5 +1,6 @@
 import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
+import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
 import {
   NEMESIS_CARD_TYPES,
   NEMESIS_DECK_CARD_TYPES,
@@ -54,6 +55,39 @@ const mageSchema = z.strictObject({
   charges: z.int().min(0),
 });
 
+const mageCardSchema = z
+  .strictObject({
+    id,
+    mageIds: z.array(id).min(1),
+    type: z.enum(MAGE_CARD_TYPES),
+    side: z.boolean().optional(),
+    name: localizedText,
+    text: localizedText,
+    cost: z.int().min(0).optional(),
+    health: z.int().positive().optional(),
+    level: z.int().positive().optional(),
+  })
+  .refine(({ mageIds }) => new Set(mageIds).size === mageIds.length, {
+    message: 'A mage is listed twice',
+    path: ['mageIds'],
+  })
+  .refine(({ type, side }) => side || CARD_TYPES.some((t) => t === type), {
+    message: 'Mages only start with gems, relics and spells',
+    path: ['side'],
+  })
+  .refine(({ type, cost }) => (type === 'minion' || type === 'treasure') === (cost === undefined), {
+    message: 'Every card but minions and treasures has a cost',
+    path: ['cost'],
+  })
+  .refine(({ type, health }) => (type === 'minion') === (health !== undefined), {
+    message: 'Minions, and only them, have a life',
+    path: ['health'],
+  })
+  .refine(({ type, level }) => (type === 'treasure') === (level !== undefined), {
+    message: 'Treasures, and only them, have a level',
+    path: ['level'],
+  });
+
 const nemesisSchema = z.strictObject({
   id,
   expansionId: id,
@@ -103,6 +137,7 @@ export const catalogFileSchema = z
     expansions: z.array(expansionSchema).min(1),
     cards: z.array(supplyCardSchema),
     mages: z.array(mageSchema),
+    mageCards: z.array(mageCardSchema),
     nemeses: z.array(nemesisSchema),
     nemesisCards: z.array(nemesisCardSchema),
   })
@@ -140,6 +175,27 @@ export const catalogFileSchema = z
       });
     }
 
+    const mageIds = new Set(file.mages.map((mage) => mage.id));
+    const mageCardIds = new Set<string>();
+    file.mageCards.forEach((card, index) => {
+      if (mageCardIds.has(card.id)) {
+        context.addIssue({
+          code: 'custom',
+          message: `Duplicate id "${card.id}"`,
+          path: ['mageCards', index, 'id'],
+        });
+      }
+      mageCardIds.add(card.id);
+      card.mageIds.forEach((mageId, position) => {
+        if (mageIds.has(mageId)) return;
+        context.addIssue({
+          code: 'custom',
+          message: `Unknown mage "${mageId}"`,
+          path: ['mageCards', index, 'mageIds', position],
+        });
+      });
+    });
+
     const nemeses = new Map(file.nemeses.map((nemesis) => [nemesis.id, nemesis]));
     file.nemesisCards.forEach(({ nemesisId, expansionId }, index) => {
       if (nemesisId === undefined) return;
@@ -161,6 +217,6 @@ export function parseCatalog(data: unknown): Catalog {
   if (!result.success) {
     throw new Error(`Invalid card catalogue:\n${z.prettifyError(result.error)}`);
   }
-  const { expansions, cards, mages, nemeses, nemesisCards } = result.data;
-  return { expansions, cards, mages, nemeses, nemesisCards };
+  const { expansions, cards, mages, mageCards, nemeses, nemesisCards } = result.data;
+  return { expansions, cards, mages, mageCards, nemeses, nemesisCards };
 }

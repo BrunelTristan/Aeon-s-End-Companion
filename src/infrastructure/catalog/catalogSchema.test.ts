@@ -42,6 +42,16 @@ const validFile = () => ({
       charges: 5,
     },
   ],
+  mageCards: [
+    {
+      id: 'Cinder',
+      mageIds: ['Nym'],
+      type: 'spell',
+      name: { en: 'Cinder', fr: 'Cendre' },
+      text: { en: '**Cast:** Deal 1 damage.\n{or}\n**Cast:** Gain 2 Æ.' },
+      cost: 0,
+    },
+  ],
   nemeses: [
     {
       id: 'HordeCrone',
@@ -83,6 +93,12 @@ const withNemesisCard = (index: 0 | 1, change: object) => {
   };
 };
 
+/** The valid file with some fields changed on its mage card. */
+const withMageCard = (change: object) => {
+  const file = validFile();
+  return { ...file, mageCards: file.mageCards.map((card) => ({ ...card, ...change })) };
+};
+
 describe('parseCatalog', () => {
   it('maps a valid file to the domain catalogue, without the sources', () => {
     const catalog = parseCatalog(validFile());
@@ -92,6 +108,7 @@ describe('parseCatalog', () => {
     ]);
     expect(catalog.cards[0]).toEqual(validFile().cards[0]);
     expect(catalog.mages[0]?.title).toEqual({ en: '' });
+    expect(catalog.mageCards).toEqual(validFile().mageCards);
     expect(catalog.nemeses[0]?.health).toBe(60);
     expect(catalog.nemesisCards).toEqual(validFile().nemesisCards);
     expect(catalog).not.toHaveProperty('sources');
@@ -147,6 +164,48 @@ describe('parseCatalog', () => {
     const noHealth = validFile();
     noHealth.nemeses[0]!.health = 0;
     expect(() => parseCatalog(noHealth)).toThrow(/health/);
+  });
+
+  it('accepts a mage card shared by several mages', () => {
+    const file = withMageCard({ mageIds: ['Nym', 'Reeve'] });
+    file.mages.push({ ...file.mages[0]!, id: 'Reeve' });
+    expect(parseCatalog(file).mageCards[0]?.mageIds).toEqual(['Nym', 'Reeve']);
+  });
+
+  it('rejects a mage card without a mage, of an unknown mage or listing a mage twice', () => {
+    expect(() => parseCatalog(withMageCard({ mageIds: [] }))).toThrow(/mageIds/);
+    expect(() => parseCatalog(withMageCard({ mageIds: ['Nym', 'Reeve'] }))).toThrow(
+      /Unknown mage "Reeve"/,
+    );
+    expect(() => parseCatalog(withMageCard({ mageIds: ['Nym', 'Nym'] }))).toThrow(/listed twice/);
+  });
+
+  it('rejects duplicate mage card ids', () => {
+    const file = validFile();
+    file.mageCards.push({ ...file.mageCards[0]! });
+    expect(() => parseCatalog(file)).toThrow(/Duplicate id "Cinder"/);
+  });
+
+  it('accepts abilities, minions, treasures and upgrades only as side cards', () => {
+    const upgrade = { type: 'upgrade', cost: 2 };
+    expect(() => parseCatalog(withMageCard(upgrade))).toThrow(/Mages only start with/);
+    expect(() => parseCatalog(withMageCard({ ...upgrade, side: true }))).not.toThrow();
+  });
+
+  it('requires on mage cards a cost, a life or a level depending on the type', () => {
+    const minion = { type: 'minion', side: true, cost: undefined, health: 6 };
+    const treasure = { type: 'treasure', side: true, cost: undefined, level: 2 };
+    expect(() => parseCatalog(withMageCard(minion))).not.toThrow();
+    expect(() => parseCatalog(withMageCard(treasure))).not.toThrow();
+    expect(() => parseCatalog(withMageCard({ cost: undefined }))).toThrow(/has a cost/);
+    expect(() => parseCatalog(withMageCard({ ...minion, cost: 1 }))).toThrow(/has a cost/);
+    expect(() => parseCatalog(withMageCard({ ...minion, health: undefined }))).toThrow(
+      /have a life/,
+    );
+    expect(() => parseCatalog(withMageCard({ health: 6 }))).toThrow(/have a life/);
+    expect(() => parseCatalog(withMageCard({ ...treasure, level: undefined }))).toThrow(
+      /have a level/,
+    );
   });
 
   it('rejects a nemesis card of an unknown nemesis, or of a nemesis from another box', () => {

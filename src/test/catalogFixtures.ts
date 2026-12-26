@@ -95,6 +95,7 @@ export const testCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   expansions: EXPANSIONS,
   cards: fullCardPool(),
   mages: ['adelheim', 'brama', 'jian', 'kadir', 'mist'].map((id) => mage(id)),
+  mageCards: [],
   nemeses: [nemesis('rageborne', 3), nemesis('crooked-mask', 5), nemesis('blight-lord', 7)],
   nemesisCards: [nemesisCard('skewer'), nemesisCard('cleave', { nemesisId: 'rageborne' })],
   ...overrides,

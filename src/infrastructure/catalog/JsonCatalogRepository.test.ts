@@ -63,6 +63,7 @@ describe('JsonCatalogRepository with the bundled data', () => {
       catalog.expansions,
       catalog.cards,
       catalog.mages,
+      catalog.mageCards,
       catalog.nemeses,
       catalog.nemesisCards,
     ]) {
@@ -98,6 +99,53 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
     for (const card of cards) {
       expect(Number.isInteger(card.cost) && card.cost >= 0, card.id).toBe(true);
+    }
+  });
+
+  it('gives every mage at least one unique card to start with', async () => {
+    const { mages, mageCards } = await catalogPromise;
+    for (const { id } of mages) {
+      const starters = mageCards.filter((card) => !card.side && card.mageIds.includes(id));
+      expect(starters.length, id).toBeGreaterThan(0);
+    }
+    expect(mageCards).toHaveLength(239);
+    expect(mageCards.filter((card) => card.side)).toHaveLength(105);
+  });
+
+  it('has mages with several unique cards', async () => {
+    const { mageCards } = await catalogPromise;
+    const cardsOf = (mageId: string) =>
+      mageCards.filter(({ mageIds }) => mageIds.includes(mageId)).map(({ id }) => id);
+    expect(cardsOf('Adelheim')).toEqual(['AmethystShard']);
+    expect(cardsOf('Qu')).toEqual(['ChangeForm', 'MeldedRadite']);
+    expect(cardsOf('Kel')).toEqual(['EntwinedAmethyst', 'TruliteOfEnergy']);
+    expect(cardsOf('IncoLOG')).toHaveLength(6);
+  });
+
+  it('shares unique cards between Ilya and Kel, and between the versions of a mage', async () => {
+    const { mageCards } = await catalogPromise;
+    const shared: Record<string, string[]> = {};
+    for (const { id, mageIds } of mageCards) {
+      if (mageIds.length > 1) (shared[mageIds.join(' + ')] ??= []).push(id);
+    }
+    expect(shared).toEqual({
+      'Ilya + Kel': ['EntwinedAmethyst'],
+      'IlyaLOG + KelLOG': ['EntangledTourmaline'],
+      'Mazra + MazraLOG': [
+        'MazrasStudies',
+        'MazrasArc',
+        'MazrasWisdom',
+        'MazrasGift',
+        'MazrasInferno',
+      ],
+      'Razra + RazraLOG': ['RipHelp', 'RipFetch', 'RipGo', 'RipAttack', 'RipEat'],
+    });
+  });
+
+  it('starts the effect of every unique spell with "Cast"', async () => {
+    const { mageCards } = await catalogPromise;
+    for (const { id, type, text } of mageCards) {
+      expect(text.en.includes('**Cast:**'), id).toBe(type === 'spell');
     }
   });
 
@@ -217,9 +265,12 @@ describe('JsonCatalogRepository with the bundled data', () => {
   });
 
   it('uses only the documented text markup', async () => {
-    const { cards, mages, nemesisCards } = await catalogPromise;
+    const { cards, mages, mageCards, nemesisCards } = await catalogPromise;
     const texts = [
-      ...[...cards, ...nemesisCards].flatMap((card) => [card.text.en, card.text.fr ?? '']),
+      ...[...cards, ...mageCards, ...nemesisCards].flatMap((card) => [
+        card.text.en,
+        card.text.fr ?? '',
+      ]),
       ...mages.flatMap((mage) => [mage.ability.en, mage.ability.fr ?? '']),
     ];
     for (const text of texts) {
@@ -240,6 +291,7 @@ describe('JsonCatalogRepository', () => {
     expansions: [{ id: 'aeons-end', wave: 1, kind: 'standalone', name: { en: "Aeon's End" } }],
     cards: [],
     mages: [],
+    mageCards: [],
     nemeses: [],
     nemesisCards: [],
   };

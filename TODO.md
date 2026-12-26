@@ -125,6 +125,11 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board: charges, opened breaches
+- [ ] Unique cards of the mages
+  - [x] Card data: starting cards and side cards (swap zone, facet deck, …) of every mage of the catalogue, in English
+  - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
+  - [ ] Number of copies of each card, and the full starting hand and deck of each mage
+  - [ ] Show them in the app
 - [ ] Full undo history across all actions
 
 ### Setup

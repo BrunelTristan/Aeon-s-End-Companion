@@ -16,6 +16,8 @@ interface NemesisCardPanelProps {
   seen: SeenCard;
   /** Says that the power has just lost a token. */
   tokenRemoved: boolean;
+  /** The players may change the tokens of a power; otherwise only their number is shown. */
+  tokensEditable: boolean;
   onChange: (counter: CardCounter, change: number) => void;
   /** Only when the players may discard the card, which is not during the nemesis turn. */
   onDiscard?: (() => void) | undefined;
@@ -28,6 +30,7 @@ const CARD_BOX = 'h-11.5 w-33 shrink-0';
 export function NemesisCardPanel({
   seen: { card, state, status, active, justRevealed, triggered, dead },
   tokenRemoved,
+  tokensEditable,
   onChange,
   onDiscard,
 }: NemesisCardPanelProps) {
@@ -63,7 +66,7 @@ export function NemesisCardPanel({
           />
         )}
         {state.type === 'power' &&
-          (onDiscard ? (
+          (tokensEditable ? (
             <CounterBox
               look={triggered ? 'triggered' : 'power'}
               name={name}
@@ -118,7 +121,7 @@ export function NemesisCardPanel({
           type="button"
           aria-label={format(t.play.discardNamed, { name })}
           onClick={onDiscard}
-          className="mt-2 min-h-11 w-full rounded-xl border border-current/40 text-sm font-semibold hover:bg-white/10"
+          className={`mt-2 min-h-11 w-full rounded-lg border text-sm font-semibold hover:bg-white/10 ${triggered ? 'border-amber-950' : 'border-amber-700'}`}
         >
           {t.play.discardCard}
         </button>

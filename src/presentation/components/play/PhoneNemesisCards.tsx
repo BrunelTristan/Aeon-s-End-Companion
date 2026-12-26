@@ -68,6 +68,7 @@ export function PhoneNemesisCards({
             <NemesisCardPanel
               seen={seen}
               tokenRemoved={seen.state.type === 'power' && !play.turn?.revealed}
+              tokensEditable={false}
               onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
             />
           </li>

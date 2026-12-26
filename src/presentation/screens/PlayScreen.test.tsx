@@ -415,6 +415,22 @@ describe('PlayScreen', () => {
       expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
     });
 
+    it("changes a power's tokens on a wide screen, even during the nemesis turn", async () => {
+      await playing({ wide: true });
+      const tokens = () => battle().nemesisCards?.inPlay[1]?.tokens;
+      await click('Add 1 power token to sky');
+      expect(tokens()).toBe(3);
+      await click(/^Draw turn/);
+      await click('Remove 1 power token from sky');
+      expect(tokens()).toBe(2);
+      await click(/^Next card/);
+      expect(tokens()).toBe(1);
+      await click('Remove 1 power token from sky');
+      expect(cards().getByText('Triggers now!')).toBeInTheDocument();
+      await click('Add 1 power token to sky');
+      expect(cards().queryByText('Triggers now!')).not.toBeInTheDocument();
+    });
+
     it('discards a power directly on a wide screen, but not during the nemesis turn', async () => {
       await playing({ wide: true });
       expect(screen.getByRole('button', { name: 'Discard sky' })).toBeInTheDocument();

@@ -20,6 +20,7 @@ export function NemesisCardSheet({ seen, onChange, onDiscard, onClose }: Nemesis
       <NemesisCardPanel
         seen={seen}
         tokenRemoved={false}
+        tokensEditable={onDiscard !== undefined}
         onChange={onChange}
         onDiscard={
           onDiscard && seen.state.type === 'power'

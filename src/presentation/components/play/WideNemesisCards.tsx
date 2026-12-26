@@ -28,6 +28,7 @@ export function WideNemesisCards({ play, onChangeCard, onDiscardCard }: WideNeme
             tokenRemoved={
               seen.status === 'current' && seen.state.type === 'power' && !play.turn?.revealed
             }
+            tokensEditable
             onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
             onDiscard={
               !play.turn && seen.state.type === 'power'

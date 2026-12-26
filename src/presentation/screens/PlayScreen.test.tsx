@@ -402,6 +402,30 @@ describe('PlayScreen', () => {
       expect(battle().nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['haze']);
     });
 
+    it.each([{ wide: false }, { wide: true }])(
+      'never offers to discard a power that does not say how (wide screen: $wide)',
+      async ({ wide }) => {
+        const rot = nemesisCard('rot', {
+          type: 'power',
+          power: 3,
+          text: { en: '{power} Unleash twice.' },
+        });
+        await startGame({ wide, catalog: testCatalog({ nemesisCards: [rot] }) });
+        const play = createNemesisPlay([rot]);
+        act(() =>
+          useGameStore.getState().setBattle({
+            ...battle(),
+            nemesisCards: { ...play, deck: [], inPlay: play.deck },
+          }),
+        );
+        if (!wide) await click(/^rot/);
+        expect(screen.queryByRole('button', { name: 'Discard rot' })).not.toBeInTheDocument();
+        // Its tokens can still be changed.
+        await click('Remove 1 power token from rot');
+        expect(battle().nemesisCards?.inPlay[0]).toMatchObject({ tokens: 2 });
+      },
+    );
+
     it('closes a card with its button or the back button, without asking to quit', async () => {
       await playing();
       await click(/^sky/);

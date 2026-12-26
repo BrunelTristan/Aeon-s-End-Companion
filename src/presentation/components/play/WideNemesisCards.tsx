@@ -30,11 +30,7 @@ export function WideNemesisCards({ play, onChangeCard, onDiscardCard }: WideNeme
             }
             tokensEditable
             onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
-            onDiscard={
-              !play.turn && seen.state.type === 'power'
-                ? () => onDiscardCard(seen.index)
-                : undefined
-            }
+            onDiscard={!play.turn && seen.discardable ? () => onDiscardCard(seen.index) : undefined}
           />
         </li>
       ))}

@@ -7,7 +7,7 @@ import type { SeenCard } from './useCardsInPlay';
 interface NemesisCardSheetProps {
   seen: SeenCard;
   onChange: (counter: CardCounter, change: number) => void;
-  /** Only when the players may discard the card, which is not during the nemesis turn. */
+  /** Missing during the nemesis turn, when the players cannot discard or change the tokens. */
   onDiscard: (() => void) | undefined;
   onClose: () => void;
 }
@@ -23,7 +23,7 @@ export function NemesisCardSheet({ seen, onChange, onDiscard, onClose }: Nemesis
         tokensEditable={onDiscard !== undefined}
         onChange={onChange}
         onDiscard={
-          onDiscard && seen.state.type === 'power'
+          onDiscard && seen.discardable
             ? () => {
                 onDiscard();
                 onClose();

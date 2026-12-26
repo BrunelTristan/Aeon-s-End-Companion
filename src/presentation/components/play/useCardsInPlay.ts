@@ -7,7 +7,7 @@ import {
   type CardInPlay,
   type NemesisPlay,
 } from '@domain/battle/NemesisPlay';
-import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import { isDiscardable, type NemesisCard } from '@domain/catalog/NemesisCard';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useCatalog } from '@presentation/state/appDataStore';
 
@@ -30,6 +30,8 @@ export interface SeenCard {
   triggered: boolean;
   /** A minion without life, which leaves play at the next step. */
   dead: boolean;
+  /** A power that the players can get rid of, outside the nemesis turn. */
+  discardable: boolean;
 }
 
 /** The nemesis cards in play, oldest first. */
@@ -63,6 +65,7 @@ export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
         justRevealed: index === current && play.turn?.revealed === true,
         triggered: spent && state.type === 'power',
         dead: spent && state.type === 'minion',
+        discardable: isDiscardable({ type: state.type, text: card.text }),
       },
     ];
   });

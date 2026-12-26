@@ -19,7 +19,7 @@ interface NemesisCardPanelProps {
   /** The players may change the tokens of a power; otherwise only their number is shown. */
   tokensEditable: boolean;
   onChange: (counter: CardCounter, change: number) => void;
-  /** Only when the players may discard the card, which is not during the nemesis turn. */
+  /** Only for a power that can be discarded, and not during the nemesis turn. */
   onDiscard?: (() => void) | undefined;
 }
 

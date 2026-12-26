@@ -62,3 +62,13 @@ export interface NemesisCard {
   /** Only used with this number of players: such cards exist in one version per player count. */
   readonly playerCount?: number | undefined;
 }
+
+/** A cost to pay, or a rule such as "When the nemesis is dealt damage, discard this." */
+const DISCARD_RULE = /^\{discard\}|, discard this\./m;
+
+/**
+ * Whether the players can get rid of a card before it resolves: only a power that says how. The
+ * others stay in play until their last token is removed.
+ */
+export const isDiscardable = ({ type, text }: Pick<NemesisCard, 'type' | 'text'>): boolean =>
+  type === 'power' && DISCARD_RULE.test(text.en);

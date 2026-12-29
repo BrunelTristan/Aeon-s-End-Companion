@@ -9,8 +9,8 @@ interface NemesisDeckBarProps {
 }
 
 /**
- * The nemesis deck, one tick per card: drawn cards are hollow, and the tier the game has reached is
- * highlighted.
+ * The nemesis deck, one tick per card, which keeps its place for the whole game: it is hollow while
+ * the card is out of the deck. The tier the game has reached is highlighted.
  */
 export function NemesisDeckBar({ play, className = '' }: NemesisDeckBarProps) {
   const t = useMessages();
@@ -27,21 +27,21 @@ export function NemesisDeckBar({ play, className = '' }: NemesisDeckBarProps) {
       className={`flex items-center gap-2 wide:gap-2.5 ${className}`}
     >
       {deckTiers(play)
-        .filter(({ total }) => total > 0)
-        .map(({ tier, total, left: tierLeft }) => (
+        .filter(({ inDeck }) => inDeck.length > 0)
+        .map(({ tier, inDeck }) => (
           <span
             key={tier}
-            style={{ flexGrow: total }}
+            style={{ flexGrow: inDeck.length }}
             className="flex basis-0 items-center gap-0.5"
           >
             <TierBadge
               tier={tier}
-              className={`mr-0.5 ${tier === current ? 'bg-rose-300 text-[#200618]' : tierLeft > 0 ? 'text-rose-200' : 'text-rose-300/70'}`}
+              className={`mr-0.5 ${tier === current ? 'bg-rose-300 text-[#200618]' : inDeck.includes(true) ? 'text-rose-200' : 'text-rose-300/70'}`}
             />
-            {Array.from({ length: total }, (_, index) => (
+            {inDeck.map((filled, index) => (
               <span
                 key={index}
-                className={`h-2.5 flex-1 rounded-xs wide:h-4 ${index < total - tierLeft ? 'border border-rose-300/35' : tier === current ? 'bg-rose-300' : 'bg-rose-700'}`}
+                className={`h-2.5 flex-1 rounded-xs border wide:h-4 ${filled ? (tier === current ? 'border-transparent bg-rose-300' : 'border-transparent bg-rose-700') : 'border-rose-300/35'}`}
               />
             ))}
           </span>

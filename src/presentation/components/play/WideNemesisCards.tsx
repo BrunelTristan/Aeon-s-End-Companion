@@ -44,7 +44,7 @@ export function WideNemesisCards({
       ))}
       {awaiting && (
         <li className="self-stretch">
-          <NewCardPlaceholder />
+          <NewCardPlaceholder play={play} />
         </li>
       )}
     </ol>

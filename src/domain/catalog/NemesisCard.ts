@@ -35,6 +35,10 @@ export type NemesisDeckHalf = (typeof NEMESIS_DECK_HALVES)[number];
 export const PILE_EFFECTS = ['discard-top', 'return-attack', 'return-minion'] as const;
 export type PileEffect = (typeof PILE_EFFECTS)[number];
 
+/** When a card goes to the bottom of the nemesis deck: once resolved, or whenever it is discarded. */
+export const DECK_BOTTOM_RULES = ['resolved', 'discarded'] as const;
+export type DeckBottomRule = (typeof DECK_BOTTOM_RULES)[number];
+
 /**
  * A card played against the players. `text` uses the markup described in SupplyCard.ts. A line
  * can also start with `{immediately}` on a minion or a power (the effect when it is drawn), and with
@@ -54,6 +58,8 @@ export interface NemesisCard {
   readonly upgraded?: boolean | undefined;
   /** Its text discards the top card of the nemesis deck, or brings back the last attack or minion. */
   readonly pileEffect?: PileEffect | undefined;
+  /** Its text puts it at the bottom of the nemesis deck instead of the discard pile. */
+  readonly toDeckBottom?: DeckBottomRule | undefined;
   readonly name: LocalizedText;
   /** Empty in English for the few minions printed without any rule. */
   readonly text: LocalizedText;

@@ -176,6 +176,20 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
   });
 
+  it('marks the cards whose text puts them at the bottom of the nemesis deck', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const ruleOf = (text: string) => {
+      if (/when this minion is discarded .* on the bottom of the nemesis deck/i.test(text))
+        return 'discarded';
+      if (/place this card on the bottom of the nemesis deck/i.test(text)) return 'resolved';
+      return undefined;
+    };
+    for (const { id, text, toDeckBottom } of nemesisCards) {
+      expect(toDeckBottom, id).toBe(ruleOf(text.en));
+    }
+    expect(nemesisCards.filter(({ toDeckBottom }) => toDeckBottom)).toHaveLength(4);
+  });
+
   it('has the basic nemesis cards of every box', async () => {
     const { nemesisCards } = await catalogPromise;
     const counts: Record<string, number[]> = {};

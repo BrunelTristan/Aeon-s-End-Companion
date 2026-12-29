@@ -1,4 +1,4 @@
-import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import type { DeckBottomRule, NemesisCard } from '@domain/catalog/NemesisCard';
 import { DECK_TIERS, type DeckTier } from './NemesisDeck';
 
 /** What the players count on a nemesis card in play. */
@@ -19,6 +19,13 @@ export interface CardInPlay {
 /** A card as printed, before anything is counted on it. Its back shows its tier. */
 export interface DeckCard extends CardInPlay {
   readonly tier: DeckTier;
+  /** When it goes to the bottom of the deck; other cards go to the discard pile. */
+  readonly toDeckBottom?: DeckBottomRule;
+}
+
+/** A card of the nemesis deck. The players know the cards they have seen, as the deck is never shuffled. */
+export interface HiddenCard extends DeckCard {
+  readonly seen?: boolean;
 }
 
 /**
@@ -55,8 +62,10 @@ export interface NemesisTurn {
 /** The nemesis deck once the game starts. */
 export interface NemesisPlay {
   /** Face down, next card first. */
-  readonly deck: readonly DeckCard[];
-  /** Every card the deck had when the game started. */
+  readonly deck: readonly HiddenCard[];
+  /** The tier of the last card that left the deck; null before the first one. */
+  readonly reached: DeckTier | null;
+  /** Every card the deck had when the game started, in the order it had then. */
   readonly cards: readonly DeckCard[];
   /** Oldest first, which is the order to resolve them. An attack stays until the turn ends. */
   readonly inPlay: readonly CardInPlay[];
@@ -76,7 +85,7 @@ export interface NemesisStep {
   readonly next: 'card' | 'reveal';
 }
 
-const toDeck = ({ id, type, tier, health, shield, power }: NemesisCard): DeckCard => {
+const toDeck = ({ id, type, tier, health, shield, power, toDeckBottom }: NemesisCard): DeckCard => {
   if (tier === 0 || (type !== 'attack' && type !== 'minion' && type !== 'power')) {
     throw new RangeError(`"${id}" does not go in a nemesis deck`);
   }
@@ -87,31 +96,41 @@ const toDeck = ({ id, type, tier, health, shield, power }: NemesisCard): DeckCar
     life: type === 'minion' ? (health ?? null) : null,
     shield: shield ?? 0,
     tokens: type === 'power' ? (power ?? 0) : null,
+    ...(toDeckBottom && { toDeckBottom }),
   };
 };
 
-const cardsOfTier = (deck: readonly Pick<NemesisCard, 'tier'>[], tier: DeckTier): number =>
-  deck.filter((card) => card.tier === tier).length;
+/** The card alone, forgetting whether it was seen in the deck. */
+const plainCard = ({ seen: _, ...card }: HiddenCard): DeckCard => card;
+
+/** The card of the game as printed. The empty deck's attack is no card. */
+export const printedCard = ({ cards }: NemesisPlay, cardId: string): DeckCard | undefined =>
+  cards.find((card) => card.cardId === cardId);
+
+/** Takes the next card out of the deck. */
+const drawTop = ({ deck: [top, ...deck], ...play }: NemesisPlay): NemesisPlay => ({
+  ...play,
+  deck,
+  reached: top?.tier ?? play.reached,
+});
+
+/** Puts a card back in the deck, where the players know it is. */
+export function returnToDeck(
+  play: NemesisPlay,
+  card: DeckCard,
+  place: 'top' | 'bottom',
+): NemesisPlay {
+  const known: HiddenCard = { ...card, seen: true };
+  return {
+    ...play,
+    deck: place === 'top' ? [known, ...play.deck] : [...play.deck, known],
+  };
+}
 
 export function createNemesisPlay(deck: readonly NemesisCard[]): NemesisPlay {
   const cards = deck.map(toDeck);
-  return { deck: cards, cards, inPlay: [], discarded: [], turn: null };
+  return { deck: cards, reached: null, cards, inPlay: [], discarded: [], turn: null };
 }
-
-/** How much of a tier is still in the nemesis deck. */
-export interface TierState {
-  readonly tier: DeckTier;
-  readonly total: number;
-  readonly left: number;
-}
-
-/** The nemesis deck by tier, in the order it is drawn. */
-export const deckTiers = ({ deck, cards }: NemesisPlay): TierState[] =>
-  DECK_TIERS.map((tier) => ({
-    tier,
-    total: cardsOfTier(cards, tier),
-    left: cardsOfTier(deck, tier),
-  }));
 
 /** A minion without life, or a power that has just resolved: it leaves play at the next step. */
 export const isSpent = ({ life, tokens }: CardInPlay): boolean => life === 0 || tokens === 0;
@@ -132,14 +151,28 @@ export const awaitsNewCard = ({ turn }: NemesisPlay): boolean => turn !== null &
 
 /**
  * The tier the game has reached: the one of the last card that left the deck. It changes in the
- * nemesis turn that draws the first card of the next tier, from the start of that turn, or when an
+ * nemesis turn that draws the first card of another tier, from the start of that turn, or when an
  * effect discards that card. Null without any card.
  */
 export function currentTier(play: NemesisPlay): DeckTier | null {
-  const next = play.deck[0]?.tier;
-  if (next && awaitsNewCard(play)) return next;
-  const started = deckTiers(play).filter(({ left, total }) => left < total);
-  return started.at(-1)?.tier ?? next ?? null;
+  const next = play.deck[0]?.tier ?? null;
+  return (awaitsNewCard(play) ? (next ?? play.reached) : play.reached) ?? next;
+}
+
+/** The cards of a tier. */
+export interface TierState {
+  readonly tier: DeckTier;
+  /** For each card, in the order the game started with, whether it is in the deck now. */
+  readonly inDeck: readonly boolean[];
+}
+
+/** The nemesis deck by tier. A card keeps its place for the whole game, wherever effects put it. */
+export function deckTiers({ deck, cards }: NemesisPlay): TierState[] {
+  const left = new Set(deck.map(({ cardId }) => cardId));
+  return DECK_TIERS.map((tier) => ({
+    tier,
+    inDeck: cards.filter((card) => card.tier === tier).map(({ cardId }) => left.has(cardId)),
+  }));
 }
 
 /** Whether a card came back into play during this nemesis turn. */
@@ -180,21 +213,28 @@ export const knowsEveryCard = (
   return cards.every(({ cardId }) => ids.has(cardId));
 };
 
-/** Moves cards in play to the discard pile, oldest first, as printed. The empty deck's attack is no card. */
-function discardWhere(
+/** Puts a card that has just left play or the deck where it goes: the discard pile, or the deck. */
+function putAway(play: NemesisPlay, card: DeckCard, why: DeckBottomRule): NemesisPlay {
+  const toBottom = card.toDeckBottom === 'discarded' || card.toDeckBottom === why;
+  return toBottom
+    ? returnToDeck(play, card, 'bottom')
+    : { ...play, discarded: [...play.discarded, card] };
+}
+
+/** Takes cards out of play, oldest first. They become as printed again. */
+function leavePlay(
   play: NemesisPlay,
+  why: DeckBottomRule,
   leaves: (card: CardInPlay, index: number) => boolean,
 ): NemesisPlay {
   const leaving = play.inPlay.filter(leaves);
   if (leaving.length === 0) return play;
-  return {
-    ...play,
-    inPlay: play.inPlay.filter((card, index) => !leaves(card, index)),
-    discarded: [
-      ...play.discarded,
-      ...leaving.flatMap(({ cardId }) => play.cards.find((card) => card.cardId === cardId) ?? []),
-    ],
-  };
+  return leaving
+    .flatMap(({ cardId }) => printedCard(play, cardId) ?? [])
+    .reduce<NemesisPlay>((next, card) => putAway(next, card, why), {
+      ...play,
+      inPlay: play.inPlay.filter((card, index) => !leaves(card, index)),
+    });
 }
 
 /** Makes the next card from this place the one to resolve. A power loses a token first. */
@@ -212,11 +252,10 @@ function resolveCard(play: NemesisPlay, from: number, resolved: number): Nemesis
       turn: { current, resolved, revealed: play.turn?.revealed ?? false, broughtBack },
     };
   }
-  const [drawn = EMPTY_DECK_ATTACK, ...deck] = play.deck;
+  const [top] = play.deck;
   return {
-    ...play,
-    deck,
-    inPlay: [...play.inPlay, drawn],
+    ...drawTop(play),
+    inPlay: [...play.inPlay, top ? plainCard(top) : EMPTY_DECK_ATTACK],
     turn: { current: play.inPlay.length, resolved, revealed: true, broughtBack },
   };
 }
@@ -233,26 +272,26 @@ export function resolveNextCard(play: NemesisPlay): NemesisPlay {
   if (!play.turn || !nemesisStep(play)) return play;
   const { current, resolved } = play.turn;
   return resolveCard(
-    discardWhere(play, isSpent),
+    leavePlay(play, 'resolved', isSpent),
     play.inPlay.slice(0, current + 1).filter((card) => !isSpent(card)).length,
     resolved + 1,
   );
 }
 
-/** Clears the table for the next turn: attacks and spent cards are discarded. */
+/** Clears the table for the next turn: attacks and spent cards leave play. */
 export const endNemesisTurn = (play: NemesisPlay): NemesisPlay => ({
-  ...discardWhere(play, (card) => card.type === 'attack' || isSpent(card)),
+  ...leavePlay(play, 'resolved', (card) => card.type === 'attack' || isSpent(card)),
   turn: null,
 });
 
 /** Discards a card, as when the players pay to get rid of a power. Not during the nemesis turn. */
 export const discardFromPlay = (play: NemesisPlay, index: number): NemesisPlay =>
-  play.turn ? play : discardWhere(play, (_, i) => i === index);
+  play.turn ? play : leavePlay(play, 'discarded', (_, i) => i === index);
 
 /** Discards the next card of the deck without playing it. Changes nothing once the deck is empty. */
 export function discardTopCard(play: NemesisPlay): NemesisPlay {
-  const [top, ...deck] = play.deck;
-  return top ? { ...play, deck, discarded: [...play.discarded, top] } : play;
+  const [top] = play.deck;
+  return top ? putAway(drawTop(play), plainCard(top), 'discarded') : play;
 }
 
 /** The place in `discarded` of the most recent card of a type, or null when there is none. */

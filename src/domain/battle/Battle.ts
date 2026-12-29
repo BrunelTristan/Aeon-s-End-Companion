@@ -14,6 +14,7 @@ import {
   type Breach,
   type BreachAction,
 } from './Breach';
+import { moveDeckCard, putOnDeck, showDeckCard } from './NemesisDeckMoves';
 import {
   changeCounter,
   createNemesisPlay,
@@ -115,6 +116,18 @@ export const discardTopBattleCard = (battle: Battle): Battle => withCards(battle
 
 export const returnBattleCard = (battle: Battle, index: number): Battle =>
   withCards(battle, (play) => returnToPlay(play, index));
+
+/** Reveals a card of the nemesis deck, 0 being the next one. */
+export const showBattleCard = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => showDeckCard(play, index));
+
+/** Moves a card of the nemesis deck to another place. */
+export const moveBattleCard = (battle: Battle, from: number, to: number): Battle =>
+  withCards(battle, (play) => moveDeckCard(play, from, to));
+
+/** Puts a nemesis card in play on top of its deck. */
+export const putBattleCardOnDeck = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => putOnDeck(play, index));
 
 const changed = (value: number, change: number, max: number): number =>
   Math.min(max, Math.max(0, value + change));

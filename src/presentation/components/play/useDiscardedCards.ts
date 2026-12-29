@@ -1,6 +1,6 @@
 import type { DeckCard, NemesisPlay } from '@domain/battle/NemesisPlay';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
-import { useCatalog } from '@presentation/state/appDataStore';
+import { useFindNemesisCard } from './useFindNemesisCard';
 
 /** A discarded nemesis card, with its name and text. */
 export interface DiscardedCard {
@@ -14,10 +14,10 @@ export interface DiscardedCard {
 
 /** The nemesis discard pile, the most recent card first. */
 export function useDiscardedCards({ discarded }: NemesisPlay): DiscardedCard[] {
-  const { nemesisCards } = useCatalog();
+  const find = useFindNemesisCard();
   return discarded
     .flatMap((state, index): DiscardedCard[] => {
-      const card = nemesisCards.find(({ id }) => id === state.cardId);
+      const card = find(state.cardId);
       return card ? [{ index, card, type: state.type, state }] : [];
     })
     .reverse();

@@ -131,6 +131,7 @@ describe('Battle', () => {
           shield: 0,
           tokens: null,
         })),
+        reached: null,
         cards: [],
         discarded: [],
         inPlay: [{ cardId: 'haze', type: 'minion', life: 5, shield: 0, tokens: null }],

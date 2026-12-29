@@ -20,6 +20,14 @@ export interface PileActions {
   onReturnCard: (index: number) => void;
 }
 
+/** What the players' cards do to the nemesis deck. Place 0 is the next card. */
+export interface DeckActions {
+  onShowCard: (index: number) => void;
+  onMoveCard: (from: number, to: number) => void;
+  /** Puts a card in play on top of the deck, given its place in play. */
+  onPutOnDeck: (index: number) => void;
+}
+
 /** What the players can do with the power of a mage, given their seat. */
 export interface PowerActions {
   onChangeCharges: (seat: number, change: number) => void;

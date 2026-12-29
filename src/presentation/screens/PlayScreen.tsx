@@ -96,6 +96,9 @@ export function PlayScreen() {
           play={battle.nemesisCards}
           onDiscardTop={actions.discardTopCard}
           onReturnCard={actions.returnCard}
+          onShowCard={actions.showDeckCard}
+          onMoveCard={actions.moveDeckCard}
+          onPutOnDeck={actions.putOnDeck}
           onClose={() => setPileOpen(false)}
         />
       )}

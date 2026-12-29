@@ -2,6 +2,7 @@ import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
 import {
+  DECK_BOTTOM_RULES,
   NEMESIS_CARD_TYPES,
   NEMESIS_DECK_CARD_TYPES,
   NEMESIS_DECK_HALVES,
@@ -107,6 +108,7 @@ const nemesisCardSchema = z
     half: z.enum(NEMESIS_DECK_HALVES).optional(),
     upgraded: z.boolean().optional(),
     pileEffect: z.enum(PILE_EFFECTS).optional(),
+    toDeckBottom: z.enum(DECK_BOTTOM_RULES).optional(),
     name: localizedText,
     text: localizedOptionalText,
     health: z.int().positive().optional(),

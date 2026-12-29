@@ -44,7 +44,7 @@ export function PhoneNemesisCards({
   const newCard = awaitsNewCard(play) && (
     // Alone on its line of tiles, it takes both columns.
     <li className="odd:col-span-2">
-      <NewCardPlaceholder />
+      <NewCardPlaceholder play={play} />
     </li>
   );
 

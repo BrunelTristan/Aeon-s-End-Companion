@@ -465,7 +465,11 @@ describe('PlayScreen', () => {
       act(() =>
         useGameStore.getState().setBattle({
           ...battle(),
-          nemesisCards: { ...play, deck, inPlay: [haze, { ...sky, tokens }] },
+          nemesisCards: {
+            ...play,
+            deck,
+            inPlay: [haze, { ...sky, tokens }],
+          },
           turnOrder: {
             deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }],
             drawn: [{ kind: 'player', seat: 1 }],
@@ -659,7 +663,75 @@ describe('PlayScreen', () => {
         await click('Discard the top card');
         expect(dialog.getByText('vex')).toBeInTheDocument();
         expect(dialog.getByText('Empty nemesis deck')).toBeInTheDocument();
-        expect(dialog.getByRole('button', { name: 'Discard the top card' })).toBeDisabled();
+        expect(
+          dialog.queryByRole('button', { name: 'Discard the top card' }),
+        ).not.toBeInTheDocument();
+      });
+
+      describe.each([{ wide: false }, { wide: true }])('and its deck (wide: $wide)', ({ wide }) => {
+        const deckLines = (dialog: Dialog) =>
+          within(dialog.getByRole('region', { name: 'Nemesis deck' }))
+            .getAllByRole('listitem')
+            .map((line) => line.textContent);
+        const deck = () => battle().nemesisCards?.deck.map(({ cardId }) => cardId);
+
+        it('looks at the next two cards and changes their order', async () => {
+          await withPile([VEX, MITE, TOPPLE, AWAKEN, ENGULF], [], wide);
+          const dialog = await openPile();
+          expect(deckLines(dialog)[0]).toMatch(/^Next.*Tier 2Hidden/);
+          expect(deckLines(dialog)[2]).toBe('•••2 cards');
+          await click('Show this card: card 1');
+          await click('Show this card: card 2');
+          await click('Move up: mite');
+          expect(deck()).toEqual(['mite', 'vex', 'topple', 'awaken', 'engulf']);
+          expect(deckLines(dialog)[0]).toMatch(/^Next.*mite Minion/);
+          await userEvent.click(dialog.getByRole('button', { name: /mite Minion/ }));
+          expect(dialog.getByRole('button', { name: 'Move down: mite' })).toBeInTheDocument();
+        });
+
+        it('puts the bottom cards on top, without showing them', async () => {
+          await withPile([VEX, MITE, TOPPLE, AWAKEN], [], wide);
+          const dialog = await openPile();
+          await click('Put on top of the deck: card 4');
+          await click('Put on top of the deck: card 4');
+          expect(deck()).toEqual(['topple', 'awaken', 'vex', 'mite']);
+          expect(dialog.queryByText('topple')).not.toBeInTheDocument();
+        });
+
+        it('puts a card in play on top, whose name then waits in the place of the new card', async () => {
+          await withPile([MITE, VEX], [HAZE, SKY], wide);
+          await openPile();
+          await click('Put haze back into play');
+          await click('Put sky back into play');
+          await click('Put on top of the deck: haze');
+          expect(inPlay()).toEqual(['sky']);
+          expect(deck()).toEqual(['haze', 'mite', 'vex']);
+          await click('Close');
+          await click(/^Draw turn/);
+          expect(cards().getByText('New card: haze')).toBeInTheDocument();
+        });
+
+        it('has no card to put on top during the nemesis turn', async () => {
+          await withPile([MITE, VEX], [], wide);
+          await click(/^Draw turn/);
+          const dialog = await openPile();
+          expect(
+            dialog.queryByRole('region', { name: 'Nemesis cards in play' }),
+          ).not.toBeInTheDocument();
+        });
+      });
+
+      it('says that a card was discarded, even when it goes to the bottom of the deck', async () => {
+        const scourge = nemesisCard('scourge', { tier: 3, toDeckBottom: 'discarded' });
+        all.push(scourge);
+        await withPile([VEX, scourge, MITE], []);
+        await click(/^Draw turn/);
+        await click('Discard the top card');
+        expect(cards().getByText('Discarded:').parentElement).toHaveTextContent('scourge III');
+        expect(battle().nemesisCards?.deck.map(({ cardId }) => cardId)).toEqual([
+          'mite',
+          'scourge',
+        ]);
       });
 
       it('closes with the back button, without asking to quit', async () => {

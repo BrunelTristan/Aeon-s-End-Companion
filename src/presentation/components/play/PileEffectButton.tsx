@@ -1,12 +1,17 @@
 import { useState } from 'react';
-import { hasBroughtBack, lastDiscarded, type NemesisPlay } from '@domain/battle/NemesisPlay';
+import {
+  hasBroughtBack,
+  lastDiscarded,
+  printedCard,
+  type NemesisPlay,
+} from '@domain/battle/NemesisPlay';
 import type { PileEffect } from '@domain/catalog/NemesisCard';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import type { PileActions } from './tableProps';
 import { TierBadge } from './TierBadge';
-import { useDiscardedCards } from './useDiscardedCards';
+import { useFindNemesisCard } from './useFindNemesisCard';
 
 interface PileEffectButtonProps extends PileActions {
   effect: PileEffect;
@@ -22,7 +27,7 @@ export function PileEffectButton({
 }: PileEffectButtonProps) {
   const t = useMessages();
   const localize = useLocalize();
-  const cards = useDiscardedCards(play);
+  const find = useFindNemesisCard();
   /** The cards this button discarded, to count their tiers. */
   const [discardedIds, setDiscardedIds] = useState<readonly string[]>([]);
 
@@ -31,7 +36,12 @@ export function PileEffectButton({
 
   if (effect === 'discard-top') {
     const [next] = play.deck;
-    const discarded = cards.filter(({ card }) => discardedIds.includes(card.id)).reverse();
+    // Not read from the discard pile: a card may go to the bottom of the deck instead.
+    const discarded = discardedIds.flatMap((id) => {
+      const card = find(id);
+      const printed = printedCard(play, id);
+      return card && printed ? [{ card, tier: printed.tier }] : [];
+    });
     return (
       <>
         <button
@@ -47,9 +57,9 @@ export function PileEffectButton({
         </button>
         <p aria-live="polite" className="flex flex-wrap items-center gap-x-1.5 text-sm">
           {discarded.length > 0 && <span className="mt-1.5">{t.play.discardedNow}</span>}
-          {discarded.map(({ card, state }) => (
-            <span key={card.id} className="mt-1.5 flex items-center gap-1 font-semibold">
-              {localize(card.name)} <TierBadge tier={state.tier} />
+          {discarded.map(({ card, tier }, index) => (
+            <span key={index} className="mt-1.5 flex items-center gap-1 font-semibold">
+              {localize(card.name)} <TierBadge tier={tier} />
             </span>
           ))}
         </p>
@@ -58,7 +68,7 @@ export function PileEffectButton({
   }
 
   const index = lastDiscarded(play, effect === 'return-attack' ? 'attack' : 'minion');
-  const card = cards.find((discarded) => discarded.index === index)?.card;
+  const card = find(play.discarded[index ?? -1]?.cardId ?? '');
   // The effect brings back one card only.
   if (!card || index === null || hasBroughtBack(play)) {
     return null;

@@ -120,7 +120,8 @@ Everything is built and must work in **English** first. The **French translation
   - [x] State of the deck in the main view: one tick per card, by tier
   - [x] Empty nemesis deck: the nemesis unleashes three times instead of drawing
   - [x] Nemesis discard pile, in the real order: bring a card back into play or discard the top card of the deck, also from the card that says it (Awaken, Engulf, Vex, …)
-  - [ ] Cards that place or look at cards of the nemesis deck (Infinite Enmity, Hasten, Fate's Edge, Scrying Bolt, …)
+  - [x] Cards that place or look at cards of the nemesis deck: Hasten, Distort, Infinite Enmity and Rift Scourge go to its bottom by themselves; the players look at the next cards, change their order, put the bottom card or a card in play on top (Scrying Bolt, Fate's Edge, All Out Barrage, Dimensional Key)
+  - [ ] Cards that also need a side deck: the prophecies of Twice-Dead Prophet, which take the bottom card of the nemesis deck, and Quilius's Challenger deck
   - [ ] Discard any power, even during the nemesis turn and without a printed cost, as when Adelheim's Aethereal Ward cancels it
   - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)

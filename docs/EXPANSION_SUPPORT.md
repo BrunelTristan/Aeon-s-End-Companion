@@ -83,6 +83,6 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 - **Breaches**: every mage starts with breach I open and the others closed, at the usual costs. The starting and special breaches of each mage are not in the catalogue yet.
 - **Nemesis cards, manual**:
   - The tokens and side decks of each nemesis are not in the app yet. For the Aeon's End box: Carapace Queen's husks, Rageborne's Fury tokens and strike deck, Crooked Mask's corruption deck. The players use the physical ones.
-  - Cards that place or look at cards of the nemesis deck (Infinite Enmity, Hasten, …) cannot be applied yet. The players can already discard its top card, and bring a discarded card back into play.
+  - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.
   - The turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet; the Aeon's End box has none. The players can reorder the turn order deck, and discard or put back its cards.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

@@ -8,8 +8,11 @@ import { ChangeLife } from '@application/battle/ChangeLife';
 import { ChangeNemesisCard } from '@application/battle/ChangeNemesisCard';
 import { DiscardNemesisCard } from '@application/battle/DiscardNemesisCard';
 import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard';
+import { MoveNemesisCard } from '@application/battle/MoveNemesisCard';
+import { PutNemesisCardOnDeck } from '@application/battle/PutNemesisCardOnDeck';
 import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
 import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
+import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
@@ -77,5 +80,8 @@ export function createUseCases(ports: Ports): AppDependencies {
     discardNemesisCard: new DiscardNemesisCard(),
     discardTopNemesisCard: new DiscardTopNemesisCard(),
     returnNemesisCard: new ReturnNemesisCard(),
+    showNemesisCard: new ShowNemesisCard(),
+    moveNemesisCard: new MoveNemesisCard(),
+    putNemesisCardOnDeck: new PutNemesisCardOnDeck(),
   };
 }

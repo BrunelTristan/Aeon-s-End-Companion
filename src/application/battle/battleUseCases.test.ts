@@ -79,6 +79,19 @@ describe('battle use cases', () => {
     expect(back.nemesisCards).toMatchObject({ inPlay: [{ cardId: 'haze' }], discarded: [] });
   });
 
+  it('shows and moves cards of the nemesis deck, and puts one in play on top', async () => {
+    const { dependencies, battle } = await startedGame();
+    const play = createNemesisPlay(['haze', 'skewer', 'topple'].map((id) => nemesisCard(id)));
+    const [haze, ...deck] = play.deck;
+    const start = { ...battle, nemesisCards: { ...play, deck, inPlay: haze ? [haze] : [] } };
+    const shown = dependencies.showNemesisCard.execute(start, 0);
+    expect(shown.nemesisCards?.deck[0]).toMatchObject({ cardId: 'skewer', seen: true });
+    const moved = dependencies.moveNemesisCard.execute(shown, 1, 0);
+    expect(moved.nemesisCards?.deck).toMatchObject([{ cardId: 'topple' }, { cardId: 'skewer' }]);
+    const back = dependencies.putNemesisCardOnDeck.execute(moved, 0);
+    expect(back.nemesisCards).toMatchObject({ inPlay: [], deck: [{ cardId: 'haze' }, {}, {}] });
+  });
+
   it('draws a turn', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.drawTurn.execute(battle).turnOrder.drawn).toHaveLength(1);

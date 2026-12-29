@@ -26,6 +26,9 @@ export function useBattleActions() {
     discardNemesisCard,
     discardTopNemesisCard,
     returnNemesisCard,
+    showNemesisCard,
+    moveNemesisCard,
+    putNemesisCardOnDeck,
   } = useDependencies();
 
   return useMemo(() => {
@@ -71,6 +74,10 @@ export function useBattleActions() {
       discardCard: (index: number) => update((battle) => discardNemesisCard.execute(battle, index)),
       discardTopCard: () => update((battle) => discardTopNemesisCard.execute(battle)),
       returnCard: (index: number) => update((battle) => returnNemesisCard.execute(battle, index)),
+      showDeckCard: (index: number) => update((battle) => showNemesisCard.execute(battle, index)),
+      moveDeckCard: (from: number, to: number) =>
+        update((battle) => moveNemesisCard.execute(battle, from, to)),
+      putOnDeck: (index: number) => update((battle) => putNemesisCardOnDeck.execute(battle, index)),
       quit: () => store().setBattle(null),
     };
   }, [
@@ -90,5 +97,8 @@ export function useBattleActions() {
     discardNemesisCard,
     discardTopNemesisCard,
     returnNemesisCard,
+    showNemesisCard,
+    moveNemesisCard,
+    putNemesisCardOnDeck,
   ]);
 }

@@ -38,7 +38,8 @@ src/
     turn-order/      TurnOrder: deck by player count, draw, new round; TurnOrderPiles: what card
                      effects do to the draw and discard piles
     battle/          Battle: life totals, charges; Breach: positions and costs; NemesisDeck;
-                     NemesisPlay: cards in play and the steps of the nemesis turn
+                     NemesisPlay: cards in play and the steps of the nemesis turn;
+                     NemesisDeckMoves: what the players' cards do to the nemesis deck
                      (end of game: M6)
   application/
     AppDependencies.ts   what the UI may obtain

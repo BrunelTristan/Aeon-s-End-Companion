@@ -9,6 +9,8 @@
 A free companion app for the cooperative deck-building game _Aeon's End_.<br />
 It draws your game, then runs the turn order and the nemesis while you play.
 
+### [▶ Try it now](https://bruneltristan.github.io/Aeon-s-End-Companion/)
+
 [What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages and the market on one screen" />
@@ -52,18 +54,11 @@ It is made for the device you have at the table: one-handed on a **phone**, the 
 
 ## Get the app
 
-There is no public website yet: you run the app at home, on a computer, a NAS or a Raspberry Pi, and everyone opens it in their browser. With [Docker](https://docs.docker.com/get-docker/):
+**[Open the app](https://bruneltristan.github.io/Aeon-s-End-Companion/)** on your phone, tablet or computer, choose your boxes, and play. Nothing to install.
 
-1. Copy the image digest (`sha256:…`) from the [latest release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases/latest).
-2. Start the app:
+To keep it at hand, use **Add to Home Screen** or **Install** in your browser's menu: it then opens like any other app, even without a connection.
 
-   ```bash
-   docker run -d -p 9000:8080 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>
-   ```
-
-3. Open `http://<address of that computer>:9000` on your phone, choose your boxes, and play.
-
-To install it on your home screen and use it offline, serve it over HTTPS. See the [self-hosting guide](docs/SELF_HOSTING.md) for that, Docker Compose, upgrades and image verification.
+Your collection and your game stay on your device. Prefer to run it on your own server? Follow the [self-hosting guide](docs/SELF_HOSTING.md), with Docker.
 
 ## What's next
 

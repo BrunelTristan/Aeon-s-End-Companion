@@ -43,7 +43,10 @@ The tag triggers [.github/workflows/release.yml](../.github/workflows/release.ym
 
 1. Runs the full CI.
 2. Pushes the multi-arch image to GitHub Container Registry.
-3. Creates a GitHub release with the zipped static build and the image digest to pin in `.env`.
+3. Publishes the app on [GitHub Pages](https://bruneltristan.github.io/Aeon-s-End-Companion/).
+4. Creates a GitHub release with the zipped static build and the image digest to pin in `.env`.
+
+GitHub Pages needs two settings in the repository, made once: **Settings → Pages → Source** set to **GitHub Actions**, and a tag rule `v*.*.*` in **Settings → Environments → github-pages → Deployment branches and tags**.
 
 ## Contributing
 

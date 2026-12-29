@@ -20,8 +20,7 @@ export default defineConfig({
         short_name: 'AE Companion',
         description: "Companion app for the Aeon's End board game: set up your games.",
         lang: 'en',
-        start_url: '/',
-        scope: '/',
+        // No start_url nor scope: the plugin sets them to Vite's base, a subfolder on GitHub Pages.
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#020617',

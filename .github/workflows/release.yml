@@ -72,6 +72,41 @@ jobs:
           push-to-registry: true
           create-storage-record: false
 
+  pages:
+    name: Publish the app on GitHub Pages
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write # prove to GitHub Pages where the deployment comes from
+    # Settings > Environments > github-pages must allow the tags v*.*.*
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # The site is served from a subfolder named after the repository.
+      - name: Build
+        run: npm run build -- --base=/Aeon-s-End-Companion/
+        env:
+          VITE_APP_VERSION: ${{ github.ref_name }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
   github-release:
     name: GitHub release with the static build and the image digest
     needs: [verify, image]

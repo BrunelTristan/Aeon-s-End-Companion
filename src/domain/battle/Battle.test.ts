@@ -12,6 +12,7 @@ import {
   changeBattleCard,
   changeCharges,
   changeLife,
+  changeMarketPile,
   changeMageBreach,
   changeNemesisTokens,
   discardBattleCard,
@@ -54,6 +55,29 @@ describe('Battle', () => {
       false,
     ]);
     expect(battle.turnOrder.deck).toHaveLength(6);
+  });
+
+  describe('market piles', () => {
+    it('start full: 7 gems, 5 relics or 5 spells', () => {
+      const setup = drawnFor(2);
+      const sizes = { gem: 7, relic: 5, spell: 5 };
+      expect(startBattle(setup, random).market).toEqual(
+        setup.market.map(({ card }) => ({ count: sizes[card.type], max: sizes[card.type] })),
+      );
+    });
+
+    it('go down and up one by one, never below 0 nor above the full pile', () => {
+      const battle = battleFor(2);
+      const max = battle.market[1]?.max;
+      const counts = (after: Battle) => after.market.map(({ count }) => count);
+      const bought = changeMarketPile(battle, 1, -1);
+      expect(counts(bought)).toEqual(
+        counts(battle).map((count, index) => (index === 1 ? count - 1 : count)),
+      );
+      expect(changeMarketPile(bought, 1, 1).market).toEqual(battle.market);
+      expect(changeMarketPile(battle, 1, 1).market[1]?.count).toBe(max);
+      expect(changeMarketPile(battle, 1, -99).market[1]).toEqual({ count: 0, max });
+    });
   });
 
   describe('nemesis tokens', () => {

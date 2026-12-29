@@ -15,18 +15,18 @@ import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
 import { GraveholdTile } from './GraveholdTile';
-import { MarketBand } from './MarketSummary';
+import { MarketBand } from './MarketBand';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
-import { seatedMages, turnMessage, type TableProps } from './tableProps';
+import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { useNemesisToken } from './useNemesisToken';
 import { useShownSideDeck } from './useShownSideDeck';
 import { WideNemesisCards } from './WideNemesisCards';
 
-/** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
+/** The table on a tablet or computer, in bands: Gravehold and turns, nemesis, mages, then market. After a wild card, a tap on a mage gives them the turn. */
 export function WideTable({
   setup,
   battle,
@@ -45,6 +45,9 @@ export function WideTable({
   onOpenPile,
   onDiscardTop,
   onReturnCard,
+  onChangeMarketPile,
+  openMarketCard,
+  onOpenMarketCard,
   onQuit,
 }: TableProps) {
   const t = useMessages();
@@ -61,9 +64,17 @@ export function WideTable({
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
       <header className="flex shrink-0 items-center gap-1">
+        <GraveholdTile
+          life={battle.graveholdLife}
+          onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
+          className="mr-2 w-32.5 self-stretch rounded-xl min-[1100px]:w-42.5 min-[1280px]:w-47.5"
+        />
         <div className="mr-2 flex min-h-15 flex-1 items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 p-1.5">
           <TurnOrderZone turnOrder={turnOrder} onOpen={onOpenTurnOrder} />
-          <p aria-hidden="true" className="min-w-0 flex-1 text-lg font-semibold text-violet-200">
+          <p
+            aria-hidden="true"
+            className="min-w-0 flex-1 text-[15px] leading-tight font-semibold text-violet-200 min-[1100px]:text-lg"
+          >
             {turnMessage(turnOrder, t)}
           </p>
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
@@ -207,14 +218,12 @@ export function WideTable({
           })}
         </ul>
 
-        <div className="flex shrink-0 gap-3">
-          <GraveholdTile
-            life={battle.graveholdLife}
-            onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
-            className="w-47.5 rounded-xl min-[1100px]:w-57.5"
-          />
-          <MarketBand market={setup.market} />
-        </div>
+        <MarketBand
+          piles={countedPiles(setup, battle)}
+          openIndex={openMarketCard}
+          onOpen={onOpenMarketCard}
+          onChangeMarketPile={onChangeMarketPile}
+        />
       </main>
     </div>
   );

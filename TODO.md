@@ -88,6 +88,7 @@ Everything is built and must work in **English** first. The **French translation
 
 - [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
 - [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
+- [x] Market: cards left in each pile (7 gems, 5 relics or 5 spells when full), with - / + and the text of each card; a window on a phone, directly on the table on a wide screen
 - [ ] One view per zone (mage, nemesis, market), opened from the main view
 - [ ] Starting breaches of each mage in the catalogue, breach I closed included: until then, every mage starts with breach I open and the others closed
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)

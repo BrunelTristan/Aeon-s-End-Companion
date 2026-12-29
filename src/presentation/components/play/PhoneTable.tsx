@@ -8,13 +8,13 @@ import { SettingsButton } from '../SettingsButton';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
-import { MarketStrip } from './MarketSummary';
+import { MarketStrip } from './MarketStrip';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
 import { NemesisTokenButton } from './NemesisTokenButton';
 import { PhoneMage } from './PhoneMage';
 import { PhoneNemesisCards } from './PhoneNemesisCards';
-import { seatedMages, turnMessage, type TableProps } from './tableProps';
+import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { useNemesisToken } from './useNemesisToken';
@@ -171,6 +171,7 @@ export function PhoneTable({
   onDiscardTop,
   onReturnCard,
   onOpenPower,
+  onOpenMarket,
   onQuit,
 }: TableProps) {
   const t = useMessages();
@@ -202,7 +203,7 @@ export function PhoneTable({
             onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
             className="w-23 rounded-xl"
           />
-          <MarketStrip market={setup.market} />
+          <MarketStrip piles={countedPiles(setup, battle)} onOpen={onOpenMarket} />
           <div className="flex items-center">
             <HeaderButton label={t.play.quit} onClick={onQuit}>
               <HomeIcon />

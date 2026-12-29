@@ -1,6 +1,7 @@
-import type { Battle, LifeTarget, MageState } from '@domain/battle/Battle';
+import type { Battle, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
+import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import { currentTurn, playingSeat, type TurnOrder } from '@domain/turn-order/TurnOrder';
@@ -39,8 +40,14 @@ export interface BreachActions {
   onChangeBreach: (seat: number, index: number, action: BreachAction) => void;
 }
 
+/** What the players can do with a market pile, given its place in the market. */
+export interface MarketActions {
+  onChangeMarketPile: (index: number, change: number) => void;
+}
+
 /** What both versions of the table (phone and wide screen) need. */
-export interface TableProps extends CardActions, PileActions, PowerActions, BreachActions {
+export interface TableProps
+  extends CardActions, PileActions, PowerActions, BreachActions, MarketActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */
@@ -49,6 +56,11 @@ export interface TableProps extends CardActions, PileActions, PowerActions, Brea
   onOpenPile: () => void;
   /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
   onOpenPower: (seat: number) => void;
+  /** Shows the market piles. Only needed where they are not already. */
+  onOpenMarket: () => void;
+  /** Place of the market pile whose card is shown in full beside it, on a wide screen. */
+  openMarketCard: number | null;
+  onOpenMarketCard: (index: number | null) => void;
   /** Shows the turn order cards, and what card effects can do to them. */
   onOpenTurnOrder: () => void;
   onDrawTurn: () => void;
@@ -74,6 +86,18 @@ export const seatedMages = (setup: GameSetup, battle: Battle): SeatedMage[] =>
   setup.mages.flatMap((mage, seat) => {
     const state = battle.mages[seat];
     return state ? [{ seat, mage, state }] : [];
+  });
+
+/** A market pile with the cards left in it. */
+export interface CountedPile extends PileCount {
+  card: SupplyCard;
+}
+
+/** The market piles with the cards left, in market order. */
+export const countedPiles = (setup: GameSetup, battle: Battle): CountedPile[] =>
+  setup.market.flatMap(({ card }, index) => {
+    const pile = battle.market[index];
+    return pile ? [{ card, ...pile }] : [];
   });
 
 /** Says whose turn it is, or what the players have to do first. */

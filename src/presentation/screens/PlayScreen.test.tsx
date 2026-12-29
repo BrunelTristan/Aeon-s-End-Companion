@@ -82,7 +82,7 @@ describe('PlayScreen', () => {
   it('shows that a life total cannot go over its maximum', async () => {
     await startGame({ wide: true });
     const add = (name: string) => screen.getByRole('button', { name: `Add 1 life to ${name}` });
-    const [nemesis, mage] = screen
+    const [, nemesis, mage] = screen
       .getAllByRole('button', { name: /^Add 1 life to/ })
       .map((button) => button);
     expect(add('Gravehold')).toHaveAttribute('aria-disabled', 'true');
@@ -108,13 +108,119 @@ describe('PlayScreen', () => {
     await startGame({ wide: true });
     const { nemesisLife } = battle();
     const buttons = screen.getAllByRole('button', { name: /^Remove 1 life from/ });
-    // In page order: the nemesis, the two mages, Gravehold.
+    // In page order: Gravehold, the nemesis, the two mages.
     expect(buttons).toHaveLength(4);
-    await userEvent.click(buttons[0] as HTMLElement);
-    await userEvent.click(buttons[2] as HTMLElement);
+    await userEvent.click(buttons[1] as HTMLElement);
+    await userEvent.click(buttons[3] as HTMLElement);
     expect(battle().nemesisLife).toBe((nemesisLife ?? 0) - 1);
     expect(battle().mages.map(({ life }) => life)).toEqual([10, 9]);
     expect(mages().getByText('9 life')).toBeInTheDocument();
+  });
+
+  describe('market', () => {
+    /** The first pile is a gem: 7 cards. */
+    const firstCard = () => {
+      const card = useGameStore.getState().setup?.market[0]?.card;
+      if (!card) throw new Error('No market');
+      return { name: card.name.en, text: card.text.en };
+    };
+    const button = (name: string) => screen.getByRole('button', { name });
+    const nameButton = (name: string) =>
+      screen.getByRole('button', { name: new RegExp(`^Costs \\d+ aether ${name}$`) });
+    const count = () => battle().market[0]?.count;
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('changes the cards of a pile between 0 and the full pile on %s', async (_, wide) => {
+      await startGame({ wide });
+      if (!wide) await click('Open the market');
+      const { name } = firstCard();
+      const add = button(`Add 1 card to ${name}`);
+      const remove = button(`Remove 1 card from ${name}`);
+      expect(add).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(add);
+      expect(count()).toBe(7);
+
+      await userEvent.click(remove);
+      expect(count()).toBe(6);
+      expect(add).toHaveAttribute('aria-disabled', 'false');
+      expect(screen.getAllByText('6 of 7 cards left').length).toBeGreaterThan(0);
+
+      for (let left = 6; left > 0; left -= 1) await userEvent.click(remove);
+      expect(remove).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(remove);
+      expect(count()).toBe(0);
+      await userEvent.click(add);
+      expect(count()).toBe(1);
+    });
+
+    it('says how many cards are left without opening the market on a phone', async () => {
+      await startGame();
+      const [first] = within(screen.getByRole('list', { name: 'Market' })).getAllByRole('listitem');
+      expect(first).toHaveTextContent(/, Gem, Costs \d+ aether, 7 of 7 cards left$/);
+    });
+
+    it('shows the text of a card in the market of a phone', async () => {
+      await startGame();
+      await click('Open the market');
+      const { name, text } = firstCard();
+      expect(screen.getByText('Tap a name to read the card.')).toBeInTheDocument();
+      await userEvent.click(nameButton(name));
+      expect(screen.getByText(text)).toBeInTheDocument();
+      await userEvent.click(nameButton(name));
+      expect(screen.queryByText(text)).not.toBeInTheDocument();
+      await click('Close');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    describe('with a card open on a wide screen', () => {
+      const openFirst = async () => {
+        await startGame({ wide: true });
+        await userEvent.click(nameButton(firstCard().name));
+        expect(screen.getByRole('region', { name: firstCard().name })).toHaveTextContent(
+          firstCard().text,
+        );
+      };
+      const isOpen = () => screen.queryByText(firstCard().text) !== null;
+
+      it('keeps the counters usable, and switches to another card', async () => {
+        await openFirst();
+        await click(`Remove 1 card from ${firstCard().name}`);
+        expect(count()).toBe(6);
+        expect(isOpen()).toBe(true);
+        const second = useGameStore.getState().setup?.market[1]?.card;
+        await userEvent.click(nameButton(second?.name.en ?? ''));
+        expect(isOpen()).toBe(false);
+        expect(screen.getByText(second?.text.en ?? '')).toBeInTheDocument();
+      });
+
+      it('closes with its button, which gives the focus back to the name', async () => {
+        await openFirst();
+        await click('Close');
+        expect(isOpen()).toBe(false);
+        expect(nameButton(firstCard().name)).toHaveFocus();
+      });
+
+      it('closes with Escape or a tap elsewhere, which still does its action', async () => {
+        await openFirst();
+        await userEvent.keyboard('{Escape}');
+        expect(isOpen()).toBe(false);
+        await userEvent.click(nameButton(firstCard().name));
+        await click('Remove 1 life from Gravehold');
+        expect(isOpen()).toBe(false);
+        expect(battle().graveholdLife).toBe(29);
+      });
+
+      it('closes with the back button, without asking to quit', async () => {
+        await openFirst();
+        act(() => window.history.back());
+        await waitFor(() => expect(isOpen()).toBe(false));
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        act(() => window.history.back());
+        expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+      });
+    });
   });
 
   describe('life on a phone', () => {

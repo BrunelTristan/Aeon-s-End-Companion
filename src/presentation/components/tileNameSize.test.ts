@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tileNameSize } from './tileNameSize';
+import { besideCostNameSize, tileNameSize } from './tileNameSize';
 
 describe('tileNameSize', () => {
   it('keeps the regular size for names made of short words', () => {
@@ -13,5 +13,15 @@ describe('tileNameSize', () => {
 
   it('lets hyphenated words break at their hyphen', () => {
     expect(tileNameSize('Absorbe-Héritage')).toBe('text-[13px]');
+  });
+});
+
+describe('besideCostNameSize', () => {
+  it.each([
+    ['Haunted Berylite', 'text-[13px]'],
+    ['Convection Field', 'text-xs'],
+    ['Accelerating Field', 'text-[11px]'],
+  ])('fits the longest word of %s beside the cost', (name, size) => {
+    expect(besideCostNameSize(name).split(' ')[0]).toBe(size);
   });
 });

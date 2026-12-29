@@ -5,6 +5,7 @@ import { BuildNemesisDecks } from '@application/battle/BuildNemesisDecks';
 import { ChangeBreach } from '@application/battle/ChangeBreach';
 import { ChangeCharges } from '@application/battle/ChangeCharges';
 import { ChangeLife } from '@application/battle/ChangeLife';
+import { ChangeMarketPile } from '@application/battle/ChangeMarketPile';
 import { ChangeNemesisCard } from '@application/battle/ChangeNemesisCard';
 import { ChangeNemesisTokens } from '@application/battle/ChangeNemesisTokens';
 import { DiscardNemesisCard } from '@application/battle/DiscardNemesisCard';
@@ -74,6 +75,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     discardTurnCard: new DiscardTurnCard(),
     returnTurnCard: new ReturnTurnCard(random),
     changeLife: new ChangeLife(),
+    changeMarketPile: new ChangeMarketPile(),
     changeNemesisTokens: new ChangeNemesisTokens(),
     loseSideCardTokens: new LoseSideCardTokens(),
     changeCharges: new ChangeCharges(),

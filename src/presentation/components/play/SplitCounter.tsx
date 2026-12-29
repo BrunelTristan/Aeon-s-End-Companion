@@ -5,13 +5,15 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { HALF } from './counterStyles';
 
 interface SplitCounterProps {
-  /** Whose life, shields or tokens they are, or which nemesis token, for the names of the buttons. */
+  /** Whose life, shields or tokens they are, which nemesis token or which market card, for the names of the buttons. */
   name: string;
-  counter?: CardCounter | 'nemesisTokens';
+  counter?: CardCounter | 'nemesisTokens' | 'pileCards';
   /** Null when the card's text has yet to set it. */
   value: number | null;
   /** The most they can have, if there is a limit. */
   max?: number;
+  /** Writes the limit after the number. */
+  showMax?: boolean;
   onChange: (change: number) => void;
   /** Size and look of the number. */
   className: string;
@@ -29,6 +31,7 @@ export function SplitCounter({
   counter = 'life',
   value,
   max = Infinity,
+  showMax = false,
   onChange,
   className,
   icon,
@@ -42,6 +45,11 @@ export function SplitCounter({
       unit: t.play.nemesisTokenCount,
       remove: t.play.removeNemesisToken,
       add: t.play.addNemesisToken,
+    },
+    pileCards: {
+      unit: t.play.pileCards,
+      remove: t.play.removePileCard,
+      add: t.play.addPileCard,
     },
   }[counter];
   return (
@@ -69,8 +77,11 @@ export function SplitCounter({
         className={`pointer-events-none relative flex items-center gap-1 leading-none font-bold text-white ${className}`}
       >
         {icon}
-        <span aria-hidden="true">{value ?? '?'}</span>
-        <span className="sr-only">{format(labels.unit, { name, n: value ?? '?' })}</span>
+        <span aria-hidden="true">
+          {value ?? '?'}
+          {showMax && <span className="text-[13px] font-semibold text-slate-300">/{max}</span>}
+        </span>
+        <span className="sr-only">{format(labels.unit, { name, n: value ?? '?', max })}</span>
       </strong>
     </>
   );

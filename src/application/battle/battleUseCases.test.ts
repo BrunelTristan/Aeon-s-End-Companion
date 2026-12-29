@@ -59,6 +59,12 @@ describe('battle use cases', () => {
     expect(battle.nemesisCards).toBeNull();
   });
 
+  it('takes a card from a market pile', async () => {
+    const { dependencies, battle } = await startedGame();
+    const [pile] = dependencies.changeMarketPile.execute(battle, 0, -1).market;
+    expect(pile).toEqual({ count: 6, max: 7 });
+  });
+
   it('resolves, changes and discards nemesis cards', async () => {
     const { dependencies, battle } = await startedGame();
     const play = createNemesisPlay([

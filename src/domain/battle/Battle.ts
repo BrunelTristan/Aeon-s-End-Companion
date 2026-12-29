@@ -1,4 +1,5 @@
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import { PILE_SIZES } from '@domain/market/pileSizes';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import type { RandomSource } from '@domain/shared/RandomSource';
@@ -51,9 +52,16 @@ export interface MageState {
   readonly breaches: readonly Breach[];
 }
 
+/** The cards left in a market pile. */
+export interface PileCount {
+  readonly count: number;
+  /** Cards of the full pile, which are also the most it can have. */
+  readonly max: number;
+}
+
 /**
  * What changes while playing. It holds no catalogue content: names and texts come from the
- * GameSetup it was started from, whose `mages` have the same order.
+ * GameSetup it was started from, whose `mages` and `market` have the same order.
  */
 export interface Battle {
   readonly graveholdLife: number;
@@ -66,6 +74,7 @@ export interface Battle {
   /** Null for a nemesis without a side deck, or when the players use their own cards. */
   readonly sideDeck: SideDeck | null;
   readonly mages: readonly MageState[];
+  readonly market: readonly PileCount[];
   readonly turnOrder: TurnOrder;
 }
 
@@ -82,7 +91,7 @@ const startingTokens = ({ nemesis: { token }, choices }: GameSetup): number | nu
 };
 
 /**
- * The first moment of a game: full life, no charge, and a shuffled turn order deck.
+ * The first moment of a game: full life, no charge, full market piles and a shuffled turn order deck.
  *
  * @param nemesisDeck next card first; null when the players use their own
  * @param sideCards the side deck of the nemesis, if it has one
@@ -103,6 +112,10 @@ export const startBattle = (
     charges: 0,
     maxCharges: mage.charges,
     breaches: STARTING_BREACHES,
+  })),
+  market: setup.market.map(({ card }) => ({
+    count: PILE_SIZES[card.type],
+    max: PILE_SIZES[card.type],
   })),
   turnOrder: createTurnOrder(setup.choices.playerCount, random),
 });
@@ -305,6 +318,14 @@ export const changeCharges = (battle: Battle, seat: number, change: number): Bat
     ...mage,
     charges: changed(mage.charges, change, mage.maxCharges),
   }));
+
+/** Adds or removes cards of a market pile. Never below 0, nor more than the full pile. */
+export const changeMarketPile = (battle: Battle, index: number, change: number): Battle => ({
+  ...battle,
+  market: battle.market.map((pile, at) =>
+    at === index ? { ...pile, count: changed(pile.count, change, pile.max) } : pile,
+  ),
+});
 
 /** The mage has every charge their power needs. */
 export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>

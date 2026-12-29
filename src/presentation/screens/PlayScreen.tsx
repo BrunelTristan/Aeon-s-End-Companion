@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { MarketSheet } from '@presentation/components/play/MarketSheet';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
 import { QuitSheet } from '@presentation/components/play/QuitSheet';
-import { turnMessage } from '@presentation/components/play/tableProps';
+import { countedPiles, turnMessage } from '@presentation/components/play/tableProps';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
@@ -18,7 +19,7 @@ import { useBattleActions } from '@presentation/state/useBattleActions';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-/** The game being played: turn order, nemesis cards, life totals, charges and breaches. The back button asks before leaving it. */
+/** The game being played: turn order, nemesis cards, life totals, charges, breaches and market. The back button asks before leaving it. */
 export function PlayScreen() {
   const t = useMessages();
   const wide = useWideScreen();
@@ -28,6 +29,8 @@ export function PlayScreen() {
   const [quitting, setQuitting] = useState(false);
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
+  const [marketOpen, setMarketOpen] = useState(false);
+  const [marketCard, setMarketCard] = useState<number | null>(null);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const sideCard = battle?.sideDeck?.current ?? null;
@@ -37,9 +40,18 @@ export function PlayScreen() {
   const openCard = cards.find(({ card }) => card.id === openCardId);
   // A wide screen already shows the text of every power.
   const openPower = wide || openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
+  // A phone opens the whole market; a wide screen already shows it, and opens one card.
+  const inMarketSheet = marketOpen && !wide;
+  const openMarketCard = wide ? marketCard : null;
   // Only one overlay at a time can answer the back button.
   const inSheet =
-    quitting || turnOrderOpen || pileOpen || openCard !== undefined || openPower !== undefined;
+    quitting ||
+    turnOrderOpen ||
+    pileOpen ||
+    inMarketSheet ||
+    openMarketCard !== null ||
+    openCard !== undefined ||
+    openPower !== undefined;
   const started = setup !== null && battle !== null;
 
   // Also what leaves the screen after "Quit": the game is then over.
@@ -86,6 +98,10 @@ export function PlayScreen() {
         onDiscardTop={actions.discardTopCard}
         onReturnCard={actions.returnCard}
         onOpenPower={setOpenPowerSeat}
+        onChangeMarketPile={actions.changeMarketPile}
+        onOpenMarket={() => setMarketOpen(true)}
+        openMarketCard={openMarketCard}
+        onOpenMarketCard={setMarketCard}
         onQuit={() => setQuitting(true)}
       />
       {turnOrderOpen && (
@@ -107,6 +123,13 @@ export function PlayScreen() {
           onMoveCard={actions.moveDeckCard}
           onPutOnDeck={actions.putOnDeck}
           onClose={() => setPileOpen(false)}
+        />
+      )}
+      {inMarketSheet && (
+        <MarketSheet
+          piles={countedPiles(setup, battle)}
+          onChangeMarketPile={actions.changeMarketPile}
+          onClose={() => setMarketOpen(false)}
         />
       )}
       {openCard && (

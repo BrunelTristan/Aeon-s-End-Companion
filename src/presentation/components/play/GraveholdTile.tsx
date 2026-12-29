@@ -30,7 +30,7 @@ export function GraveholdTile({ life, onChange, className }: GraveholdTileProps)
         value={life}
         max={GRAVEHOLD_LIFE}
         onChange={onChange}
-        className="text-[26px] text-shadow-[0_0_6px_#000,0_1px_3px_#000] wide:text-5xl"
+        className="text-[26px] text-shadow-[0_0_6px_#000,0_1px_3px_#000] wide:text-4xl min-[1100px]:wide:text-5xl"
       />
     </section>
   );

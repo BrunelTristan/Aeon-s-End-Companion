@@ -120,6 +120,36 @@ export const ChargeIcon = ({
   </Icon>
 );
 
+/** Placeholders. The colour of a symbol goes with the one of its box, in nemesisTokenLooks.ts. */
+const NEMESIS_TOKEN_SYMBOLS = {
+  nemesisToken: {
+    color: 'text-pink-300',
+    path: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  },
+  fury: {
+    color: 'text-orange-300',
+    path: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 1-3 0-6 2-10z',
+  },
+  husk: {
+    color: 'text-green-300',
+    path: 'M11 3 4 8l7 3.5zM13 3v8.5L20 8zM4 10v5l7 6v-7.5zM20 10l-7 3.5V21l7-6z',
+  },
+} as const;
+
+/** The token of a nemesis, as tall as the text around it. The only place that draws the symbols. */
+export const NemesisTokenIcon = ({ look }: { look: keyof typeof NEMESIS_TOKEN_SYMBOLS }) => (
+  <Icon
+    width="0.7em"
+    height="0.7em"
+    fill="currentColor"
+    fillRule="evenodd"
+    stroke="none"
+    className={`shrink-0 ${NEMESIS_TOKEN_SYMBOLS[look].color}`}
+  >
+    <path d={NEMESIS_TOKEN_SYMBOLS[look].path} />
+  </Icon>
+);
+
 /** Destroying a breach. A placeholder, and the only place that draws the symbol. */
 export const DestroyIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>

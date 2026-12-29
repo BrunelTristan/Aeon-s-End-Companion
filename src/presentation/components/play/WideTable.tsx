@@ -17,10 +17,12 @@ import { DiscardPileButton } from './DiscardPileButton';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketSummary';
 import { NemesisDeckBar } from './NemesisDeckBar';
+import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
 import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
+import { useNemesisToken } from './useNemesisToken';
 import { WideNemesisCards } from './WideNemesisCards';
 
 /** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
@@ -32,6 +34,7 @@ export function WideTable({
   onChoosePlayer,
   onNextCard,
   onChangeLife,
+  onChangeNemesisTokens,
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
@@ -50,6 +53,7 @@ export function WideTable({
   const { nemesisCards, turnOrder } = battle;
   const choosing = awaitsPlayer(turnOrder);
   const nemesisName = name(setup.nemesis.name);
+  const token = useNemesisToken(setup.nemesis, battle);
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
@@ -72,24 +76,41 @@ export function WideTable({
           aria-label={t.prepare.nemesis}
           className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
-          <div className="flex items-center gap-7">
-            <div>
-              <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
-              <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
+          {/* With tokens, the deck goes on a line of its own until the screen is wide enough for both. */}
+          <div
+            className={`flex items-center ${token ? 'flex-wrap gap-x-7 gap-y-2.5 min-[1280px]:flex-nowrap' : 'gap-7'}`}
+          >
+            <div className={`flex items-center ${token ? 'gap-5' : 'gap-7'}`}>
+              <div>
+                <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
+                <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
+              </div>
+              {token && (
+                <div className="flex shrink-0 items-center gap-3">
+                  <NemesisTokenBox
+                    token={token}
+                    onChange={onChangeNemesisTokens}
+                    className="h-15 w-37.5 shrink-0 min-[1100px]:w-42.5"
+                    numberSize="text-4xl"
+                  />
+                </div>
+              )}
+              {battle.nemesisLife === null ? (
+                <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
+              ) : (
+                <CounterBox
+                  look="nemesis"
+                  name={nemesisName}
+                  value={battle.nemesisLife}
+                  onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
+                  className="h-15 w-50 shrink-0"
+                  numberSize="text-5xl"
+                />
+              )}
             </div>
-            {battle.nemesisLife === null ? (
-              <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
-            ) : (
-              <CounterBox
-                look="nemesis"
-                name={nemesisName}
-                value={battle.nemesisLife}
-                onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
-                className="h-15 w-50 shrink-0"
-                numberSize="text-5xl"
-              />
-            )}
-            <div className="ml-auto max-w-118 min-w-0 flex-1 text-right text-sm text-rose-200">
+            <div
+              className={`ml-auto min-w-0 flex-1 text-right text-sm text-rose-200 ${token ? 'basis-full min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'max-w-118'}`}
+            >
               {nemesisCards ? (
                 <div className="flex items-center gap-4">
                   <div className="min-w-0 flex-1">

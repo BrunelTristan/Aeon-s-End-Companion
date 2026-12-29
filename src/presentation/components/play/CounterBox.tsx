@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import { NEMESIS_TOKEN_LOOKS } from './nemesisTokenLooks';
 import { SplitCounter } from './SplitCounter';
 
 /** The colours of what is counted. Full class names, for Tailwind. */
@@ -10,6 +11,7 @@ const LOOKS = {
   power: 'rounded-lg border-amber-700 bg-amber-900',
   /** On the bright card of a power without any token left. */
   triggered: 'rounded-lg border-amber-950 bg-amber-950',
+  ...NEMESIS_TOKEN_LOOKS,
 } as const;
 
 interface CounterBoxProps extends Omit<ComponentProps<typeof SplitCounter>, 'className'> {

@@ -5,9 +5,9 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { HALF } from './counterStyles';
 
 interface SplitCounterProps {
-  /** Whose life, shields or tokens they are, for the names of the buttons. */
+  /** Whose life, shields or tokens they are, or which nemesis token, for the names of the buttons. */
   name: string;
-  counter?: CardCounter;
+  counter?: CardCounter | 'nemesisTokens';
   /** Null when the card's text has yet to set it. */
   value: number | null;
   /** The most they can have, if there is a limit. */
@@ -38,6 +38,11 @@ export function SplitCounter({
     life: { unit: t.play.life, remove: t.play.removeLife, add: t.play.addLife },
     shield: { unit: t.play.shields, remove: t.play.removeShield, add: t.play.addShield },
     tokens: { unit: t.play.tokens, remove: t.play.removeToken, add: t.play.addToken },
+    nemesisTokens: {
+      unit: t.play.nemesisTokenCount,
+      remove: t.play.removeNemesisToken,
+      add: t.play.addNemesisToken,
+    },
   }[counter];
   return (
     <>
@@ -65,7 +70,7 @@ export function SplitCounter({
       >
         {icon}
         <span aria-hidden="true">{value ?? '?'}</span>
-        <span className="sr-only">{format(labels.unit, { n: value ?? '?' })}</span>
+        <span className="sr-only">{format(labels.unit, { name, n: value ?? '?' })}</span>
       </strong>
     </>
   );

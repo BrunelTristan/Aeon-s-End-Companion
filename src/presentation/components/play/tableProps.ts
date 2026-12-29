@@ -57,6 +57,7 @@ export interface TableProps extends CardActions, PileActions, PowerActions, Brea
   /** The current card of the nemesis turn is resolved. */
   onNextCard: () => void;
   onChangeLife: (target: LifeTarget, change: number) => void;
+  onChangeNemesisTokens: (change: number) => void;
   onQuit: () => void;
 }
 

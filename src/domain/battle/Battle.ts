@@ -1,5 +1,6 @@
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
+import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import {
   createTurnOrder,
@@ -49,6 +50,8 @@ export interface Battle {
   readonly graveholdLife: number;
   /** Null for a nemesis without a life total, which is beaten another way. */
   readonly nemesisLife: number | null;
+  /** Fury, husks, … or generic tokens. Null for a nemesis that collects none. */
+  readonly nemesisTokens: number | null;
   /** Null when the players use their own nemesis deck. */
   readonly nemesisCards: NemesisPlay | null;
   readonly mages: readonly MageState[];
@@ -59,6 +62,13 @@ export type LifeTarget =
   | { readonly kind: 'gravehold' }
   | { readonly kind: 'nemesis' }
   | { readonly kind: 'mage'; readonly seat: number };
+
+const startingTokens = ({ nemesis: { token }, choices }: GameSetup): number | null => {
+  if (!token) return null;
+  return typeof token.start === 'number'
+    ? token.start
+    : (token.start[PLAYER_COUNTS.indexOf(choices.playerCount)] ?? 0);
+};
 
 /**
  * The first moment of a game: full life, no charge, and a shuffled turn order deck.
@@ -72,6 +82,7 @@ export const startBattle = (
 ): Battle => ({
   graveholdLife: GRAVEHOLD_LIFE,
   nemesisLife: setup.nemesis.health ?? null,
+  nemesisTokens: startingTokens(setup),
   nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
   mages: setup.mages.map((mage) => ({
     life: MAGE_LIFE,
@@ -157,6 +168,12 @@ export function changeLife(battle: Battle, target: LifeTarget, change: number): 
       }));
   }
 }
+
+/** Adds or removes tokens of the nemesis. Never below 0; changes nothing if it collects none. */
+export const changeNemesisTokens = (battle: Battle, change: number): Battle =>
+  battle.nemesisTokens === null
+    ? battle
+    : { ...battle, nemesisTokens: changed(battle.nemesisTokens, change, Infinity) };
 
 /** Adds or removes charges of a mage. Never below 0, nor more than their power needs. */
 export const changeCharges = (battle: Battle, seat: number, change: number): Battle =>

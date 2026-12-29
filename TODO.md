@@ -126,7 +126,12 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
 - [ ] Nemesis-specific mechanics and tokens
-  - [ ] Aeon's End box: Carapace Queen's husks (2 life each with Foul Multitudes), Rageborne's Fury tokens and strike deck, Crooked Mask's corruption deck
+  - [x] Token counter of the nemesis: none, generic, or with its own name (Fury, husks, rubble); starting numbers in the catalogue
+  - [ ] Final symbols of the nemesis tokens (`NemesisTokenIcon`) are placeholders
+  - [ ] Starting tokens to check on the nemesis boards: The Wailing, The Infecter, The Wrath, Twice-Dead Prophet, The Timeless, Bishop of Scrolls and Mist Revealed (0 for now)
+  - [ ] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks, Rageborne Strikes from 4 Fury
+  - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
+  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes), Rageborne's strike deck, Crooked Mask's corruption deck
   - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board

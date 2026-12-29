@@ -69,6 +69,7 @@ export function PlayScreen() {
         onChoosePlayer={actions.choosePlayer}
         onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
+        onChangeNemesisTokens={actions.changeNemesisTokens}
         onChangeCharges={actions.changeCharges}
         onActivatePower={actions.activatePower}
         onChangeBreach={actions.changeBreach}

@@ -13,6 +13,7 @@ import {
   changeCharges,
   changeLife,
   changeMageBreach,
+  changeNemesisTokens,
   discardBattleCard,
   drawBattleTurn,
   isPowerReady,
@@ -53,6 +54,36 @@ describe('Battle', () => {
       false,
     ]);
     expect(battle.turnOrder.deck).toHaveLength(6);
+  });
+
+  describe('nemesis tokens', () => {
+    const withTokens = (start: number) => {
+      const setup = drawnFor(2);
+      return startBattle({ ...setup, nemesis: { ...setup.nemesis, token: { start } } }, random);
+    };
+
+    it('starts with the number of the nemesis, then goes up and down, never below 0', () => {
+      const battle = withTokens(1);
+      expect(battle.nemesisTokens).toBe(1);
+      expect(changeNemesisTokens(battle, 14).nemesisTokens).toBe(15);
+      expect(changeNemesisTokens(battle, -3).nemesisTokens).toBe(0);
+    });
+
+    it.each([
+      [1, 2],
+      [3, 1],
+      [4, 0],
+    ] as const)('starts with the number for %i players', (playerCount, expected) => {
+      const setup = drawnFor(playerCount);
+      const nemesis = { ...setup.nemesis, token: { start: [2, 2, 1, 0] as const } };
+      expect(startBattle({ ...setup, nemesis }, random).nemesisTokens).toBe(expected);
+    });
+
+    it('has none, and never gains any, with a nemesis that collects no token', () => {
+      const battle = battleFor(2);
+      expect(battle.nemesisTokens).toBeNull();
+      expect(changeNemesisTokens(battle, 1)).toBe(battle);
+    });
   });
 
   describe('breaches', () => {

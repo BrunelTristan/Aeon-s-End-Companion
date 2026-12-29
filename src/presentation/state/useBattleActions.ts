@@ -18,6 +18,7 @@ export function useBattleActions() {
     discardTurnCard,
     returnTurnCard,
     changeLife,
+    changeNemesisTokens,
     changeCharges,
     activatePower,
     changeBreach,
@@ -63,6 +64,8 @@ export function useBattleActions() {
         update((battle) => returnTurnCard.execute(battle, index, place)),
       changeLife: (target: LifeTarget, change: number) =>
         update((battle) => changeLife.execute(battle, target, change)),
+      changeNemesisTokens: (change: number) =>
+        update((battle) => changeNemesisTokens.execute(battle, change)),
       changeCharges: (seat: number, change: number) =>
         update((battle) => changeCharges.execute(battle, seat, change)),
       activatePower: (seat: number) => update((battle) => activatePower.execute(battle, seat)),
@@ -89,6 +92,7 @@ export function useBattleActions() {
     discardTurnCard,
     returnTurnCard,
     changeLife,
+    changeNemesisTokens,
     changeCharges,
     activatePower,
     changeBreach,

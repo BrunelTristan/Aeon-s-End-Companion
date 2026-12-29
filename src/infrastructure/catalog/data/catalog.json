@@ -10616,7 +10616,15 @@
         "fr": "Reine Carapace"
       },
       "difficulty": 3,
-      "health": 60
+      "health": 60,
+      "token": {
+        "name": {
+          "en": "Husks",
+          "fr": "Bogues"
+        },
+        "symbol": "husk",
+        "start": 2
+      }
     },
     {
       "id": "CrookedMask",
@@ -10646,7 +10654,15 @@
         "fr": "Rage Incarnée"
       },
       "difficulty": 2,
-      "health": 70
+      "health": 70,
+      "token": {
+        "name": {
+          "en": "Fury",
+          "fr": "Furie"
+        },
+        "symbol": "fury",
+        "start": 1
+      }
     },
     {
       "id": "HordeCrone",
@@ -10686,7 +10702,10 @@
         "fr": "Sorcière du Portail"
       },
       "difficulty": 7,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 1
+      }
     },
     {
       "id": "HollowCrown",
@@ -10706,7 +10725,10 @@
         "fr": "Démon des Voiles"
       },
       "difficulty": 7,
-      "health": 35
+      "health": 35,
+      "token": {
+        "start": 4
+      }
     },
     {
       "id": "UmbraTitan",
@@ -10716,7 +10738,10 @@
         "fr": "Titan de l'Ombre"
       },
       "difficulty": 3,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 8
+      }
     },
     {
       "id": "KnightOfShackles",
@@ -10736,7 +10761,10 @@
         "fr": "Demoiselle des Épines"
       },
       "difficulty": 4,
-      "health": 80
+      "health": 80,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "ThriceDeadProphet",
@@ -10746,7 +10774,10 @@
         "fr": "Prophète aux Trois Trépas"
       },
       "difficulty": 5,
-      "health": 40
+      "health": 40,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "Wraithmonger",
@@ -10833,7 +10864,10 @@
         "en": "Arachnos"
       },
       "difficulty": 4,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "AgelessWalker",
@@ -10851,7 +10885,10 @@
         "en": "Fenrix"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": [2, 2, 1, 0]
+      }
     },
     {
       "id": "TheWanderer",
@@ -10870,7 +10907,10 @@
         "fr": "La Lamentation"
       },
       "difficulty": 6,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "Necroswarm",
@@ -10937,7 +10977,13 @@
         "en": "Fortress"
       },
       "difficulty": 5,
-      "health": 90
+      "health": 90,
+      "token": {
+        "name": {
+          "en": "Rubble"
+        },
+        "start": [3, 3, 3, 0]
+      }
     },
     {
       "id": "TheBurningKor",
@@ -10955,7 +11001,10 @@
         "en": "Bishop of Scrolls"
       },
       "difficulty": 2,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "BishopReturned",
@@ -10964,7 +11013,10 @@
         "en": "Bishop: Returned"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "FateShepherd",
@@ -10991,7 +11043,10 @@
         "en": "Mist Revealed"
       },
       "difficulty": 10,
-      "health": 80
+      "health": 80,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "MotherOfRust",
@@ -10999,7 +11054,10 @@
       "name": {
         "en": "Mother of Rust"
       },
-      "difficulty": 4
+      "difficulty": 4,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "ParadoxOfBone",
@@ -11054,7 +11112,10 @@
         "fr": "Marchand de pierres"
       },
       "difficulty": 4,
-      "health": 75
+      "health": 75,
+      "token": {
+        "start": [1, 1, 1, 0]
+      }
     },
     {
       "id": "InfestedMutation",
@@ -11084,7 +11145,10 @@
         "fr": "Héraut de la fin"
       },
       "difficulty": 4,
-      "health": 10
+      "health": 10,
+      "token": {
+        "start": [2, 2, 1, 0]
+      }
     },
     {
       "id": "TheChangelingNest",
@@ -11114,7 +11178,10 @@
         "fr": "Déclin sans fin"
       },
       "difficulty": 5,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "CloudedMesmer",
@@ -11133,7 +11200,10 @@
         "en": "The Infecter"
       },
       "difficulty": 4,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "TheCoven",
@@ -11150,7 +11220,10 @@
         "en": "The Blight"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "TheWrath",
@@ -11159,7 +11232,10 @@
         "en": "The Wrath"
       },
       "difficulty": 8,
-      "health": 6
+      "health": 6,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "AbsorbingWraith",
@@ -11199,7 +11275,10 @@
         "fr": "Prophète deux fois mort"
       },
       "difficulty": 6,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "OracleOfFilth",
@@ -11239,7 +11318,10 @@
         "fr": "Sans-Âge"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "RampagingVin",

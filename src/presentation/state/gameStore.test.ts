@@ -26,20 +26,20 @@ describe('gameStore after a reload', () => {
 
   it('gives back the game with its nemesis cards', async () => {
     const game = startedGame();
-    await reload(game, 10);
+    await reload(game, 11);
     useGameStore.getState().restore(catalog);
     expect(useGameStore.getState().battle).toEqual(game.battle);
   });
 
   it('forgets a game kept by another version of the app', async () => {
-    await reload(startedGame(), 9);
+    await reload(startedGame(), 10);
     expect(useGameStore.getState()).toMatchObject(INITIAL_GAME);
     const kept: unknown = JSON.parse(sessionStorage.getItem('aec-game') ?? '');
-    expect(kept).toEqual({ state: { saved: null, battle: null }, version: 10 });
+    expect(kept).toEqual({ state: { saved: null, battle: null }, version: 11 });
   });
 
   it('forgets a game whose nemesis cards left the catalogue, but keeps the drawn game', async () => {
-    await reload(startedGame(), 10);
+    await reload(startedGame(), 11);
     useGameStore.getState().restore(testCatalog({ nemesisCards: [] }));
     expect(useGameStore.getState().battle).toBeNull();
     expect(useGameStore.getState().setup).not.toBeNull();

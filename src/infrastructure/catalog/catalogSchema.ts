@@ -1,6 +1,7 @@
 import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
+import { NEMESIS_TOKEN_SYMBOLS } from '@domain/catalog/Nemesis';
 import {
   DECK_BOTTOM_RULES,
   NEMESIS_CARD_TYPES,
@@ -90,12 +91,21 @@ const mageCardSchema = z
     path: ['level'],
   });
 
+const tokenCount = z.int().min(0);
+
 const nemesisSchema = z.strictObject({
   id,
   expansionId: id,
   name: localizedText,
   difficulty: z.int().min(1).max(10),
   health: z.int().positive().optional(),
+  token: z
+    .strictObject({
+      name: localizedText.optional(),
+      symbol: z.enum(NEMESIS_TOKEN_SYMBOLS).optional(),
+      start: z.union([tokenCount, z.tuple([tokenCount, tokenCount, tokenCount, tokenCount])]),
+    })
+    .optional(),
 });
 
 const nemesisCardSchema = z

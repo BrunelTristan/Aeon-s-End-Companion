@@ -162,6 +162,22 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
+  it('gives a token to every nemesis whose own cards add, remove or count its tokens', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    const collects = /(?<!\b(this|it) )\b(gains?|loses?|has) [^.,]*\b(nemesis|Fury|rubble) tokens?/;
+    for (const { id, name, token } of nemeses) {
+      const texts = nemesisCards.filter((c) => c.nemesisId === id).map(({ text }) => text.en);
+      if (texts.some((text) => collects.test(text))) expect(token, name.en).toBeDefined();
+    }
+    expect(
+      nemeses.flatMap(({ id, token }) => (token?.name ? [[id, token.name.en, token.start]] : [])),
+    ).toEqual([
+      ['CarapaceQueen', 'Husks', 2],
+      ['Rageborne', 'Fury', 1],
+      ['Fortress', 'Rubble', [3, 3, 3, 0]],
+    ]);
+  });
+
   it('marks the cards whose text the app can apply to the nemesis deck or discard pile', async () => {
     const { nemesisCards } = await catalogPromise;
     const effectOf = (text: string) => {

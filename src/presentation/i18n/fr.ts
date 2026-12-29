@@ -230,6 +230,10 @@ export const fr: Messages = {
     tokens: '{n} jetons de pouvoir',
     addToken: 'Ajouter 1 jeton de pouvoir à {name}',
     removeToken: 'Retirer 1 jeton de pouvoir à {name}',
+    nemesisTokens: 'Jetons Némésis',
+    nemesisTokenCount: '{name} : {n}',
+    addNemesisToken: '{name} : ajouter 1',
+    removeNemesisToken: '{name} : retirer 1',
   },
   failure: {
     emptyCollection: 'Votre collection est vide. Choisissez vos boîtes dans les Réglages.',

@@ -231,6 +231,10 @@ export const en = {
     tokens: '{n} power tokens',
     addToken: 'Add 1 power token to {name}',
     removeToken: 'Remove 1 power token from {name}',
+    nemesisTokens: 'Nemesis tokens',
+    nemesisTokenCount: '{name}: {n}',
+    addNemesisToken: '{name}: add 1',
+    removeNemesisToken: '{name}: remove 1',
   },
   failure: {
     emptyCollection: 'Your collection is empty. Choose your boxes in Settings.',

@@ -3,9 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
 import { createNemesisPlay } from '@domain/battle/NemesisPlay';
+import type { NemesisToken } from '@domain/catalog/Nemesis';
 import {
   basicNemesisCards,
   lifelessNemesis,
+  nemesis as testNemesis,
   nemesisCard,
   testCatalog,
 } from '../../test/catalogFixtures';
@@ -356,6 +358,62 @@ describe('PlayScreen', () => {
       expect(status()).toBe('Player 2 is playing');
       expect(nameButton(0)).not.toBeInTheDocument();
     });
+  });
+
+  describe('nemesis tokens', () => {
+    const withToken = (token?: NemesisToken) =>
+      testCatalog({
+        nemeses: [{ ...testNemesis('rageborne', 3), token }],
+        nemesisCards: basicNemesisCards(),
+      });
+    const fury: NemesisToken = { name: { en: 'Fury' }, symbol: 'fury', start: 1 };
+    const deckBar = () => screen.queryByRole('img', { name: /^Nemesis deck/ });
+
+    it('shows them in a tile on a phone, which opens in the place of the deck', async () => {
+      await startGame({ catalog: withToken(fury) });
+      expect(deckBar()).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Fury: add 1' })).not.toBeInTheDocument();
+
+      await click('Fury: 1');
+      expect(deckBar()).not.toBeInTheDocument();
+      await click('Fury: add 1');
+      await click('Fury: add 1');
+      await click('Fury: remove 1');
+      expect(battle().nemesisTokens).toBe(2);
+
+      await click('Fury: 2');
+      expect(screen.queryByRole('button', { name: 'Fury: add 1' })).not.toBeInTheDocument();
+      expect(deckBar()).toBeInTheDocument();
+    });
+
+    it('changes them directly on a wide screen, before the life', async () => {
+      await startGame({ catalog: withToken(fury), wide: true });
+      await click('Fury: add 1');
+      expect(battle().nemesisTokens).toBe(2);
+      const labels = within(screen.getByRole('region', { name: 'Nemesis' }))
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label'));
+      expect(labels.slice(0, 3)).toEqual([
+        'Fury: remove 1',
+        'Fury: add 1',
+        'Remove 1 life from rageborne',
+      ]);
+    });
+
+    it('calls the generic ones nemesis tokens', async () => {
+      await startGame({ catalog: withToken({ start: 0 }) });
+      expect(screen.getByRole('button', { name: 'Nemesis tokens: 0' })).toBeInTheDocument();
+    });
+
+    it.each([false, true])(
+      'shows nothing for a nemesis without tokens (wide screen: %s)',
+      async (wide) => {
+        await startGame({ catalog: withToken(), wide });
+        expect(battle().nemesisTokens).toBeNull();
+        expect(screen.queryByText(/nemesis tokens/i)).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /nemesis tokens/i })).not.toBeInTheDocument();
+      },
+    );
   });
 
   describe('charges', () => {

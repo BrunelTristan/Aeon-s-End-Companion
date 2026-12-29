@@ -3,6 +3,7 @@ import type { ChangeBreach } from './battle/ChangeBreach';
 import type { ChangeCharges } from './battle/ChangeCharges';
 import type { ChangeLife } from './battle/ChangeLife';
 import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
+import type { ChangeNemesisTokens } from './battle/ChangeNemesisTokens';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
 import type { DiscardTopNemesisCard } from './battle/DiscardTopNemesisCard';
 import type { MoveNemesisCard } from './battle/MoveNemesisCard';
@@ -56,6 +57,7 @@ export interface AppDependencies {
   readonly discardTurnCard: DiscardTurnCard;
   readonly returnTurnCard: ReturnTurnCard;
   readonly changeLife: ChangeLife;
+  readonly changeNemesisTokens: ChangeNemesisTokens;
   readonly changeCharges: ChangeCharges;
   readonly activatePower: ActivatePower;
   readonly changeBreach: ChangeBreach;

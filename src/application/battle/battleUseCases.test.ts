@@ -2,15 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import { Collection } from '@domain/collection/Collection';
 import { createNemesisPlay, startNemesisTurn } from '@domain/battle/NemesisPlay';
+import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import { basicNemesisCards, nemesis, nemesisCard, testCatalog } from '../../test/catalogFixtures';
 import { createTestDependencies } from '../../test/testDependencies';
 
-async function startedGame(nemesisCards?: readonly NemesisCard[]) {
+async function startedGame(
+  nemesisCards?: readonly NemesisCard[],
+  rageborne: Nemesis = nemesis('rageborne', 3),
+) {
   const { dependencies } = createTestDependencies({
     collection: Collection.of(['aeons-end']),
     catalog: testCatalog({
-      nemeses: [nemesis('rageborne', 3)],
+      nemeses: [rageborne],
       ...(nemesisCards && { nemesisCards }),
     }),
   });
@@ -130,6 +134,14 @@ describe('battle use cases', () => {
     const { dependencies, battle } = await startedGame();
     const focused = dependencies.changeBreach.execute(battle, 0, 1, 'focus');
     expect(focused.mages[0]?.breaches[1]?.quarterTurns).toBe(1);
+  });
+
+  it('changes the tokens of the nemesis', async () => {
+    const { dependencies, battle } = await startedGame(undefined, {
+      ...nemesis('rageborne', 3),
+      token: { start: 1 },
+    });
+    expect(dependencies.changeNemesisTokens.execute(battle, 2).nemesisTokens).toBe(3);
   });
 
   it('changes a life total', async () => {

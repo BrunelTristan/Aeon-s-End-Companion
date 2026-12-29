@@ -724,16 +724,20 @@ describe('PlayScreen', () => {
       expect(charges()).toEqual([0, 0]);
     });
 
-    it("shows the power's text from its name on a phone", async () => {
-      await withCharges(0);
-      expect(screen.queryByText('Do something.')).not.toBeInTheDocument();
-      await userEvent.click(button(/ ability$/));
-      const sheet = within(screen.getByRole('dialog', { name: / ability$/ }));
-      expect(sheet.getByText('Do something.')).toBeInTheDocument();
-      await userEvent.click(sheet.getByRole('button', { name: 'Close' }));
-      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-      expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
-    });
+    it.each(['phone', 'tablet', 'computer', 'large'] as const)(
+      "shows the power's text from its name (%s)",
+      async (device) => {
+        await withCharges(0, device !== 'phone');
+        act(() => setScreen(device));
+        expect(screen.queryByText('Do something.')).not.toBeInTheDocument();
+        await userEvent.click(button(/^(?!Add|Remove).* ability$/));
+        const sheet = within(screen.getByRole('dialog', { name: / ability$/ }));
+        expect(sheet.getByText('Do something.')).toBeInTheDocument();
+        await userEvent.click(sheet.getByRole('button', { name: 'Close' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
+      },
+    );
   });
 
   it.each([{ wide: false }, { wide: true }])(

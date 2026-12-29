@@ -54,7 +54,7 @@ export interface TableProps
   onOpenCard: (cardId: string) => void;
   /** Shows the nemesis deck and its discard pile. */
   onOpenPile: () => void;
-  /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
+  /** Shows the text of a mage's power, given their seat. */
   onOpenPower: (seat: number) => void;
   /** Shows the market piles. Only needed where they are not already. */
   onOpenMarket: () => void;

@@ -1,10 +1,8 @@
 import { MAGE_LIFE } from '@domain/battle/Battle';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideScreen';
-import { CardText } from '../CardText';
 import { HeaderButton } from '../HeaderButton';
 import { HeartIcon, HomeIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
@@ -19,6 +17,7 @@ import { MarketBand } from './MarketBand';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
+import { PowerButton } from './PowerButton';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
@@ -45,6 +44,7 @@ export function WideTable({
   onOpenPile,
   onDiscardTop,
   onReturnCard,
+  onOpenPower,
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
@@ -73,7 +73,7 @@ export function WideTable({
           <TurnOrderZone turnOrder={turnOrder} onOpen={onOpenTurnOrder} />
           <p
             aria-hidden="true"
-            className="min-w-0 flex-1 text-[15px] leading-tight font-semibold text-violet-200 min-[1100px]:text-lg"
+            className="min-w-0 flex-1 text-[13px] leading-tight font-semibold text-violet-200 min-[800px]:text-[15px] min-[1100px]:text-lg"
           >
             {turnMessage(turnOrder, t)}
           </p>
@@ -90,9 +90,9 @@ export function WideTable({
           aria-label={t.prepare.nemesis}
           className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
-          {/* With tokens, the deck goes on a line of its own until the screen is wide enough for both. */}
+          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens need more room. */}
           <div
-            className={`flex items-center ${token ? 'flex-wrap gap-x-7 gap-y-2.5 min-[1280px]:flex-nowrap' : 'gap-7'}`}
+            className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${token ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
           >
             <div className={`flex items-center ${token ? 'gap-5' : 'gap-7'}`}>
               <div>
@@ -123,18 +123,11 @@ export function WideTable({
               )}
             </div>
             <div
-              className={`ml-auto min-w-0 flex-1 text-right text-sm text-rose-200 ${token ? 'basis-full min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'max-w-118'}`}
+              className={`ml-auto min-w-0 flex-1 basis-full text-right text-sm text-rose-200 ${token ? 'min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'min-[1100px]:max-w-118 min-[1100px]:basis-0'}`}
             >
               {nemesisCards ? (
                 <div className="flex items-center gap-4">
-                  <div className="min-w-0 flex-1">
-                    <NemesisDeckBar play={nemesisCards} />
-                    <p aria-hidden="true" className="mt-1.5">
-                      {nemesisCards.deck.length === 1
-                        ? t.play.cardLeft
-                        : format(t.play.cardsLeft, { n: nemesisCards.deck.length })}
-                    </p>
-                  </div>
+                  <NemesisDeckBar play={nemesisCards} className="min-w-0 flex-1" />
                   <DiscardPileButton count={nemesisCards.discarded.length} onOpen={onOpenPile} />
                 </div>
               ) : (
@@ -204,10 +197,9 @@ export function WideTable({
                   onActivatePower={onActivatePower}
                   className="h-12 max-w-90! shrink-0"
                 />
-                <div className="flex-1 space-y-1.5 min-[1100px]:min-h-25 min-[1100px]:flex-none">
-                  <h3 className="font-bold">{name(mage.abilityName)}</h3>
-                  <CardText text={name(mage.ability)} />
-                </div>
+                <h3 className="flex-1 min-[1100px]:flex-none">
+                  <PowerButton mage={mage} onOpen={() => onOpenPower(seat)} className="w-full" />
+                </h3>
                 {computer ? (
                   <BreachList seated={seated} onChangeBreach={onChangeBreach} complete={complete} />
                 ) : (

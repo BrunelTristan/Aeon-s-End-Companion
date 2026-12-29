@@ -9,6 +9,7 @@ import { ChargeBox } from './ChargeBox';
 import { Charges } from './Charges';
 import { CounterBox } from './CounterBox';
 import { PlayerNumber } from './PlayerNumber';
+import { PowerButton } from './PowerButton';
 import type { BreachActions, PowerActions, SeatedMage } from './tableProps';
 
 interface PhoneMageProps extends PowerActions, BreachActions {
@@ -115,15 +116,7 @@ export function PhoneMage({
       {open && (
         <>
           <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={onOpenPower}
-              className="flex min-h-11 min-w-0 flex-1 items-center gap-0.5 text-left text-sm leading-tight font-semibold"
-            >
-              <span className="min-w-0 wrap-break-word">{localize(mage.abilityName)}</span>
-              <ChevronDownIcon className="size-4 shrink-0 -rotate-90 text-violet-300" />
-            </button>
+            <PowerButton mage={mage} onOpen={onOpenPower} className="flex-1 text-sm" />
             <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
           <BreachRow seated={seated} onChangeBreach={onChangeBreach} />

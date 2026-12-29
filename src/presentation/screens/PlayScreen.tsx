@@ -38,8 +38,7 @@ export function PlayScreen() {
   const findCard = useFindNemesisCard();
   const localize = useLocalize();
   const openCard = cards.find(({ card }) => card.id === openCardId);
-  // A wide screen already shows the text of every power.
-  const openPower = wide || openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
+  const openPower = openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
   // A phone opens the whole market; a wide screen already shows it, and opens one card.
   const inMarketSheet = marketOpen && !wide;
   const openMarketCard = wide ? marketCard : null;

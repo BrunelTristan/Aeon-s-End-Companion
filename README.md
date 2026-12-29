@@ -1,102 +1,87 @@
+<div align="center">
+
+<img src="public/pwa-192x192.png" width="96" alt="" />
+
 # Aeon's End Companion
 
-A companion app for the cooperative deck-building board game **Aeon's End**, designed for every screen size: phone, tablet and computer. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. It then follows the game at the table: turn order, life totals, and the nemesis turn card by card, with the nemesis deck drawn by the app. Charges, breaches and the end of the game come later. Available in English and French, and works offline once installed.
+**Less setup, less bookkeeping, more time defending Gravehold.**
 
-Each screen has its own layout for each device: on a phone, everything is within reach of the thumb; on a tablet or a computer, the whole table is visible at once.
+A free companion app for the cooperative deck-building game _Aeon's End_.<br />
+It draws your game, then runs the turn order and the nemesis while you play.
 
-> Status: project foundation only. The planned features are listed in [TODO.md](TODO.md).
+[What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
-## Stack
+<img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages and the market on one screen" />
 
-React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Zustand · Zod · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
+</div>
 
-The code follows clean architecture and SOLID principles; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## From the shelf to the last breach
 
-## Getting started
+|                                                    1. Pick your boxes                                                    |                                                             2. Draw the game                                                              |                                                                    3. Face the nemesis                                                                     |                                                                  4. Fight back                                                                  |
+| :----------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/images/phone-collection.webp" width="170" alt="Phone screen to choose the boxes you own, wave by wave" /> | <img src="docs/images/phone-drawn-game.webp" width="170" alt="Phone screen of a drawn game: nemesis, four mages and nine market cards" /> | <img src="docs/images/phone-nemesis-turn.webp" width="170" alt="Phone screen of the nemesis turn, with one minion highlighted and a new card to reveal" /> | <img src="docs/images/phone-player-turn.webp" width="170" alt="Phone screen of a player's turn, with the life, charges and breaches of Mist" /> |
+|                                         Once. The app remembers your collection.                                         |                                            Nemesis, mages and market: random, or your choice.                                             |                                                    The app draws the cards and takes you through them.                                                     |                                                    Life, charges and breaches, one tap away.                                                    |
 
-Requires Node.js 26 (see `.nvmrc`).
+### Ready to play in a few taps
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-```
+- **Draw everything, or only what you can't agree on.** Pick your favourite mage and let chance choose the rest.
+- **Set the challenge**: 1 to 4 players, nemesis by difficulty, official market setups or a fully random market.
+- **Not convinced by a card?** Draw another one, or ban it for good.
 
-| Script                   | What it does                                |
-| ------------------------ | ------------------------------------------- |
-| `npm run dev`            | Dev server with hot reload                  |
-| `npm run check`          | Format check, lint, type-check and tests    |
-| `npm run test:watch`     | Tests in watch mode                         |
-| `npm run build`          | Production build into `dist/`               |
-| `npm run preview`        | Serve the production build locally          |
-| `npm run format`         | Format all files                            |
-| `npm run lighthouse`     | Lighthouse scores, on phone and computer    |
-| `npm run build-app-icon` | Rebuild the app icons from the wiki artwork |
+### The nemesis plays itself
 
-To try the app on your phone during development, run `npm run dev -- --host` and open the printed network address on a phone connected to the same Wi-Fi.
+- **No nemesis deck to build or shuffle.** The app builds it for your player count and draws from it.
+- **No forgotten minion.** Cards in play come up one by one, the oldest first, then the new card is revealed.
+- **No missed power.** Its tokens go down by themselves, and the app tells you when it triggers.
 
-## Run with Docker
+### The whole table at a glance
 
-Each release publishes one image for `linux/amd64`, `linux/arm64` and `linux/arm/v7` at `ghcr.io/bruneltristan/aeon-s-end-companion`; Docker pulls the right variant automatically.
+- **Whose turn is it?** The turn order deck is drawn and reshuffled for you.
+- **Everything that changes is counted**: Gravehold, nemesis, minions, mages, charges, breaches and market piles.
+- **Stop whenever you like.** The game is saved at every tap; continue it later on the same device.
 
-[compose.yaml](compose.yaml) needs two values per installation, best kept in a `.env` file next to it:
+You keep the best part in your hands: your cards, your deck and your spells stay on the table.
 
-```env
-PORT=9000
-IMAGE_DIGEST=sha256:<digest from the release notes>
-```
+## Every box, from wave 1 to wave 9
 
-```bash
-docker compose up -d     # then open http://<host>:9000
-```
+**27 boxes · 67 nemeses · 102 mages · 382 market cards**
 
-- **`PORT`**: the port to open on the host; each installation picks its own. `compose.yaml` maps it to port 8080, on which the container always listens.
-- **`IMAGE_DIGEST`**: each [GitHub release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases) lists the digest of its image. Pinning the digest rather than a tag such as `latest` guarantees you run exactly the released image: a tag can be re-pointed by anyone who obtains push rights to the registry, a digest cannot.
+Tell the app which boxes you own, from the original _Aeon's End_ to _The Returned_, and it only draws from those.
 
-### Upgrade
+It is made for the device you have at the table: one-handed on a **phone**, the whole game on one screen on a **tablet** or a **computer**. It speaks **English and French**, with some nemesis cards still in English only. There is no account to create.
 
-Replace `IMAGE_DIGEST` in `.env` with the digest of the newer release, then run `docker compose up -d`.
+## Get the app
 
-### Verify the image
+There is no public website yet: you run the app at home, on a computer, a NAS or a Raspberry Pi, and everyone opens it in their browser. With [Docker](https://docs.docker.com/get-docker/):
 
-Release images are signed with [GitHub artifact attestations](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds). To check that an image was built by this repository's workflows, install the [GitHub CLI](https://cli.github.com), sign in with `gh auth login`, then run:
+1. Copy the image digest (`sha256:…`) from the [latest release](https://github.com/BrunelTristan/Aeon-s-End-Companion/releases/latest).
+2. Start the app:
 
-```bash
-gh attestation verify \
-  oci://ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest> \
-  --repo BrunelTristan/Aeon-s-End-Companion
-```
+   ```bash
+   docker run -d -p 9000:8080 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>
+   ```
 
-The command fails if the image has no valid attestation. Releases whose notes do not include this command predate signing and cannot be verified.
+3. Open `http://<address of that computer>:9000` on your phone, choose your boxes, and play.
 
-### Other ways to run it
+To install it on your home screen and use it offline, serve it over HTTPS. See the [self-hosting guide](docs/SELF_HOSTING.md) for that, Docker Compose, upgrades and image verification.
 
-To build the image from source, replace the `image:` line in `compose.yaml` with `build: .` and run `docker compose up -d --build`.
+## What's next
 
-Without Compose: `docker run -d -p 9000:8080 ghcr.io/bruneltristan/aeon-s-end-companion@sha256:<digest>`.
+The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen, undo and more French cards.
 
-## Releases
+See the [backlog](TODO.md) for the plans and the [support of each box](docs/EXPANSION_SUPPORT.md) for the details.
 
-```bash
-npm version minor          # or patch / major: bumps package.json and creates the vX.Y.Z tag
-git push --follow-tags
-```
+**An idea, a bug, a wrong card?** [Open an issue](https://github.com/BrunelTristan/Aeon-s-End-Companion/issues): suggestions are welcome.
 
-The tag triggers [.github/workflows/release.yml](.github/workflows/release.yml), which:
+## For developers
 
-1. Runs the full CI.
-2. Pushes the multi-arch image to GitHub Container Registry.
-3. Creates a GitHub release with the zipped static build and the image digest to pin in `.env`.
+React and TypeScript, in clean architecture. With Node.js 26, `npm install` then `npm run dev` starts it.
 
-## Contributing
+- [Development guide](docs/DEVELOPMENT.md): stack, scripts, releases
+- [Architecture](docs/ARCHITECTURE.md): layers and folders
 
-`main` is protected: for now only the repository owner can push to it (see [.github/rulesets/](.github/rulesets/)). Suggestions and bug reports are welcome as issues.
+## Credits and licence
 
-## Licence
+_Aeon's End_ is designed by Kevin Riley and published by Indie Boards & Cards. This is an unofficial fan project, not affiliated with the publishers.
 
-[MIT](LICENSE).
-
-## Credits
-
-Aeon's End is designed by Kevin Riley and published by Indie Boards & Cards. This is an unofficial fan project, not affiliated with the publishers.
-
-The app icon combines two pieces of Aeon's End artwork taken from the [Aeon's End wiki](https://aeonsend.wiki.gg): an opened breach token and the aether symbol (built by `scripts/build-app-icon.js`). Card texts show the same aether symbol, redrawn as a vector icon (`AetherIcon` in `src/presentation/components/icons.tsx`). This artwork belongs to its rights holders (Action Phase Games, Indie Boards & Cards) and is **not** covered by this project's MIT licence.
+The code is under the [MIT licence](LICENSE). The game's artwork and texts are **not** covered by it and belong to their rights holders (Action Phase Games, Indie Boards & Cards). The app icon combines an opened breach token and the aether symbol, both taken from the [Aeon's End wiki](https://aeonsend.wiki.gg); card texts show the same aether symbol, redrawn as a vector icon.

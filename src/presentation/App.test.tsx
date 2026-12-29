@@ -52,12 +52,30 @@ describe('App', () => {
     renderApp({ at: 'prepare' });
     await userEvent.click(await screen.findByRole('button', { name: 'Menu' }));
     await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Français' }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Language' }));
+    await userEvent.click(screen.getByRole('option', { name: 'Français' }));
 
     expect(screen.getByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
     await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
     expect(await screen.findByRole('heading', { name: 'Nouvelle partie' })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['Deutsch', 'de', 'Einstellungen', 'Schließen', 'Neue Partie'],
+    ['Polski', 'pl', 'Ustawienia', 'Zamknij', 'Nowa gra'],
+    ['日本語', 'ja', '設定', '閉じる', '新しいゲーム'],
+  ])('switches the interface to %s in Settings', async (name, lang, settings, close, newGame) => {
+    renderApp({ at: 'prepare' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Menu' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('combobox', { name: 'Language' }));
+    await userEvent.click(screen.getByRole('option', { name }));
+
+    expect(screen.getByRole('heading', { name: settings })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe(lang);
+    await userEvent.click(screen.getByRole('button', { name: close }));
+    expect(await screen.findByRole('heading', { name: newGame })).toBeInTheDocument();
   });
 
   it('returns to the drawn game from Settings', async () => {

@@ -11,6 +11,7 @@ import {
   PILE_EFFECTS,
 } from '@domain/catalog/NemesisCard';
 import { CARD_TYPES } from '@domain/catalog/SupplyCard';
+import type { Language } from '@domain/shared/Language';
 
 /**
  * Ids are stable keys saved on the device. They come from the upstream data verbatim, where a few
@@ -20,11 +21,21 @@ const id = z.string().regex(/^[A-Za-z0-9](?:[A-Za-z0-9 _:'-]*[A-Za-z0-9])?$/, 'I
 
 const text = z.string().min(1);
 
-/** A text that must exist in English; a French translation is optional. */
-const localizedText = z.strictObject({ en: text, fr: text.optional() });
+const translation = text.optional();
+
+/** One optional text per language other than English. */
+const translations: Record<Exclude<Language, 'en'>, typeof translation> = {
+  fr: translation,
+  de: translation,
+  pl: translation,
+  ja: translation,
+};
+
+/** A text that must exist in English; its translations are optional. */
+const localizedText = z.strictObject({ en: text, ...translations });
 
 /** Same, but the English text may be empty: some mages have no title, and two minions no rule text. */
-const localizedOptionalText = z.strictObject({ en: z.string(), fr: text.optional() });
+const localizedOptionalText = z.strictObject({ en: z.string(), ...translations });
 
 const sourceSchema = z.strictObject({
   name: text,

@@ -4,6 +4,7 @@ import type { Catalog } from '@domain/catalog/Catalog';
 import { Collection } from '@domain/collection/Collection';
 import { ownedBasicNemesisCards } from '@domain/collection/OwnedContent';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
+import { LANGUAGES, localize } from '@domain/shared/Language';
 import { JsonCatalogRepository } from './JsonCatalogRepository';
 
 /** Boxes whose upstream data has no mages or no nemeses (checked when the data was imported). */
@@ -334,11 +335,11 @@ describe('JsonCatalogRepository with the bundled data', () => {
     const { nemesisCards } = await catalogPromise;
     for (const { id, type, power, text } of nemesisCards) {
       expect(power !== undefined, id).toBe(type === 'power');
-      for (const words of [text.en, text.fr ?? text.en]) {
+      for (const words of LANGUAGES.map((language) => localize(text, language))) {
         const effects = words.split('\n').filter((line) => line.startsWith('{power} '));
         expect(effects, id).toHaveLength(type === 'power' ? 1 : 0);
         expect(words, id).not.toMatch(
-          /^\*\*(?:To Discard|Immediately|Power|Pour défausser|Immédiatement|Puissance)/im,
+          /^\*\*(?:To Discard|Immediately|Power|Pour défausser|Immédiatement|Puissance|Verhindern|Sofort|Zeit|Aby odrzucić|Natychmiast|Moc|廃棄|即時|パワー)/im,
         );
         if (type !== 'power') expect(words, id).not.toContain('{discard}');
         if (type !== 'power' && type !== 'minion') expect(words, id).not.toContain('{immediately}');
@@ -369,15 +370,28 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(translated / cards.length).toBeGreaterThan(0.9);
   });
 
+  it.each([
+    ['fr', ['aeons-end', 'the-depths', 'the-nameless']],
+    ['de', ['aeons-end', 'the-depths', 'the-nameless', 'war-eternal', 'legacy', 'the-new-age']],
+    ['pl', ['aeons-end', 'the-depths', 'the-nameless', 'war-eternal', 'legacy', 'outcasts']],
+    ['ja', ['aeons-end', 'the-depths', 'the-nameless', 'the-outer-dark', 'the-new-age']],
+  ] as const)('has every market card and mage of these boxes in %s', async (language, boxes) => {
+    const { cards, mages } = await catalogPromise;
+    const inBoxes = ({ expansionId }: { expansionId: string }) =>
+      boxes.some((box) => box === expansionId);
+    const untranslated = [
+      ...cards.filter(inBoxes).filter(({ text }) => !text[language]),
+      ...mages.filter(inBoxes).filter(({ ability }) => !ability[language]),
+    ];
+    expect(untranslated.map(({ id }) => id)).toEqual([]);
+  });
+
   it('uses only the documented text markup', async () => {
     const { cards, mages, mageCards, nemesisCards } = await catalogPromise;
     const texts = [
-      ...[...cards, ...mageCards, ...nemesisCards].flatMap((card) => [
-        card.text.en,
-        card.text.fr ?? '',
-      ]),
-      ...mages.flatMap((mage) => [mage.ability.en, mage.ability.fr ?? '']),
-    ];
+      ...[...cards, ...mageCards, ...nemesisCards].map((card) => card.text),
+      ...mages.map((mage) => mage.ability),
+    ].flatMap((text) => LANGUAGES.map((language) => localize(text, language)));
     for (const text of texts) {
       expect(text).not.toMatch(/<[a-z/]|&[a-z]+;|\(ou\)|\(hr\)/i);
       expect(text).not.toMatch(/\n\n|^\s|\s$/);

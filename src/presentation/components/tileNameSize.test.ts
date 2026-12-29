@@ -11,6 +11,11 @@ describe('tileNameSize', () => {
     expect(tileNameSize("Arc d'anéantissement")).toBe('text-[11px]');
   });
 
+  it('keeps the regular size for a long Japanese name, which breaks anywhere', () => {
+    expect(tileNameSize('コンクラーベのスクロール・オブ・エンド')).toBe('text-[13px]');
+    expect(besideCostNameSize('コンクラーベのスクロール')).toBe('text-[13px]');
+  });
+
   it('lets hyphenated words break at their hyphen', () => {
     expect(tileNameSize('Absorbe-Héritage')).toBe('text-[13px]');
   });

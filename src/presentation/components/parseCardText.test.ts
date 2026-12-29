@@ -36,6 +36,20 @@ describe('parseCardText', () => {
     ]);
   });
 
+  it('reads the aether symbol in a Japanese text, which has no spaces', () => {
+    expect(parseCardText('**キャスト：**2 Æを得る（3 Æ）。')).toEqual([
+      {
+        kind: 'line',
+        spans: [
+          { text: 'キャスト：', style: 'bold' },
+          { text: '2 Æ', style: 'aether' },
+          { text: 'を得る（', style: 'plain' },
+          { text: '3 Æ）。', style: 'aether' },
+        ],
+      },
+    ]);
+  });
+
   it('reads the aether symbol inside bold and hint spans', () => {
     expect(parseCardText('**Gain 1 Æ**')).toEqual([
       {

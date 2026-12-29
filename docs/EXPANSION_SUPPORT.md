@@ -45,37 +45,37 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 ## Translation
 
-Every card of that kind is in the catalogue with a text in that language. English is the reference, so it has no column. For a new language, add its two columns on the right.
+Every card of that kind is in the catalogue with a text in that language. English is the reference, so it has no column. The market cards are not in this table: French, German (waves 1 to 4), Polish (waves 1 to 5) and Japanese (the names of waves 1 to 3 and The New Age, and the texts of wave 1, The Outer Dark, Buried Secrets and The New Age) are in the app. For a new language, add its two columns on the right, and its flag and line in the [README](../README.md#in-your-language), which sums up the coverage.
 
-| Wave | Box                    | French Mage | French Nemesis |
-| ---- | ---------------------- | ----------- | -------------- |
-| 1    | Aeon's End             | ✅          | ✅             |
-| 1    | The Depths             | ✅          | ❌             |
-| 1    | The Nameless           | ✅          | ✅             |
-| 2    | War Eternal            | ❌          | ✅             |
-| 2    | The Void               | ❌          | ✅             |
-| 2    | The Outer Dark         | ❌          | ❌ (3/21)      |
-| 3    | Legacy                 | –           | ❌             |
-| 3    | Buried Secrets         | –           | ❌             |
-| 4    | The New Age            | ❌          | ❌             |
-| 4    | The Ancients           | ❌          | ❌             |
-| 4    | Shattered Dreams       | ❌          | ❌             |
-| 4    | Into the Wild          | ❌          | ✅             |
-| 5    | Outcasts               | ❌          | ❌             |
-| 5    | Return to Gravehold    | ❌          | ❌             |
-| 5    | Southern Village       | ❌          | ❌             |
-| 6    | Legacy of Gravehold    | ❌          | ❌             |
-| 6    | The Ruins              | –           | –              |
-| 7    | Past and Future        | ❌          | ❌             |
-| 7    | Origins                | ❌          | ❌             |
-| 7    | Evolution              | ❌          | ❌             |
-| 8    | The Descent            | ❌          | ❌             |
-| 8    | The Caverns            | ❌          | ❌             |
-| 8    | The Abyss              | ❌          | ❌             |
-| 8    | Tales of Old Gravehold | ❌          | –              |
-| 9    | Beyond the Breach      | ❌          | ❌             |
-| 9    | The Surface            | ❌          | ❌             |
-| 9    | The Returned           | ❌          | ❌             |
+| Wave | Box                    | French Mage | French Nemesis | German Mage | German Nemesis | Polish Mage | Polish Nemesis | Japanese Mage | Japanese Nemesis |
+| ---- | ---------------------- | ----------- | -------------- | ----------- | -------------- | ----------- | -------------- | ------------- | ---------------- |
+| 1    | Aeon's End             | ✅          | ✅             | ✅          | ❌ (22/75)     | ✅          | ❌ (22/75)     | ✅            | ✅               |
+| 1    | The Depths             | ✅          | ❌             | ✅          | ❌             | ✅          | ❌             | ✅            | ✅               |
+| 1    | The Nameless           | ✅          | ✅             | ✅          | ❌             | ✅          | ❌             | ✅            | ✅               |
+| 2    | War Eternal            | ❌          | ✅             | ✅          | ❌ (25/70)     | ✅          | ❌ (25/70)     | ❌            | ❌ (4/70)        |
+| 2    | The Void               | ❌          | ✅             | ✅          | ❌             | ✅          | ❌             | ❌            | ❌               |
+| 2    | The Outer Dark         | ❌          | ❌ (3/21)      | ✅          | ❌ (3/21)      | ✅          | ❌ (3/21)      | ✅            | ✅               |
+| 3    | Legacy                 | –           | ❌             | –           | ❌ (22/97)     | –           | ❌ (22/97)     | –             | ❌ (1/97)        |
+| 3    | Buried Secrets         | –           | ❌             | –           | ✅             | –           | ✅             | –             | ✅               |
+| 4    | The New Age            | ❌          | ❌             | ❌ (16/18)  | ❌ (49/97)     | ❌ (16/18)  | ❌ (49/97)     | ✅            | ✅               |
+| 4    | The Ancients           | ❌          | ❌             | ❌ (5/9)    | ❌ (4/14)      | ❌ (5/9)    | ❌ (4/14)      | ❌            | ❌               |
+| 4    | Shattered Dreams       | ❌          | ❌             | ✅          | ❌             | ✅          | ❌             | ❌            | ❌               |
+| 4    | Into the Wild          | ❌          | ✅             | ❌ (4/9)    | ❌             | ❌ (4/9)    | ❌             | ❌            | ❌               |
+| 5    | Outcasts               | ❌          | ❌             | ❌          | ❌ (5/76)      | ✅          | ❌ (37/76)     | ❌            | ❌ (3/76)        |
+| 5    | Return to Gravehold    | ❌          | ❌             | ❌          | ❌             | ✅          | ❌             | ❌            | ❌               |
+| 5    | Southern Village       | ❌          | ❌             | ❌          | ❌             | ✅          | ❌             | ❌            | ❌               |
+| 6    | Legacy of Gravehold    | ❌          | ❌             | ❌ (2/88)   | ❌ (6/204)     | ❌ (2/88)   | ❌ (6/204)     | ❌            | ❌ (6/204)       |
+| 6    | The Ruins              | –           | –              | –           | –              | –           | –              | –             | –                |
+| 7    | Past and Future        | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 7    | Origins                | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 7    | Evolution              | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 8    | The Descent            | ❌          | ❌             | ❌          | ❌ (13/96)     | ❌          | ❌ (13/96)     | ❌            | ❌ (13/96)       |
+| 8    | The Caverns            | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 8    | The Abyss              | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 8    | Tales of Old Gravehold | ❌          | –              | ❌          | –              | ❌          | –              | ❌            | –                |
+| 9    | Beyond the Breach      | ❌          | ❌             | ❌          | ❌ (2/105)     | ❌          | ❌ (2/105)     | ❌            | ❌ (21/105)      |
+| 9    | The Surface            | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
+| 9    | The Returned           | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
 
 ## What is missing
 

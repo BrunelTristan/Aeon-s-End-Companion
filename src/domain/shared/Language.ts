@@ -1,5 +1,5 @@
 /** Languages that card data and the interface are available in. English is the reference. */
-export const LANGUAGES = ['en', 'fr'] as const;
+export const LANGUAGES = ['en', 'fr', 'de', 'pl', 'ja'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** A text in English, with optional translations. */

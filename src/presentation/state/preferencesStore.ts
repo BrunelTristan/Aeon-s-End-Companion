@@ -1,12 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { LANGUAGES, type Language } from '@domain/shared/Language';
 
-/** English is the default and reference language; French is a full translation. */
-export const LOCALES = ['en', 'fr'] as const;
-export type Locale = (typeof LOCALES)[number];
+/** English is the default and reference language; the others are full translations. */
+export const LOCALES = LANGUAGES;
+export type Locale = Language;
 
-const detectLocale = (): Locale =>
-  navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+/** The interface language for a browser language such as "de-AT"; English when it is not translated. */
+export function localeFor(browserLanguage: string): Locale {
+  const [language] = browserLanguage.toLowerCase().split('-');
+  return LOCALES.find((locale) => locale === language) ?? 'en';
+}
 
 interface PreferencesState {
   locale: Locale;
@@ -17,7 +21,7 @@ interface PreferencesState {
 export const usePreferencesStore = create<PreferencesState>()(
   persist(
     (set) => ({
-      locale: detectLocale(),
+      locale: localeFor(navigator.language),
       setLocale: (locale) => set({ locale }),
     }),
     { name: 'aec-preferences', version: 1 },

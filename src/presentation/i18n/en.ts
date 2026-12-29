@@ -1,3 +1,14 @@
+import type { Language } from '@domain/shared/Language';
+
+/** Each language in its own words, the same whatever the interface language: never translated. */
+export const LANGUAGE_NAMES: Record<Language, string> = {
+  en: 'English',
+  fr: 'Français',
+  de: 'Deutsch',
+  pl: 'Polski',
+  ja: '日本語',
+};
+
 /**
  * English is the reference language: every other dictionary must provide the same keys.
  * `{name}` placeholders are filled with `format()` from ./format.
@@ -11,8 +22,6 @@ export const en = {
   },
   language: {
     label: 'Language',
-    en: 'English',
-    fr: 'Français',
   },
   common: {
     close: 'Close',

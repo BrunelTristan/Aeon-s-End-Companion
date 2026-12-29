@@ -9,8 +9,6 @@ export const fr: Messages = {
   },
   language: {
     label: 'Langue',
-    en: 'English',
-    fr: 'Français',
   },
   common: {
     close: 'Fermer',

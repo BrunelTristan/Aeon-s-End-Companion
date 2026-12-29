@@ -6,6 +6,13 @@ describe('localize', () => {
     expect(localize({ en: 'Jade', fr: 'Jade verte' }, 'fr')).toBe('Jade verte');
   });
 
+  it('uses only the requested language', () => {
+    const jade = { en: 'Jade', de: 'Jade (DE)', pl: 'Jadeit', ja: '翡翠' };
+    expect(localize(jade, 'pl')).toBe('Jadeit');
+    expect(localize(jade, 'ja')).toBe('翡翠');
+    expect(localize(jade, 'fr')).toBe('Jade');
+  });
+
   it('falls back to English when the translation is missing', () => {
     expect(localize({ en: 'Jade' }, 'fr')).toBe('Jade');
   });

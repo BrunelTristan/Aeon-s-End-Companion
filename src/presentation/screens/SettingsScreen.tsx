@@ -50,7 +50,7 @@ export function SettingsScreen() {
     <Screen title={t.settings.title} corner={<CloseButton />}>
       <div className="space-y-6">
         <Section title={t.language.label}>
-          <div className="wide:w-fit">
+          <div className="wide:w-72">
             <LanguageSwitch />
           </div>
         </Section>

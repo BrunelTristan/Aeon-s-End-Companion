@@ -184,8 +184,9 @@ Everything is built and must work in **English** first. The **French translation
 
 ### Languages
 
-- [ ] More interface languages (IT, DE, ES, PL) (_App translation_)
-- [ ] German and Polish card data from O
+- [x] Interface in German, Polish and Japanese (_App translation_)
+- [x] German, Polish and Japanese card data from fan projects, for the boxes they cover
+- [ ] More interface languages (IT, ES)
 - [ ] Mark fan translations clearly for boxes that have no official French edition
 
 ### History and data
@@ -212,19 +213,19 @@ Everything is built and must work in **English** first. The **French translation
 
 ## Where each of your 14 features lands
 
-| Feature                      | Milestone                                            |
-| ---------------------------- | ---------------------------------------------------- |
-| App translation              | MVP: English + French; more languages later          |
-| Card translation             | M1 (English + French)                                |
-| Card visuals                 | After the MVP                                        |
-| App visuals                  | Ongoing; polish after the MVP                        |
-| Dark theme                   | Done                                                 |
-| Market Randomizer            | M3                                                   |
-| Market Pre setup             | M3 (official setups); custom templates after the MVP |
-| Order Randomizer             | M5, after the MVP                                    |
-| Némésis Randomizer           | M4                                                   |
-| Minions Management           | M6, after the MVP (manual); automated later          |
-| Némésis management           | M6, after the MVP (health); nemesis deck later       |
-| Extension count              | M1 (27 boxes)                                        |
-| Accept extension without set | M2                                                   |
-| Allow One player             | M4 (setup for 1–4 players); solo turn order in M5    |
+| Feature                      | Milestone                                             |
+| ---------------------------- | ----------------------------------------------------- |
+| App translation              | English, French, German, Polish, Japanese; more later |
+| Card translation             | English, French; German, Polish, Japanese in part     |
+| Card visuals                 | After the MVP                                         |
+| App visuals                  | Ongoing; polish after the MVP                         |
+| Dark theme                   | Done                                                  |
+| Market Randomizer            | M3                                                    |
+| Market Pre setup             | M3 (official setups); custom templates after the MVP  |
+| Order Randomizer             | M5, after the MVP                                     |
+| Némésis Randomizer           | M4                                                    |
+| Minions Management           | M6, after the MVP (manual); automated later           |
+| Némésis management           | M6, after the MVP (health); nemesis deck later        |
+| Extension count              | M1 (27 boxes)                                         |
+| Accept extension without set | M2                                                    |
+| Allow One player             | M4 (setup for 1–4 players); solo turn order in M5     |

@@ -47,8 +47,8 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 - **Every screen, new ones included, has three versions**: phone (the reference), tablet (from 768 px wide) and computer (from 1100 px). A phone held sideways keeps the phone version. Check all three, e.g. at 360×640, 820×1180 and 1440×900.
   - Style with the `wide:` variant (tablet and computer), plus `min-[1100px]:` for computer only. Use `useWideScreen()` only when the structure differs, as in `GameTable.tsx`.
   - Stack a wide screen in full-width bands that separate what the players see and use (nemesis, then mages, then market), not in side columns. With the room, show whole cards rather than a tile to open.
-- No hard-coded user-visible text. Add keys to `src/presentation/i18n/en.ts` (the reference), then translate them in `fr.ts`; the type-checker fails if a key is missing.
-- Card data follows the same rule: English text is required, French text is a translation that falls back to English when missing.
+- No hard-coded user-visible text. Add keys to `src/presentation/i18n/en.ts` (the reference), then translate them in `fr.ts`, `de.ts`, `pl.ts` and `ja.ts`; the type-checker fails if a key is missing.
+- Card data follows the same rule: English text is required, the other languages are translations that fall back to English when missing.
 - Style with Tailwind classes. The only CSS file is `src/presentation/styles/index.css`.
 - **Run `npm run lighthouse` after every visual change** (components, screens, styles, icons, `index.html`), before saying the task is done. It covers performance, accessibility and best practices.
 - **Alert the owner if any score goes down or is below 95**: name the device (phone or computer), the screen, the category, the score before and after, and the likely cause. The script ignores performance drops of 1 or 2 points, which are measurement noise. The reference scores are in `scripts/lighthouse-baseline.json`; never lower them without the owner's agreement. After an improvement, save the new scores with `npm run lighthouse -- --update-baseline`.

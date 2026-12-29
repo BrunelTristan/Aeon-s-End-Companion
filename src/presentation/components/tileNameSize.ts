@@ -1,5 +1,8 @@
+/** Japanese breaks after any character, so its characters never make a long word. */
+const BREAKS = /[\s\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー・-]+/u;
+
 const longestWordOf = (name: string): number =>
-  Math.max(...name.split(/[\s-]+/).map((word) => word.length));
+  Math.max(...name.split(BREAKS).map((word) => word.length));
 
 /**
  * Font size class for a card name on a narrow market tile (about 90 px of text on a 360 px phone).

@@ -11,7 +11,13 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 ### [▶ Try it now](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
-[What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Get the app](#get-the-app) · [What's next](#whats-next)
+<img src="src/presentation/flags/en.svg" width="30" alt="English" />&nbsp;
+<img src="src/presentation/flags/fr.svg" width="30" alt="Français" />&nbsp;
+<img src="src/presentation/flags/de.svg" width="30" alt="Deutsch" />&nbsp;
+<img src="src/presentation/flags/pl.svg" width="30" alt="Polski" />&nbsp;
+<img src="src/presentation/flags/ja.svg" width="30" alt="日本語" />
+
+[What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Your language](#in-your-language) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages and the market on one screen" />
 
@@ -50,7 +56,23 @@ You keep the best part in your hands: your cards, your deck and your spells stay
 
 Tell the app which boxes you own, from the original _Aeon's End_ to _The Returned_, and it only draws from those.
 
-It is made for the device you have at the table: one-handed on a **phone**, the whole game on one screen on a **tablet** or a **computer**. It speaks **English and French**, with some nemesis cards still in English only. There is no account to create.
+It is made for the device you have at the table: one-handed on a **phone**, the whole game on one screen on a **tablet** or a **computer**. There is no account to create.
+
+## In your language
+
+The app itself is fully translated into five languages. The cards are translated in part, and more are on the way:
+
+|                                                               | Language     | App | Market cards | Mages  | Nemesis cards |
+| :-----------------------------------------------------------: | :----------- | :-: | :----------: | :----: | :-----------: |
+| <img src="src/presentation/flags/en.svg" width="30" alt="" /> | **English**  | ✅  |      ✅      |   ✅   |      ✅       |
+| <img src="src/presentation/flags/fr.svg" width="30" alt="" /> | **Français** | ✅  |      ✅      |   ✅   |    🟡 17%     |
+| <img src="src/presentation/flags/de.svg" width="30" alt="" /> | **Deutsch**  | ✅  |    🟡 49%    | 🟡 36% |    🟡 14%     |
+| <img src="src/presentation/flags/pl.svg" width="30" alt="" /> | **Polski**   | ✅  |    🟡 61%    | 🟡 48% |    🟡 17%     |
+| <img src="src/presentation/flags/ja.svg" width="30" alt="" /> | **日本語**   | ✅  |    🟡 25%    | 🟡 22% |    🟡 25%     |
+
+A card without a translation is shown in English, so every box can be played in every language. The older boxes are the best covered: waves 1 to 4 in German, waves 1 to 5 in Polish, and wave 1, _The Outer Dark_, _Buried Secrets_ and _The New Age_ in Japanese. See the [languages of each box](docs/EXPANSION_SUPPORT.md#translation).
+
+**Is your language missing, your box not translated, or a text wrong?** [Tell us in an issue](https://github.com/BrunelTristan/Aeon-s-End-Companion/issues/new?title=Translation%3A%20&body=%2A%2ALanguage%3A%2A%2A%0A%0A%2A%2ABox%2A%2A%20%28for%20example%20War%20Eternal%2C%20or%20%22the%20app%20itself%22%29%3A%0A%0A%2A%2AWhat%20is%20missing%20or%20wrong%3F%2A%2A%0A%0A%2A%2ACorrect%20text%2A%2A%20%28as%20printed%20on%20your%20card%3B%20a%20photo%20helps%20too%29%3A%0A): the form is ready to fill in. If you own a box in your language, the texts printed on its cards are exactly what the app needs. No coding required.
 
 ## Get the app
 
@@ -62,7 +84,7 @@ Your collection and your game stay on your device. Prefer to run it on your own 
 
 ## What's next
 
-The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen, undo and more French cards.
+The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen, undo and more translated cards.
 
 See the [backlog](TODO.md) for the plans and the [support of each box](docs/EXPANSION_SUPPORT.md) for the details.
 

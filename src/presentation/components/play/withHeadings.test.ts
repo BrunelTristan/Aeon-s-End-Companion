@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '@presentation/i18n/en';
 import { fr } from '@presentation/i18n/fr';
+import { ja } from '@presentation/i18n/ja';
 import { withHeadings } from './withHeadings';
 
 describe('withHeadings', () => {
@@ -13,6 +14,7 @@ describe('withHeadings', () => {
     expect(withHeadings('{power} Déchaîné.', 3, fr.cardHeading)).toBe(
       '**Puissance 3 :** Déchaîné.',
     );
+    expect(withHeadings('{power} 暴走。', 2, ja.cardHeading)).toBe('**パワー2：** 暴走。');
   });
 
   it('leaves the other texts as they are', () => {

@@ -12,7 +12,7 @@ export type TextBlock =
   | { readonly kind: 'or' }
   | { readonly kind: 'rule' };
 
-const AETHER = /((?:\b(?:\d+|X) )?Æ[.,;:)]*)/;
+const AETHER = /((?:\b(?:\d+|X) )?Æ[.,;:)。、）]*)/;
 const SPAN = /\*\*(.+?)\*\*|_(.+?)_/g;
 
 /** Splits the aether symbols out of a span, so they can be drawn as icons. */

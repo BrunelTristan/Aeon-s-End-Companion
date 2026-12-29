@@ -1,15 +1,16 @@
 import type { Catalog } from '@domain/catalog/Catalog';
-import type { CatalogReader } from './CatalogReader';
+import type { Language } from '@domain/shared/Language';
+import type { LocalizedCatalogReader } from './LocalizedCatalogReader';
 
-/** Gives the screens the boxes, cards, mages and nemeses to show. */
+/** Gives the screens the boxes, cards, mages and nemeses to show, with the texts of a language. */
 export class GetCatalog {
-  private readonly catalog: CatalogReader;
+  private readonly catalog: LocalizedCatalogReader;
 
-  constructor(catalog: CatalogReader) {
+  constructor(catalog: LocalizedCatalogReader) {
     this.catalog = catalog;
   }
 
-  execute(): Promise<Catalog> {
-    return this.catalog.read();
+  execute(language: Language): Promise<Catalog> {
+    return this.catalog.readIn(language);
   }
 }

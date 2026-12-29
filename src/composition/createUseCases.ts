@@ -19,6 +19,7 @@ import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
+import type { LocalizedCatalogReader } from '@application/catalog/LocalizedCatalogReader';
 import type { CollectionRepository } from '@application/collection/CollectionRepository';
 import { GetCollection } from '@application/collection/GetCollection';
 import { SaveCollection } from '@application/collection/SaveCollection';
@@ -43,7 +44,7 @@ import { ShowTurnCards } from '@application/turn-order/ShowTurnCards';
 
 /** The ports the use cases need. Whoever calls this chooses the adapters. */
 export interface Ports {
-  readonly catalog: CatalogReader;
+  readonly catalog: CatalogReader & LocalizedCatalogReader;
   readonly collections: CollectionRepository;
   readonly bannedCards: BannedCardsRepository;
   readonly setupChoices: SetupChoicesRepository;

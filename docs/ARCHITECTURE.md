@@ -46,7 +46,7 @@ src/
     <feature>/           use cases and ports for that feature
   infrastructure/
     random/          CryptoRandomSource (later also a seeded source)
-    catalog/         JsonCatalogRepository (bundled JSON, validated with Zod)
+    catalog/         JsonCatalogRepository (bundled JSON, validated with Zod), cut by language
     storage/         localStorage repositories (collection, banned cards, last choices)
     device/          WakeLock adapter
   presentation/
@@ -74,6 +74,16 @@ Example: the player taps "Draw the game".
 - **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten.
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
 - **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
+
+## Languages
+
+A player only waits for the texts they read: English, which is the fallback, and their own language.
+
+- **Cards.** `catalog.json` keeps every language together. The Vite plugin `scripts/catalogByLanguage.ts` cuts it into `virtual:catalog-en` (all the data, English texts) and one part per other language (its texts only). `JsonCatalogRepository` loads the parts asked for through `LocalizedCatalogReader.readIn(language)` and puts them together, so the use cases still read one catalogue.
+- **Interface.** `en.ts` comes with the app; `messagesStore.ts` loads the other dictionaries when needed.
+- **Start.** The app loads the language kept on the device (the browser's on a first visit), never another one first.
+- **Change of language.** `changeLanguage()` loads the cards and the interface texts, then shows both at once. If they cannot be loaded, the app stays as it is.
+- **Offline.** The service worker saves every language in the background after the first visit, so changing language works offline.
 
 ## Testing strategy
 

@@ -1,7 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
+import type { Catalog } from '@domain/catalog/Catalog';
+import type { Language } from '@domain/shared/Language';
 import { usePreferencesStore } from '@presentation/state/preferencesStore';
+import { testCatalog } from '../../test/catalogFixtures';
+import { renderWithDependencies } from '../../test/renderApp';
 import { LanguageSwitch } from './LanguageSwitch';
 
 const box = () => screen.getByRole('combobox');
@@ -10,8 +14,7 @@ const activeOption = () =>
 
 describe('LanguageSwitch', () => {
   beforeEach(() => {
-    usePreferencesStore.setState({ locale: 'en' });
-    render(<LanguageSwitch />);
+    renderWithDependencies(<LanguageSwitch />);
   });
 
   it('shows the current language, and the others with their flag once open', async () => {
@@ -37,8 +40,9 @@ describe('LanguageSwitch', () => {
     await userEvent.click(box());
     await userEvent.click(screen.getByRole('option', { name: 'Polski' }));
 
-    expect(usePreferencesStore.getState().locale).toBe('pl');
     expect(box()).toHaveTextContent('Polski');
+    await waitFor(() => expect(box()).toHaveAccessibleName('Język'));
+    expect(usePreferencesStore.getState().locale).toBe('pl');
     expect(box()).toHaveFocus();
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
@@ -53,7 +57,7 @@ describe('LanguageSwitch', () => {
     expect(activeOption()).toHaveTextContent('日本語');
     await userEvent.keyboard('{Home}{ArrowDown}{Enter}');
 
-    expect(usePreferencesStore.getState().locale).toBe('fr');
+    await waitFor(() => expect(usePreferencesStore.getState().locale).toBe('fr'));
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
@@ -65,6 +69,49 @@ describe('LanguageSwitch', () => {
     await userEvent.click(box());
     await userEvent.click(document.body);
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(usePreferencesStore.getState().locale).toBe('en');
+  });
+});
+
+describe('LanguageSwitch while a language is loading', () => {
+  const choose = async (name: string) => {
+    await userEvent.click(box());
+    await userEvent.click(screen.getByRole('option', { name }));
+  };
+
+  it('keeps the interface as it is until the texts are there, and only the last choice counts', async () => {
+    const finish = new Map<Language, (catalog: Catalog) => void>();
+    renderWithDependencies(<LanguageSwitch />, {
+      catalogReader: {
+        read: () => Promise.resolve(testCatalog()),
+        readIn: (language) => new Promise((resolve) => finish.set(language, resolve)),
+      },
+    });
+
+    await choose('Deutsch');
+    await choose('Polski');
+    expect(box()).toHaveTextContent('Polski');
+    expect(box()).toHaveAttribute('aria-busy', 'true');
+    expect(box()).toHaveAccessibleName('Language');
+
+    finish.get('pl')?.(testCatalog());
+    await waitFor(() => expect(box()).toHaveAccessibleName('Język'));
+    finish.get('de')?.(testCatalog());
+    await waitFor(() => expect(box()).toHaveAttribute('aria-busy', 'false'));
+    expect(usePreferencesStore.getState().locale).toBe('pl');
+  });
+
+  it('stays in the current language and says so when the texts cannot be loaded', async () => {
+    renderWithDependencies(<LanguageSwitch />, {
+      catalogReader: {
+        read: () => Promise.resolve(testCatalog()),
+        readIn: () => Promise.reject(new Error('offline')),
+      },
+    });
+
+    await choose('Deutsch');
+    expect(await screen.findByRole('alert')).toHaveTextContent('could not be downloaded');
+    expect(box()).toHaveTextContent('English');
     expect(usePreferencesStore.getState().locale).toBe('en');
   });
 });

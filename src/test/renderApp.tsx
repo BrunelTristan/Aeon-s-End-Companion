@@ -4,14 +4,17 @@ import { Collection } from '@domain/collection/Collection';
 import { App } from '@presentation/App';
 import { DependenciesProvider } from '@presentation/dependencies/DependenciesProvider';
 import { navigate, type Route } from '@presentation/navigation/router';
-import { usePreferencesStore } from '@presentation/state/preferencesStore';
+import { usePreferencesStore, type Locale } from '@presentation/state/preferencesStore';
 import { createTestDependencies } from './testDependencies';
 
-type Options = Parameters<typeof createTestDependencies>[0];
+type Options = Parameters<typeof createTestDependencies>[0] & { locale?: Locale };
 
-/** Renders a component with real use cases over in-memory ports, in English. */
-export function renderWithDependencies(ui: ReactElement, options: Options = {}) {
-  usePreferencesStore.setState({ locale: 'en' });
+/** Renders a component with real use cases over in-memory ports, in English unless told otherwise. */
+export function renderWithDependencies(
+  ui: ReactElement,
+  { locale = 'en', ...options }: Options = {},
+) {
+  usePreferencesStore.setState({ locale });
   const test = createTestDependencies(options);
   render(<DependenciesProvider dependencies={test.dependencies}>{ui}</DependenciesProvider>);
   return test;

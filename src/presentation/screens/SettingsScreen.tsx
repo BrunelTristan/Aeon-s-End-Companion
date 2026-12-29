@@ -33,7 +33,8 @@ export function SettingsScreen() {
     return () => {
       active = false;
     };
-  }, [getBannedCards]);
+    // The catalogue changes with the language, and the names of the cards with it.
+  }, [getBannedCards, catalog]);
 
   const changeCollection = (next: Collection) => {
     setCollection(next);

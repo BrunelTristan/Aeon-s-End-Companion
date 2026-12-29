@@ -11,6 +11,8 @@ export const de: Messages = {
   },
   language: {
     label: 'Sprache',
+    loadError:
+      'Diese Sprache konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.',
   },
   common: {
     close: 'Schließen',

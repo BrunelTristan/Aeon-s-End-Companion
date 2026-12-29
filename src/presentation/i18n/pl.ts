@@ -14,6 +14,7 @@ export const pl: Messages = {
   },
   language: {
     label: 'Język',
+    loadError: 'Nie udało się pobrać tego języka. Sprawdź połączenie i spróbuj ponownie.',
   },
   common: {
     close: 'Zamknij',

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import { INITIAL_GAME, useGameStore } from '@presentation/state/gameStore';
@@ -55,7 +56,7 @@ describe('App', () => {
     await userEvent.click(await screen.findByRole('combobox', { name: 'Language' }));
     await userEvent.click(screen.getByRole('option', { name: 'Français' }));
 
-    expect(screen.getByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('fr');
     await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
     expect(await screen.findByRole('heading', { name: 'Nouvelle partie' })).toBeInTheDocument();
@@ -72,10 +73,50 @@ describe('App', () => {
     await userEvent.click(await screen.findByRole('combobox', { name: 'Language' }));
     await userEvent.click(screen.getByRole('option', { name }));
 
-    expect(screen.getByRole('heading', { name: settings })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: settings })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe(lang);
     await userEvent.click(screen.getByRole('button', { name: close }));
     expect(await screen.findByRole('heading', { name: newGame })).toBeInTheDocument();
+  });
+
+  it('starts in the language kept on the device, without a moment of English', async () => {
+    const catalog = testCatalog();
+    const readIn = vi.fn(() => Promise.resolve(catalog));
+    renderApp({ locale: 'de', catalogReader: { read: () => Promise.resolve(catalog), readIn } });
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    expect(await screen.findByRole('button', { name: 'Neue Partie' })).toBeInTheDocument();
+    expect(readIn.mock.calls).toEqual([['de']]);
+  });
+
+  it('translates the drawn game and the banned cards when the language changes', async () => {
+    let catalog = testCatalog();
+    const inGerman = (card: SupplyCard) => ({
+      ...card,
+      name: { ...card.name, de: `${card.id}-de` },
+    });
+    const { ports } = renderApp({
+      at: 'prepare',
+      catalogReader: {
+        read: () => Promise.resolve(catalog),
+        readIn: (language) => {
+          if (language === 'de') catalog = { ...catalog, cards: catalog.cards.map(inGerman) };
+          return Promise.resolve(catalog);
+        },
+      },
+    });
+    ports.bannedCards.cardIds = new Set(['gem-2-1']);
+    await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
+    await screen.findByRole('heading', { name: 'Your game' });
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(await screen.findByText('gem-2-1')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('combobox', { name: 'Language' }));
+    await userEvent.click(screen.getByRole('option', { name: 'Deutsch' }));
+
+    expect(await screen.findByText('gem-2-1-de')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Schließen' }));
+    expect(await screen.findAllByText(/-de$/)).toHaveLength(9);
   });
 
   it('returns to the drawn game from Settings', async () => {
@@ -124,7 +165,8 @@ describe('App', () => {
   });
 
   it('shows an error when the catalogue cannot be loaded', async () => {
-    renderApp({ catalogReader: { read: () => Promise.reject(new Error('offline')) } });
+    const offline = () => Promise.reject(new Error('offline'));
+    renderApp({ catalogReader: { read: offline, readIn: offline } });
     expect(await screen.findByRole('alert')).toHaveTextContent('The card data could not be loaded');
   });
 });

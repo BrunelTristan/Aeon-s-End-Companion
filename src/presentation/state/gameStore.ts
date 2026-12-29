@@ -28,6 +28,8 @@ interface GameState extends GameData {
   setBusy: (busy: boolean) => void;
   /** Gives back the game kept on the device, with the content of the loaded catalogue. */
   restore: (catalog: Catalog) => void;
+  /** Shows the drawn game with the texts of a catalogue that has one more language. */
+  translate: (catalog: Catalog) => void;
 }
 
 export const INITIAL_GAME: GameData = {
@@ -65,6 +67,10 @@ export const useGameStore = create<GameState>()(
             return { saved: null, battle: null };
           }
         }),
+      translate: (catalog) =>
+        set(({ setup }) => ({
+          setup: setup && (restoreGameSetup(saveGameSetup(setup), catalog) ?? setup),
+        })),
     }),
     {
       name: 'aec-game',

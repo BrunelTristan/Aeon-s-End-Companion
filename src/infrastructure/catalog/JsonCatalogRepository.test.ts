@@ -4,7 +4,7 @@ import type { Catalog } from '@domain/catalog/Catalog';
 import { Collection } from '@domain/collection/Collection';
 import { ownedBasicNemesisCards } from '@domain/collection/OwnedContent';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
-import { LANGUAGES, localize } from '@domain/shared/Language';
+import { LANGUAGES, localize, type Language } from '@domain/shared/Language';
 import { JsonCatalogRepository } from './JsonCatalogRepository';
 
 /** Boxes whose upstream data has no mages or no nemeses (checked when the data was imported). */
@@ -27,7 +27,22 @@ const BASIC_NEMESIS_CARDS = {
 };
 
 describe('JsonCatalogRepository with the bundled data', () => {
-  const catalogPromise: Promise<Catalog> = new JsonCatalogRepository().read();
+  /** Every language, loaded one by one the way the app does. */
+  const readAll = async (): Promise<Catalog> => {
+    const repository = new JsonCatalogRepository();
+    for (const language of LANGUAGES) await repository.readIn(language);
+    return repository.read();
+  };
+  const catalogPromise = readAll();
+
+  it('only has the languages asked for', async () => {
+    const repository = new JsonCatalogRepository();
+    const gem = async () =>
+      (await repository.read()).cards.find(({ id }) => id === 'DiamondCluster');
+    expect((await gem())?.name).toEqual({ en: 'Diamond Cluster' });
+    await repository.readIn('de');
+    expect((await gem())?.name).toEqual({ en: 'Diamond Cluster', de: 'Rohdiamant' });
+  });
 
   it('has the 27 boxes of waves 1 to 9, 8 of them standalone', async () => {
     const { expansions } = await catalogPromise;
@@ -442,5 +457,52 @@ describe('JsonCatalogRepository', () => {
     await expect(repository.read()).rejects.toThrow('offline');
     await expect(repository.read()).resolves.toMatchObject({ expansions: [{ id: 'aeons-end' }] });
     expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  describe('in another language', () => {
+    const parts: Partial<Record<Language, unknown>> = {
+      en: minimalFile,
+      de: { expansions: { 0: { name: 'Äonenende' } } },
+      ja: { expansions: { 0: { name: 'イーオンズ・エンド' } } },
+    };
+    const names = ({ expansions }: Catalog) => expansions[0]?.name;
+
+    it('loads English and the language once, at the same time', async () => {
+      const load = vi.fn((language: Language) => Promise.resolve(parts[language]));
+      const repository = new JsonCatalogRepository(load);
+
+      const reading = repository.readIn('de');
+      expect(load.mock.calls).toEqual([['en'], ['de']]);
+      expect(names(await reading)).toEqual({ en: "Aeon's End", de: 'Äonenende' });
+
+      expect(await repository.readIn('de')).toBe(await reading);
+      expect(await repository.readIn('en')).toBe(await reading);
+      expect(await repository.read()).toBe(await reading);
+      expect(load).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps every language asked for, even at the same time', async () => {
+      const repository = new JsonCatalogRepository((language) => Promise.resolve(parts[language]));
+      await Promise.all([repository.read(), repository.readIn('de'), repository.readIn('ja')]);
+      expect(names(await repository.read())).toEqual({
+        en: "Aeon's End",
+        de: 'Äonenende',
+        ja: 'イーオンズ・エンド',
+      });
+    });
+
+    it('stays as it was when a language cannot be loaded, and can retry', async () => {
+      let online = false;
+      const repository = new JsonCatalogRepository((language) =>
+        language === 'en' || online
+          ? Promise.resolve(parts[language])
+          : Promise.reject(new Error('offline')),
+      );
+      await expect(repository.readIn('de')).rejects.toThrow('offline');
+      expect(names(await repository.read())).toEqual({ en: "Aeon's End" });
+
+      online = true;
+      expect(names(await repository.readIn('de'))).toEqual({ en: "Aeon's End", de: 'Äonenende' });
+    });
   });
 });

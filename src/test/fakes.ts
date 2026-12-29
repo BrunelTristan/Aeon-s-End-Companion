@@ -1,4 +1,5 @@
 import type { CatalogReader } from '@application/catalog/CatalogReader';
+import type { LocalizedCatalogReader } from '@application/catalog/LocalizedCatalogReader';
 import type { CollectionRepository } from '@application/collection/CollectionRepository';
 import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
@@ -7,7 +8,7 @@ import type { Collection } from '@domain/collection/Collection';
 import type { SetupChoices } from '@domain/setup/SetupChoices';
 
 /** In-memory implementations of the application ports, for tests. */
-export class StaticCatalogReader implements CatalogReader {
+export class StaticCatalogReader implements CatalogReader, LocalizedCatalogReader {
   private readonly catalog: Catalog;
 
   constructor(catalog: Catalog) {
@@ -16,6 +17,10 @@ export class StaticCatalogReader implements CatalogReader {
 
   read(): Promise<Catalog> {
     return Promise.resolve(this.catalog);
+  }
+
+  readIn(): Promise<Catalog> {
+    return this.read();
   }
 }
 

@@ -8,3 +8,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+/** catalog.json in one language, made by scripts/catalogByLanguage.ts. */
+declare module 'virtual:catalog-*' {
+  const data: unknown;
+  export default data;
+}

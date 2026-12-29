@@ -1,5 +1,6 @@
 import type { AppDependencies } from '@application/AppDependencies';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
+import type { LocalizedCatalogReader } from '@application/catalog/LocalizedCatalogReader';
 import { createUseCases } from '@composition/createUseCases';
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { Collection } from '@domain/collection/Collection';
@@ -16,7 +17,7 @@ import {
 export function createTestDependencies(
   options: {
     catalog?: Catalog;
-    catalogReader?: CatalogReader;
+    catalogReader?: CatalogReader & LocalizedCatalogReader;
     collection?: Collection | null;
     random?: RandomSource;
   } = {},

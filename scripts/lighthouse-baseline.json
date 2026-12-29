@@ -1,17 +1,17 @@
 {
   "phone": {
     "first-launch": {
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "best-practices": 100
     },
     "prepare": {
-      "performance": 98,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100
     },
     "game": {
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "best-practices": 100
     },
@@ -20,23 +20,23 @@
       "accessibility": 100,
       "best-practices": 100
     },
-    "settings": {
-      "performance": 98,
-      "accessibility": 100,
-      "best-practices": 100
-    },
     "home": {
       "performance": 98,
       "accessibility": 100,
       "best-practices": 100
     },
+    "settings": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100
+    },
     "help": {
-      "performance": 98,
+      "performance": 95,
       "accessibility": 100,
       "best-practices": 100
     },
     "about": {
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "best-practices": 100
     }
@@ -62,12 +62,12 @@
       "accessibility": 100,
       "best-practices": 100
     },
-    "settings": {
+    "home": {
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100
     },
-    "home": {
+    "settings": {
       "performance": 100,
       "accessibility": 100,
       "best-practices": 100

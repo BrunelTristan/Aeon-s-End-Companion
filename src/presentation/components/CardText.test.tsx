@@ -1,5 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { loadMessages } from '@presentation/i18n/messagesStore';
 import { usePreferencesStore } from '@presentation/state/preferencesStore';
 import { renderWithDependencies } from '../../test/renderApp';
 import { CardText } from './CardText';
@@ -20,7 +21,8 @@ describe('CardText', () => {
     expect(second?.parentElement?.textContent).toBe('12 .');
   });
 
-  it('names the aether icon in French', () => {
+  it('names the aether icon in French', async () => {
+    await loadMessages('fr');
     renderWithDependencies(<CardText text="Gagnez 2 Æ." />);
     act(() => {
       usePreferencesStore.setState({ locale: 'fr' });

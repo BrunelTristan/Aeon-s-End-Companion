@@ -5,8 +5,10 @@ import en from '@presentation/flags/en.svg?no-inline';
 import fr from '@presentation/flags/fr.svg?no-inline';
 import ja from '@presentation/flags/ja.svg?no-inline';
 import pl from '@presentation/flags/pl.svg?no-inline';
+import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { LANGUAGE_NAMES } from '@presentation/i18n/en';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { changeLanguage } from '@presentation/state/changeLanguage';
 import { LOCALES, usePreferencesStore, type Locale } from '@presentation/state/preferencesStore';
 import { CheckIcon, ChevronDownIcon } from './icons';
 import { useDismiss } from './useDismiss';
@@ -24,8 +26,12 @@ const Flag = ({ locale }: { locale: Locale }) => (
  */
 export function LanguageSwitch() {
   const t = useMessages();
-  const locale = usePreferencesStore((state) => state.locale);
-  const setLocale = usePreferencesStore((state) => state.setLocale);
+  const { getCatalog } = useDependencies();
+  const current = usePreferencesStore((state) => state.locale);
+  /** The language chosen while its texts are loading. */
+  const [chosen, setChosen] = useState<Locale | null>(null);
+  const [failed, setFailed] = useState(false);
+  const locale = chosen ?? current;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<Locale>(locale);
   const area = useRef<HTMLDivElement>(null);
@@ -40,8 +46,12 @@ export function LanguageSwitch() {
   };
 
   const choose = (option: Locale) => {
-    setLocale(option);
     setOpen(false);
+    setFailed(false);
+    setChosen(option);
+    void changeLanguage(option, getCatalog)
+      .catch(() => setFailed(true))
+      .finally(() => setChosen((latest) => (latest === option ? null : latest)));
     box.current?.focus();
   };
 
@@ -75,6 +85,7 @@ export function LanguageSwitch() {
         role="combobox"
         aria-label={t.language.label}
         aria-haspopup="listbox"
+        aria-busy={chosen !== null}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-activedescendant={open ? optionId(active) : undefined}
@@ -114,6 +125,11 @@ export function LanguageSwitch() {
             </button>
           ))}
         </div>
+      )}
+      {failed && (
+        <p role="alert" className="mt-2 rounded-xl bg-red-950/70 p-3 text-sm text-red-100">
+          {t.language.loadError}
+        </p>
       )}
     </div>
   );

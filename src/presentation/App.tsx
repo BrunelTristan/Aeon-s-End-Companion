@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useDependencies } from './dependencies/DependenciesContext';
+import { loadMessages, useMessagesStore } from './i18n/messagesStore';
 import { useMessages } from './i18n/useMessages';
 import { useRoute } from './navigation/router';
 import { AboutScreen } from './screens/AboutScreen';
@@ -23,15 +24,16 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 /**
- * Loads the catalogue and the collection once, when the app starts, and gives back the game kept on
- * the device with the catalogue's current content.
+ * Loads the catalogue and the texts, both in the player's language only, and the collection once, when
+ * the app starts. Gives back the game kept on the device with the catalogue's current content.
  */
 function useAppData() {
   const { getCatalog, getCollection } = useDependencies();
   const { loaded, failed } = useAppDataStore.getState();
   const { restore } = useGameStore.getState();
   useEffect(() => {
-    Promise.all([getCatalog.execute(), getCollection.execute()])
+    const { locale } = usePreferencesStore.getState();
+    Promise.all([getCatalog.execute(locale), getCollection.execute(), loadMessages(locale)])
       .then(([catalog, collection]) => {
         restore(catalog);
         loaded(catalog, collection);
@@ -43,6 +45,7 @@ function useAppData() {
 export function App() {
   const t = useMessages();
   const locale = usePreferencesStore((state) => state.locale);
+  const hasMessages = useMessagesStore((loaded) => locale in loaded);
   const status = useAppDataStore((state) => state.status);
   const collection = useAppDataStore((state) => state.collection);
   const route = useRoute();
@@ -56,7 +59,8 @@ export function App() {
     return (
       <Shell>
         <p role="status" className="m-auto text-slate-400">
-          {t.app.loading}
+          {/* Nothing rather than a moment of English. */}
+          {hasMessages && t.app.loading}
         </p>
       </Shell>
     );

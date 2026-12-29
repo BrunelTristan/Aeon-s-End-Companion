@@ -45,3 +45,21 @@ describe('gameStore after a reload', () => {
     expect(useGameStore.getState().setup).not.toBeNull();
   });
 });
+
+describe('gameStore when the language changes', () => {
+  it('shows the drawn game with the new texts, and keeps the game being played', () => {
+    const { battle, saved } = startedGame();
+    useGameStore.setState({ ...INITIAL_GAME, saved, battle });
+    useGameStore.getState().restore(catalog);
+    const { cards } = catalog;
+    useGameStore.getState().translate({
+      ...catalog,
+      cards: cards.map((card) => ({ ...card, name: { ...card.name, de: `${card.id} (de)` } })),
+    });
+
+    const { setup, battle: kept } = useGameStore.getState();
+    expect(setup?.market).toHaveLength(9);
+    for (const { card } of setup?.market ?? []) expect(card.name.de).toBe(`${card.id} (de)`);
+    expect(kept).toBe(battle);
+  });
+});

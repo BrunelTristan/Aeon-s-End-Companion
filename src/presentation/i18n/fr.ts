@@ -9,6 +9,7 @@ export const fr: Messages = {
   },
   language: {
     label: 'Langue',
+    loadError: "Cette langue n'a pas pu être téléchargée. Vérifiez votre connexion et réessayez.",
   },
   common: {
     close: 'Fermer',

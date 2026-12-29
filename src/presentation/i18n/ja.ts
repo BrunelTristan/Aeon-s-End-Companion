@@ -10,6 +10,7 @@ export const ja: Messages = {
   },
   language: {
     label: '言語',
+    loadError: 'この言語をダウンロードできませんでした。接続を確認して、もう一度お試しください。',
   },
   common: {
     close: '閉じる',

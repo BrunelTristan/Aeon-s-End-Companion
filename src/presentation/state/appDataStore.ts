@@ -11,6 +11,8 @@ interface AppData {
 
 interface AppDataState extends AppData {
   loaded: (catalog: Catalog, collection: Collection | null) => void;
+  /** The same catalogue, with the texts of one more language. */
+  translated: (catalog: Catalog) => void;
   failed: () => void;
   setCollection: (collection: Collection) => void;
 }
@@ -21,6 +23,7 @@ export const INITIAL_APP_DATA: AppData = { status: 'loading', catalog: null, col
 export const useAppDataStore = create<AppDataState>()((set) => ({
   ...INITIAL_APP_DATA,
   loaded: (catalog, collection) => set({ status: 'ready', catalog, collection }),
+  translated: (catalog) => set({ catalog }),
   failed: () => set({ status: 'error' }),
   setCollection: (collection) => set({ collection }),
 }));

@@ -22,6 +22,7 @@ export const en = {
   },
   language: {
     label: 'Language',
+    loadError: 'This language could not be downloaded. Check your connection and try again.',
   },
   common: {
     close: 'Close',

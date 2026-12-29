@@ -13,6 +13,7 @@ import { SettingsButton } from '../SettingsButton';
 import { BreachList, BreachRow } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
+import { DiscardPileButton } from './DiscardPileButton';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketSummary';
 import { NemesisDeckBar } from './NemesisDeckBar';
@@ -36,6 +37,9 @@ export function WideTable({
   onChangeBreach,
   onChangeCard,
   onDiscardCard,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
   onQuit,
 }: TableProps) {
   const t = useMessages();
@@ -87,14 +91,17 @@ export function WideTable({
             )}
             <div className="ml-auto max-w-118 min-w-0 flex-1 text-right text-sm text-rose-200">
               {nemesisCards ? (
-                <>
-                  <NemesisDeckBar play={nemesisCards} />
-                  <p aria-hidden="true" className="mt-1.5">
-                    {nemesisCards.deck.length === 1
-                      ? t.play.cardLeft
-                      : format(t.play.cardsLeft, { n: nemesisCards.deck.length })}
-                  </p>
-                </>
+                <div className="flex items-center gap-4">
+                  <div className="min-w-0 flex-1">
+                    <NemesisDeckBar play={nemesisCards} />
+                    <p aria-hidden="true" className="mt-1.5">
+                      {nemesisCards.deck.length === 1
+                        ? t.play.cardLeft
+                        : format(t.play.cardsLeft, { n: nemesisCards.deck.length })}
+                    </p>
+                  </div>
+                  <DiscardPileButton count={nemesisCards.discarded.length} onOpen={onOpenPile} />
+                </div>
               ) : (
                 <p>{t.play.physicalDeck}</p>
               )}
@@ -105,6 +112,8 @@ export function WideTable({
               play={nemesisCards}
               onChangeCard={onChangeCard}
               onDiscardCard={onDiscardCard}
+              onDiscardTop={onDiscardTop}
+              onReturnCard={onReturnCard}
             />
           )}
         </section>

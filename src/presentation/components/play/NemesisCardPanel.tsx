@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -19,6 +20,8 @@ interface NemesisCardPanelProps {
   /** The players may change the tokens of a power; otherwise only their number is shown. */
   tokensEditable: boolean;
   onChange: (counter: CardCounter, change: number) => void;
+  /** A button that does what the card says. */
+  effect?: ReactNode;
   /** Only for a power that can be discarded, and not during the nemesis turn. */
   onDiscard?: (() => void) | undefined;
 }
@@ -32,6 +35,7 @@ export function NemesisCardPanel({
   tokenRemoved,
   tokensEditable,
   onChange,
+  effect,
   onDiscard,
 }: NemesisCardPanelProps) {
   const t = useMessages();
@@ -116,6 +120,7 @@ export function NemesisCardPanel({
       {tokenRemoved && !triggered && (
         <p className={`mt-1 text-xs font-semibold ${style.accent}`}>{t.play.tokenRemoved}</p>
       )}
+      {effect}
       {onDiscard && (
         <button
           type="button"

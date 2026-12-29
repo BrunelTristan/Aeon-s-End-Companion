@@ -3,6 +3,7 @@ import {
   activeCard,
   currentCard,
   EMPTY_DECK_ATTACK,
+  isBroughtBack,
   isSpent,
   type CardInPlay,
   type NemesisPlay,
@@ -12,7 +13,7 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useCatalog } from '@presentation/state/appDataStore';
 
 /** What is shown of a nemesis card. */
-type CardFace = Pick<NemesisCard, 'id' | 'name' | 'text' | 'shield' | 'power'>;
+type CardFace = Pick<NemesisCard, 'id' | 'name' | 'text' | 'shield' | 'power' | 'pileEffect'>;
 
 /** A nemesis card in play, with its name and text. */
 export interface SeenCard {
@@ -20,11 +21,16 @@ export interface SeenCard {
   index: number;
   card: CardFace;
   state: CardInPlay;
-  /** `current` is the card the nemesis turn has reached; `resolved` only lasts for the nemesis turn. */
+  /**
+   * `current` is the card the nemesis turn has reached; `resolved` only lasts for the nemesis turn.
+   * A minion or a power brought back stays `waiting`: the turn skips it.
+   */
   status: 'waiting' | 'current' | 'resolved';
   /** To resolve now. A minion that has just been revealed is `current` but has no effect yet. */
   active: boolean;
-  /** The new card of this nemesis turn. */
+  /** Back from the discard pile during this nemesis turn. */
+  broughtBack: boolean;
+  /** It has just come into play: its "Immediately" effect applies. */
   justRevealed: boolean;
   /** A power without any token left: to resolve now. */
   triggered: boolean;
@@ -55,14 +61,21 @@ export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
     const card = byId.get(state.cardId);
     if (!card) return [];
     const spent = isSpent(state);
+    const broughtBack = isBroughtBack(play, index);
     return [
       {
         index,
         card,
         state,
-        status: index === current ? 'current' : index < reached ? 'resolved' : 'waiting',
+        status:
+          index === current
+            ? 'current'
+            : index < reached && !(broughtBack && state.type !== 'attack')
+              ? 'resolved'
+              : 'waiting',
         active: index === active,
-        justRevealed: index === current && play.turn?.revealed === true,
+        broughtBack,
+        justRevealed: broughtBack || (index === current && play.turn?.revealed === true),
         triggered: spent && state.type === 'power',
         dead: spent && state.type === 'minion',
         discardable: isDiscardable({ type: state.type, text: card.text }),

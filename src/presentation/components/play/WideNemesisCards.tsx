@@ -2,15 +2,22 @@ import { awaitsNewCard, type NemesisPlay } from '@domain/battle/NemesisPlay';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { NemesisCardPanel } from './NemesisCardPanel';
 import { NewCardPlaceholder } from './NewCardPlaceholder';
-import type { CardActions } from './tableProps';
+import { pileEffectButtonFor } from './pileEffectButtonFor';
+import type { CardActions, PileActions } from './tableProps';
 import { useCardsInPlay } from './useCardsInPlay';
 
-interface WideNemesisCardsProps extends CardActions {
+interface WideNemesisCardsProps extends CardActions, PileActions {
   play: NemesisPlay;
 }
 
 /** The nemesis cards on a wide screen: always in full, the one to resolve with a bright border. */
-export function WideNemesisCards({ play, onChangeCard, onDiscardCard }: WideNemesisCardsProps) {
+export function WideNemesisCards({
+  play,
+  onChangeCard,
+  onDiscardCard,
+  onDiscardTop,
+  onReturnCard,
+}: WideNemesisCardsProps) {
   const t = useMessages();
   const cards = useCardsInPlay(play);
   const awaiting = awaitsNewCard(play);
@@ -29,6 +36,7 @@ export function WideNemesisCards({ play, onChangeCard, onDiscardCard }: WideNeme
               seen.status === 'current' && seen.state.type === 'power' && !play.turn?.revealed
             }
             tokensEditable
+            effect={pileEffectButtonFor(seen, play, { onDiscardTop, onReturnCard })}
             onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
             onDiscard={!play.turn && seen.discardable ? () => onDiscardCard(seen.index) : undefined}
           />

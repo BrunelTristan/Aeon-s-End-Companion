@@ -162,6 +162,20 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
+  it('marks the cards whose text the app can apply to the nemesis deck or discard pile', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const effectOf = (text: string) => {
+      if (/discard the top (card|two cards) of the nemesis deck/i.test(text)) return 'discard-top';
+      if (/most recently discarded minion.* in the nemesis discard pile/i.test(text))
+        return 'return-minion';
+      if (/most recently discarded attack/i.test(text)) return 'return-attack';
+      return undefined;
+    };
+    for (const { id, tier, text, pileEffect } of nemesisCards) {
+      expect(pileEffect, id).toBe(tier === 0 ? undefined : effectOf(text.en));
+    }
+  });
+
   it('has the basic nemesis cards of every box', async () => {
     const { nemesisCards } = await catalogPromise;
     const counts: Record<string, number[]> = {};

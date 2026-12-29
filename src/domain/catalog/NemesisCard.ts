@@ -31,6 +31,10 @@ export type NemesisCardTier = 0 | 1 | 2 | 3;
 export const NEMESIS_DECK_HALVES = ['myth', 'bone'] as const;
 export type NemesisDeckHalf = (typeof NEMESIS_DECK_HALVES)[number];
 
+/** What a card does to the nemesis deck or its discard pile, when the app can do it in one tap. */
+export const PILE_EFFECTS = ['discard-top', 'return-attack', 'return-minion'] as const;
+export type PileEffect = (typeof PILE_EFFECTS)[number];
+
 /**
  * A card played against the players. `text` uses the markup described in SupplyCard.ts. A line
  * can also start with `{immediately}` on a minion or a power (the effect when it is drawn), and with
@@ -48,6 +52,8 @@ export interface NemesisCard {
   readonly half?: NemesisDeckHalf | undefined;
   /** Upgraded basic cards replace basic cards during an expedition, not in a single game. */
   readonly upgraded?: boolean | undefined;
+  /** Its text discards the top card of the nemesis deck, or brings back the last attack or minion. */
+  readonly pileEffect?: PileEffect | undefined;
   readonly name: LocalizedText;
   /** Empty in English for the few minions printed without any rule. */
   readonly text: LocalizedText;

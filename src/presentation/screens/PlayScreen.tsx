@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
+import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
 import { QuitSheet } from '@presentation/components/play/QuitSheet';
@@ -25,6 +26,7 @@ export function PlayScreen() {
   const battle = useGameStore((state) => state.battle);
   const [quitting, setQuitting] = useState(false);
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
+  const [pileOpen, setPileOpen] = useState(false);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const cards = useCardsInPlay(battle?.nemesisCards ?? null);
@@ -33,7 +35,8 @@ export function PlayScreen() {
   // A wide screen already shows the text of every power.
   const openPower = wide || openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
   // Only one overlay at a time can answer the back button.
-  const inSheet = quitting || turnOrderOpen || openCard !== undefined || openPower !== undefined;
+  const inSheet =
+    quitting || turnOrderOpen || pileOpen || openCard !== undefined || openPower !== undefined;
   const started = setup !== null && battle !== null;
 
   // Also what leaves the screen after "Quit": the game is then over.
@@ -72,6 +75,9 @@ export function PlayScreen() {
         onChangeCard={actions.changeCard}
         onDiscardCard={actions.discardCard}
         onOpenCard={setOpenCardId}
+        onOpenPile={() => setPileOpen(true)}
+        onDiscardTop={actions.discardTopCard}
+        onReturnCard={actions.returnCard}
         onOpenPower={setOpenPowerSeat}
         onQuit={() => setQuitting(true)}
       />
@@ -83,6 +89,14 @@ export function PlayScreen() {
           onDiscard={actions.discardTurnCard}
           onReturn={actions.returnTurnCard}
           onClose={() => setTurnOrderOpen(false)}
+        />
+      )}
+      {pileOpen && battle.nemesisCards && (
+        <NemesisPileSheet
+          play={battle.nemesisCards}
+          onDiscardTop={actions.discardTopCard}
+          onReturnCard={actions.returnCard}
+          onClose={() => setPileOpen(false)}
         />
       )}
       {openCard && (

@@ -152,6 +152,14 @@ export const BoxIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** A pile of cards. */
+export const CardsIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="4" y="3" width="12" height="15" rx="2" />
+    <path d="M8 21h10a2 2 0 0 0 2-2V7" />
+  </Icon>
+);
+
 export const EyeIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />

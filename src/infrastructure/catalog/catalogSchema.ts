@@ -5,6 +5,7 @@ import {
   NEMESIS_CARD_TYPES,
   NEMESIS_DECK_CARD_TYPES,
   NEMESIS_DECK_HALVES,
+  PILE_EFFECTS,
 } from '@domain/catalog/NemesisCard';
 import { CARD_TYPES } from '@domain/catalog/SupplyCard';
 
@@ -105,6 +106,7 @@ const nemesisCardSchema = z
     tier: z.literal([0, 1, 2, 3]),
     half: z.enum(NEMESIS_DECK_HALVES).optional(),
     upgraded: z.boolean().optional(),
+    pileEffect: z.enum(PILE_EFFECTS).optional(),
     name: localizedText,
     text: localizedOptionalText,
     health: z.int().positive().optional(),

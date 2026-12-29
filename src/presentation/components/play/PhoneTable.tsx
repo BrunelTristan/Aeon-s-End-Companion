@@ -7,6 +7,7 @@ import { HomeIcon } from '../icons';
 import { SettingsButton } from '../SettingsButton';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
+import { DiscardPileButton } from './DiscardPileButton';
 import { MarketStrip } from './MarketSummary';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { PhoneMage } from './PhoneMage';
@@ -17,7 +18,14 @@ import { TurnOrderZone } from './TurnOrderZone';
 
 interface NemesisPanelProps extends Pick<
   TableProps,
-  'setup' | 'battle' | 'onChangeLife' | 'onChangeCard' | 'onOpenCard'
+  | 'setup'
+  | 'battle'
+  | 'onChangeLife'
+  | 'onChangeCard'
+  | 'onOpenCard'
+  | 'onOpenPile'
+  | 'onDiscardTop'
+  | 'onReturnCard'
 > {
   /** A mage is open: the nemesis stays small, even during its turn. */
   reduced: boolean;
@@ -34,6 +42,9 @@ function NemesisPanel({
   onChangeLife,
   onChangeCard,
   onOpenCard,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
 }: NemesisPanelProps) {
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
@@ -86,12 +97,17 @@ function NemesisPanel({
       </div>
       {nemesisCards && (
         <>
-          <NemesisDeckBar play={nemesisCards} />
+          <div className="flex items-center gap-2.5">
+            <NemesisDeckBar play={nemesisCards} className="min-w-0 flex-1" />
+            <DiscardPileButton count={nemesisCards.discarded.length} onOpen={onOpenPile} />
+          </div>
           <PhoneNemesisCards
             play={nemesisCards}
             reduced={reduced}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
+            onDiscardTop={onDiscardTop}
+            onReturnCard={onReturnCard}
           />
         </>
       )}
@@ -117,6 +133,9 @@ export function PhoneTable({
   onActivatePower,
   onChangeBreach,
   onOpenCard,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
   onOpenPower,
   onQuit,
 }: TableProps) {
@@ -166,6 +185,9 @@ export function PhoneTable({
             onChangeLife={onChangeLife}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
+            onOpenPile={onOpenPile}
+            onDiscardTop={onDiscardTop}
+            onReturnCard={onReturnCard}
           />
           {(currentTurn(turnOrder) === null || choosing) && (
             <p

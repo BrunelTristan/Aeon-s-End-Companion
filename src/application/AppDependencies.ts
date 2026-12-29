@@ -4,7 +4,9 @@ import type { ChangeCharges } from './battle/ChangeCharges';
 import type { ChangeLife } from './battle/ChangeLife';
 import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
+import type { DiscardTopNemesisCard } from './battle/DiscardTopNemesisCard';
 import type { ResolveNemesisCard } from './battle/ResolveNemesisCard';
+import type { ReturnNemesisCard } from './battle/ReturnNemesisCard';
 import type { StartGame } from './battle/StartGame';
 import type { GetCatalog } from './catalog/GetCatalog';
 import type { GetCollection } from './collection/GetCollection';
@@ -57,4 +59,6 @@ export interface AppDependencies {
   readonly resolveNemesisCard: ResolveNemesisCard;
   readonly changeNemesisCard: ChangeNemesisCard;
   readonly discardNemesisCard: DiscardNemesisCard;
+  readonly discardTopNemesisCard: DiscardTopNemesisCard;
+  readonly returnNemesisCard: ReturnNemesisCard;
 }

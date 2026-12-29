@@ -89,7 +89,7 @@ Everything is built and must work in **English** first. The **French translation
 - [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
 - [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
 - [ ] One view per zone (mage, nemesis, market), opened from the main view
-- [ ] Starting breaches of each mage in the catalogue: until then, every mage starts with breach I open and the others closed
+- [ ] Starting breaches of each mage in the catalogue, breach I closed included: until then, every mage starts with breach I open and the others closed
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
 - [ ] Large +/- buttons, long press for ±5, or double tap
 - [ ] End-of-game screen: victory or defeat
@@ -119,10 +119,14 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Guided nemesis turn: one card at a time, oldest first, then the new card; life, shields and power tokens of the cards in play
   - [x] State of the deck in the main view: one tick per card, by tier
   - [x] Empty nemesis deck: the nemesis unleashes three times instead of drawing
-  - [ ] Cards that use the nemesis discard pile or deck (Awaken, Engulf, Punish, Elsewhere Invocation, Infinite Enmity, …)
+  - [x] Nemesis discard pile, in the real order: bring a card back into play or discard the top card of the deck, also from the card that says it (Awaken, Engulf, Vex, …)
+  - [ ] Cards that place or look at cards of the nemesis deck (Infinite Enmity, Hasten, Fate's Edge, Scrying Bolt, …)
+  - [ ] Discard any power, even during the nemesis turn and without a printed cost, as when Adelheim's Aethereal Ward cancels it
   - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
-- [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
+- [ ] Nemesis-specific mechanics and tokens
+  - [ ] Aeon's End box: Carapace Queen's husks (2 life each with Foul Multitudes), Rageborne's Fury tokens and strike deck, Crooked Mask's corruption deck
+  - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board
   - [x] Charges: add or remove them, and activate the power once they are full
@@ -175,6 +179,8 @@ Everything is built and must work in **English** first. The **French translation
 
 - [ ] Game history: win/loss per nemesis and mage, difficulty
 - [ ] Export and import of all saved data (JSON backup)
+- [ ] Global Undo
+- [ ] Global Undo full Turn
 
 ### Look and feel
 

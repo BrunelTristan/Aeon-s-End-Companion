@@ -5,10 +5,14 @@ import { NemesisCardPanel } from './NemesisCardPanel';
 import { NemesisCardRow } from './NemesisCardRow';
 import { NemesisCardTile } from './NemesisCardTile';
 import { NewCardPlaceholder } from './NewCardPlaceholder';
+import { pileEffectButtonFor } from './pileEffectButtonFor';
 import type { TableProps } from './tableProps';
 import { useCardsInPlay } from './useCardsInPlay';
 
-interface PhoneNemesisCardsProps extends Pick<TableProps, 'onChangeCard' | 'onOpenCard'> {
+interface PhoneNemesisCardsProps extends Pick<
+  TableProps,
+  'onChangeCard' | 'onOpenCard' | 'onDiscardTop' | 'onReturnCard'
+> {
   play: NemesisPlay;
   /** Small tiles, even during the nemesis turn. */
   reduced: boolean;
@@ -16,13 +20,15 @@ interface PhoneNemesisCardsProps extends Pick<TableProps, 'onChangeCard' | 'onOp
 
 /**
  * The nemesis cards on a phone. During the nemesis turn, the card to resolve is shown in full and
- * the others on one line. The rest of the time, or when reduced, each card is a small tile.
+ * the others on one line, except those that just came back from the discard pile. The rest of the time, or when reduced, each card is a small tile.
  */
 export function PhoneNemesisCards({
   play,
   reduced,
   onChangeCard,
   onOpenCard,
+  onDiscardTop,
+  onReturnCard,
 }: PhoneNemesisCardsProps) {
   const t = useMessages();
   const cards = useCardsInPlay(play);
@@ -63,12 +69,19 @@ export function PhoneNemesisCards({
   return (
     <ol aria-label={t.play.cardsInPlay} className="flex flex-col gap-2">
       {cards.map((seen) =>
-        seen.status === 'current' ? (
-          <li key={seen.card.id} ref={currentItem} aria-current="step">
+        seen.status === 'current' || (seen.broughtBack && seen.status === 'waiting') ? (
+          <li
+            key={seen.card.id}
+            ref={seen.status === 'current' ? currentItem : undefined}
+            aria-current={seen.status === 'current' ? 'step' : undefined}
+          >
             <NemesisCardPanel
               seen={seen}
-              tokenRemoved={seen.state.type === 'power' && !play.turn?.revealed}
+              tokenRemoved={
+                seen.status === 'current' && seen.state.type === 'power' && !play.turn?.revealed
+              }
               tokensEditable={false}
+              effect={pileEffectButtonFor(seen, play, { onDiscardTop, onReturnCard })}
               onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
             />
           </li>

@@ -18,9 +18,11 @@ import {
   changeCounter,
   createNemesisPlay,
   discardFromPlay,
+  discardTopCard,
   endNemesisTurn,
   nemesisStep,
   resolveNextCard,
+  returnToPlay,
   startNemesisTurn,
   type CardCounter,
   type NemesisPlay,
@@ -108,6 +110,11 @@ export const changeBattleCard = (
 
 export const discardBattleCard = (battle: Battle, index: number): Battle =>
   withCards(battle, (play) => discardFromPlay(play, index));
+
+export const discardTopBattleCard = (battle: Battle): Battle => withCards(battle, discardTopCard);
+
+export const returnBattleCard = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => returnToPlay(play, index));
 
 const changed = (value: number, change: number, max: number): number =>
   Math.min(max, Math.max(0, value + change));

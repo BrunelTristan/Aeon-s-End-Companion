@@ -11273,6 +11273,7 @@
       "expansionId": "aeons-end",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "return-minion",
       "name": {
         "en": "Awaken",
         "fr": "Réveil"
@@ -11797,6 +11798,7 @@
       "nemesisId": "CrookedMask",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Vex",
         "fr": "Vexer"
@@ -12973,6 +12975,7 @@
       "expansionId": "war-eternal",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-attack",
       "name": {
         "en": "Engulf",
         "fr": "Engloutissement"
@@ -13884,6 +13887,7 @@
       "nemesisId": "UmbraTitan",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-minion",
       "name": {
         "en": "Crumble",
         "fr": "Ruines"
@@ -14341,6 +14345,7 @@
       "nemesisId": "ThriceDeadProphet",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Endure"
       },
@@ -14354,6 +14359,7 @@
       "nemesisId": "ThriceDeadProphet",
       "type": "minion",
       "tier": 3,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Lost Watcher"
       },
@@ -17329,6 +17335,7 @@
       "nemesisId": "TheWanderer",
       "type": "power",
       "tier": 1,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Regenerative Light"
       },
@@ -19624,6 +19631,7 @@
       "expansionId": "legacy-of-gravehold",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-minion",
       "upgraded": true,
       "name": {
         "en": "Revive"
@@ -24152,6 +24160,7 @@
       "expansionId": "the-descent",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "upgraded": true,
       "name": {
         "en": "Winter's Bite"
@@ -26622,6 +26631,7 @@
       "nemesisId": "CrookedMask-BTB",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Vex"
       },

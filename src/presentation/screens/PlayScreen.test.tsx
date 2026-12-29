@@ -572,6 +572,183 @@ describe('PlayScreen', () => {
       },
     );
 
+    describe('with a discard pile', () => {
+      const AWAKEN = nemesisCard('awaken', { pileEffect: 'return-minion', tier: 2 });
+      const VEX = nemesisCard('vex', { pileEffect: 'discard-top', tier: 2 });
+      const ENGULF = nemesisCard('engulf', { pileEffect: 'return-attack', tier: 2 });
+      const TOPPLE = nemesisCard('topple', { tier: 3 });
+      const MITE = nemesisCard('mite', { type: 'minion', health: 9, tier: 2 });
+      const all = [HAZE, SKY, SKEWER, AWAKEN, VEX, ENGULF, TOPPLE, MITE];
+
+      /** The nemesis plays next. The discard pile is given the most recent card first. */
+      const withPile = async (
+        deck: readonly (typeof HAZE)[],
+        pile: readonly (typeof HAZE)[],
+        wide = false,
+      ) => {
+        await startGame({ wide, catalog: testCatalog({ nemesisCards: all }) });
+        act(() =>
+          useGameStore.getState().setBattle({
+            ...battle(),
+            nemesisCards: {
+              ...createNemesisPlay([...pile, ...deck]),
+              deck: createNemesisPlay(deck).deck,
+              discarded: createNemesisPlay(pile).deck.toReversed(),
+            },
+            turnOrder: { deck: [{ kind: 'nemesis' }], drawn: [] },
+          }),
+        );
+      };
+      const openPile = async () => {
+        await click(/^Nemesis cards, /);
+        return within(screen.getByRole('dialog', { name: 'Nemesis cards' }));
+      };
+      type Dialog = Awaited<ReturnType<typeof openPile>>;
+      const lines = (dialog: Dialog) =>
+        within(dialog.getByRole('region', { name: 'Discard pile' }))
+          .getAllByRole('listitem')
+          .map((line) => line.textContent);
+      const inPlay = () => battle().nemesisCards?.inPlay.map(({ cardId }) => cardId);
+      const PILE = [SKEWER, TOPPLE, HAZE, MITE, SKY];
+
+      it('shows the last card of each type in the real order, then every card', async () => {
+        await withPile([VEX], PILE);
+        const dialog = await openPile();
+        expect(lines(dialog)).toEqual([
+          'LastITier 1skewer AttackPut back into play',
+          '•••1 card',
+          '3ITier 1haze MinionPut back into play',
+          '•••1 card',
+          'FirstITier 1sky PowerPut back into play',
+        ]);
+        await click('Show all (2 more)');
+        expect(dialog.getAllByRole('button', { name: /^Put .* back into play$/ })).toHaveLength(5);
+        await click('Show less');
+        expect(dialog.queryByText('topple')).not.toBeInTheDocument();
+      });
+
+      it('shows every card at once on a wide screen', async () => {
+        await withPile([VEX], PILE, true);
+        const dialog = await openPile();
+        expect(lines(dialog)).toHaveLength(5);
+        expect(screen.queryByRole('button', { name: /^Show all/ })).not.toBeInTheDocument();
+      });
+
+      it('says which types are missing, and only "Last" for a single card', async () => {
+        await withPile([VEX], [SKEWER]);
+        const dialog = await openPile();
+        expect(dialog.getByText('Last')).toBeInTheDocument();
+        expect(dialog.queryByText('First')).not.toBeInTheDocument();
+        expect(dialog.getByText('No minion · No power')).toBeInTheDocument();
+      });
+
+      it('opens a card in its place, and puts it back into play from there', async () => {
+        await withPile([VEX], PILE);
+        const dialog = await openPile();
+        await userEvent.click(dialog.getByRole('button', { name: /haze/, expanded: false }));
+        expect(dialog.getByText('Persistent:')).toBeInTheDocument();
+        await click('Put haze back into play');
+        expect(inPlay()).toEqual(['haze']);
+        expect(battle().nemesisCards?.inPlay[0]).toMatchObject({ life: 5, shield: 2 });
+      });
+
+      it('discards the top card of the deck, until the deck is empty', async () => {
+        await withPile([VEX], []);
+        const dialog = await openPile();
+        expect(dialog.getByText('No card discarded yet')).toBeInTheDocument();
+        await click('Discard the top card');
+        expect(dialog.getByText('vex')).toBeInTheDocument();
+        expect(dialog.getByText('Empty nemesis deck')).toBeInTheDocument();
+        expect(dialog.getByRole('button', { name: 'Discard the top card' })).toBeDisabled();
+      });
+
+      it('closes with the back button, without asking to quit', async () => {
+        await withPile([VEX], PILE);
+        await openPile();
+        act(() => window.history.back());
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
+      });
+
+      it.each([{ wide: false }, { wide: true }])(
+        'brings back the last minion or attack from the card that says it, once (wide screen: $wide)',
+        async ({ wide }) => {
+          await withPile([AWAKEN, ENGULF], PILE, wide);
+          await click(/^Draw turn/);
+          await click('Put haze back into play');
+          expect(inPlay()).toEqual(['awaken', 'haze']);
+          expect(cards().getByText('Persistent:')).toBeInTheDocument();
+          expect(screen.queryByRole('button', { name: /back into play$/ })).not.toBeInTheDocument();
+
+          await click(/^Draw turn/);
+          await click(/^Reveal card/);
+          // Awaken is the most recent attack now.
+          await click('Put awaken back into play');
+          expect(inPlay()).toEqual(['haze', 'engulf', 'awaken']);
+        },
+      );
+
+      it('applies the "Immediately" effect of a minion brought back', async () => {
+        const engine = nemesisCard('engine', {
+          type: 'minion',
+          text: { en: '{immediately} Set its life.' },
+        });
+        all.push(engine);
+        await withPile([AWAKEN], [engine]);
+        await click(/^Draw turn/);
+        await click('Put engine back into play');
+        expect(cards().getByText('Immediately:')).toBeInTheDocument();
+        expect(cards().queryByText('Resolved')).not.toBeInTheDocument();
+      });
+
+      it.each([{ wide: false }, { wide: true }])(
+        'resolves an attack brought back after the card that did it (wide screen: $wide)',
+        async ({ wide }) => {
+          await withPile([ENGULF, TOPPLE], [VEX], wide);
+          await click(/^Draw turn/);
+          await click('Put vex back into play');
+          expect(items()).toEqual(['engulf', 'vex']);
+          expect(current()).toEqual(['engulf']);
+          const [engulf, vex] = cards()
+            .getAllByRole('listitem')
+            .map((item) => item.firstElementChild);
+          expect(engulf).toHaveClass('border-violet-400');
+          expect(vex).not.toHaveClass('border-violet-400');
+          // Its own button belongs to the active card only.
+          const vexButton = () => screen.queryByRole('button', { name: 'Discard the top card' });
+          expect(vexButton()).not.toBeInTheDocument();
+          expect(screen.queryByRole('button', { name: /^Draw turn/ })).not.toBeInTheDocument();
+
+          await click('Next card Card 1 of 2');
+          expect(current()).toEqual(['vex']);
+          expect(vexButton()).toBeInTheDocument();
+          expect(screen.getByRole('button', { name: /^Draw turn/ })).toBeInTheDocument();
+        },
+      );
+
+      it('has no button when there is nothing to bring back', async () => {
+        await withPile([AWAKEN], [SKEWER]);
+        await click(/^Draw turn/);
+        expect(current()).toEqual(['awaken']);
+        expect(screen.queryByRole('button', { name: /back into play$/ })).not.toBeInTheDocument();
+      });
+
+      it('discards the top cards from the card that says it, with their tiers', async () => {
+        await withPile([VEX, MITE, TOPPLE], []);
+        await click(/^Draw turn/);
+        await click('Discard the top card');
+        await click('Discard the top card');
+        expect(battle().nemesisCards?.discarded.map(({ cardId }) => cardId)).toEqual([
+          'mite',
+          'topple',
+        ]);
+        expect(cards().getByText('Discarded:').parentElement).toHaveTextContent(
+          'Discarded:mite IITier 2topple IIITier 3',
+        );
+        expect(screen.getByRole('button', { name: 'Discard the top card' })).toBeDisabled();
+      });
+    });
+
     describe('when a mage is open on a phone, during the nemesis turn', () => {
       const openMage = async () => {
         await playing();

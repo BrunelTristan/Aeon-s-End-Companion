@@ -7,7 +7,9 @@ import { ChangeCharges } from '@application/battle/ChangeCharges';
 import { ChangeLife } from '@application/battle/ChangeLife';
 import { ChangeNemesisCard } from '@application/battle/ChangeNemesisCard';
 import { DiscardNemesisCard } from '@application/battle/DiscardNemesisCard';
+import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard';
 import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
+import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
@@ -73,5 +75,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     resolveNemesisCard: new ResolveNemesisCard(),
     changeNemesisCard: new ChangeNemesisCard(),
     discardNemesisCard: new DiscardNemesisCard(),
+    discardTopNemesisCard: new DiscardTopNemesisCard(),
+    returnNemesisCard: new ReturnNemesisCard(),
   };
 }

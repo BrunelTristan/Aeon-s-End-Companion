@@ -13,6 +13,13 @@ export interface CardActions {
   onDiscardCard: (index: number) => void;
 }
 
+/** What the players can do with the nemesis deck and its discard pile. */
+export interface PileActions {
+  onDiscardTop: () => void;
+  /** Puts a card back into play, given its place in the discard pile. */
+  onReturnCard: (index: number) => void;
+}
+
 /** What the players can do with the power of a mage, given their seat. */
 export interface PowerActions {
   onChangeCharges: (seat: number, change: number) => void;
@@ -25,11 +32,13 @@ export interface BreachActions {
 }
 
 /** What both versions of the table (phone and wide screen) need. */
-export interface TableProps extends CardActions, PowerActions, BreachActions {
+export interface TableProps extends CardActions, PileActions, PowerActions, BreachActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */
   onOpenCard: (cardId: string) => void;
+  /** Shows the nemesis deck and its discard pile. */
+  onOpenPile: () => void;
   /** Shows the text of a mage's power, given their seat. Only needed where it is not already. */
   onOpenPower: (seat: number) => void;
   /** Shows the turn order cards, and what card effects can do to them. */

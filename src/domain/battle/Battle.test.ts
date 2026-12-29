@@ -131,7 +131,8 @@ describe('Battle', () => {
           shield: 0,
           tokens: null,
         })),
-        tierSizes: { 1: 2, 2: 0, 3: 0 },
+        cards: [],
+        discarded: [],
         inPlay: [{ cardId: 'haze', type: 'minion', life: 5, shield: 0, tokens: null }],
         turn: null,
       },
@@ -161,7 +162,7 @@ describe('Battle', () => {
       const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random));
       const second = drawBattleTurn(first, random);
       expect(inPlay(second)).toEqual(['haze']);
-      expect(second.nemesisCards?.turn).toEqual({ current: 0, resolved: 0, revealed: false });
+      expect(second.nemesisCards?.turn).toMatchObject({ current: 0, resolved: 0, revealed: false });
     });
 
     it('leaves the nemesis cards alone during a player turn', () => {

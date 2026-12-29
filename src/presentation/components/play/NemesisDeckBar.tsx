@@ -1,9 +1,7 @@
 import { currentTier, deckTiers, type NemesisPlay } from '@domain/battle/NemesisPlay';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
-
-/** The tiers as printed on the back of the cards. */
-const NUMERALS = { 1: 'I', 2: 'II', 3: 'III' } as const;
+import { TierBadge } from './TierBadge';
 
 interface NemesisDeckBarProps {
   play: NemesisPlay;
@@ -36,11 +34,10 @@ export function NemesisDeckBar({ play, className = '' }: NemesisDeckBarProps) {
             style={{ flexGrow: total }}
             className="flex basis-0 items-center gap-0.5"
           >
-            <strong
-              className={`mr-0.5 flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-[5px] px-0.75 text-xs ${tier === current ? 'bg-rose-300 text-[#200618]' : tierLeft > 0 ? 'text-rose-200' : 'text-rose-300/70'}`}
-            >
-              {NUMERALS[tier]}
-            </strong>
+            <TierBadge
+              tier={tier}
+              className={`mr-0.5 ${tier === current ? 'bg-rose-300 text-[#200618]' : tierLeft > 0 ? 'text-rose-200' : 'text-rose-300/70'}`}
+            />
             {Array.from({ length: total }, (_, index) => (
               <span
                 key={index}

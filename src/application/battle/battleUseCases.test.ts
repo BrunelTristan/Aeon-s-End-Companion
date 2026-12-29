@@ -70,6 +70,15 @@ describe('battle use cases', () => {
     expect(dependencies.resolveNemesisCard.execute(turn).nemesisCards?.turn?.current).toBe(1);
   });
 
+  it('discards the top card of the nemesis deck, then puts it into play', async () => {
+    const { dependencies, battle } = await startedGame();
+    const nemesisCards = createNemesisPlay([nemesisCard('haze', { type: 'minion', health: 5 })]);
+    const discarded = dependencies.discardTopNemesisCard.execute({ ...battle, nemesisCards });
+    expect(discarded.nemesisCards).toMatchObject({ deck: [], discarded: [{ cardId: 'haze' }] });
+    const back = dependencies.returnNemesisCard.execute(discarded, 0);
+    expect(back.nemesisCards).toMatchObject({ inPlay: [{ cardId: 'haze' }], discarded: [] });
+  });
+
   it('draws a turn', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.drawTurn.execute(battle).turnOrder.drawn).toHaveLength(1);

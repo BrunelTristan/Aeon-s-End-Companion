@@ -4,7 +4,6 @@ import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
-import { QuitSheet } from '@presentation/components/play/QuitSheet';
 import { countedPiles, turnMessage } from '@presentation/components/play/tableProps';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
@@ -12,21 +11,19 @@ import { useFindNemesisCard } from '@presentation/components/play/useFindNemesis
 import { WideTable } from '@presentation/components/play/WideTable';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
-import { openOverlayEntry } from '@presentation/navigation/overlayHistory';
 import { goBackTo } from '@presentation/navigation/router';
 import { useGameStore } from '@presentation/state/gameStore';
 import { useBattleActions } from '@presentation/state/useBattleActions';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-/** The game being played: turn order, nemesis cards, life totals, charges, breaches and market. The back button asks before leaving it. */
+/** The game being played: turn order, nemesis cards, life totals, charges, breaches and market. Leaving it keeps it: the main page leads back to it. */
 export function PlayScreen() {
   const t = useMessages();
   const wide = useWideScreen();
   const actions = useBattleActions();
   const setup = useGameStore((state) => state.setup);
   const battle = useGameStore((state) => state.battle);
-  const [quitting, setQuitting] = useState(false);
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
   const [marketOpen, setMarketOpen] = useState(false);
@@ -42,27 +39,11 @@ export function PlayScreen() {
   // A phone opens the whole market; a wide screen already shows it, and opens one card.
   const inMarketSheet = marketOpen && !wide;
   const openMarketCard = wide ? marketCard : null;
-  // Only one overlay at a time can answer the back button.
-  const inSheet =
-    quitting ||
-    turnOrderOpen ||
-    pileOpen ||
-    inMarketSheet ||
-    openMarketCard !== null ||
-    openCard !== undefined ||
-    openPower !== undefined;
   const started = setup !== null && battle !== null;
 
-  // Also what leaves the screen after "Quit": the game is then over.
   useEffect(() => {
-    if (!started) goBackTo('prepare');
+    if (!started) goBackTo('home');
   }, [started]);
-
-  // While the game is on, "back" leads to the question instead of the previous screen.
-  useEffect(
-    () => (started && !inSheet ? openOverlayEntry(() => setQuitting(true)) : undefined),
-    [started, inSheet],
-  );
 
   if (!started) return null;
 
@@ -101,7 +82,6 @@ export function PlayScreen() {
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
         onOpenMarketCard={setMarketCard}
-        onQuit={() => setQuitting(true)}
       />
       {turnOrderOpen && (
         <TurnOrderSheet
@@ -142,7 +122,6 @@ export function PlayScreen() {
         />
       )}
       {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}
-      {quitting && <QuitSheet onQuit={actions.quit} onClose={() => setQuitting(false)} />}
     </div>
   );
 }

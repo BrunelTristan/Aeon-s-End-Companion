@@ -18,7 +18,7 @@ import { NemesisPicker } from '@presentation/components/NemesisPicker';
 import { PresetPicker } from '@presentation/components/PresetPicker';
 import { Screen, Section } from '@presentation/components/Screen';
 import { Segmented } from '@presentation/components/Segmented';
-import { SettingsButton } from '@presentation/components/SettingsButton';
+import { AppMenu } from '@presentation/components/AppMenu';
 import { format } from '@presentation/i18n/format';
 import { difficultyLabel, presetLabel } from '@presentation/i18n/labels';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -51,7 +51,7 @@ export function PrepareScreen() {
 
   if (!choices) {
     return (
-      <Screen title={t.prepare.title} corner={<SettingsButton />}>
+      <Screen title={t.prepare.title} corner={<AppMenu />}>
         {null}
       </Screen>
     );
@@ -65,7 +65,7 @@ export function PrepareScreen() {
   return (
     <Screen
       title={t.prepare.title}
-      corner={<SettingsButton />}
+      corner={<AppMenu />}
       alert={<FailureAlert failure={failure} />}
       action={
         <button

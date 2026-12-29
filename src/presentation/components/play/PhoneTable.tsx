@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
-import { HeaderButton } from '../HeaderButton';
-import { HomeIcon } from '../icons';
-import { SettingsButton } from '../SettingsButton';
+import { AppMenu } from '../AppMenu';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
@@ -172,7 +170,6 @@ export function PhoneTable({
   onReturnCard,
   onOpenPower,
   onOpenMarket,
-  onQuit,
 }: TableProps) {
   const t = useMessages();
   const { turnOrder } = battle;
@@ -205,10 +202,7 @@ export function PhoneTable({
           />
           <MarketStrip piles={countedPiles(setup, battle)} onOpen={onOpenMarket} />
           <div className="flex items-center">
-            <HeaderButton label={t.play.quit} onClick={onQuit}>
-              <HomeIcon />
-            </HeaderButton>
-            <SettingsButton />
+            <AppMenu />
           </div>
         </div>
         <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2.5">

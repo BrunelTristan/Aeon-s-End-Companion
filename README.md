@@ -1,6 +1,8 @@
 # Aeon's End Companion
 
-A mobile-first companion app for the cooperative deck-building board game **Aeon's End**. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. It then follows the game at the table: turn order, life totals, and the nemesis turn card by card, with the nemesis deck drawn by the app. Charges, breaches and the end of the game come later. Available in English and French, and works offline once installed on a phone.
+A companion app for the cooperative deck-building board game **Aeon's End**, designed for every screen size: phone, tablet and computer. The first version prepares your games: choose your collection, then draw the market, the nemesis and the mages. It then follows the game at the table: turn order, life totals, and the nemesis turn card by card, with the nemesis deck drawn by the app. Charges, breaches and the end of the game come later. Available in English and French, and works offline once installed.
+
+Each screen has its own layout for each device: on a phone, everything is within reach of the thumb; on a tablet or a computer, the whole table is visible at once.
 
 > Status: project foundation only. The planned features are listed in [TODO.md](TODO.md).
 

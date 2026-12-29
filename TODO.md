@@ -22,7 +22,8 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [x] Push to GitHub
   - [x] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
   - [x] Make the GHCR package public if wanted
-- [x] App navigation: routing, with Settings behind a gear icon at the top right; no tab bar, to leave the room to the game
+- [x] App navigation: routing, with a menu at the top right (home, settings, help, about); no tab bar, to leave the room to the game
+- [x] Main page: continue the game in progress, start a new one (with a warning), settings, help and about
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
 
 ---
@@ -86,7 +87,7 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M6. Battle tracking (`battle`)
 
-- [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
+- [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a menu that leads home without losing the game
 - [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
 - [x] Market: cards left in each pile (7 gems, 5 relics or 5 spells when full), with - / + and the text of each card; a window on a phone, directly on the table on a wide screen
 - [ ] One view per zone (mage, nemesis, market), opened from the main view
@@ -98,7 +99,8 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M7. Persistence and play UX
 
-- [ ] Save the game in progress automatically and resume it after closing the app (`GameRepository` port)
+- [x] Save the game in progress automatically and resume it after closing the app (kept by `gameStore` in the local storage)
+  - [ ] Keep the game through an update of the app that changes its shape: it is forgotten for now
 - [ ] Keep the screen awake during a game (`WakeLock` port)
 - [ ] Undo the last action
 - [ ] On tablet/computer allow player orientations
@@ -174,10 +176,10 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Browser for cards, mages and nemeses, with search and filters
 - [ ] Favourites and personal notes
 - [ ] Help page
-  - explain mecanics
-  - show interractions
-  - link to github for thanks
-  - link to github for contribution
+  - [x] Buttons and symbols, only those of the device in use (`buttonGroups.tsx`)
+  - [x] Short explanations of the turn order, the nemesis turn, the mages and the market
+  - [ ] Explain the mechanics of the game in more detail
+- [x] About page: version, credits, links to GitHub to contribute or report a problem
 - [x] Better display on tablet and computer screens: whole cards, nothing to open
 
 ### Languages

@@ -2,20 +2,16 @@ import { useEffect, useState } from 'react';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Collection } from '@domain/collection/Collection';
 import { CollectionEditor } from '@presentation/components/CollectionEditor';
-import { HeaderButton } from '@presentation/components/HeaderButton';
-import { CloseIcon } from '@presentation/components/icons';
+import { CloseButton } from '@presentation/components/CloseButton';
 import { LanguageSwitch } from '@presentation/components/LanguageSwitch';
 import { Screen, Section } from '@presentation/components/Screen';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
-import { goBack } from '@presentation/navigation/router';
 import { useAppDataStore, useCatalog } from '@presentation/state/appDataStore';
 import { useGameActions } from '@presentation/state/useGameActions';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
-
-const APP_VERSION = import.meta.env.VITE_APP_VERSION ?? 'dev';
 
 /** Language, collection and banned cards. Every change is saved at once. */
 export function SettingsScreen() {
@@ -51,14 +47,7 @@ export function SettingsScreen() {
   };
 
   return (
-    <Screen
-      title={t.settings.title}
-      corner={
-        <HeaderButton label={t.common.close} side="right" onClick={goBack}>
-          <CloseIcon />
-        </HeaderButton>
-      }
-    >
+    <Screen title={t.settings.title} corner={<CloseButton />}>
       <div className="space-y-6">
         <Section title={t.language.label}>
           <div className="wide:w-fit">
@@ -106,13 +95,6 @@ export function SettingsScreen() {
               ))}
             </ul>
           )}
-        </Section>
-
-        <Section title={t.settings.about}>
-          <p className="text-sm text-slate-400">{t.settings.credits}</p>
-          <p className="text-xs text-slate-500 wide:text-slate-400">
-            {t.app.version} {APP_VERSION}
-          </p>
         </Section>
       </div>
     </Screen>

@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Collection } from '@domain/collection/Collection';
 import { App } from '@presentation/App';
 import { DependenciesProvider } from '@presentation/dependencies/DependenciesProvider';
+import { navigate, type Route } from '@presentation/navigation/router';
 import { usePreferencesStore } from '@presentation/state/preferencesStore';
 import { createTestDependencies } from './testDependencies';
 
@@ -16,8 +17,12 @@ export function renderWithDependencies(ui: ReactElement, options: Options = {}) 
   return test;
 }
 
-/** Renders the whole app; by default the player already owns the core box. */
-export function renderApp(options: Options = {}) {
+/**
+ * Renders the whole app; by default the player already owns the core box. `at` opens a screen from
+ * the main page; otherwise the address decides.
+ */
+export function renderApp({ at, ...options }: Options & { at?: Route } = {}) {
+  if (at) navigate(at);
   return renderWithDependencies(<App />, {
     collection: Collection.of(['aeons-end']),
     ...options,

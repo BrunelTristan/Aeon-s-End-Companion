@@ -3,11 +3,10 @@ import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnO
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideScreen';
-import { HeaderButton } from '../HeaderButton';
-import { HeartIcon, HomeIcon } from '../icons';
+import { AppMenu } from '../AppMenu';
+import { HeartIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { GUTTER } from '../Screen';
-import { SettingsButton } from '../SettingsButton';
 import { BreachList, BreachRow } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
@@ -48,7 +47,6 @@ export function WideTable({
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
-  onQuit,
 }: TableProps) {
   const t = useMessages();
   const name = useLocalize();
@@ -79,10 +77,7 @@ export function WideTable({
           </p>
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
         </div>
-        <HeaderButton label={t.play.quit} onClick={onQuit}>
-          <HomeIcon />
-        </HeaderButton>
-        <SettingsButton />
+        <AppMenu />
       </header>
 
       <main className="flex flex-1 flex-col gap-3">

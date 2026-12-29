@@ -6,7 +6,7 @@ import { setWideScreen } from '../../test/wideScreen';
 
 const drawGame = async () => {
   setWideScreen(true);
-  const test = renderApp();
+  const test = renderApp({ at: 'prepare' });
   await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
   await screen.findByRole('heading', { name: 'Your game' });
   return test;

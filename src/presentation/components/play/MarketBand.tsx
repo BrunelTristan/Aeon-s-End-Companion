@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { MarketTile } from './MarketTile';
 import type { CountedPile, MarketActions } from './tableProps';
-import { useDismiss } from './useDismiss';
+import { useDismiss } from '../useDismiss';
 
 interface MarketBandProps extends MarketActions {
   piles: readonly CountedPile[];

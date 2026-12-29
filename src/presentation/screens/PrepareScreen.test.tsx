@@ -6,7 +6,7 @@ import { card, testCatalog } from '../../test/catalogFixtures';
 import { renderApp } from '../../test/renderApp';
 
 const openPrepare = async () => {
-  const test = renderApp();
+  const test = renderApp({ at: 'prepare' });
   await screen.findByRole('heading', { name: 'New game' });
   return test;
 };
@@ -95,6 +95,7 @@ describe('PrepareScreen', () => {
 
   it('explains why a market cannot be drawn', async () => {
     renderApp({
+      at: 'prepare',
       catalog: testCatalog({ cards: [card('jade', 'gem', 2)] }),
       collection: Collection.of(['aeons-end']),
     });

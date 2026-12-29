@@ -10,7 +10,7 @@ interface ScreenProps {
   action?: ReactNode;
   /** Why the last action failed. Always in sight, whatever the scroll position. */
   alert?: ReactNode;
-  /** The control in the top right corner: opens Settings, or closes it. */
+  /** The control in the top right corner: opens the menu, or closes the screen. */
   corner?: ReactNode;
 }
 

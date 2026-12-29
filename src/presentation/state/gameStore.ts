@@ -11,7 +11,7 @@ interface GameData {
   choices: SetupChoices | null;
   /** The last drawn game. */
   setup: GameSetup | null;
-  /** The game drawn before the page was reloaded, waiting for the catalogue to be restored. */
+  /** The game drawn before the app was closed or reloaded, waiting for the catalogue to be restored. */
   saved: SavedGameSetup | null;
   /** The game being played with the drawn setup; null before it starts. */
   battle: Battle | null;
@@ -26,7 +26,7 @@ interface GameState extends GameData {
   setBattle: (battle: Battle | null) => void;
   setFailure: (failure: SetupFailure | null) => void;
   setBusy: (busy: boolean) => void;
-  /** Gives back the game drawn before the reload, with the content of the loaded catalogue. */
+  /** Gives back the game kept on the device, with the content of the loaded catalogue. */
   restore: (catalog: Catalog) => void;
 }
 
@@ -42,8 +42,8 @@ export const INITIAL_GAME: GameData = {
 type Persisted = Pick<GameData, 'saved' | 'battle'>;
 
 /**
- * What the Prepare, game and play screens show. The drawn game (by ids) and the game being played
- * are kept for the browser session, so they survive a reload.
+ * What the main, Prepare, game and play screens show. The drawn game (by ids) and the game being
+ * played are kept on the device, so the players can go on after closing the app.
  */
 export const useGameStore = create<GameState>()(
   persist(
@@ -70,7 +70,7 @@ export const useGameStore = create<GameState>()(
       name: 'aec-game',
       // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
       version: 16,
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() => localStorage),
       partialize: ({ setup, saved, battle }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,
         battle,

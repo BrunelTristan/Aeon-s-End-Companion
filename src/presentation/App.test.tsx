@@ -8,12 +8,12 @@ import { constantRandom, testCatalog } from '../test/catalogFixtures';
 import { renderApp } from '../test/renderApp';
 
 describe('App', () => {
-  it('asks for the collection on first launch, then prepares a game', async () => {
+  it('asks for the collection on first launch, then shows the main page', async () => {
     const { ports } = renderApp({ collection: null });
     expect(
       await screen.findByRole('heading', { name: 'Which boxes do you own?' }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Settings' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('Wave 1');
     const continueButton = screen.getByRole('button', { name: 'Continue with 0 boxes' });
     expect(continueButton).toBeDisabled();
@@ -21,7 +21,7 @@ describe('App', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Wave 1: all boxes' }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue with 3 boxes' }));
 
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'New game' })).toBeInTheDocument();
     expect(ports.collections.collection?.expansionIds).toEqual([
       'aeons-end',
       'the-depths',
@@ -30,7 +30,7 @@ describe('App', () => {
   });
 
   it('draws a game in one tap with the default choices', async () => {
-    renderApp();
+    renderApp({ at: 'prepare' });
     await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
 
     expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
@@ -42,15 +42,16 @@ describe('App', () => {
   });
 
   it('goes back to the choices from the drawn game', async () => {
-    renderApp();
+    renderApp({ at: 'prepare' });
     await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Back to choices' }));
     expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
   });
 
   it('switches the interface to French in Settings', async () => {
-    renderApp();
-    await userEvent.click(await screen.findByRole('button', { name: 'Settings' }));
+    renderApp({ at: 'prepare' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Menu' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Français' }));
 
     expect(screen.getByRole('heading', { name: 'Réglages' })).toBeInTheDocument();
@@ -60,9 +61,10 @@ describe('App', () => {
   });
 
   it('returns to the drawn game from Settings', async () => {
-    renderApp();
+    renderApp({ at: 'prepare' });
     await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
     await screen.findByRole('heading', { name: 'Your game' });
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
     await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
     expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
@@ -83,9 +85,9 @@ describe('App', () => {
       })),
     };
     useGameStore.getState().setSetup(stale);
-    const beforeReload = sessionStorage.getItem('aec-game') ?? '';
+    const beforeReload = localStorage.getItem('aec-game') ?? '';
     useGameStore.setState(INITIAL_GAME);
-    sessionStorage.setItem('aec-game', beforeReload);
+    localStorage.setItem('aec-game', beforeReload);
     await useGameStore.persist.rehydrate();
     window.history.replaceState(null, '', '/#/game');
 
@@ -98,7 +100,7 @@ describe('App', () => {
     const sheet = await screen.findByRole('dialog');
     expect(sheet).toHaveTextContent(`${first.card.id} text`);
     expect(sheet).not.toHaveTextContent('Gain 2 aether.');
-    const kept = sessionStorage.getItem('aec-game') ?? '';
+    const kept = localStorage.getItem('aec-game') ?? '';
     expect(kept).toContain(first.card.id);
     expect(kept).not.toContain('Gain 2 aether.');
   });

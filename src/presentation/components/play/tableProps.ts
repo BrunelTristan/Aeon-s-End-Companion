@@ -72,7 +72,6 @@ export interface TableProps
   onChangeNemesisTokens: (change: number) => void;
   /** Removes the tokens that the current side card costs the nemesis. */
   onLoseSideCardTokens: () => void;
-  onQuit: () => void;
 }
 
 export interface SeatedMage {

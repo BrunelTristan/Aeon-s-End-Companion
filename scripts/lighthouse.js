@@ -83,6 +83,7 @@ async function prepareGame(page, url) {
   await page.goto(url);
   await clickButton(page, 'Select all');
   await clickButton(page, 'Continue');
+  await clickButton(page, 'New game');
   await clickButton(page, 'Draw the game');
   await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
 }
@@ -177,11 +178,14 @@ try {
 
     await check('first-launch', '#/', 'Which boxes do you own?');
     await prepareGame(page, url);
-    await check('prepare', '#/', 'New game');
+    await check('prepare', '#/prepare', 'New game');
     await check('game', '#/game', 'Your game');
     await startGame(page, url);
     await check('play', '#/play', 'Game in progress');
+    await check('home', '#/', "Aeon's End Companion");
     await check('settings', '#/settings', 'Settings');
+    await check('help', '#/help', 'Help');
+    await check('about', '#/about', 'About');
     await context.close();
   }
 

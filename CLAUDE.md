@@ -53,6 +53,7 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 - **Run `npm run lighthouse` after every visual change** (components, screens, styles, icons, `index.html`), before saying the task is done. It covers performance, accessibility and best practices.
 - **Alert the owner if any score goes down or is below 95**: name the device (phone or computer), the screen, the category, the score before and after, and the likely cause. The script ignores performance drops of 1 or 2 points, which are measurement noise. The reference scores are in `scripts/lighthouse-baseline.json`; never lower them without the owner's agreement. After an improvement, save the new scores with `npm run lighthouse -- --update-baseline`.
 - A new screen must be added to `scripts/lighthouse.js`.
+- A new or changed icon button must be explained in Help: `src/presentation/components/help/buttonGroups.tsx`, with the devices that show it.
 
 ## Data
 

@@ -17,7 +17,7 @@ function startedGame() {
 }
 
 async function reload(state: unknown, version: number) {
-  sessionStorage.setItem('aec-game', JSON.stringify({ state, version }));
+  localStorage.setItem('aec-game', JSON.stringify({ state, version }));
   await useGameStore.persist.rehydrate();
 }
 
@@ -34,7 +34,7 @@ describe('gameStore after a reload', () => {
   it('forgets a game kept by another version of the app', async () => {
     await reload(startedGame(), 15);
     expect(useGameStore.getState()).toMatchObject(INITIAL_GAME);
-    const kept: unknown = JSON.parse(sessionStorage.getItem('aec-game') ?? '');
+    const kept: unknown = JSON.parse(localStorage.getItem('aec-game') ?? '');
     expect(kept).toEqual({ state: { saved: null, battle: null }, version: 16 });
   });
 

@@ -19,7 +19,7 @@ const click = async (name: string | RegExp) =>
 
 const startGame = async ({ players = 2, wide = false, catalog = testCatalog() } = {}) => {
   setWideScreen(wide);
-  const test = renderApp({ catalog });
+  const test = renderApp({ at: 'prepare', catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
   await click('Draw the game');
@@ -212,13 +212,13 @@ describe('PlayScreen', () => {
         expect(battle().graveholdLife).toBe(29);
       });
 
-      it('closes with the back button, without asking to quit', async () => {
+      it('closes with the back button, without leaving the game', async () => {
         await openFirst();
         act(() => window.history.back());
         await waitFor(() => expect(isOpen()).toBe(false));
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
         act(() => window.history.back());
-        expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
       });
     });
   });
@@ -1061,7 +1061,7 @@ describe('PlayScreen', () => {
         ]);
       });
 
-      it('closes with the back button, without asking to quit', async () => {
+      it('closes with the back button, without leaving the game', async () => {
         await withPile([VEX], PILE);
         await openPile();
         act(() => window.history.back());
@@ -1233,7 +1233,7 @@ describe('PlayScreen', () => {
       },
     );
 
-    it('closes a card with its button or the back button, without asking to quit', async () => {
+    it('closes a card with its button or the back button, without leaving the game', async () => {
       await playing();
       await click(/^sky/);
       await click('Close');
@@ -1243,7 +1243,7 @@ describe('PlayScreen', () => {
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
       expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
       act(() => window.history.back());
-      expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
     });
 
     it("changes a power's tokens on a wide screen, even during the nemesis turn", async () => {
@@ -1451,66 +1451,52 @@ describe('PlayScreen', () => {
     });
   });
 
-  it('asks before quitting, and can go on playing', async () => {
+  it('goes to the main page from the menu, and back to the game', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
-    await click('Quit the game');
-    expect(screen.getByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
-    await click('Keep playing');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await click('Menu');
+    await click('Home');
+    await click(/^Continue/);
+    await screen.findByRole('heading', { name: 'Game in progress' });
     expect(gravehold().getByText('29')).toBeInTheDocument();
   });
 
-  it('quits to New game', async () => {
-    await startGame();
-    await click('Quit the game');
-    await click('Quit');
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
-    expect(useGameStore.getState().battle).toBeNull();
-  });
-
-  it('asks the same question on the back button, every time', async () => {
+  it('goes to the main page with the back button, skipping the choices', async () => {
     await startGame();
     act(() => window.history.back());
-    expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
-    act(() => window.history.back());
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
-    act(() => window.history.back());
-    await screen.findByRole('dialog');
-    await click('Quit');
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
   });
 
   it('keeps the game while visiting Settings', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
+    await click('Menu');
     await click('Settings');
     await click('Close');
     await screen.findByRole('heading', { name: 'Game in progress' });
     expect(gravehold().getByText('29')).toBeInTheDocument();
     act(() => window.history.back());
-    expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
   });
 
-  it('keeps the game in the session storage, for a reload', async () => {
+  it('keeps the game on the device, for the next time', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
     await click(/^Draw turn/);
     const played = battle();
-    const kept = sessionStorage.getItem('aec-game') ?? '';
+    const kept = localStorage.getItem('aec-game') ?? '';
     act(() => useGameStore.getState().setBattle(null));
-    sessionStorage.setItem('aec-game', kept);
+    localStorage.setItem('aec-game', kept);
     await act(async () => {
       await useGameStore.persist.rehydrate();
     });
     expect(battle()).toEqual(played);
   });
 
-  it('opens on New game when no game is in progress', async () => {
+  it('opens on the main page when no game is in progress', async () => {
     window.history.replaceState(null, '', '/#/play');
     renderApp();
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeDisabled();
   });
 
   it('forgets the game in progress when another one is drawn', async () => {

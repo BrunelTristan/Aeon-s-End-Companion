@@ -71,7 +71,7 @@ Example: the player taps "Draw the game".
 
 ## State
 
-- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the session storage, so it survives a reload; a `GameRepository` port will save it, so that it also survives closing the app (M7).
+- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten.
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
 - **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
 

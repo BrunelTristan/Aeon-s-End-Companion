@@ -4,7 +4,7 @@ import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
-import { navigate } from '@presentation/navigation/router';
+import { navigateAbove } from '@presentation/navigation/router';
 import { useGameStore } from './gameStore';
 
 /** What the players can do once the game starts. Each action calls one use case. */
@@ -43,7 +43,7 @@ export function useBattleActions() {
     };
 
     return {
-      /** Starts the drawn game. It takes the drawn game's place in the history: quitting skips it. */
+      /** Starts the drawn game. Going back from it leads to the main page, not to the choices. */
       start: async (): Promise<void> => {
         const { setup } = store();
         if (!setup) return;
@@ -52,7 +52,7 @@ export function useBattleActions() {
         // Another game may have been drawn meanwhile.
         if (store().setup !== setup) return;
         store().setBattle(battle);
-        navigate('play', { replace: true });
+        navigateAbove('home', 'play');
       },
       drawTurn: () => update((battle) => drawTurn.execute(battle)),
       choosePlayer: (seat: number) => update((battle) => choosePlayer.execute(battle, seat)),
@@ -86,7 +86,6 @@ export function useBattleActions() {
       moveDeckCard: (from: number, to: number) =>
         update((battle) => moveNemesisCard.execute(battle, from, to)),
       putOnDeck: (index: number) => update((battle) => putNemesisCardOnDeck.execute(battle, index)),
-      quit: () => store().setBattle(null),
     };
   }, [
     startGame,

@@ -2,11 +2,14 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BUTTON_GROUPS } from '@presentation/components/help/buttonGroups';
+import { UNDO_LIMIT } from '@domain/battle/BattleHistory';
+import { format } from '@presentation/i18n/format';
 import { en } from '@presentation/i18n/en';
 import { renderApp } from '../../test/renderApp';
 import { setScreen } from '../../test/wideScreen';
 
 const { buttons, holdHint, hoverHint } = en.help;
+const undoText = format(buttons.undo, { n: UNDO_LIMIT });
 const PHONE_ONLY = [
   buttons.otherMage,
   buttons.closeMage,
@@ -26,7 +29,7 @@ describe('HelpScreen', () => {
 
   it('opens a topic with a tap on a phone', async () => {
     await openHelp('phone');
-    const text = screen.getByText(buttons.undoBreach);
+    const text = screen.getByText(undoText);
     expect(text).not.toBeVisible();
     await userEvent.click(screen.getByText('Buttons and symbols'));
     expect(text).toBeVisible();
@@ -46,7 +49,7 @@ describe('HelpScreen', () => {
   ] as const)('leaves them out on a $device, in full', async ({ device, breach, hint }) => {
     await openHelp(device);
     PHONE_ONLY.forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
-    [breach, hint, buttons.marketCard, buttons.ban, buttons.undoBreach].forEach((text) =>
+    [breach, hint, buttons.marketCard, buttons.ban, undoText].forEach((text) =>
       expect(screen.getByText(text)).toBeVisible(),
     );
   });

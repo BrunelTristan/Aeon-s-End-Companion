@@ -46,6 +46,7 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 - **Whose turn is it?** The turn order deck is drawn and reshuffled for you.
 - **Everything that changes is counted**: Gravehold, nemesis, minions, mages, charges, breaches and market piles.
+- **A wrong tap?** Undo the last 10 actions, one by one; the button tells you what each one was.
 - **Stop whenever you like.** The game is saved at every tap; continue it later on the same device.
 
 You keep the best part in your hands: your cards, your deck and your spells stay on the table.
@@ -84,7 +85,7 @@ Your collection and your game stay on your device. Prefer to run it on your own 
 
 ## What's next
 
-The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen, undo and more translated cards.
+The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen and more translated cards.
 
 See the [backlog](TODO.md) for the plans and the [support of each box](docs/EXPANSION_SUPPORT.md) for the details.
 

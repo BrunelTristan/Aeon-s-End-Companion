@@ -80,18 +80,17 @@ export const de: Messages = {
     hoverHint: 'Zeige auf eine dieser Schaltflächen, um zu lesen, was sie tut.',
     buttons: {
       menu: 'Öffnet das Menü: Startseite, Einstellungen, Hilfe und Über die App.',
+      undo: 'Macht während einer Partie die letzte Aktion rückgängig, bis zu {n} nacheinander. Dieselbe Zahl mehrmals nacheinander zu ändern, zählt als eine Aktion. Halte die Schaltfläche gedrückt oder zeige darauf, um die Aktion zu lesen.',
       counter: 'Linke Hälfte: zieht 1 ab. Rechte Hälfte: fügt 1 hinzu.',
       otherMage: 'Tippe auf einen Magier, der nur als Zeile zu sehen ist, um ihn zu öffnen.',
       closeMage: 'Schließt den geöffneten Magier und kehrt zu dem zurück, der am Zug ist.',
       breach:
-        'Ein dunkler Riss. Tippe darauf, um seine Schaltflächen zu zeigen: Bündeln, Aktivieren, Rückgängig und Zerstören. Tippe erneut, um sie auszublenden.',
+        'Ein dunkler Riss. Tippe darauf, um seine Schaltflächen zu zeigen: Bündeln, Aktivieren und Zerstören. Tippe erneut, um sie auszublenden.',
       breachComputer:
-        'Ein dunkler Riss. Seine Schaltflächen stehen daneben. Fehlen Rückgängig und Zerstören, klicke auf den Riss.',
+        'Ein dunkler Riss. Seine Schaltflächen stehen daneben. Fehlt Zerstören, klicke auf den Riss.',
       focusedBreach:
         'Dieser Riss wurde in diesem Zug gebündelt: Ein Zauber kann an ihn gebunden werden.',
       openBreach: 'Ein aktiver Riss.',
-      undoBreach:
-        'Macht das letzte Bündeln oder Aktivieren eines Risses rückgängig oder stellt einen zerstörten Riss wieder her.',
       destroyBreach: 'Zerstört einen Riss.',
       power:
         'Ersetzt +, wenn die Fähigkeit ihre volle Energie hat: setzt sie ein und verbraucht die Energie.',
@@ -243,6 +242,8 @@ export const de: Messages = {
   },
   play: {
     title: 'Laufende Partie',
+    undo: 'Rückgängig: {action}',
+    nothingToUndo: 'Nichts rückgängig zu machen',
     turnOrder: 'Reihenfolge',
     drawPile: 'Nachziehstapel',
     discardPile: 'Ablagestapel',
@@ -296,9 +297,7 @@ export const de: Messages = {
     focusBreach: 'Bündeln',
     openBreach: 'Aktivieren',
     thisBreach: 'Riss {breach}',
-    turnBreachBack: 'Riss {breach} zurückdrehen',
     destroyBreach: 'Riss {breach} zerstören',
-    restoreBreach: 'Riss {breach} wiederherstellen',
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',
     openDiscardPile: 'Erzfeind-Karten, {n} abgeworfen',
@@ -350,6 +349,57 @@ export const de: Messages = {
     sideCardFrom: '{token}: {n} oder mehr',
     lastSideCardHint: 'Ende des Erzfeind-Zuges',
     sideCardLoss: '{token}: {n} entfernen',
+  },
+  lastAction: {
+    counters: {
+      life: {
+        gain: { one: '{name} erhält {n} Leben', many: '{name} erhält {n} Leben' },
+        lose: { one: '{name} verliert {n} Leben', many: '{name} verliert {n} Leben' },
+      },
+      charges: {
+        gain: { one: '{name} erhält {n} Energie', many: '{name} erhält {n} Energie' },
+        lose: { one: '{name} verliert {n} Energie', many: '{name} verliert {n} Energie' },
+      },
+      shield: {
+        gain: { one: '{name} erhält {n} Schild', many: '{name} erhält {n} Schilde' },
+        lose: { one: '{name} verliert {n} Schild', many: '{name} verliert {n} Schilde' },
+      },
+      tokens: {
+        gain: { one: '{name} erhält {n} Zeitmarker', many: '{name} erhält {n} Zeitmarker' },
+        lose: { one: '{name} verliert {n} Zeitmarker', many: '{name} verliert {n} Zeitmarker' },
+      },
+      nemesisTokens: {
+        gain: { one: '{name}: {n} hinzugefügt', many: '{name}: {n} hinzugefügt' },
+        lose: { one: '{name}: {n} entfernt', many: '{name}: {n} entfernt' },
+      },
+      pileCards: {
+        gain: { one: '{name}: {n} Karte hinzugefügt', many: '{name}: {n} Karten hinzugefügt' },
+        lose: { one: '{name}: {n} Karte entfernt', many: '{name}: {n} Karten entfernt' },
+      },
+    },
+    activatePower: '{name} setzt {power} ein',
+    breach: {
+      focus: '{name} bündelt Riss {breach}',
+      open: '{name} aktiviert Riss {breach}',
+      destroy: '{name}: Riss {breach} zerstört',
+    },
+    drawTurn: 'Gezogener Zug ({card})',
+    choosePlayer: 'Jokerkarte: {name} ist am Zug',
+    showTurnCard: 'Reihenfolgekarte aufgedeckt ({card})',
+    showTurnCards: 'Alle Reihenfolgekarten aufgedeckt',
+    moveTurnCard: 'Reihenfolgekarte verschoben',
+    discardTurnCard: 'Reihenfolgekarte abgeworfen ({card})',
+    returnTurnCard: {
+      top: 'Reihenfolgekarte nach oben gelegt ({card})',
+      bottom: 'Reihenfolgekarte nach unten gelegt ({card})',
+      shuffled: 'Reihenfolgekarte eingemischt ({card})',
+    },
+    nextCard: 'Nächste Erzfeind-Karte ({card})',
+    discardCard: 'Erzfeind-Karte abgeworfen ({card})',
+    returnCard: 'Erzfeind-Karte zurück im Spiel ({card})',
+    showDeckCard: 'Erzfeind-Karte aufgedeckt ({card})',
+    moveDeckCard: 'Erzfeind-Karte verschoben',
+    putOnDeck: 'Erzfeind-Karte oben auf den Stapel gelegt ({card})',
   },
   failure: {
     emptyCollection: 'Deine Sammlung ist leer. Wähle deine Boxen in den Einstellungen.',

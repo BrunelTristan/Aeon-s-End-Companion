@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   breachCosts,
-  canTurnBack,
   changeBreach,
   endBreachTurn,
   isFocusedThisTurn,
@@ -23,7 +22,7 @@ const after = (breach: Breach, ...actions: BreachAction[]) => actions.reduce(cha
 
 describe('Breach', () => {
   it('starts open, missing, or closed in the position of the board', () => {
-    expect(first).toMatchObject({ opened: true, startedOpen: true });
+    expect(first).toMatchObject({ opened: true, destroyed: false });
     expect(startBreach('none', 0)).toBeNull();
     const costs = (['right', 'down', 'left', 'up'] as const).map((position) =>
       breachCosts(started(position, 2)),
@@ -45,7 +44,6 @@ describe('Breach', () => {
     const flood = started({ position: 'up', openCosts: [5] }, 3);
     expect(breachCosts(flood)?.open).toBe(5);
     expect(after(flood, 'focus').opened).toBe(true);
-    expect(after(flood, 'open', 'turnBack')).toEqual(flood);
   });
 
   it('turns by a quarter at each focus, and opens at the fourth', () => {
@@ -86,36 +84,12 @@ describe('Breach', () => {
     expect(endBreachTurn(focused).quarterTurns).toBe(1);
   });
 
-  it('turns back an opening to the position it was opened from', () => {
-    expect(after(second, 'focus', 'open', 'turnBack')).toEqual(after(second, 'focus'));
-    const last = after(second, 'focus', 'focus', 'focus');
-    expect(after(last, 'focus', 'turnBack')).toEqual(last);
-  });
-
-  it('turns back a focus, which then no longer counts for the turn', () => {
-    expect(after(second, 'focus', 'turnBack')).toEqual(second);
-    expect(isFocusedThisTurn(after(second, 'focus', 'focus', 'turnBack'))).toBe(true);
-    const old = endBreachTurn(after(second, 'focus', 'focus'));
-    expect(isFocusedThisTurn(after(old, 'turnBack'))).toBe(false);
-  });
-
-  it('cannot turn back further than its start', () => {
-    expect([first, second].map(canTurnBack)).toEqual([false, false]);
-    expect(after(first, 'turnBack')).toEqual(first);
-    expect(after(second, 'turnBack')).toEqual(second);
-    const turned = started('left', 1);
-    expect(canTurnBack(turned)).toBe(false);
-    expect(after(turned, 'focus', 'turnBack')).toEqual(turned);
-  });
-
   it('does not focus an opened breach', () => {
     expect(after(first, 'focus')).toEqual(first);
   });
 
-  it('allows nothing on a destroyed breach but restoring it as it was', () => {
-    const focused = after(second, 'focus');
-    const destroyed = after(focused, 'destroy');
-    expect(after(destroyed, 'focus', 'open', 'turnBack')).toEqual(destroyed);
-    expect(after(destroyed, 'restore')).toEqual(focused);
+  it('allows nothing on a destroyed breach', () => {
+    const destroyed = after(second, 'focus', 'destroy');
+    expect(after(destroyed, 'focus', 'open')).toEqual(destroyed);
   });
 });

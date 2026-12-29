@@ -40,6 +40,7 @@ src/
     battle/          Battle: life totals, charges; Breach: positions and costs; NemesisDeck;
                      NemesisPlay: cards in play and the steps of the nemesis turn;
                      NemesisDeckMoves: what the players' cards do to the nemesis deck
+                     BattleHistory: the last states of the game, to undo the actions
                      (end of game: M6)
   application/
     AppDependencies.ts   what the UI may obtain
@@ -71,7 +72,7 @@ Example: the player taps "Draw the game".
 
 ## State
 
-- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten.
+- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten. Every action goes through `act()` in `useBattleActions`, which remembers the action and the game as it was before it (`BattleHistory`). A new action only needs its kind in `BattleAction` and its words in `describeAction`; changes of the same counter in a row count as one.
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
 - **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
 

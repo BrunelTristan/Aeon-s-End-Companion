@@ -77,16 +77,16 @@ export const ja: Messages = {
     hoverHint: 'ボタンにカーソルを合わせると、説明が表示されます。',
     buttons: {
       menu: 'メニューを開きます：ホーム、設定、ヘルプ、アプリ情報。',
+      undo: 'ゲーム中、最後の操作を元に戻します。続けて{n}回前の操作まで戻せます。同じ数値を続けて変えたときは、まとめて1回の操作になります。ボタンを長押しするか、カーソルを合わせると、操作の内容が表示されます。',
       counter: '左半分：1減らします。右半分：1増やします。',
       otherMage: '1行で表示されている魔術師をタップすると開きます。',
       closeMage: '開いた魔術師を閉じ、手番の魔術師に戻ります。',
       breach:
-        '閉鎖状態の破孔です。タップすると、強化、開放、元に戻す、破壊のボタンが表示されます。もう一度タップすると隠れます。',
+        '閉鎖状態の破孔です。タップすると、強化、開放、破壊のボタンが表示されます。もう一度タップすると隠れます。',
       breachComputer:
-        '閉鎖状態の破孔です。ボタンは横にあります。「元に戻す」と「破壊」がないときは、破孔をクリックしてください。',
+        '閉鎖状態の破孔です。ボタンは横にあります。「破壊」がないときは、破孔をクリックしてください。',
       focusedBreach: 'このターンに強化した破孔です。呪文を準備できます。',
       openBreach: '開放状態の破孔です。',
-      undoBreach: '破孔の最後の強化や開放を取り消すか、破壊された破孔を元に戻します。',
       destroyBreach: '破孔を破壊します。',
       power:
         '能力のチャージがすべてたまると、＋の代わりに表示されます。チャージを使って能力を起動します。',
@@ -236,6 +236,8 @@ export const ja: Messages = {
   },
   play: {
     title: '進行中のゲーム',
+    undo: '元に戻す：{action}',
+    nothingToUndo: '元に戻す操作はありません',
     turnOrder: 'ターン順',
     drawPile: '山札',
     discardPile: '捨て山',
@@ -289,9 +291,7 @@ export const ja: Messages = {
     focusBreach: '強化',
     openBreach: '開放',
     thisBreach: '破孔{breach}',
-    turnBreachBack: '破孔{breach}を元に戻す',
     destroyBreach: '破孔{breach}を破壊',
-    restoreBreach: '破孔{breach}を復元',
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',
     openDiscardPile: 'ネメシスカード、捨て札{n}枚',
@@ -343,6 +343,63 @@ export const ja: Messages = {
     sideCardFrom: '{token}{n}以上',
     lastSideCardHint: 'ネメシスのターンの終わり',
     sideCardLoss: '{token}：{n}減らす',
+  },
+  lastAction: {
+    counters: {
+      life: {
+        gain: { one: '{name}の体力が{n}増加', many: '{name}の体力が{n}増加' },
+        lose: { one: '{name}の体力が{n}減少', many: '{name}の体力が{n}減少' },
+      },
+      charges: {
+        gain: { one: '{name}のチャージが{n}増加', many: '{name}のチャージが{n}増加' },
+        lose: { one: '{name}のチャージが{n}減少', many: '{name}のチャージが{n}減少' },
+      },
+      shield: {
+        gain: { one: '{name}のシールドが{n}増加', many: '{name}のシールドが{n}増加' },
+        lose: { one: '{name}のシールドが{n}減少', many: '{name}のシールドが{n}減少' },
+      },
+      tokens: {
+        gain: {
+          one: '{name}のパワートークンが{n}個増加',
+          many: '{name}のパワートークンが{n}個増加',
+        },
+        lose: {
+          one: '{name}のパワートークンが{n}個減少',
+          many: '{name}のパワートークンが{n}個減少',
+        },
+      },
+      nemesisTokens: {
+        gain: { one: '{name}が{n}増加', many: '{name}が{n}増加' },
+        lose: { one: '{name}が{n}減少', many: '{name}が{n}減少' },
+      },
+      pileCards: {
+        gain: { one: '{name}が{n}枚増加', many: '{name}が{n}枚増加' },
+        lose: { one: '{name}が{n}枚減少', many: '{name}が{n}枚減少' },
+      },
+    },
+    activatePower: '{name}が{power}を起動',
+    breach: {
+      focus: '{name}が破孔{breach}を強化',
+      open: '{name}が破孔{breach}を開放',
+      destroy: '{name}の破孔{breach}が破壊',
+    },
+    drawTurn: '引いたターン（{card}）',
+    choosePlayer: 'ワイルドカード：{name}の手番',
+    showTurnCard: '見たターン順カード（{card}）',
+    showTurnCards: 'ターン順カードをすべて見る',
+    moveTurnCard: 'ターン順カードを移動',
+    discardTurnCard: '捨てたターン順カード（{card}）',
+    returnTurnCard: {
+      top: '一番上に置いたターン順カード（{card}）',
+      bottom: '一番下に置いたターン順カード（{card}）',
+      shuffled: '山札に加えたターン順カード（{card}）',
+    },
+    nextCard: '次のネメシスカード（{card}）',
+    discardCard: '捨てたネメシスカード（{card}）',
+    returnCard: '場に戻したネメシスカード（{card}）',
+    showDeckCard: '見たネメシスカード（{card}）',
+    moveDeckCard: 'ネメシスカードを移動',
+    putOnDeck: 'デッキの一番上に置いたネメシスカード（{card}）',
   },
   failure: {
     emptyCollection: 'コレクションが空です。「設定」でボックスを選んでください。',

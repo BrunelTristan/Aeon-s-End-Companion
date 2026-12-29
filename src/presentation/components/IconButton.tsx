@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-
-const HOLD_MS = 450;
+import type { ReactNode } from 'react';
+import { Tooltip } from './Tooltip';
+import { useHold } from './useHold';
 
 interface IconButtonProps {
   /** What the button does, in a tooltip. */
@@ -13,10 +13,7 @@ interface IconButtonProps {
   className?: string;
 }
 
-/**
- * A button with only an icon. Its text shows on hover or keyboard focus. A touch screen has no
- * hover: holding the button shows the text, without doing the action.
- */
+/** A button with only an icon. Its text shows on hover or keyboard focus, or when it is held. */
 export function IconButton({
   tooltip,
   label = tooltip,
@@ -25,50 +22,17 @@ export function IconButton({
   disabled = false,
   className = 'border-slate-600 text-slate-200',
 }: IconButtonProps) {
-  const [held, setHeld] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  /** The release of a held button must not count as a click. */
-  const skipClick = useRef(false);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const press = ({ pointerType }: PointerEvent) => {
-    skipClick.current = false;
-    if (pointerType === 'mouse') return;
-    timer.current = setTimeout(() => {
-      skipClick.current = true;
-      setHeld(true);
-    }, HOLD_MS);
-  };
-  const release = () => {
-    clearTimeout(timer.current);
-    setHeld(false);
-  };
-  const click = () => {
-    if (skipClick.current) skipClick.current = false;
-    else onClick();
-  };
-
+  const { held, handlers } = useHold(onClick);
   return (
     <button
       type="button"
       aria-label={label}
       disabled={disabled}
-      onClick={click}
-      onPointerDown={press}
-      onPointerUp={release}
-      onPointerCancel={release}
-      onPointerLeave={release}
-      onContextMenu={(event) => event.preventDefault()}
+      {...handlers}
       className={`group relative flex size-11 shrink-0 items-center justify-center rounded-[10px] border select-none [-webkit-touch-callout:none] enabled:hover:bg-slate-800 disabled:cursor-default disabled:border-slate-800 disabled:text-slate-600 ${className}`}
     >
       {icon}
-      <span
-        aria-hidden="true"
-        className={`pointer-events-none absolute right-0 bottom-full z-10 mb-1.5 rounded-lg bg-slate-100 px-2 py-1 text-[13px] font-semibold whitespace-nowrap text-slate-900 group-hover:block group-focus-visible:block ${held ? 'block' : 'hidden'}`}
-      >
-        {tooltip}
-      </span>
+      <Tooltip text={tooltip} held={held} className="bottom-full z-10 mb-1.5 whitespace-nowrap" />
     </button>
   );
 }

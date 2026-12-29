@@ -1,7 +1,7 @@
 import type { MageState } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
 import { useMessages } from '@presentation/i18n/useMessages';
-import { BreachLabel, PaidBreachActions, RareBreachActions } from './BreachActions';
+import { BreachLabel, DestroyBreachButton, PaidBreachActions } from './BreachActions';
 import { BreachRing } from './BreachRing';
 import type { BreachActions, SeatedMage } from './tableProps';
 import { useSelectedBreach } from './useSelectedBreach';
@@ -11,7 +11,8 @@ interface BreachesProps extends BreachActions {
 }
 
 /*
- * A breach that the mage does not have is not shown: the others keep their number.
+ * A breach that the mage does not have is not shown: the others keep their number. Nothing can be
+ * done with a destroyed one, so its button only stays to keep the place of the keyboard.
  */
 
 /** Small rings only, for a mage who is reduced to one line. Taps go through, to open the mage. */
@@ -57,23 +58,26 @@ export function BreachRow({ seated: { seat, state }, onChangeBreach }: BreachesP
             <button
               type="button"
               data-breach={index}
-              aria-expanded={open}
-              onClick={() => toggle(index)}
-              className={`flex flex-col items-center rounded-[10px] text-xs ${open ? 'min-h-13 w-13 shrink-0 justify-center' : 'flex-1 gap-1.5 py-1 hover:bg-slate-800/70'}`}
+              aria-disabled={breach.destroyed}
+              aria-expanded={breach.destroyed ? undefined : open}
+              onClick={() => {
+                if (!breach.destroyed) toggle(index);
+              }}
+              className={`flex flex-col items-center rounded-[10px] text-xs aria-disabled:cursor-default ${open ? 'min-h-13 w-13 shrink-0 justify-center' : 'flex-1 gap-1.5 py-1 not-aria-disabled:hover:bg-slate-800/70'}`}
             >
               <BreachRing breach={breach} index={index} />
               {!open && <BreachLabel breach={breach} />}
             </button>
             {open && (
               <>
-                {breach.opened || breach.destroyed ? (
+                {breach.opened ? (
                   <span className="flex-1 text-sm">
                     <BreachLabel breach={breach} />
                   </span>
                 ) : (
                   <PaidBreachActions {...props} />
                 )}
-                <RareBreachActions {...props} />
+                <DestroyBreachButton {...props} />
               </>
             )}
           </li>
@@ -121,9 +125,12 @@ export function BreachList({
               <button
                 type="button"
                 data-breach={index}
-                aria-expanded={open}
-                onClick={() => toggle(index)}
-                className={`${ring} hover:bg-slate-800`}
+                aria-disabled={breach.destroyed}
+                aria-expanded={breach.destroyed ? undefined : open}
+                onClick={() => {
+                  if (!breach.destroyed) toggle(index);
+                }}
+                className={`${ring} not-aria-disabled:hover:bg-slate-800 aria-disabled:cursor-default`}
               >
                 <BreachRing breach={breach} index={index} />
               </button>
@@ -135,7 +142,7 @@ export function BreachList({
                 <BreachLabel breach={breach} />
               </span>
             )}
-            {(complete || open) && <RareBreachActions {...props} aligned={complete} />}
+            {!breach.destroyed && (complete || open) && <DestroyBreachButton {...props} />}
           </li>
         );
       })}

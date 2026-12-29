@@ -89,16 +89,16 @@ export const en = {
     hoverHint: 'Point at one of these buttons to read what it does.',
     buttons: {
       menu: 'Opens the menu: main page, settings, help and about.',
+      undo: 'During a game, undoes the last action, up to {n} in a row. Changing the same number several times in a row is one action. Hold the button, or point at it, to read what the action was.',
       counter: 'Left half: removes 1. Right half: adds 1.',
       otherMage: 'Tap a mage shown on one line to open them.',
       closeMage: 'Closes the mage you opened and goes back to whoever plays.',
       breach:
-        'A closed breach. Tap it to show its buttons: Focus, Open, undo and destroy. Tap it again to hide them.',
+        'A closed breach. Tap it to show its buttons: Focus, Open and destroy. Tap it again to hide them.',
       breachComputer:
-        'A closed breach. Its buttons are beside it. If undo and destroy are missing, click the breach.',
+        'A closed breach. Its buttons are beside it. If destroy is missing, click the breach.',
       focusedBreach: 'This breach was focused this turn: a spell can be prepped to it.',
       openBreach: 'An open breach.',
-      undoBreach: 'Undoes the last focus or opening of a breach, or restores a destroyed breach.',
       destroyBreach: 'Destroys a breach.',
       power: 'Replaces + when the ability has all its charges: activates it and spends them.',
       ability: 'Tap the name of an ability to read it.',
@@ -245,6 +245,8 @@ export const en = {
   },
   play: {
     title: 'Game in progress',
+    undo: 'Undo: {action}',
+    nothingToUndo: 'Nothing to undo',
     turnOrder: 'Turn order',
     drawPile: 'Draw pile',
     discardPile: 'Discard pile',
@@ -298,9 +300,7 @@ export const en = {
     focusBreach: 'Focus',
     openBreach: 'Open',
     thisBreach: 'breach {breach}',
-    turnBreachBack: 'Turn back breach {breach}',
     destroyBreach: 'Destroy breach {breach}',
-    restoreBreach: 'Restore breach {breach}',
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',
     openDiscardPile: 'Nemesis cards, {n} discarded',
@@ -352,6 +352,58 @@ export const en = {
     sideCardFrom: '{n} {token} or more',
     lastSideCardHint: 'End of the nemesis turn',
     sideCardLoss: '{token}: remove {n}',
+  },
+  /** What the last action was, for the undo button. `one` when `{n}` is 1. */
+  lastAction: {
+    counters: {
+      life: {
+        gain: { one: '{name} gains {n} life', many: '{name} gains {n} life' },
+        lose: { one: '{name} loses {n} life', many: '{name} loses {n} life' },
+      },
+      charges: {
+        gain: { one: '{name} gains {n} charge', many: '{name} gains {n} charges' },
+        lose: { one: '{name} loses {n} charge', many: '{name} loses {n} charges' },
+      },
+      shield: {
+        gain: { one: '{name} gains {n} shield', many: '{name} gains {n} shields' },
+        lose: { one: '{name} loses {n} shield', many: '{name} loses {n} shields' },
+      },
+      tokens: {
+        gain: { one: '{name} gains {n} power token', many: '{name} gains {n} power tokens' },
+        lose: { one: '{name} loses {n} power token', many: '{name} loses {n} power tokens' },
+      },
+      nemesisTokens: {
+        gain: { one: '{name}: {n} added', many: '{name}: {n} added' },
+        lose: { one: '{name}: {n} removed', many: '{name}: {n} removed' },
+      },
+      pileCards: {
+        gain: { one: '{name}: {n} card added', many: '{name}: {n} cards added' },
+        lose: { one: '{name}: {n} card removed', many: '{name}: {n} cards removed' },
+      },
+    },
+    activatePower: '{name} activates {power}',
+    breach: {
+      focus: '{name} focuses breach {breach}',
+      open: '{name} opens breach {breach}',
+      destroy: 'Breach {breach} of {name} is destroyed',
+    },
+    drawTurn: 'Turn drawn ({card})',
+    choosePlayer: 'Wild card: {name} plays',
+    showTurnCard: 'Turn order card shown ({card})',
+    showTurnCards: 'All the turn order cards shown',
+    moveTurnCard: 'Turn order card moved',
+    discardTurnCard: 'Turn order card discarded ({card})',
+    returnTurnCard: {
+      top: 'Turn order card put on top ({card})',
+      bottom: 'Turn order card put at the bottom ({card})',
+      shuffled: 'Turn order card shuffled in ({card})',
+    },
+    nextCard: 'Next nemesis card ({card})',
+    discardCard: 'Nemesis card discarded ({card})',
+    returnCard: 'Nemesis card put back into play ({card})',
+    showDeckCard: 'Nemesis card shown ({card})',
+    moveDeckCard: 'Nemesis card moved',
+    putOnDeck: 'Nemesis card put on top of the deck ({card})',
   },
   failure: {
     emptyCollection: 'Your collection is empty. Choose your boxes in Settings.',

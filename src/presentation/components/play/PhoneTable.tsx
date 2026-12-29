@@ -15,6 +15,7 @@ import { PhoneNemesisCards } from './PhoneNemesisCards';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
+import { UndoButton } from './UndoButton';
 import { useNemesisToken } from './useNemesisToken';
 import { useShownSideDeck } from './useShownSideDeck';
 
@@ -170,6 +171,8 @@ export function PhoneTable({
   onReturnCard,
   onOpenPower,
   onOpenMarket,
+  lastAction,
+  onUndo,
 }: TableProps) {
   const t = useMessages();
   const { turnOrder } = battle;
@@ -202,6 +205,7 @@ export function PhoneTable({
           />
           <MarketStrip piles={countedPiles(setup, battle)} onOpen={onOpenMarket} />
           <div className="flex items-center">
+            <UndoButton lastAction={lastAction} onUndo={onUndo} />
             <AppMenu />
           </div>
         </div>

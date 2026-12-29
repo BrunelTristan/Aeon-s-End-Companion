@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { UNDO_LIMIT } from '@domain/battle/BattleHistory';
 import { changeBreach, startBreach, type Breach } from '@domain/battle/Breach';
 import type { Messages } from '@presentation/i18n/en';
 import { CARD_STYLES } from '../cardStyles';
@@ -30,6 +31,8 @@ export type Device = 'phone' | 'tablet' | 'computer';
 
 interface GuideEntry {
   text: keyof Messages['help']['buttons'];
+  /** Fills the placeholders of the text. */
+  values?: Readonly<Record<string, string | number>>;
   /** Drawn like the real button. */
   icon: ReactNode;
   /** The frame around it, if the button has one. */
@@ -74,6 +77,7 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
     group: 'everywhere',
     entries: [
       { text: 'menu', icon: <MenuIcon />, look: PLAIN },
+      { text: 'undo', values: { n: UNDO_LIMIT }, icon: <UndoIcon />, look: PLAIN },
       {
         text: 'counter',
         icon: (
@@ -113,7 +117,6 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         icon: example(1, (breach) => changeBreach(breach, 'open')),
         look: RING,
       },
-      { text: 'undoBreach', icon: <UndoIcon />, look: BUTTON },
       {
         text: 'destroyBreach',
         icon: <DestroyIcon />,

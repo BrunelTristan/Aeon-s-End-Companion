@@ -20,6 +20,7 @@ import { PowerButton } from './PowerButton';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
+import { UndoButton } from './UndoButton';
 import { useNemesisToken } from './useNemesisToken';
 import { useShownSideDeck } from './useShownSideDeck';
 import { WideNemesisCards } from './WideNemesisCards';
@@ -47,6 +48,8 @@ export function WideTable({
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
+  lastAction,
+  onUndo,
 }: TableProps) {
   const t = useMessages();
   const name = useLocalize();
@@ -77,6 +80,7 @@ export function WideTable({
           </p>
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
         </div>
+        <UndoButton lastAction={lastAction} onUndo={onUndo} />
         <AppMenu />
       </header>
 

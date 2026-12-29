@@ -81,16 +81,16 @@ export const pl: Messages = {
     hoverHint: 'Wskaż jeden z tych przycisków, aby przeczytać, co robi.',
     buttons: {
       menu: 'Otwiera menu: strona główna, ustawienia, pomoc i informacje.',
+      undo: 'Podczas gry cofa ostatnią akcję, do {n} z rzędu. Kilka kolejnych zmian tej samej liczby to jedna akcja. Przytrzymaj przycisk lub wskaż go, aby przeczytać, jaka to była akcja.',
       counter: 'Lewa połowa: odejmuje 1. Prawa połowa: dodaje 1.',
       otherMage: 'Dotknij maga pokazanego w jednym wierszu, aby go otworzyć.',
       closeMage: 'Zamyka otwartego maga i wraca do tego, kto gra.',
       breach:
-        'Zamknięta Brama. Dotknij jej, aby pokazać przyciski: Wzmocnij, Otwórz, cofnij i zniszcz. Dotknij ponownie, aby je ukryć.',
+        'Zamknięta Brama. Dotknij jej, aby pokazać przyciski: Wzmocnij, Otwórz i zniszcz. Dotknij ponownie, aby je ukryć.',
       breachComputer:
-        'Zamknięta Brama. Jej przyciski są obok. Jeśli brakuje cofania i niszczenia, kliknij Bramę.',
+        'Zamknięta Brama. Jej przyciski są obok. Jeśli brakuje niszczenia, kliknij Bramę.',
       focusedBreach: 'Ta Brama została wzmocniona w tej turze: można przygotować na niej Zaklęcie.',
       openBreach: 'Otwarta Brama.',
-      undoBreach: 'Cofa ostatnie wzmocnienie lub otwarcie Bramy albo przywraca zniszczoną Bramę.',
       destroyBreach: 'Niszczy Bramę.',
       power: 'Zastępuje +, gdy zdolność ma wszystkie Ładunki: używa jej i zużywa Ładunki.',
       ability: 'Dotknij nazwy zdolności, aby ją przeczytać.',
@@ -241,6 +241,8 @@ export const pl: Messages = {
   },
   play: {
     title: 'Gra w toku',
+    undo: 'Cofnij: {action}',
+    nothingToUndo: 'Nie ma czego cofnąć',
     turnOrder: 'Kolejność tur',
     drawPile: 'Talia',
     discardPile: 'Stos kart odrzuconych',
@@ -294,9 +296,7 @@ export const pl: Messages = {
     focusBreach: 'Wzmocnij',
     openBreach: 'Otwórz',
     thisBreach: 'Brama {breach}',
-    turnBreachBack: 'Obróć z powrotem Bramę {breach}',
     destroyBreach: 'Zniszcz Bramę {breach}',
-    restoreBreach: 'Przywróć Bramę {breach}',
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',
     openDiscardPile: 'Karty Nemezis, odrzucone: {n}',
@@ -348,6 +348,58 @@ export const pl: Messages = {
     sideCardFrom: '{token}: {n} lub więcej',
     lastSideCardHint: 'Koniec tury Nemezis',
     sideCardLoss: '{token}: odejmij {n}',
+  },
+  // Polish has several plurals: `many` puts the number after the noun.
+  lastAction: {
+    counters: {
+      life: {
+        gain: { one: '{name}: dodano {n} życie', many: '{name}: dodane życie: {n}' },
+        lose: { one: '{name}: odjęto {n} życie', many: '{name}: odjęte życie: {n}' },
+      },
+      charges: {
+        gain: { one: '{name}: dodano {n} Ładunek', many: '{name}: dodane Ładunki: {n}' },
+        lose: { one: '{name}: odjęto {n} Ładunek', many: '{name}: odjęte Ładunki: {n}' },
+      },
+      shield: {
+        gain: { one: '{name}: dodano {n} Tarczę', many: '{name}: dodane Tarcze: {n}' },
+        lose: { one: '{name}: odjęto {n} Tarczę', many: '{name}: odjęte Tarcze: {n}' },
+      },
+      tokens: {
+        gain: { one: '{name}: dodano {n} żeton Mocy', many: '{name}: dodane żetony Mocy: {n}' },
+        lose: { one: '{name}: odjęto {n} żeton Mocy', many: '{name}: odjęte żetony Mocy: {n}' },
+      },
+      nemesisTokens: {
+        gain: { one: '{name}: dodano {n}', many: '{name}: dodano {n}' },
+        lose: { one: '{name}: odjęto {n}', many: '{name}: odjęto {n}' },
+      },
+      pileCards: {
+        gain: { one: '{name}: dodano {n} kartę', many: '{name}: dodane karty: {n}' },
+        lose: { one: '{name}: odjęto {n} kartę', many: '{name}: odjęte karty: {n}' },
+      },
+    },
+    activatePower: '{name} używa: {power}',
+    breach: {
+      focus: '{name} wzmacnia Bramę {breach}',
+      open: '{name} otwiera Bramę {breach}',
+      destroy: '{name}: Brama {breach} zniszczona',
+    },
+    drawTurn: 'Dobrana tura ({card})',
+    choosePlayer: 'Karta Jokera: gra {name}',
+    showTurnCard: 'Odkryta karta tury ({card})',
+    showTurnCards: 'Odkryte wszystkie karty tury',
+    moveTurnCard: 'Przesunięta karta tury',
+    discardTurnCard: 'Odrzucona karta tury ({card})',
+    returnTurnCard: {
+      top: 'Karta tury położona na wierzchu ({card})',
+      bottom: 'Karta tury położona na spodzie ({card})',
+      shuffled: 'Karta tury wtasowana do talii ({card})',
+    },
+    nextCard: 'Następna karta Nemezis ({card})',
+    discardCard: 'Odrzucona karta Nemezis ({card})',
+    returnCard: 'Karta Nemezis przywrócona do gry ({card})',
+    showDeckCard: 'Odkryta karta Nemezis ({card})',
+    moveDeckCard: 'Przesunięta karta Nemezis',
+    putOnDeck: 'Karta Nemezis położona na wierzchu talii ({card})',
   },
   failure: {
     emptyCollection: 'Twoja kolekcja jest pusta. Wybierz swoje pudełka w Ustawieniach.',

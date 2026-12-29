@@ -2,6 +2,7 @@ import { act, createEvent, fireEvent, screen, waitFor, within } from '@testing-l
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
+import { UNDO_LIMIT } from '@domain/battle/BattleHistory';
 import { createNemesisPlay } from '@domain/battle/NemesisPlay';
 import type { NemesisToken } from '@domain/catalog/Nemesis';
 import {
@@ -1356,15 +1357,14 @@ describe('PlayScreen', () => {
       expect(battle()).toBe(before);
     });
 
-    it('opens a breach, then undoes it', async () => {
+    it('opens a breach, which then can only be destroyed', async () => {
       const { breach } = await playing();
       await click(/^Breach III:/);
       await click(/^Open breach III 9/);
       expect(breach(2)?.opened).toBe(true);
       await click('Breach III: Open');
       expect(screen.queryByRole('button', { name: /^Focus/ })).not.toBeInTheDocument();
-      await click('Turn back breach III');
-      expect(breach(2)?.opened).toBe(false);
+      expect(screen.getByRole('button', { name: 'Destroy breach III' })).toBeInTheDocument();
     });
 
     it('only offers to open a breach in its last position', async () => {
@@ -1378,15 +1378,16 @@ describe('PlayScreen', () => {
       expect(screen.getByRole('button', { name: /^Open breach II 2/ })).toBeInTheDocument();
     });
 
-    it('destroys a breach, then restores it', async () => {
+    it('destroys a breach, which then has no action left', async () => {
       const { breach } = await playing();
       await click('Breach I: Open');
-      expect(screen.queryByRole('button', { name: /^Turn back/ })).not.toBeInTheDocument();
       await click('Destroy breach I');
       expect(breach(0)?.destroyed).toBe(true);
-      await click('Breach I: Destroyed');
-      await click('Restore breach I');
-      expect(screen.getByRole('button', { name: 'Breach I: Open' })).toBeInTheDocument();
+      const destroyed = screen.getByRole('button', { name: 'Breach I: Destroyed' });
+      expect(destroyed).toHaveFocus();
+      expect(destroyed).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(destroyed);
+      expect(screen.getByRole('button', { name: /^Breach II:/ })).toBeInTheDocument();
     });
 
     it('keeps the glow of every mage on their line, until the next turn', async () => {
@@ -1421,17 +1422,15 @@ describe('PlayScreen', () => {
         const press = (name: RegExp | string) =>
           userEvent.click(firstMage().getByRole('button', { name }));
         await press(/^Focus breach III/);
-        await press('Turn back breach III');
         await press('Destroy breach IV');
-        expect(battle().mages[0]?.breaches[2]?.quarterTurns).toBe(0);
+        expect(battle().mages[0]?.breaches[2]?.quarterTurns).toBe(1);
         expect(battle().mages[0]?.breaches[3]?.destroyed).toBe(true);
-        await press('Restore breach IV');
-        expect(battle().mages[0]?.breaches[3]?.destroyed).toBe(false);
+        expect(firstMage().queryByRole('button', { name: /breach IV/ })).not.toBeInTheDocument();
         expect(firstMage().queryByRole('button', { name: /^Breach/ })).not.toBeInTheDocument();
       },
     );
 
-    it('keeps the rarer actions behind the breach with four mages on a small computer', async () => {
+    it('keeps destroying a breach behind a click on it with four mages on a small computer', async () => {
       await startGame({ players: 4 });
       act(() => setScreen('computer'));
       const press = (name: RegExp | string) =>
@@ -1446,8 +1445,96 @@ describe('PlayScreen', () => {
       ]);
       expect(screen.queryByRole('button', { name: /^Destroy/ })).not.toBeInTheDocument();
       await press(/^Breach III:/);
-      await press('Turn back breach III');
-      expect(battle().mages[0]?.breaches[2]?.quarterTurns).toBe(0);
+      await press('Destroy breach III');
+      expect(battle().mages[0]?.breaches[2]?.destroyed).toBe(true);
+    });
+  });
+
+  describe('undo', () => {
+    const undoButton = () => screen.getByRole('button', { name: /^(Undo:|Nothing to undo)/ });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('goes back over different actions, the last one first, on %s', async (_, wide) => {
+      await startGame({ wide });
+      const start = battle();
+      expect(undoButton()).toHaveAttribute('aria-disabled', 'true');
+      await click('Remove 1 life from Gravehold');
+      const hit = battle();
+      await click(/^Draw turn/);
+      expect(battle().turnOrder.drawn).toHaveLength(1);
+
+      await userEvent.click(undoButton());
+      expect(battle()).toEqual(hit);
+      expect(status()).toBe('Draw a turn to start playing');
+      expect(undoButton()).toHaveAttribute('aria-disabled', 'false');
+      await userEvent.click(undoButton());
+      expect(battle()).toEqual(start);
+      expect(gravehold().getByText('30')).toBeInTheDocument();
+      expect(undoButton()).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(undoButton());
+      expect(battle()).toEqual(start);
+    });
+
+    it('undoes what was done to a breach', async () => {
+      await startGame({ wide: true });
+      act(() => setScreen('large'));
+      const start = battle();
+      const [destroy] = screen.getAllByRole('button', { name: 'Destroy breach III' });
+      await userEvent.click(destroy as HTMLElement);
+      expect(battle().mages[0]?.breaches[2]?.destroyed).toBe(true);
+      await userEvent.click(undoButton());
+      expect(battle()).toEqual(start);
+    });
+
+    it('goes back a limited number of actions', async () => {
+      await startGame();
+      // Two counters in turn, so that every tap is an action.
+      const hit = async (times: number) => {
+        for (let n = 0; n < times; n++) {
+          await click(n % 2 ? /^Remove 1 life from (?!Gravehold)/ : 'Remove 1 life from Gravehold');
+        }
+      };
+      await hit(2);
+      const oldest = battle();
+      await hit(UNDO_LIMIT);
+      for (let undo = 0; undo < UNDO_LIMIT + 2; undo++) await userEvent.click(undoButton());
+      expect(battle()).toEqual(oldest);
+      expect(undoButton()).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('undoes the changes of a counter in a row at once, and says how much it was', async () => {
+      await startGame();
+      expect(undoButton()).toHaveAccessibleName('Nothing to undo');
+      for (let hit = 0; hit < 12; hit++) await click('Remove 1 life from Gravehold');
+      expect(undoButton()).toHaveAccessibleName('Undo: Gravehold loses 12 life');
+      await click(/^Draw turn/);
+      expect(undoButton()).toHaveAccessibleName(/^Undo: Turn drawn \((Player \d|Nemesis)\)$/);
+      await userEvent.click(undoButton());
+      expect(undoButton()).toHaveAccessibleName('Undo: Gravehold loses 12 life');
+      await userEvent.click(undoButton());
+      expect(battle().graveholdLife).toBe(30);
+      expect(undoButton()).toHaveAccessibleName('Nothing to undo');
+    });
+
+    it('says what the last action was while held on a phone, without undoing it', async () => {
+      await startGame();
+      await click('Remove 1 life from Gravehold');
+      vi.useFakeTimers();
+      try {
+        fireEvent.pointerDown(undoButton(), { pointerType: 'touch' });
+        act(() => {
+          vi.advanceTimersByTime(500);
+        });
+        expect(screen.getByText('Undo: Gravehold loses 1 life')).toHaveClass('block');
+        fireEvent.pointerUp(undoButton(), { pointerType: 'touch' });
+        fireEvent.click(undoButton());
+        expect(screen.getByText('Undo: Gravehold loses 1 life')).toHaveClass('hidden');
+        expect(battle().graveholdLife).toBe(29);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 

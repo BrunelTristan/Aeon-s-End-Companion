@@ -14,6 +14,7 @@ import type { ResolveNemesisCard } from './battle/ResolveNemesisCard';
 import type { ReturnNemesisCard } from './battle/ReturnNemesisCard';
 import type { ShowNemesisCard } from './battle/ShowNemesisCard';
 import type { StartGame } from './battle/StartGame';
+import type { UndoAction } from './battle/UndoAction';
 import type { GetCatalog } from './catalog/GetCatalog';
 import type { GetCollection } from './collection/GetCollection';
 import type { SaveCollection } from './collection/SaveCollection';
@@ -73,4 +74,5 @@ export interface AppDependencies {
   readonly showNemesisCard: ShowNemesisCard;
   readonly moveNemesisCard: MoveNemesisCard;
   readonly putNemesisCardOnDeck: PutNemesisCardOnDeck;
+  readonly undoAction: UndoAction;
 }

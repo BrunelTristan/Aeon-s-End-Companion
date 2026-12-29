@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Messages } from '@presentation/i18n/en';
+import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useComputerScreen, useWideScreen } from '@presentation/state/useWideScreen';
 import { BUTTON_GROUPS, type Device } from './buttonGroups';
@@ -37,8 +38,13 @@ export function ButtonGuide() {
           <ul className="space-y-2.5">
             {entries
               .filter(({ on }) => !on || on.includes(device))
-              .map(({ text, icon, look }) => (
-                <Entry key={text} icon={icon} look={look} text={t.help.buttons[text]} />
+              .map(({ text, values = {}, icon, look }) => (
+                <Entry
+                  key={text}
+                  icon={icon}
+                  look={look}
+                  text={format(t.help.buttons[text], values)}
+                />
               ))}
           </ul>
         </section>

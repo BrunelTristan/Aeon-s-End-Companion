@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import type { Battle, LifeTarget } from '@domain/battle/Battle';
+import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
+import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
@@ -32,15 +34,21 @@ export function useBattleActions() {
     showNemesisCard,
     moveNemesisCard,
     putNemesisCardOnDeck,
+    undoAction,
   } = useDependencies();
 
   return useMemo(() => {
     const store = useGameStore.getState;
 
-    const update = (change: (battle: Battle) => Battle): void => {
-      const { battle } = store();
-      if (battle) store().setBattle(change(battle));
+    /** Every action goes through here, so that all of them can be undone. */
+    const act = (action: BattleAction, change: (battle: Battle) => Battle): void => {
+      const { battle, pastActions } = store();
+      if (!battle) return;
+      const after = change(battle);
+      store().setBattle(after, rememberAction(pastActions, { action, before: battle }, after));
     };
+    const count = (counter: BattleCounter, change: (battle: Battle) => Battle): void =>
+      act({ kind: 'count', counter }, change);
 
     return {
       /** Starts the drawn game. Going back from it leads to the main page, not to the choices. */
@@ -54,38 +62,58 @@ export function useBattleActions() {
         store().setBattle(battle);
         navigateAbove('home', 'play');
       },
-      drawTurn: () => update((battle) => drawTurn.execute(battle)),
-      choosePlayer: (seat: number) => update((battle) => choosePlayer.execute(battle, seat)),
+      drawTurn: () => act({ kind: 'drawTurn' }, (battle) => drawTurn.execute(battle)),
+      choosePlayer: (seat: number) =>
+        act({ kind: 'choosePlayer', seat }, (battle) => choosePlayer.execute(battle, seat)),
       showTurnCards: (which: number | 'all') =>
-        update((battle) => showTurnCards.execute(battle, which)),
+        act({ kind: 'showTurnCards', which }, (battle) => showTurnCards.execute(battle, which)),
       moveTurnCard: (from: number, to: number) =>
-        update((battle) => moveTurnCard.execute(battle, from, to)),
+        act({ kind: 'moveTurnCard' }, (battle) => moveTurnCard.execute(battle, from, to)),
       discardTurnCard: (index: number) =>
-        update((battle) => discardTurnCard.execute(battle, index)),
+        act({ kind: 'discardTurnCard', index }, (battle) => discardTurnCard.execute(battle, index)),
       returnTurnCard: (index: number, place: DeckPlace) =>
-        update((battle) => returnTurnCard.execute(battle, index, place)),
+        act({ kind: 'returnTurnCard', index, place }, (battle) =>
+          returnTurnCard.execute(battle, index, place),
+        ),
       changeLife: (target: LifeTarget, change: number) =>
-        update((battle) => changeLife.execute(battle, target, change)),
+        count({ of: 'life', target }, (battle) => changeLife.execute(battle, target, change)),
       changeMarketPile: (index: number, change: number) =>
-        update((battle) => changeMarketPile.execute(battle, index, change)),
+        count({ of: 'pileCards', index }, (battle) =>
+          changeMarketPile.execute(battle, index, change),
+        ),
       changeNemesisTokens: (change: number) =>
-        update((battle) => changeNemesisTokens.execute(battle, change)),
-      loseSideCardTokens: () => update((battle) => loseSideCardTokens.execute(battle)),
+        count({ of: 'nemesisTokens' }, (battle) => changeNemesisTokens.execute(battle, change)),
+      loseSideCardTokens: () =>
+        act({ kind: 'loseSideCardTokens' }, (battle) => loseSideCardTokens.execute(battle)),
       changeCharges: (seat: number, change: number) =>
-        update((battle) => changeCharges.execute(battle, seat, change)),
-      activatePower: (seat: number) => update((battle) => activatePower.execute(battle, seat)),
+        count({ of: 'charges', seat }, (battle) => changeCharges.execute(battle, seat, change)),
+      activatePower: (seat: number) =>
+        act({ kind: 'activatePower', seat }, (battle) => activatePower.execute(battle, seat)),
       changeBreach: (seat: number, index: number, action: BreachAction) =>
-        update((battle) => changeBreach.execute(battle, seat, index, action)),
-      nextCard: () => update((battle) => resolveNemesisCard.execute(battle)),
+        act({ kind: 'changeBreach', seat, index, action }, (battle) =>
+          changeBreach.execute(battle, seat, index, action),
+        ),
+      nextCard: () => act({ kind: 'nextCard' }, (battle) => resolveNemesisCard.execute(battle)),
       changeCard: (index: number, counter: CardCounter, change: number) =>
-        update((battle) => changeNemesisCard.execute(battle, index, counter, change)),
-      discardCard: (index: number) => update((battle) => discardNemesisCard.execute(battle, index)),
-      discardTopCard: () => update((battle) => discardTopNemesisCard.execute(battle)),
-      returnCard: (index: number) => update((battle) => returnNemesisCard.execute(battle, index)),
-      showDeckCard: (index: number) => update((battle) => showNemesisCard.execute(battle, index)),
+        count({ of: 'card', index, counter }, (battle) =>
+          changeNemesisCard.execute(battle, index, counter, change),
+        ),
+      discardCard: (index: number) =>
+        act({ kind: 'discardCard', index }, (battle) => discardNemesisCard.execute(battle, index)),
+      discardTopCard: () =>
+        act({ kind: 'discardTopCard' }, (battle) => discardTopNemesisCard.execute(battle)),
+      returnCard: (index: number) =>
+        act({ kind: 'returnCard', index }, (battle) => returnNemesisCard.execute(battle, index)),
+      showDeckCard: (index: number) =>
+        act({ kind: 'showDeckCard', index }, (battle) => showNemesisCard.execute(battle, index)),
       moveDeckCard: (from: number, to: number) =>
-        update((battle) => moveNemesisCard.execute(battle, from, to)),
-      putOnDeck: (index: number) => update((battle) => putNemesisCardOnDeck.execute(battle, index)),
+        act({ kind: 'moveDeckCard' }, (battle) => moveNemesisCard.execute(battle, from, to)),
+      putOnDeck: (index: number) =>
+        act({ kind: 'putOnDeck', index }, (battle) => putNemesisCardOnDeck.execute(battle, index)),
+      undo: (): void => {
+        const undone = undoAction.execute(store().pastActions);
+        if (undone) store().setBattle(undone.battle, undone.history);
+      },
     };
   }, [
     startGame,
@@ -110,5 +138,6 @@ export function useBattleActions() {
     showNemesisCard,
     moveNemesisCard,
     putNemesisCardOnDeck,
+    undoAction,
   ]);
 }

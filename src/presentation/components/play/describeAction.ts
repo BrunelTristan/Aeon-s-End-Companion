@@ -1,0 +1,122 @@
+import type { Battle } from '@domain/battle/Battle';
+import { countOf, type BattleCounter } from '@domain/battle/BattleAction';
+import type { PastAction } from '@domain/battle/BattleHistory';
+import { currentCard } from '@domain/battle/NemesisPlay';
+import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import type { GameSetup } from '@domain/setup/GameSetup';
+import type { LocalizedText } from '@domain/shared/Language';
+import { currentTurn, type TurnOrderCard } from '@domain/turn-order/TurnOrder';
+import type { Messages } from '@presentation/i18n/en';
+import { format } from '@presentation/i18n/format';
+import { breachNumeral } from './breachNumeral';
+import { describeTurnCard } from './describeTurnCard';
+
+interface Names {
+  setup: GameSetup;
+  t: Messages;
+  localize: (text: LocalizedText) => string;
+  findCard: (cardId: string) => NemesisCard | undefined;
+}
+
+/**
+ * Says what the last action of the game was, such as "Brama gains 4 life". A card that was moved
+ * face down is not named: the players may not know it.
+ *
+ * @param battle the game now, just after that action
+ */
+export function describeAction(
+  { action, before }: PastAction,
+  battle: Battle,
+  { setup, t, localize, findCard }: Names,
+): string {
+  const words = t.lastAction;
+  const named = (content: { readonly name: LocalizedText } | undefined): string =>
+    content ? localize(content.name) : '';
+  const mage = (seat: number) => named(setup.mages[seat]);
+  const turnCard = (template: string, card: TurnOrderCard | null | undefined) =>
+    format(template, { card: card ? describeTurnCard(card, t).name : '' });
+  const nemesisCard = (template: string, card: { readonly cardId: string } | undefined) => {
+    const found = findCard(card?.cardId ?? '');
+    // Only the attack of an empty deck is not in the catalogue.
+    return format(template, { card: found ? localize(found.name) : t.play.emptyDeck });
+  };
+
+  const counted = (counter: BattleCounter): string => {
+    const change = countOf(battle, counter) - countOf(before, counter);
+    const say = (of: keyof Messages['lastAction']['counters'], name: string) => {
+      const { one, many } = words.counters[of][change > 0 ? 'gain' : 'lose'];
+      const n = Math.abs(change);
+      return format(n === 1 ? one : many, { name, n });
+    };
+    switch (counter.of) {
+      case 'life': {
+        const { target } = counter;
+        if (target.kind === 'gravehold') return say('life', t.play.gravehold);
+        return say('life', target.kind === 'mage' ? mage(target.seat) : named(setup.nemesis));
+      }
+      case 'charges':
+        return say('charges', mage(counter.seat));
+      case 'pileCards':
+        return say('pileCards', named(setup.market[counter.index]?.card));
+      case 'nemesisTokens': {
+        const { token } = setup.nemesis;
+        return say('nemesisTokens', token?.name ? localize(token.name) : t.play.nemesisTokens);
+      }
+      case 'card': {
+        const card = before.nemesisCards?.inPlay[counter.index];
+        return say(counter.counter, named(findCard(card?.cardId ?? '')));
+      }
+    }
+  };
+
+  const { turnOrder, nemesisCards } = before;
+  switch (action.kind) {
+    case 'count':
+      return counted(action.counter);
+    case 'loseSideCardTokens':
+      return counted({ of: 'nemesisTokens' });
+    case 'activatePower': {
+      const power = setup.mages[action.seat]?.abilityName;
+      return format(words.activatePower, {
+        name: mage(action.seat),
+        power: power ? localize(power) : '',
+      });
+    }
+    case 'changeBreach':
+      return format(words.breach[action.action], {
+        name: mage(action.seat),
+        breach: breachNumeral(action.index),
+      });
+    case 'drawTurn':
+      return turnCard(words.drawTurn, currentTurn(battle.turnOrder));
+    case 'choosePlayer':
+      return format(words.choosePlayer, { name: mage(action.seat) });
+    case 'showTurnCards':
+      return action.which === 'all'
+        ? words.showTurnCards
+        : turnCard(words.showTurnCard, turnOrder.deck[action.which]);
+    case 'moveTurnCard':
+      return words.moveTurnCard;
+    case 'discardTurnCard':
+      return turnCard(words.discardTurnCard, turnOrder.deck[action.index]);
+    case 'returnTurnCard':
+      return turnCard(words.returnTurnCard[action.place], turnOrder.drawn[action.index]);
+    case 'nextCard': {
+      const play = battle.nemesisCards;
+      const card = play?.inPlay[currentCard(play) ?? -1];
+      return nemesisCard(words.nextCard, battle.sideDeck?.current ?? card);
+    }
+    case 'discardCard':
+      return nemesisCard(words.discardCard, nemesisCards?.inPlay[action.index]);
+    case 'discardTopCard':
+      return nemesisCard(words.discardCard, nemesisCards?.deck[0]);
+    case 'returnCard':
+      return nemesisCard(words.returnCard, nemesisCards?.discarded[action.index]);
+    case 'showDeckCard':
+      return nemesisCard(words.showDeckCard, nemesisCards?.deck[action.index]);
+    case 'moveDeckCard':
+      return words.moveDeckCard;
+    case 'putOnDeck':
+      return nemesisCard(words.putOnDeck, nemesisCards?.inPlay[action.index]);
+  }
+}

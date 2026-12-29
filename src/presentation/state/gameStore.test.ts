@@ -31,17 +31,37 @@ describe('gameStore after a reload', () => {
     expect(useGameStore.getState().battle).toEqual(game.battle);
   });
 
+  it('can still undo the actions made before the reload', async () => {
+    const game = startedGame();
+    const pastActions = [{ action: { kind: 'drawTurn' }, before: game.battle }];
+    await reload({ ...game, pastActions }, 16);
+    useGameStore.getState().restore(catalog);
+    expect(useGameStore.getState().pastActions).toEqual(pastActions);
+  });
+
+  it('gives back a game kept before the app could undo', async () => {
+    await reload(startedGame(), 16);
+    useGameStore.getState().restore(catalog);
+    expect(useGameStore.getState().battle).not.toBeNull();
+    expect(useGameStore.getState().pastActions).toEqual([]);
+  });
+
   it('forgets a game kept by another version of the app', async () => {
     await reload(startedGame(), 15);
     expect(useGameStore.getState()).toMatchObject(INITIAL_GAME);
     const kept: unknown = JSON.parse(localStorage.getItem('aec-game') ?? '');
-    expect(kept).toEqual({ state: { saved: null, battle: null }, version: 16 });
+    expect(kept).toEqual({ state: { saved: null, battle: null, pastActions: [] }, version: 16 });
   });
 
   it('forgets a game whose nemesis cards left the catalogue, but keeps the drawn game', async () => {
-    await reload(startedGame(), 16);
+    const game = startedGame();
+    await reload(
+      { ...game, pastActions: [{ action: { kind: 'drawTurn' }, before: game.battle }] },
+      16,
+    );
     useGameStore.getState().restore(testCatalog({ nemesisCards: [] }));
     expect(useGameStore.getState().battle).toBeNull();
+    expect(useGameStore.getState().pastActions).toEqual([]);
     expect(useGameStore.getState().setup).not.toBeNull();
   });
 });

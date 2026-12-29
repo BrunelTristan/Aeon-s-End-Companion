@@ -339,7 +339,7 @@ export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
 export const activatePower = (battle: Battle, seat: number): Battle =>
   withMage(battle, seat, (mage) => (isPowerReady(mage) ? { ...mage, charges: 0 } : mage));
 
-/** Focuses, opens or destroys a breach of a mage, or undoes it. Breach I has the index 0. */
+/** Focuses, opens or destroys a breach of a mage. Breach I has the index 0. */
 export const changeMageBreach = (
   battle: Battle,
   seat: number,

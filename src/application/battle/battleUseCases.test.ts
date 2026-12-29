@@ -31,6 +31,15 @@ describe('battle use cases', () => {
     expect(battle.mages).toHaveLength(setup.mages.length);
   });
 
+  it('undoes the last action, until there is nothing left to undo', async () => {
+    const { dependencies, battle } = await startedGame();
+    const undone = dependencies.undoAction.execute([
+      { action: { kind: 'drawTurn' }, before: battle },
+    ]);
+    expect(undone).toEqual({ battle, history: [] });
+    expect(dependencies.undoAction.execute([])).toBeNull();
+  });
+
   it('builds the nemesis deck from its own cards and the owned basic cards', async () => {
     const { battle } = await startedGame([
       ...basicNemesisCards(),

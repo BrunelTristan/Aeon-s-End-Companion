@@ -17,6 +17,7 @@ import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
 import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
+import { UndoAction } from '@application/battle/UndoAction';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
 import type { LocalizedCatalogReader } from '@application/catalog/LocalizedCatalogReader';
@@ -90,5 +91,6 @@ export function createUseCases(ports: Ports): AppDependencies {
     showNemesisCard: new ShowNemesisCard(),
     moveNemesisCard: new MoveNemesisCard(),
     putNemesisCardOnDeck: new PutNemesisCardOnDeck(),
+    undoAction: new UndoAction(),
   };
 }

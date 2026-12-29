@@ -4,6 +4,7 @@ import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
+import { describeAction } from '@presentation/components/play/describeAction';
 import { countedPiles, turnMessage } from '@presentation/components/play/tableProps';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
@@ -24,6 +25,7 @@ export function PlayScreen() {
   const actions = useBattleActions();
   const setup = useGameStore((state) => state.setup);
   const battle = useGameStore((state) => state.battle);
+  const pastAction = useGameStore((state) => state.pastActions.at(-1));
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
   const [marketOpen, setMarketOpen] = useState(false);
@@ -82,6 +84,10 @@ export function PlayScreen() {
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
         onOpenMarketCard={setMarketCard}
+        lastAction={
+          pastAction ? describeAction(pastAction, battle, { setup, t, localize, findCard }) : null
+        }
+        onUndo={actions.undo}
       />
       {turnOrderOpen && (
         <TurnOrderSheet

@@ -102,7 +102,7 @@ Everything is built and must work in **English** first. The **French translation
 - [x] Save the game in progress automatically and resume it after closing the app (kept by `gameStore` in the local storage)
   - [ ] Keep the game through an update of the app that changes its shape: it is forgotten for now
 - [ ] Keep the screen awake during a game (`WakeLock` port)
-- [ ] Undo the last action
+- [x] Undo the last action: any of the last 10, with the button beside the menu (`BattleHistory.ts`)
 - [ ] On tablet/computer allow player orientations
 - [ ] "New version available" prompt for PWA updates
 
@@ -141,7 +141,7 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Mage board
   - [x] Charges: add or remove them, and activate the power once they are full
   - [ ] Final charge symbol: the lightning bolt (`ChargeIcon`) is a placeholder
-  - [x] Breaches: focus, open, destroy or undo it, with the usual costs; a breach focused this turn glows
+  - [x] Breaches: focus, open or destroy it, with the usual costs; a breach focused this turn glows
   - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
   - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell
   - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
@@ -153,7 +153,7 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
   - [ ] Number of copies of each card, and the full starting hand and deck of each mage
   - [ ] Show them in the app
-- [ ] Full undo history across all actions
+- [x] Undo history across all actions (the last 10)
 
 ### Setup
 
@@ -193,7 +193,7 @@ Everything is built and must work in **English** first. The **French translation
 
 - [ ] Game history: win/loss per nemesis and mage, difficulty
 - [ ] Export and import of all saved data (JSON backup)
-- [ ] Global Undo
+- [x] Global Undo
 - [ ] Global Undo full Turn
 
 ### Look and feel

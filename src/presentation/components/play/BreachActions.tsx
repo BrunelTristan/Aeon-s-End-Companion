@@ -1,13 +1,12 @@
 import {
   breachCosts,
-  canTurnBack,
   isInLastPosition,
   type Breach,
   type BreachAction,
 } from '@domain/battle/Breach';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
-import { AetherIcon, DestroyIcon, UndoIcon } from '../icons';
+import { AetherIcon, DestroyIcon } from '../icons';
 import { breachNumeral } from './breachNumeral';
 
 interface BreachActionsProps {
@@ -82,54 +81,20 @@ export function PaidBreachActions({ breach, index, onAction }: BreachActionsProp
   );
 }
 
-interface RareBreachActionsProps extends BreachActionsProps {
-  /** Keeps the room of a missing button, to align the breaches above each other. */
-  aligned?: boolean;
-}
-
-/** Correcting a mistake, and destroying the breach. */
-export function RareBreachActions({
-  breach,
+/** Rarer than the others: a card of the nemesis asks for it. */
+export function DestroyBreachButton({
   index,
   onAction,
-  aligned = false,
-}: RareBreachActionsProps) {
+}: Pick<BreachActionsProps, 'index' | 'onAction'>) {
   const t = useMessages();
-  const numeral = { breach: breachNumeral(index) };
-  const button =
-    'flex min-h-13 w-11 shrink-0 items-center justify-center rounded-[10px] border min-[1100px]:wide:min-h-11';
-  const undo = breach.destroyed
-    ? ({ action: 'restore', label: t.play.restoreBreach } as const)
-    : canTurnBack(breach)
-      ? ({ action: 'turnBack', label: t.play.turnBreachBack } as const)
-      : null;
-  const missing = aligned && <span className="w-11 shrink-0" />;
   return (
-    <>
-      {undo ? (
-        <button
-          type="button"
-          aria-label={format(undo.label, numeral)}
-          onClick={() => onAction(undo.action)}
-          className={`${button} border-slate-600 text-slate-200 hover:bg-slate-800`}
-        >
-          <UndoIcon />
-        </button>
-      ) : (
-        missing
-      )}
-      {breach.destroyed ? (
-        missing
-      ) : (
-        <button
-          type="button"
-          aria-label={format(t.play.destroyBreach, numeral)}
-          onClick={() => onAction('destroy')}
-          className={`${button} border-rose-800 text-rose-300 hover:bg-rose-950`}
-        >
-          <DestroyIcon />
-        </button>
-      )}
-    </>
+    <button
+      type="button"
+      aria-label={format(t.play.destroyBreach, { breach: breachNumeral(index) })}
+      onClick={() => onAction('destroy')}
+      className="flex min-h-13 w-11 shrink-0 items-center justify-center rounded-[10px] border border-rose-800 text-rose-300 hover:bg-rose-950 min-[1100px]:wide:min-h-11"
+    >
+      <DestroyIcon />
+    </button>
   );
 }

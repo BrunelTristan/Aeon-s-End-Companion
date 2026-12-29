@@ -76,17 +76,16 @@ export const fr: Messages = {
     hoverHint: "Pointez l'un de ces boutons pour lire ce qu'il fait.",
     buttons: {
       menu: 'Ouvre le menu : accueil, réglages, aide et à propos.',
+      undo: "Pendant une partie, annule la dernière action, jusqu'à {n} de suite. Changer plusieurs fois de suite le même nombre compte pour une seule action. Maintenez le bouton, ou pointez-le, pour lire quelle était l'action.",
       counter: 'Moitié gauche : retire 1. Moitié droite : ajoute 1.',
       otherMage: "Touchez un mage réduit à une ligne pour l'ouvrir.",
       closeMage: 'Referme le mage ouvert et revient à qui joue.',
       breach:
-        'Une brèche fermée. Touchez-la pour voir ses boutons : Stabiliser, Ouvrir, annuler et détruire. Touchez-la encore pour les cacher.',
+        'Une brèche fermée. Touchez-la pour voir ses boutons : Stabiliser, Ouvrir et détruire. Touchez-la encore pour les cacher.',
       breachComputer:
-        'Une brèche fermée. Ses boutons sont à côté. Si annuler et détruire manquent, cliquez sur la brèche.',
+        'Une brèche fermée. Ses boutons sont à côté. Si détruire manque, cliquez sur la brèche.',
       focusedBreach: 'Cette brèche a été stabilisée ce tour-ci : un sort peut y être préparé.',
       openBreach: 'Une brèche ouverte.',
-      undoBreach:
-        "Annule la dernière stabilisation ou ouverture d'une brèche, ou rétablit une brèche détruite.",
       destroyBreach: 'Détruit une brèche.',
       power:
         'Remplace + quand la capacité a toutes ses charges : active la capacité et les dépense.',
@@ -238,6 +237,8 @@ export const fr: Messages = {
   },
   play: {
     title: 'Partie en cours',
+    undo: 'Annuler : {action}',
+    nothingToUndo: 'Rien à annuler',
     turnOrder: 'Ordre du tour',
     drawPile: 'Pioche',
     discardPile: 'Défausse',
@@ -291,9 +292,7 @@ export const fr: Messages = {
     focusBreach: 'Stabiliser',
     openBreach: 'Ouvrir',
     thisBreach: 'la brèche {breach}',
-    turnBreachBack: 'Annuler sur la brèche {breach}',
     destroyBreach: 'Détruire la brèche {breach}',
-    restoreBreach: 'Rétablir la brèche {breach}',
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',
     openDiscardPile: 'Cartes de la némésis, {n} dans la défausse',
@@ -345,6 +344,63 @@ export const fr: Messages = {
     sideCardFrom: '{n} {token} ou plus',
     lastSideCardHint: 'Fin du tour de la némésis',
     sideCardLoss: '{token} : retirer {n}',
+  },
+  lastAction: {
+    counters: {
+      life: {
+        gain: { one: '{name} gagne {n} point de vie', many: '{name} gagne {n} points de vie' },
+        lose: { one: '{name} perd {n} point de vie', many: '{name} perd {n} points de vie' },
+      },
+      charges: {
+        gain: { one: '{name} gagne {n} charge', many: '{name} gagne {n} charges' },
+        lose: { one: '{name} perd {n} charge', many: '{name} perd {n} charges' },
+      },
+      shield: {
+        gain: { one: '{name} gagne {n} bouclier', many: '{name} gagne {n} boucliers' },
+        lose: { one: '{name} perd {n} bouclier', many: '{name} perd {n} boucliers' },
+      },
+      tokens: {
+        gain: {
+          one: '{name} gagne {n} jeton de pouvoir',
+          many: '{name} gagne {n} jetons de pouvoir',
+        },
+        lose: {
+          one: '{name} perd {n} jeton de pouvoir',
+          many: '{name} perd {n} jetons de pouvoir',
+        },
+      },
+      nemesisTokens: {
+        gain: { one: '{name} : {n} de plus', many: '{name} : {n} de plus' },
+        lose: { one: '{name} : {n} de moins', many: '{name} : {n} de moins' },
+      },
+      pileCards: {
+        gain: { one: '{name} : {n} carte ajoutée', many: '{name} : {n} cartes ajoutées' },
+        lose: { one: '{name} : {n} carte retirée', many: '{name} : {n} cartes retirées' },
+      },
+    },
+    activatePower: '{name} active {power}',
+    breach: {
+      focus: '{name} stabilise la brèche {breach}',
+      open: '{name} ouvre la brèche {breach}',
+      destroy: '{name} : brèche {breach} détruite',
+    },
+    drawTurn: 'Tour tiré ({card})',
+    choosePlayer: 'Carte joker : {name} joue',
+    showTurnCard: "Carte de l'ordre du tour vue ({card})",
+    showTurnCards: "Toutes les cartes de l'ordre du tour vues",
+    moveTurnCard: "Carte de l'ordre du tour déplacée",
+    discardTurnCard: "Carte de l'ordre du tour défaussée ({card})",
+    returnTurnCard: {
+      top: "Carte de l'ordre du tour placée au-dessus ({card})",
+      bottom: "Carte de l'ordre du tour placée en dessous ({card})",
+      shuffled: "Carte de l'ordre du tour mélangée dans la pioche ({card})",
+    },
+    nextCard: 'Carte suivante de la némésis ({card})',
+    discardCard: 'Carte de la némésis défaussée ({card})',
+    returnCard: 'Carte de la némésis remise en jeu ({card})',
+    showDeckCard: 'Carte de la némésis vue ({card})',
+    moveDeckCard: 'Carte de la némésis déplacée',
+    putOnDeck: 'Carte de la némésis placée au-dessus de la pioche ({card})',
   },
   failure: {
     emptyCollection: 'Votre collection est vide. Choisissez vos boîtes dans les Réglages.',

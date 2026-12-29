@@ -2,12 +2,8 @@ import { BREACH_POSITIONS, type StartingBreach } from '@domain/catalog/Mage';
 
 export interface Breach {
   readonly opened: boolean;
-  /** Open since the start of the game, so it has no closed position to go back to. */
-  readonly startedOpen: boolean;
   /** In aether, one per position. The last ones when it starts further than the first position. */
   readonly openCosts: readonly number[];
-  /** Its position at the start of the game. It cannot go back further. */
-  readonly startingTurns: number;
   /** Its position: 0 for the first one, and each focus turns it by a quarter. Kept once opened. */
   readonly quarterTurns: number;
   /** How many of those focuses happened since the current turn was drawn. */
@@ -45,13 +41,10 @@ export function startBreach(start: StartingBreach, index: number): Breach | null
     typeof start === 'object'
       ? start
       : { position: opened ? 'right' : start, openCosts: STANDARD_OPEN_COSTS[index] ?? [] };
-  const quarterTurns = BREACH_POSITIONS.indexOf(position);
   return {
     opened,
-    startedOpen: opened,
     openCosts,
-    startingTurns: quarterTurns,
-    quarterTurns,
+    quarterTurns: BREACH_POSITIONS.indexOf(position),
     focusesThisTurn: 0,
     destroyed: false,
   };
@@ -67,10 +60,6 @@ export const isInLastPosition = ({ quarterTurns }: Breach): boolean =>
 export const isFocusedThisTurn = (breach: Breach): boolean =>
   isClosed(breach) && breach.focusesThisTurn > 0;
 
-export const canTurnBack = (breach: Breach): boolean =>
-  !breach.destroyed &&
-  (breach.opened ? !breach.startedOpen : breach.quarterTurns > breach.startingTurns);
-
 /** What a closed breach costs now, or null when there is nothing to pay. */
 export function breachCosts(breach: Breach): BreachCosts | null {
   const { openCosts, quarterTurns } = breach;
@@ -80,15 +69,6 @@ export function breachCosts(breach: Breach): BreachCosts | null {
   const focus = openCosts.at(-1);
   return isClosed(breach) && open !== undefined && focus !== undefined ? { focus, open } : null;
 }
-
-const turnedBack = (breach: Breach): Breach =>
-  breach.opened
-    ? { ...breach, opened: false }
-    : {
-        ...breach,
-        quarterTurns: breach.quarterTurns - 1,
-        focusesThisTurn: Math.max(0, breach.focusesThisTurn - 1),
-      };
 
 const focused = (breach: Breach): Breach =>
   isInLastPosition(breach)
@@ -103,11 +83,7 @@ const focused = (breach: Breach): Breach =>
 const ACTIONS = {
   focus: (breach) => (isClosed(breach) ? focused(breach) : breach),
   open: (breach) => (isClosed(breach) ? { ...breach, opened: true } : breach),
-  /** Undoes the last opening or focus. */
-  turnBack: (breach) => (canTurnBack(breach) ? turnedBack(breach) : breach),
   destroy: (breach) => ({ ...breach, destroyed: true }),
-  /** Undoes a destruction: the breach comes back as it was. */
-  restore: (breach) => ({ ...breach, destroyed: false }),
 } satisfies Record<string, (breach: Breach) => Breach>;
 
 export type BreachAction = keyof typeof ACTIONS;

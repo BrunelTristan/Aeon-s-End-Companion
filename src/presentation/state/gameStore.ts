@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { knowsBattleCards, type Battle } from '@domain/battle/Battle';
+import type { BattleHistory } from '@domain/battle/BattleHistory';
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { GameSetup, SetupFailure } from '@domain/setup/GameSetup';
 import { restoreGameSetup, saveGameSetup, type SavedGameSetup } from '@domain/setup/SavedGameSetup';
@@ -15,6 +16,8 @@ interface GameData {
   saved: SavedGameSetup | null;
   /** The game being played with the drawn setup; null before it starts. */
   battle: Battle | null;
+  /** What the players did last in that game, which they can undo. */
+  pastActions: BattleHistory;
   /** Why the last draw or re-draw failed. */
   failure: SetupFailure | null;
   busy: boolean;
@@ -23,7 +26,8 @@ interface GameData {
 interface GameState extends GameData {
   setChoices: (choices: SetupChoices | null) => void;
   setSetup: (setup: GameSetup) => void;
-  setBattle: (battle: Battle | null) => void;
+  /** Without past actions, there is nothing to undo: the game starts or ends. */
+  setBattle: (battle: Battle | null, pastActions?: BattleHistory) => void;
   setFailure: (failure: SetupFailure | null) => void;
   setBusy: (busy: boolean) => void;
   /** Gives back the game kept on the device, with the content of the loaded catalogue. */
@@ -37,11 +41,12 @@ export const INITIAL_GAME: GameData = {
   setup: null,
   saved: null,
   battle: null,
+  pastActions: [],
   failure: null,
   busy: false,
 };
 
-type Persisted = Pick<GameData, 'saved' | 'battle'>;
+type Persisted = Pick<GameData, 'saved' | 'battle' | 'pastActions'>;
 
 /**
  * What the main, Prepare, game and play screens show. The drawn game (by ids) and the game being
@@ -52,19 +57,22 @@ export const useGameStore = create<GameState>()(
     (set) => ({
       ...INITIAL_GAME,
       setChoices: (choices) => set({ choices }),
-      setSetup: (setup) => set({ setup, saved: null, battle: null, failure: null }),
-      setBattle: (battle) => set({ battle }),
+      setSetup: (setup) =>
+        set({ setup, saved: null, battle: null, pastActions: [], failure: null }),
+      setBattle: (battle, pastActions = []) => set({ battle, pastActions }),
       setFailure: (failure) => set({ failure }),
       setBusy: (busy) => set({ busy }),
       restore: (catalog) =>
-        set(({ setup, saved, battle }) => {
+        set(({ setup, saved, battle, pastActions }) => {
           if (setup || !saved) return { saved: null };
           try {
             const restored = restoreGameSetup(saved, catalog);
-            const playable = battle && knowsBattleCards(battle, catalog.nemesisCards);
-            return { setup: restored, saved: null, battle: restored && playable ? battle : null };
+            // The cards are the same during the whole game, so this holds for its history too.
+            const playable = restored && battle && knowsBattleCards(battle, catalog.nemesisCards);
+            const kept = playable ? { battle, pastActions } : { battle: null, pastActions: [] };
+            return { setup: restored, saved: null, ...kept };
           } catch {
-            return { saved: null, battle: null };
+            return { saved: null, battle: null, pastActions: [] };
           }
         }),
       translate: (catalog) =>
@@ -77,11 +85,12 @@ export const useGameStore = create<GameState>()(
       // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
       version: 16,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ setup, saved, battle }): Persisted => ({
+      partialize: ({ setup, saved, battle, pastActions }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,
         battle,
+        pastActions,
       }),
-      migrate: (): Persisted => ({ saved: null, battle: null }),
+      migrate: (): Persisted => ({ saved: null, battle: null, pastActions: [] }),
     },
   ),
 );

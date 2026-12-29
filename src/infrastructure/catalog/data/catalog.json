@@ -6766,7 +6766,9 @@
         "ja": "ネメシスのカード公開フェイズに有効：\nネメシスのアタックカードあるいはパワーカードが公開されたとき、解決する前にそのカードを捨てることができる。捨てられるカードの効果は発動しない（代わりのカードを公開することもない）。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "right", "down"]
+      "breaches": ["open", "left", "right", "down"],
+      "startingHand": ["AmethystShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Brama",
@@ -6798,7 +6800,9 @@
         "ja": "自分のメインフェイズ中に有効：\nプレイヤー1人は体力4を得る。"
       },
       "charges": 5,
-      "breaches": ["open", "down", "right", "left"]
+      "breaches": ["open", "down", "right", "left"],
+      "startingHand": ["BuriedLight", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Jian",
@@ -6829,7 +6833,9 @@
         "ja": "自分のメインフェイズ中に有効：\nプレイヤー1人のセット中の呪文1枚を、それを捨てることなくキャストする。その後、その呪文をもう一度キャストする（呪文はその後に捨てる）。"
       },
       "charges": 4,
-      "breaches": ["open", "open", "right", "down"]
+      "breaches": ["open", "open", "right", "down"],
+      "startingHand": ["MoonstoneShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Kadir",
@@ -6860,7 +6866,9 @@
         "ja": "任意のプレイヤーのメインフェイズ中に有効：\nターンプレイヤーは、自身の捨て山から3枚までの呪文カードを手札に戻すことができる。そのプレイヤーは、そのターン中に開放状態の破孔それぞれに対して、2枚までの呪文をセットできる。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "left"]
+      "breaches": ["open", "left", "down", "left"],
+      "startingHand": ["EmeraldShard", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Lash",
@@ -6891,7 +6899,9 @@
         "ja": "任意のプレイヤーのメインフェイズ中に有効：\nターン順カードの捨て山にある、プレイヤーを指すターン順カード1枚を、ターン順カードの山札に戻してシャッフルする。そのプレイヤーは1ダメージを受ける。このとき、プレイヤー1人に対応しないターン順カード（複数のプレイヤーの中からターンプレイヤーを選択できるカード）は選べない。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "right", "left"]
+      "breaches": ["open", "left", "right", "left"],
+      "startingHand": ["QuartzShard", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Mist",
@@ -6922,7 +6932,9 @@
         "ja": "自分のメインフェイズ中に有効：\n仲間はカード4枚を引く。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["GarnetShard", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Phaedraxa",
@@ -6953,7 +6965,9 @@
         "ja": "ターン順決定カードが引かれた直後に有効：\nそのターン中、グレイヴホールドおよびプレイヤーに与えられる全ダメージを無効にする。"
       },
       "charges": 5,
-      "breaches": ["none", "open", "down", "left"]
+      "breaches": ["none", "open", "down", "left"],
+      "startingHand": ["TourmalineShard", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Xaxos",
@@ -6984,7 +6998,9 @@
         "ja": "任意のプレイヤーのメインフェイズ中に有効：\n仲間は合計で4チャージを得る。ターン順決定カードの山札にある全カードを確認し、それらを任意の順で山札に戻す。"
       },
       "charges": 5,
-      "breaches": ["open", "right", "right", "down"]
+      "breaches": ["open", "right", "right", "down"],
+      "startingHand": ["Flare", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Nym",
@@ -7015,7 +7031,9 @@
         "ja": "自分のメインフェイズ中に有効：\nネメシスデッキの上から一枚を捨てる。そのカードがアタックカードなら追加でもう一枚捨てる。"
       },
       "charges": 5,
-      "breaches": ["open", "right", "down", "down"]
+      "breaches": ["open", "right", "down", "down"],
+      "startingHand": ["Cinder", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Reeve",
@@ -7045,7 +7063,9 @@
         "ja": "自分のメインフェイズ中に有効：\nミニオンに5ダメージを与える。別のミニオンに3ダメージを与える。"
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "left"]
+      "breaches": ["open", "left", "down", "left"],
+      "startingHand": ["ObsidianShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Zhana",
@@ -7076,7 +7096,9 @@
         "ja": "自分のメインフェイズ中に有効：\nグレイヴホールドは体力7を得る。"
       },
       "charges": 5,
-      "breaches": ["none", "right", "down", "up"]
+      "breaches": ["none", "right", "down", "up"],
+      "startingHand": ["EternalEmber", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Malastar",
@@ -7107,7 +7129,9 @@
         "ja": "自分のメインフェイズ中に有効：\nサプライから呪文を1つ獲得する。その呪文を任意のプレイヤーの破孔にセットしてもよい。"
       },
       "charges": 6,
-      "breaches": ["none", "right", "up", "down"]
+      "breaches": ["none", "right", "up", "down"],
+      "startingHand": ["Immolate", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Dezmodia",
@@ -7134,7 +7158,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nDowolny gracz niszczy swoją otwartą Bramę I lub II i bierze z powrotem na rękę Zaklęcie lub Zaklęcia, jeżeli były na niej przygotowane. Ten gracz otrzymuje Bramę Runiczną i umieszcza ją w miejscu zniszczonej Bramy. Następnie może przygotować na dowolnej Bramie Zaklęcie z ręki."
       },
       "charges": 6,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["OblivionShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Garu",
@@ -7161,7 +7187,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nOdrzuć do czterech ze swoich przygotowanych Zaklęć.\nZadaj 2 obrażenia plus dodatkowe 4 obrażenia za każde odrzucone Zaklęcie. Rozdziel te obrażenia dowolnie pomiędzy Nemezis i Popleczników."
       },
       "charges": 5,
-      "breaches": ["open", "right", "down", "down"]
+      "breaches": ["open", "right", "down", "down"],
+      "startingHand": ["Torch", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Gex",
@@ -7188,7 +7216,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nZniszcz do dwóch kart o koszcie 0 Æ ze swojego stosu kart odrzuconych.\nDowolny sojusznik dobiera jedną kartę i otrzymuje 2 punkty życia."
       },
       "charges": 5,
-      "breaches": ["none", "open", "down", "down"]
+      "breaches": ["none", "open", "down", "down"],
+      "startingHand": ["ShatteredGeode", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Mazahaedron",
@@ -7215,7 +7245,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nMożesz pozyskać Klejnot o koszcie 4 Æ lub mniejszym z dowolnego stosu zasobów.\nGravehold otrzymuje 4 żywotności."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["WorldheartShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "MistWE",
@@ -7242,7 +7274,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nAktywuj do trzech różnych Zaklęć przygotowanych przez dowolnych graczy. Każde z tych aktywowanych Zaklęć umieść na ręce dowolnego sojusznika lub sojuszników."
       },
       "charges": 6,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["AmethystParagon", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Quilius",
@@ -7269,7 +7303,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nZadaj 2 obrażenia za każdy żeton Trofeum, który posiadasz."
       },
       "charges": 5,
-      "breaches": ["open", "open", "right", "down"]
+      "breaches": ["open", "open", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Extinguish", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Extinguish", "Spark"]
     },
     {
       "id": "Ulgimor",
@@ -7296,7 +7332,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nOdzyskujesz 6 punktów życia.\nJeżeli jesteś wyczerpany, zamiast ciebie dowolny sojusznik odzyskuje 5 punktów życia."
       },
       "charges": 6,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["CoalShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "YanMagda",
@@ -7323,7 +7361,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nPozyskaj kartę z dowolnego stosu zasobów. Jeżeli masz cztery otwarte Bramy, dowolny sojusznik pozyskuje kartę z dowolnego stosu zasobów i umieszcza ją na wierzchu swojej talii."
       },
       "charges": 5,
-      "breaches": ["open", "right", "right", "right"]
+      "breaches": ["open", "right", "right", "right"],
+      "startingHand": ["Illuminate", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Sparrow",
@@ -7351,7 +7391,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nWzmocnij Bramę dowolnego gracza. Powtórz to jeszcze trzy razy.\n{or}\nDowolny sojusznik, który nie ma zamkniętych Bram, dobiera trzy karty, a następnie może przygotować do trzech Zaklęć ze swojej ręki."
       },
       "charges": 5,
-      "breaches": ["none", "down", "down", "right"]
+      "breaches": ["none", "down", "down", "right"],
+      "startingHand": ["Smolder", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "XaxosTV",
@@ -7378,7 +7420,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nDowolny sojusznik otrzymuje 1 Ładunek i odrzuca losową kartę z ręki. Wzmocnij jedną ze swoich Bram. Otrzymujesz 1 punkt życia. Zniszcz kartę ze swojej ręki lub stosu kart odrzuconych."
       },
       "charges": 4,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["Pyre", "Crystal", "Crystal", "Crystal", "Crystal"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Indira",
@@ -7409,7 +7453,9 @@
         "ja": "自分のメインフェイズ中に有効：\n自分の手札にある呪文を何枚でもキャストする。それらの呪文は追加で1ダメージを与える。自分の捨て山にあるカード1枚を破壊してもよい。"
       },
       "charges": 4,
-      "breaches": ["none", "none", "down", "none"]
+      "breaches": ["none", "none", "down", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "TwinOpal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "TwinOpal", "Spark"]
     },
     {
       "id": "Remnant",
@@ -7442,7 +7488,9 @@
         "ja": "自分のメインフェイズ中に有効：\n仲間1人は自分の捨て山にあるカード2枚を自分の手札に移す。\n{or}\nグレイヴホールドは体力5を得る。"
       },
       "charges": 5,
-      "breaches": ["open", "right", "right", "down"]
+      "breaches": ["open", "right", "right", "down"],
+      "startingHand": ["VoidShard", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Sahala",
@@ -7472,7 +7520,9 @@
         "ja": "自分の呪文フェイズ中およびメインフェイズ中に有効：\n自分のデッキの上からカード3枚を公開する。その中に呪文があるなら、1枚を選んで自分の手札に移す。もし自分の星辰破孔にセット中の呪文がないなら、自分の手札から呪文2枚までを開放状態の星辰破孔にセットしてもよい。"
       },
       "charges": 4,
-      "breaches": ["open", "left", "right", "right"]
+      "breaches": ["open", "left", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "SparklingMeteorite", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Gygar",
@@ -7503,7 +7553,9 @@
         "ja": "自分のメインフェイズ中に有効：\n波動トークン1個を自分の古代破孔に配置する。\n{or}\n自分の古代破孔にセットされている呪文1枚をキャストする。チャージ2を得る。"
       },
       "charges": 5,
-      "breaches": ["open", "open", "down", "down"]
+      "breaches": ["open", "open", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "TidalSurge", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "TidalSurge", "Spark"]
     },
     {
       "id": "Soskel",
@@ -7534,7 +7586,9 @@
         "ja": "自分のメインフェイズ中に有効：\nプレイヤー1人の活性化トークンが載っていない破孔に手元の活性化トークン1個を載せる。\n{or}\nプレイヤー1人の破孔から活性化トークン1個を自分の手元に戻す。そのプレイヤーは体力4を得る。"
       },
       "charges": 4,
-      "breaches": ["open", "down", "right", "right"]
+      "breaches": ["open", "down", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "LuckyCoin", "Spark"],
+      "startingDeck": ["Spark", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Taqren",
@@ -7565,7 +7619,9 @@
         "ja": "自分のメインフェイズ中に有効：\nプレイヤー1人の破孔1枚を強化する。プレイヤー1人はあなたの開放状態の破孔1枚につき体力1を得る。"
       },
       "charges": 4,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "GiftOfSpirit"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Talix",
@@ -7596,7 +7652,9 @@
         "ja": "自分のメインフェイズ中に有効：\n自分の手札から《スパーク》2枚を破壊する。そうしたなら、自分のプレイヤー番号が記され（含まれ）ているターン順カードをターン順カードの山に戻してシャッフルする。\n{or}\nグレイヴホールドは体力5を得る。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Furnacium", "Spark", "Spark", "Spark", "Spark"],
+      "startingDeck": ["Spark", "Spark", "Spark", "Spark", "Furnacium"]
     },
     {
       "id": "Rhia",
@@ -7627,7 +7685,9 @@
         "ja": "自分のメインフェイズ中に有効：\n自分の手札または自分の捨て山から、サプライから獲得したカード1枚を元のサプライの山に戻す。遺物を戻した場合、サプライにあるコストが「戻したカードのコスト+3 Æ」以下のカード1枚を獲得する。そうでないなら、サプライにあるコストが「戻したカードのコスト+2 Æ」以下のカード1枚を獲得する。どちらの場合も、獲得したカードは自分の手札に移す。"
       },
       "charges": 4,
-      "breaches": ["none", "left", "down", "down"]
+      "breaches": ["none", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "PlanarPocket", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Claudia",
@@ -7658,7 +7718,9 @@
         "ja": "仲間のメインフェイズ中に有効：\nターン実行中の仲間は2 Æを得る。このターン中、その仲間が任意のサプライから最初のカードを獲得したとき、自分も同じサプライの山から1枚を獲得。\n{or}\nターン実行中の仲間は5 Æを得る。"
       },
       "charges": 5,
-      "breaches": ["none", "right", "down", "up"]
+      "breaches": ["none", "right", "down", "up"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "Aetherscope"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Lost",
@@ -7690,7 +7752,9 @@
         "ja": "自分のメインフェイズ中に有効：\n自分の捨て山にあるコストが0 Æのカードを4枚まで自分の手札に戻す。"
       },
       "charges": 5,
-      "breaches": ["open", "left", "right", "right"]
+      "breaches": ["open", "left", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "HeartForge", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Mazra",
@@ -7717,7 +7781,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nZniszcz z ręki kartę z Mazrą w nazwie. Z osobistej talii Ulepszeń dobierz na rękę kartę z Mazrą w nazwie, której koszt wynosi 3 Æ więcej niż zniszczona karta\n{or}\nWeź na rękę wszystkie karty z Mazrą w nazwie ze swojego stosu kart odrzuconych."
       },
       "charges": 4,
-      "breaches": ["open", "right", "down", "right"]
+      "breaches": ["open", "right", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"]
     },
     {
       "id": "Qu",
@@ -7744,7 +7810,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nGdy znacznik Oblicza znajduje się stroną Niszczycielki ku górze, aktywuj do dwóch różnych Zaklęć przygotowanych przez dowolnych graczy, a następnie odwróć znacznik Oblicza. W innym przypadku dowolny gracz przygotowuje na swoich otwartych Bramach do dwóch Zaklęć ze swojego stosu kart odrzuconych. Następnie odwróć znacznik Oblicza."
       },
       "charges": 5,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "ChangeForm", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "MeldedRadite", "Spark", "Spark"]
     },
     {
       "id": "Nook",
@@ -7771,7 +7839,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nMożesz zniszczyć kartę z ręki albo twojego stosu kart odrzuconych. Otrzymujesz 4 Æ.\nMożesz wziąć na rękę następne Zaklęcie, które pozyskasz w tej turze."
       },
       "charges": 5,
-      "breaches": ["none", "none", "down", "none"]
+      "breaches": ["none", "none", "down", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "MysticOrb"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "MysticOrb"]
     },
     {
       "id": "Inco",
@@ -7798,7 +7868,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nAktywuj dowolną liczbę Cierni Róży przygotowanych przez dowolną liczbę graczy. Każde z tych Zaklęć zadaje dodatkowo 2 obrażenia"
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "VerdantEmerald", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "VerdantEmerald"]
     },
     {
       "id": "Razra",
@@ -7825,7 +7897,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nZniszcz z ręki kartę z \"Rip\" w nazwie. Z osobistej talii Ulepszeń dobierz na rękę kartę z \"Rip\" w nazwie, której koszt wynosi o 3 Æ więcej niż zniszczona karta.\n{or}\nWeź na rękę wszystkie karty z \"Rip\" w nazwie, które zostały przez ciebie zagrane w tej turze i/lub te ze swojego stosu kart odrzuconych."
       },
       "charges": 4,
-      "breaches": ["open", "down", "right", "right"]
+      "breaches": ["open", "down", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "RipHelp", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "RipHelp", "Spark"]
     },
     {
       "id": "Ilya",
@@ -7847,7 +7921,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nAktywuj wszystkie swoje przygotowane Zaklęcia, bez odrzucania ich. Dowolny sojusznik bierze z powrotem na rękę kartę ze swojego stosu kart odrzuconych."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "EntwinedAmethyst", "Spark", "Spark", "TruliteOfForce"],
+      "startingDeck": ["Crystal", "EntwinedAmethyst", "Spark", "Spark", "TruliteOfForce"]
     },
     {
       "id": "Kel",
@@ -7869,7 +7945,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nZabierz z powrotem na rękę do dwóch Klejnotów lub Artefaktów, które zagrałeś w tej turze. Dowolny sojusznik dobiera kartę i może przygotować Zaklęcie z ręki na otwartej albo zamkniętej Bramie."
       },
       "charges": 6,
-      "breaches": ["open", "right", "right", "right"]
+      "breaches": ["open", "right", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "EntwinedAmethyst", "Spark", "TruliteOfEnergy"],
+      "startingDeck": ["Crystal", "Crystal", "EntwinedAmethyst", "Spark", "TruliteOfEnergy"]
     },
     {
       "id": "ZhanaO",
@@ -7891,7 +7969,9 @@
         "pl": "Użyj podczas fazy głównej dowolnego gracza:\nGravehold otrzymuje 5 punktów żywotności. Umieść 2 żetony Glifu na wierzchu dowolnego stosu na rynku zasobów."
       },
       "charges": 5,
-      "breaches": ["none", "right", "down", "up"]
+      "breaches": ["none", "right", "down", "up"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "GlyphCarver"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "GlyphCarver", "Spark"]
     },
     {
       "id": "TaqrenO",
@@ -7913,7 +7993,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nJeśli nie jesteś wyczerpany, otrzymujesz 3 punkty życia.\nW przeciwnym razie Gravehold otrzymuje 3 punkty żywotności."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "EsotericAmplifier", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "QuO",
@@ -7935,7 +8017,9 @@
         "pl": "Użyj na koniec swojej fazy dobierania:\nDobierz trzy karty."
       },
       "charges": 4,
-      "breaches": ["open", "open", "right", "right"]
+      "breaches": ["open", "open", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "CallOfTheVoid"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Thraxir",
@@ -7965,7 +8049,9 @@
         "right",
         "right",
         "right"
-      ]
+      ],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "NamelessSiphon", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "DezmodiaO",
@@ -7987,7 +8073,9 @@
         "pl": "Aktywuj podczas swojej fazy głównej:\nDowolny sojusznik dobiera trzy karty. Następnie umieść dowolną liczbę kart ze swojej ręki na jego ręce. Na koniec, ten sojusznik umieszcza taką samą liczbę kart ze swojej ręki na twojej ręce."
       },
       "charges": 4,
-      "breaches": ["none", "none", "none", "down"]
+      "breaches": ["none", "none", "none", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "SwirlingDarkness"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Arachnos",
@@ -8009,7 +8097,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nAktywuj przygotowane Zaklęcie dowolnego gracza. To Zaklęcie zadaje 3 dodatkowe obrażenia."
       },
       "charges": 6,
-      "breaches": ["open", "open", "down", "down"]
+      "breaches": ["open", "open", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Convergence", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "OhatAndUlgimor",
@@ -8033,7 +8123,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nPostać Ohata: Otrzymujesz 2 obrażenia. Dowolny sojusznik dobiera pięć kart i odrzuca dwie karty z ręki.\nPostać Ulgimora: Aktywuj Zaklęcie przygotowane na Bramie IV, bez jego odrzucania."
       },
       "charges": 4,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "ShowerOfCoals"],
+      "startingDeck": ["Spark", "Spark", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Cairna",
@@ -8056,7 +8148,9 @@
         "pl": "Użyj podczas swojej fazy głównej:\nPozyskaj Zaklęcie ze stosu zasobów, o koszcie 5 Æ lub mniej. Zamiast tego możesz odrzucić dwa Ładunki, aby pozyskać dowolne Zaklęcie ze stosu zasobów. Możesz odrzucić Ładunek, aby przygotować Zaklęcie ze swojego stosu kart odrzuconych na jednej ze swoich otwartych Bram."
       },
       "charges": 3,
-      "breaches": ["open", "up", "left", "down"]
+      "breaches": ["open", "up", "left", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "Invigorate"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Lucien",
@@ -8092,7 +8186,9 @@
           "position": "up",
           "openCosts": [5]
         }
-      ]
+      ],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Spark", "SunShard"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Reth",
@@ -8114,7 +8210,9 @@
         "pl": "Aktywuj podczas swojej fazy głównej:\nOdkryj swoją talię. Weź do czterech kart Zaklęć o tej samej nazwie na swoją rękę: do dwóch kart ze swojej talii oraz do dwóch kart ze swojego stosu kart odrzuconych. Odłóż swoją talię, zachowując kolejność kart."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "FossilizedRose", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "ArachnosLOG",
@@ -8135,7 +8233,9 @@
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à trois cartes coûtant 4 Æ ou moins de votre défausse. OU Un joueur gagne 3 points de vie."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "GossamerWeb", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "ClaudiaLOG",
@@ -8156,7 +8256,9 @@
         "fr": "S'active durant votre phase principale :\nUn joueur gagne 3 points de vie. OU La prochaine fois que vous acquérez une carte ce tour, vous pouvez la placer dans la main d'un allié. Puis un allié acquiert un exemplaire de la même carte et le prend en main."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "right"]
+      "breaches": ["open", "left", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "JubilantHalo", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "MirrorShard", "Spark", "Spark"]
     },
     {
       "id": "DezmodiaLOG",
@@ -8177,7 +8279,9 @@
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer deux sorts supplémentaires sur chacune de vos brèches ouvertes."
       },
       "charges": 5,
-      "breaches": ["none", "down", "right", "none"]
+      "breaches": ["none", "down", "right", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "DevouringVoidspark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "InvigoratingVoidspark"]
     },
     {
       "id": "GygarLOG",
@@ -8198,7 +8302,9 @@
         "fr": "S'active durant votre phase principale :\nLancez deux de vos sorts préparés sans les défausser."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Bide", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "IlyaLOG",
@@ -8219,7 +8325,9 @@
         "fr": "S'active durant votre phase principale :\nRévélez les quatre premières cartes de votre pioche. Prenez en main autant de sorts révélés ainsi que vous le souhaitez. Ce tour, vous pouvez préparer des sorts sur des brèches fermées, et jusqu'à deux sorts sur chacune de vos brèches."
       },
       "charges": 5,
-      "breaches": ["open", "open", "right", "right"]
+      "breaches": ["open", "open", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "SharedHeart"],
+      "startingDeck": ["Crystal", "Crystal", "EntangledTourmaline", "Spark", "Spark"]
     },
     {
       "id": "IncoLOG",
@@ -8240,7 +8348,9 @@
         "fr": "S'active durant votre phase principale :\nRécoltez jusqu'à deux cartes de votre main ou de votre défausse. Appliquez deux fois leurs effets de Récolte. OU Gravehold gagne 5 points de vie."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Iris", "Tulip", "Dahlia", "Rose", "Violet"],
+      "startingDeck": ["Tulip", "Iris", "Dahlia", "Sunflower", "Rose"]
     },
     {
       "id": "IndiraLOG",
@@ -8261,7 +8371,9 @@
         "fr": "S'active durant votre phase principale :\nLancez jusqu'à deux sorts de votre défausse. Vous pouvez détruire une carte de votre défausse."
       },
       "charges": 6,
-      "breaches": ["none", "open", "down", "none"]
+      "breaches": ["none", "open", "down", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Spark", "AetherialGlow"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "MagnificentOpal", "Spark"]
     },
     {
       "id": "KadirLOG",
@@ -8282,7 +8394,9 @@
         "fr": "S'active durant votre phase principale :\nChoisissez une face d'un jeton Voie absent de votre plateau et placez-le sur votre plateau, ou retournez l'un des jetons Voie de votre plateau. Puis, si vous avez quatre jetons Voie sur votre plateau, mettez-en un de côté. Appliquez tous les jetons Voie de votre plateau dans l'ordre de votre choix."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "AncientEmerald", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "KelLOG",
@@ -8303,7 +8417,9 @@
         "fr": "S'active durant votre phase principale :\nUn allié place jusqu'à deux cartes de sa main ou de sa défausse dans votre défausse. Puis, si votre défausse contient dix cartes ou plus, mélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour."
       },
       "charges": 5,
-      "breaches": ["open", "down", "right", "right"]
+      "breaches": ["open", "down", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "EntangledTourmaline", "Spark", "SplitSoul"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "LostLOG",
@@ -8324,7 +8440,9 @@
         "fr": "S'active durant votre phase principale :\nInfligez autant de dégâts que de sorts dans votre défausse."
       },
       "charges": 4,
-      "breaches": ["open", "open", "right", "down"]
+      "breaches": ["open", "open", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "MoltenForge", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "BronzeIngot", "Spark", "Spark"]
     },
     {
       "id": "MalastarLOG",
@@ -8345,7 +8463,9 @@
         "fr": "S'active durant votre phase principale :\nPiochez une carte du dessus ou du dessous du paquet Inventions et placez-la dans la main d'un allié."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "ZanitePerfected", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "MazraLOG",
@@ -8366,7 +8486,9 @@
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom contient « Mazra ». Acquérez une carte dont le nom contient « Mazra » du paquet Amélioration personnel coûtant jusqu'à 3 Æ de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes de votre défausse dont le nom contient « Mazra »."
       },
       "charges": 4,
-      "breaches": ["open", "right", "down", "right"]
+      "breaches": ["open", "right", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"]
     },
     {
       "id": "NookLOG",
@@ -8387,7 +8509,9 @@
         "fr": "S'active durant votre phase principale :\nRemettez dans le paquet Régularité jusqu'à trois Cristaux de votre main ou de votre défausse. Prenez en main jusqu'à trois cartes Anomalie du paquet Régularité."
       },
       "charges": 5,
-      "breaches": ["none", "down", "right", "right"]
+      "breaches": ["none", "down", "right", "right"],
+      "startingHand": ["ZeroniaAnomaly", "Crystal", "Spark", "PhotonixAnomaly", "MechanekAnomaly"],
+      "startingDeck": ["Crystal", "Crystal", "Spark", "EternusAnomaly", "NihilumAnomaly"]
     },
     {
       "id": "QuLOG",
@@ -8408,7 +8532,9 @@
         "fr": "S'active durant votre phase principale :\nUn allié pioche deux cartes. Un joueur détruit jusqu'à deux cartes de sa main ou de sa défausse."
       },
       "charges": 4,
-      "breaches": ["open", "right", "right", "down"]
+      "breaches": ["open", "right", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "OblivionLode", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "CorruptedVein"]
     },
     {
       "id": "RazraLOG",
@@ -8429,7 +8555,9 @@
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom contient « Rip ». Acquérez une carte dont le nom contient « Rip » du paquet Amélioration personnel coûtant 3 Æ de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes dont le nom contient « Rip » jouées ce tour ou présentes dans votre défausse."
       },
       "charges": 4,
-      "breaches": ["open", "down", "right", "right"]
+      "breaches": ["open", "down", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "RipHelp", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "RipHelp", "Spark"]
     },
     {
       "id": "SoskelLOG",
@@ -8450,7 +8578,9 @@
         "fr": "S'active durant votre phase principale :\nLes joueurs reprennent collectivement en main jusqu'à deux cartes de leur défausse. Révélez le paquet d'ordre du tour et replacez-le dans l'ordre de votre choix."
       },
       "charges": 5,
-      "breaches": ["open", "left", "right", "right"]
+      "breaches": ["open", "left", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "BlindingGambit", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "BastionFlint", "Spark"]
     },
     {
       "id": "TalixLOG",
@@ -8471,7 +8601,9 @@
         "fr": "S'active durant votre phase principale :\nLancez autant de vos Étincelles préparées que vous le souhaitez. Ces sorts infligent 2 dégâts supplémentaires. Vous pouvez détruire une Étincelle de votre défausse."
       },
       "charges": 5,
-      "breaches": ["open", "open", "down", "right"]
+      "breaches": ["open", "open", "down", "right"],
+      "startingHand": ["Crystal", "PowderedInfinitum", "Spark", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Spark", "Spark", "Spark", "PowderedInfinitum"]
     },
     {
       "id": "TaqrenLOG",
@@ -8492,7 +8624,9 @@
         "fr": "S'active durant votre tour :\nStabilisez la brèche d'un joueur, ou un allié prépare un sort sur l'une de ses brèches ouvertes ou fermées. Répétez ceci trois fois."
       },
       "charges": 5,
-      "breaches": ["open", "down", "right", "right"]
+      "breaches": ["open", "down", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "WardingStone", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "ThraxirLOG",
@@ -8513,7 +8647,9 @@
         "fr": "S'active après le mélange du paquet d'ordre du tour :\nRévélez autant de cartes du dessus du paquet d'ordre du tour que vous avez de brèches ouvertes. Replacez-les sur le dessus du paquet dans l'ordre de votre choix. Vous pouvez placer la première carte du paquet d'ordre du tour dans sa défausse."
       },
       "charges": 6,
-      "breaches": ["open", "right", "right", "right"]
+      "breaches": ["open", "right", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "CleansingQuartz", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "XaxosLOG",
@@ -8534,7 +8670,9 @@
         "fr": "S'active durant votre phase principale :\nRegardez et acquérez la première carte du paquet Jugement, puis placez-la sur le dessus de votre pioche. OU Reprenez en main une carte Jugement de votre défausse."
       },
       "charges": 6,
-      "breaches": ["open", "left", "right", "right"]
+      "breaches": ["open", "left", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "EssenceLeech", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "YanMagdaLOG",
@@ -8566,7 +8704,9 @@
           "position": "down",
           "openCosts": [4, 3, 2]
         }
-      ]
+      ],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "EldritchEye", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Auren",
@@ -8587,7 +8727,9 @@
         "fr": "S'active durant votre phase principale :\nLancez n'importe quel nombre de sorts préparés sur les brèches avec des reliques attachées à elles sans défausser ces sorts."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "IronScrap", "AutomatonPrototype", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "CopperScrap", "AluminumScrap", "Spark"]
     },
     {
       "id": "Willow",
@@ -8608,7 +8750,9 @@
         "fr": "S'active durant votre phase principale :\nGagnez 5 Savoir. Les cartes que vous acquérez durant ce tour sont placées sur votre pioche. OU Gravehold gagne 5 points de vie."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Innovation", "Suncatcher", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Innovation", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Ona",
@@ -8629,7 +8773,9 @@
         "fr": "S'active durant votre phase principale :\nLancez un de vos sorts préparés sans le défausser. Ensuite, résolvez tous les effets sur les cartes dans la zone de capacité dans n'importe quel ordre."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "FossilizedFlame", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "GoldenGeode", "LeechingBeacon", "Spark"]
     },
     {
       "id": "Nadea",
@@ -8650,7 +8796,9 @@
         "fr": "S'active durant votre phase principale :\nN'importe quel joueur gagne 3 points de vie. Si vous avez cinq cartes ou plus coûtant 0 Æ dans votre défausse, n'importe quel joueur acquiert un sort et le place dans sa main."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "right"]
+      "breaches": ["open", "down", "down", "right"],
+      "startingHand": ["RoyalInscriptions", "RawTourmaline", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Kavoc",
@@ -8671,7 +8819,9 @@
         "fr": "S'active durant votre phase principale :\nN'importe quel allié pioche deux cartes. Gagnez 3 Savoir."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "ForbiddenRitual", "Darkspark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Bloodstone", "Spark"]
     },
     {
       "id": "Bayli",
@@ -8692,7 +8842,9 @@
         "fr": "S'active durant votre phase principale :\nReprenez jusqu'à deux sorts de votre défausse dans votre main. Choisissez jusqu'à deux de vos sorts préparés. Lancez ces sorts. Ensuite, lancez un de vos sorts préparés."
       },
       "charges": 5,
-      "breaches": ["open", "left", "right", "right"]
+      "breaches": ["open", "left", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "FlamingAura", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Shoshana",
@@ -8713,7 +8865,9 @@
         "fr": "S'active durant votre phase principale :\nAprès la fin de votre tour, avant qu'une autre carte soit révélée du paquet d'ordre de tour, votre attache joue un tour."
       },
       "charges": 6,
-      "breaches": ["none", "up", "down", "right"]
+      "breaches": ["none", "up", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "ImbuedInk", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Rhys",
@@ -8734,7 +8888,9 @@
         "fr": "S'active durant votre phase principale :\nAcquérez jusqu'à deux sorts de la réserve coûtant 5 Æ ou moins. Vous pouvez placer jusqu'à deux sorts de votre défausse dans votre main."
       },
       "charges": 6,
-      "breaches": ["open", "none", "none", "none"]
+      "breaches": ["open", "none", "none", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "CircuitBoard", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Naftir",
@@ -8755,7 +8911,9 @@
         "fr": "S'active durant votre phase principale :\nPlacez un jeton Lien sur n'importe quelle brèche ouverte. OU Lancez tous les sorts préparés d'une brèche ayant un jeton Lien dessus."
       },
       "charges": 6,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "VorpalFang"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Lilly",
@@ -8776,7 +8934,9 @@
         "fr": "S'active durant votre phase principale :\nRécupérez jusqu'à deux serviteurs de votre défausse dans votre main. Vous pouvez préparer jusqu'à deux sorts sur chacune de vos brèches ouvertes ce tour. OU Infligez 3 dégâts à un serviteur. Si ces dégâts permettent de tuer un serviteur du paquet de la némésis, placez-le sur votre défausse."
       },
       "charges": 4,
-      "breaches": ["open", "open", "right", "right"]
+      "breaches": ["open", "open", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Lure", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Lure", "Spark"]
     },
     {
       "id": "KiriAndPhoenix",
@@ -8798,7 +8958,9 @@
         "fr": "S'active durant votre phase principale :\nPréparez la première carte du paquet Phénix sur la brèche du Phénix et lancez ce sort. Répétez une fois."
       },
       "charges": 5,
-      "breaches": ["none", "none", "none", "left"]
+      "breaches": ["none", "none", "none", "left"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "CondensedPyre"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Crystal"]
     },
     {
       "id": "Dorian",
@@ -8819,7 +8981,9 @@
         "fr": "S'active durant votre phase principale :\nGagnez 3 Æ. La prochaine fois que vous acquérez un sort durant ce tour, préparez-le sur la brèche ouverte de n'importe quel joueur."
       },
       "charges": 4,
-      "breaches": ["open", "left", "left", "right"]
+      "breaches": ["open", "left", "left", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "SpatialDistortion", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "BramaATD",
@@ -8840,7 +9004,9 @@
         "fr": "S'active durant la phase principale d'un joueur :\nGagnez 4 points de vie. Vous pouvez subir 2 dégâts. Si vous le faites, Gravehold gagne 4 points de vie."
       },
       "charges": 5,
-      "breaches": ["open", "down", "right", "down"]
+      "breaches": ["open", "down", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "FunneledRage"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Eternium", "Spark"]
     },
     {
       "id": "Janti",
@@ -8861,7 +9027,9 @@
         "fr": "S'active durant votre phase principale :\nAcquérez la première carte de la pioche des infusions et prenez-la en main. OU Détruisez une infusion en jeu. Si vous le faites, infligez 8 dégâts."
       },
       "charges": 4,
-      "breaches": ["none", "down", "left", "left"]
+      "breaches": ["none", "down", "left", "left"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "Redirector"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "Leisan",
@@ -8882,7 +9050,9 @@
         "fr": "S'active durant votre phase principale :\nPlacez la tuile Bestialité sur votre plateau Joueur pour recouvrir cette capacité et appliquez ses effets « IMMÉDIATEMENT ». Vous ne pouvez plus utiliser cette capacité pendant cette partie."
       },
       "charges": 6,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "UnsealedEssence", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "MazahaedronATD",
@@ -8903,7 +9073,9 @@
         "fr": "S'active durant la phase principale d'un joueur :\nAcquérez une carte d'une pile de la réserve coûtant 4 Æ ou moins. Un allié gagne un jeton Destin. OU Un joueur replace un jeton Destin dans la réserve de jetons et pioche cinq cartes."
       },
       "charges": 5,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "FragmentOfEarth", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Raven",
@@ -8924,7 +9096,9 @@
         "fr": "S'active durant votre phase principale :\nGagnez 4 jetons Savoir. Révélez les trois premières cartes du paquet des rituels oubliés. Vous pouvez acquérir le nombre de cartes révélées de votre choix en payant leur coût avec des jetons Savoir. Prenez les cartes acquises en main. Placez les cartes restantes sous le paquet des rituels oubliés."
       },
       "charges": 5,
-      "breaches": ["open", "up", "left", "down"]
+      "breaches": ["open", "up", "left", "down"],
+      "startingHand": ["Crystal", "Crystal", "RavensEye", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "SeekersLight", "Spark"]
     },
     {
       "id": "ThraxirATD",
@@ -8945,7 +9119,9 @@
         "fr": "S'active durant la phase principale d'un joueur :\nCe joueur stabilise une brèche. Puis, consultez la brèche ouverte ayant le coût de stabilisation le plus élevé de ce joueur. Acquérez une carte de la réserve coûtant jusqu'à deux fois le coût de stabilisation de cette brèche. OU Si ce joueur ne possède aucune brèche fermée, infligez 8 dégâts."
       },
       "charges": 4,
-      "breaches": ["open", "down", "down", "right"]
+      "breaches": ["open", "down", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Infuser", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "QuiliusTC",
@@ -8966,7 +9142,9 @@
         "fr": "S'active durant votre phase principale :\nPlacez la première carte du paquet Adversaire sur le dessus du paquet Némésis. Puis appliquez les effets ajoutés à votre capacité par les serviteurs de votre zone de capacité."
       },
       "charges": 6,
-      "breaches": ["open", "open", "right", "down"]
+      "breaches": ["open", "open", "right", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Backstab", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Alcheia",
@@ -8987,7 +9165,9 @@
         "fr": "S'active durant la phase d'incantation d'un allié :\nDétruisez jusqu'à trois cartes de votre main et piochez une carte par carte détruite. OU Ce tour, chaque sort lancé inflige 1 dégât supplémentaire par carte coûtant 1 Æ ou plus dans votre main. Cette capacité peut aussi être activée durant la phase d'incantation d'un allié."
       },
       "charges": 4,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Geode", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "XaxosAB",
@@ -9008,7 +9188,9 @@
         "fr": "S'active durant votre phase principale :\nGagnez 3 Æ. Vous pouvez prendre en main les cartes que vous acquérez ce tour. Vous pouvez placer une carte Ordre du tour de la némésis de la défausse d'ordre du tour sous le paquet d'ordre du tour. Si vous le faites, gagnez 7 Æ supplémentaires."
       },
       "charges": 6,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Siphonite", "Spark"]
     },
     {
       "id": "Kain",
@@ -9029,7 +9211,9 @@
         "fr": "S'active durant votre phase principale :\nSi Gravehold a 15 points de vie ou plus, Gravehold subit 2 dégâts et un joueur gagne 6 jetons Æ. Sinon, Gravehold gagne 5 points de vie."
       },
       "charges": 4,
-      "breaches": ["open", "open", "down", "right"]
+      "breaches": ["open", "open", "down", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "SpiltLight", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "SpiltLight", "Spark"]
     },
     {
       "id": "IndiraBTB",
@@ -9050,7 +9234,9 @@
         "fr": "S'active durant votre phase principale :\nLancez un sort de la main d'un allié sans le défausser, puis lancez-le à nouveau. OU Gagnez 5 Æ utilisables uniquement pour acquérir un sort."
       },
       "charges": 5,
-      "breaches": ["none", "down", "right", "none"]
+      "breaches": ["none", "down", "right", "none"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "FusedOpal"]
     },
     {
       "id": "NookBTB",
@@ -9071,7 +9257,9 @@
         "fr": "S'active durant votre phase principale :\nPlacez dans la zone d'échange jusqu'à trois cartes de votre main ou de votre défausse dont le nom contient Cristal ou Étincelle. Acquérez une carte de la zone d'échange dont le nom contient Cristal ou Étincelle."
       },
       "charges": 4,
-      "breaches": ["open", "right", "right", "right"]
+      "breaches": ["open", "right", "right", "right"],
+      "startingHand": ["SuperiorCrystal", "Crystal", "Crystal", "SuperiorSpark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Stake",
@@ -9092,7 +9280,9 @@
         "fr": "S'active durant votre phase principale :\nReprenez en main un sort de votre défausse ; jusqu'à la fin du tour, vous pouvez préparer autant de sorts que vous le souhaitez sur votre brèche. OU Choisissez une amélioration de brèche mise de côté, dépensez autant de Savoir que son coût, puis ajoutez cette carte et son effet à la brèche Prototype."
       },
       "charges": 4,
-      "breaches": ["none", "none", "none", "up"]
+      "breaches": ["none", "none", "none", "up"],
+      "startingHand": ["Sagestone", "Crystal", "Crystal", "Crystal", "PiercingLight"],
+      "startingDeck": ["Sagestone", "Crystal", "Crystal", "Crystal", "PiercingLight"]
     },
     {
       "id": "Wolf",
@@ -9113,7 +9303,9 @@
         "fr": "S'active durant votre phase principale :\nPerdez tous vos jetons Fatalité. Un allié pioche une carte ; répétez autant de fois que de jetons Fatalité perdus ainsi."
       },
       "charges": 6,
-      "breaches": ["none", "right", "right", "right"]
+      "breaches": ["none", "right", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Doomstone", "DoomHowl"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Doomstone", "DoomHowl"]
     },
     {
       "id": "DezmodiaBTB",
@@ -9134,7 +9326,9 @@
         "fr": "S'active durant votre phase principale :\nRévélez les deux premières cartes de la Cachette de Dezmodia : mettez-en une en jeu et placez l'autre sous ce paquet. OU Un joueur gagne 3 points de vie."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "VisionShard", "Spark", "Spark"],
+      "startingDeck": ["EnergizedStone", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "RemnantBTB",
@@ -9155,7 +9349,9 @@
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer un sort supplémentaire sur vos brèches III et IV. OU Gravehold gagne 4 points de vie."
       },
       "charges": 4,
-      "breaches": ["open", "right", "down", "left"]
+      "breaches": ["open", "right", "down", "left"],
+      "startingHand": ["Crystal", "Crystal", "VioletShard", "Spark", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "IncoTS",
@@ -9176,7 +9372,9 @@
         "fr": "S'active durant votre phase principale :\nLancez le sort préparé d'un joueur. Deux joueurs différents révèlent leur pioche : chacun prend en main jusqu'à deux Ronces ardentes de sa pioche et de sa défausse, puis remet sa pioche dans le même ordre."
       },
       "charges": 5,
-      "breaches": ["open", "down", "down", "down"]
+      "breaches": ["open", "down", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "GenesisEmerald", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
     {
       "id": "QuTS",
@@ -9197,7 +9395,9 @@
         "fr": "S'active durant votre phase principale :\nEn forme Don : les alliés piochent collectivement trois cartes. Sinon : lancez le sort préparé d'un allié et prenez-le en main. Dans les deux cas, retournez la carte Forme."
       },
       "charges": 4,
-      "breaches": ["open", "left", "down", "down"]
+      "breaches": ["open", "left", "down", "down"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "MoldedValite", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "YanMagdaTR",
@@ -9218,7 +9418,9 @@
         "fr": "S'active durant votre phase principale :\nAcquérez une carte de n'importe quelle pile de la réserve. Un allié peut remettre l'une de ses brèches III ou IV ouvertes dans sa position de départ. S'il le fait, il acquiert une carte de n'importe quelle pile de la réserve et la place sur le dessus de sa pioche."
       },
       "charges": 5,
-      "breaches": ["open", "open", "right", "right"]
+      "breaches": ["open", "open", "right", "right"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "ForetoldFlame", "Spark"],
+      "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
     {
       "id": "Tressa",
@@ -9239,7 +9441,49 @@
         "fr": "S'active durant votre phase principale :\nUn allié gagne 2 charges et peut détruire une carte de sa main ou de sa défausse. Vous pouvez placer l'un de vos trésors de niveau 3 en jeu sous le Coffre de Tressa. Si vous le faites, mettez en jeu la première carte du Coffre ; si elle a un effet « Au début de votre premier tour de la partie », appliquez-le maintenant."
       },
       "charges": 4,
-      "breaches": ["none", "left", "right", "left"]
+      "breaches": ["none", "left", "right", "left"],
+      "startingHand": ["Crystal", "Crystal", "Crystal", "Transmaterium", "Spark"],
+      "startingDeck": ["Translocate", "Crystal", "Crystal", "Crystal", "Crystal"]
+    }
+  ],
+  "starterCards": [
+    {
+      "id": "Crystal",
+      "type": "gem",
+      "cost": 0,
+      "name": {
+        "en": "Crystal",
+        "fr": "Cristal",
+        "de": "Splitter",
+        "pl": "Kryształ",
+        "ja": "水晶"
+      },
+      "text": {
+        "en": "Gain 1 Æ.",
+        "fr": "Gagnez 1 Æ.",
+        "de": "Erhalte 1 Æ.",
+        "pl": "Otrzymujesz 1 Æ.",
+        "ja": "1 Æを得る。"
+      }
+    },
+    {
+      "id": "Spark",
+      "type": "spell",
+      "cost": 0,
+      "name": {
+        "en": "Spark",
+        "fr": "Étincelle",
+        "de": "Funken",
+        "pl": "Iskra",
+        "ja": "スパーク"
+      },
+      "text": {
+        "en": "**Cast:** Deal 1 damage.",
+        "fr": "**Lancer :** Infligez 1 dégât.",
+        "de": "**Wirken:** Füge 1 Schaden zu.",
+        "pl": "**Aktywacja:** Zadaj 1 obrażenie.",
+        "ja": "**キャスト：**1ダメージを与える。"
+      }
     }
   ],
   "mageCards": [

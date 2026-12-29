@@ -41,7 +41,12 @@ const validFile = () => ({
       },
       charges: 5,
       breaches: ['open', 'right', 'down', 'down'],
+      startingHand: ['Cinder', 'Crystal', 'Crystal', 'Crystal', 'Crystal'],
+      startingDeck: ['Crystal', 'Crystal', 'Crystal', 'Crystal', 'Crystal'],
     },
+  ],
+  starterCards: [
+    { id: 'Crystal', type: 'gem', cost: 0, name: { en: 'Crystal' }, text: { en: 'Gain 1 Æ.' } },
   ],
   mageCards: [
     {
@@ -94,10 +99,16 @@ const withNemesisCard = (index: 0 | 1, change: object) => {
   };
 };
 
-/** The valid file with some fields changed on its mage card. */
+/** The valid file with some fields changed on its mage card, which its mage does not start with. */
 const withMageCard = (change: object) => {
-  const file = validFile();
+  const file = withStartingHand(...Array<string>(5).fill('Crystal'));
   return { ...file, mageCards: file.mageCards.map((card) => ({ ...card, ...change })) };
+};
+
+/** The valid file with other cards in the starting hand of its mage. */
+const withStartingHand = (...startingHand: string[]) => {
+  const file = validFile();
+  return { ...file, mages: file.mages.map((mage) => ({ ...mage, startingHand })) };
 };
 
 /** The valid file with other breaches for its mage. */
@@ -115,10 +126,25 @@ describe('parseCatalog', () => {
     ]);
     expect(catalog.cards[0]).toEqual(validFile().cards[0]);
     expect(catalog.mages[0]?.title).toEqual({ en: '' });
+    expect(catalog.starterCards).toEqual(validFile().starterCards);
     expect(catalog.mageCards).toEqual(validFile().mageCards);
     expect(catalog.nemeses[0]?.health).toBe(60);
     expect(catalog.nemesisCards).toEqual(validFile().nemesisCards);
     expect(catalog).not.toHaveProperty('sources');
+  });
+
+  it('rejects a starting hand without 5 cards, or with a card that is not for its mage', () => {
+    expect(() => parseCatalog(withStartingHand('Crystal'))).toThrow(/startingHand/);
+    const fourCrystals = ['Crystal', 'Crystal', 'Crystal', 'Crystal'];
+    const market = withStartingHand(...fourCrystals, 'Jade');
+    expect(() => parseCatalog(market)).toThrow(/"Nym" cannot start with "Jade"/);
+
+    const { mages } = withStartingHand(...fourCrystals, 'Cinder');
+    const other = { ...mages[0]!, id: 'Reeve', startingHand: [...fourCrystals, 'Crystal'] };
+    for (const change of [{ side: true }, { mageIds: ['Reeve'] }]) {
+      const file = { ...withMageCard(change), mages: [...mages, other] };
+      expect(() => parseCatalog(file)).toThrow(/"Nym" cannot start with "Cinder"/);
+    }
   });
 
   it('rejects an unknown card type', () => {

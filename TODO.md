@@ -151,7 +151,8 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Unique cards of the mages
   - [x] Card data: starting cards and side cards (swap zone, facet deck, …) of every mage of the catalogue, in English
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
-  - [ ] Number of copies of each card, and the full starting hand and deck of each mage
+  - [x] Starting hand and deck of every mage, with Crystal and Spark in every language
+  - [ ] Number of copies of the side cards (facets, Rips, …)
   - [ ] Show them in the app
 - [x] Undo history across all actions (the last 10)
 

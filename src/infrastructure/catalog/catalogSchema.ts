@@ -60,6 +60,8 @@ const supplyCardSchema = z.strictObject({
   text: localizedText,
 });
 
+const starterCardSchema = supplyCardSchema.omit({ expansionId: true });
+
 const breachPosition = z.enum(BREACH_POSITIONS);
 
 const startingBreachSchema = z.union([
@@ -80,6 +82,9 @@ const firstBreachSchema = startingBreachSchema.refine(
   { message: 'A closed breach I needs its costs' },
 );
 
+/** Every mage starts with 5 cards in hand and 5 in the deck. */
+const startingCards = z.array(id).length(5);
+
 const mageSchema = z.strictObject({
   id,
   expansionId: id,
@@ -93,6 +98,8 @@ const mageSchema = z.strictObject({
     .refine((breaches) => breaches.some((breach) => breach !== 'none'), {
       message: 'Every mage has a breach',
     }),
+  startingHand: startingCards,
+  startingDeck: startingCards,
 });
 
 const mageCardSchema = z
@@ -208,6 +215,7 @@ export const catalogFileSchema = z
     expansions: z.array(expansionSchema).min(1),
     cards: z.array(supplyCardSchema),
     mages: z.array(mageSchema),
+    starterCards: z.array(starterCardSchema),
     mageCards: z.array(mageCardSchema),
     nemeses: z.array(nemesisSchema),
     nemesisCards: z.array(nemesisCardSchema),
@@ -267,6 +275,22 @@ export const catalogFileSchema = z
       });
     });
 
+    const starterIds = new Set(file.starterCards.map((card) => card.id));
+    const ownCards = new Map(file.mageCards.map((card) => [card.id, card]));
+    file.mages.forEach((mage, index) => {
+      for (const zone of ['startingHand', 'startingDeck'] as const) {
+        mage[zone].forEach((cardId, position) => {
+          const own = ownCards.get(cardId);
+          if (starterIds.has(cardId) || (own && !own.side && own.mageIds.includes(mage.id))) return;
+          context.addIssue({
+            code: 'custom',
+            message: `"${mage.id}" cannot start with "${cardId}"`,
+            path: ['mages', index, zone, position],
+          });
+        });
+      }
+    });
+
     const nemeses = new Map(file.nemeses.map((nemesis) => [nemesis.id, nemesis]));
     file.nemesisCards.forEach(({ nemesisId, expansionId }, index) => {
       if (nemesisId === undefined) return;
@@ -288,6 +312,6 @@ export function parseCatalog(data: unknown): Catalog {
   if (!result.success) {
     throw new Error(`Invalid card catalogue:\n${z.prettifyError(result.error)}`);
   }
-  const { expansions, cards, mages, mageCards, nemeses, nemesisCards } = result.data;
-  return { expansions, cards, mages, mageCards, nemeses, nemesisCards };
+  const { expansions, cards, mages, starterCards, mageCards, nemeses, nemesisCards } = result.data;
+  return { expansions, cards, mages, starterCards, mageCards, nemeses, nemesisCards };
 }

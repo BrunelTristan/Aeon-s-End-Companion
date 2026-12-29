@@ -79,7 +79,7 @@ describe('JsonCatalogRepository with the bundled data', () => {
       catalog.expansions,
       catalog.cards,
       catalog.mages,
-      catalog.mageCards,
+      [...catalog.starterCards, ...catalog.mageCards],
       catalog.nemeses,
       catalog.nemesisCards,
     ]) {
@@ -126,6 +126,32 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
     expect(mageCards).toHaveLength(239);
     expect(mageCards.filter((card) => card.side)).toHaveLength(105);
+  });
+
+  it('gives every mage 10 starting cards, with each of their unique cards that is not a side card', async () => {
+    const { mages, mageCards, starterCards } = await catalogPromise;
+    expect(starterCards.map(({ id, type, cost }) => [id, type, cost])).toEqual([
+      ['Crystal', 'gem', 0],
+      ['Spark', 'spell', 0],
+    ]);
+    for (const { name, text } of starterCards) {
+      for (const language of LANGUAGES) expect(name[language] && text[language]).toBeTruthy();
+    }
+    for (const { id, startingHand, startingDeck } of mages) {
+      const cards = [...startingHand, ...startingDeck];
+      expect(cards, id).toHaveLength(10);
+      const own = mageCards.filter((card) => !card.side && card.mageIds.includes(id));
+      expect(cards, id).toEqual(expect.arrayContaining(own.map((card) => card.id)));
+    }
+    const adelheim = mages.find(({ id }) => id === 'Adelheim');
+    expect(adelheim?.startingHand).toEqual([
+      'AmethystShard',
+      'Crystal',
+      'Crystal',
+      'Spark',
+      'Spark',
+    ]);
+    expect(adelheim?.startingDeck).toEqual(Array(5).fill('Crystal'));
   });
 
   it('places the breaches of the mages as on their boards', async () => {
@@ -402,9 +428,9 @@ describe('JsonCatalogRepository with the bundled data', () => {
   });
 
   it('uses only the documented text markup', async () => {
-    const { cards, mages, mageCards, nemesisCards } = await catalogPromise;
+    const { cards, mages, starterCards, mageCards, nemesisCards } = await catalogPromise;
     const texts = [
-      ...[...cards, ...mageCards, ...nemesisCards].map((card) => card.text),
+      ...[...cards, ...starterCards, ...mageCards, ...nemesisCards].map((card) => card.text),
       ...mages.map((mage) => mage.ability),
     ].flatMap((text) => LANGUAGES.map((language) => localize(text, language)));
     for (const text of texts) {
@@ -425,6 +451,7 @@ describe('JsonCatalogRepository', () => {
     expansions: [{ id: 'aeons-end', wave: 1, kind: 'standalone', name: { en: "Aeon's End" } }],
     cards: [],
     mages: [],
+    starterCards: [],
     mageCards: [],
     nemeses: [],
     nemesisCards: [],

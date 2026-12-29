@@ -36,6 +36,8 @@ export const mage = (id: string, expansionId = 'aeons-end'): Mage => ({
   ability: { en: 'Do something.' },
   charges: 4,
   breaches: ['open', 'right', 'right', 'right'],
+  startingHand: ['Crystal', 'Crystal', 'Crystal', 'Crystal', 'Spark'],
+  startingDeck: ['Crystal', 'Crystal', 'Crystal', 'Spark', 'Spark'],
 });
 
 export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end'): Nemesis => ({
@@ -96,6 +98,16 @@ export const testCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   expansions: EXPANSIONS,
   cards: fullCardPool(),
   mages: ['adelheim', 'brama', 'jian', 'kadir', 'mist'].map((id) => mage(id)),
+  starterCards: [
+    { id: 'Crystal', type: 'gem', cost: 0, name: { en: 'Crystal' }, text: { en: 'Gain 1 Æ.' } },
+    {
+      id: 'Spark',
+      type: 'spell',
+      cost: 0,
+      name: { en: 'Spark' },
+      text: { en: '**Cast:** Deal 1 damage.' },
+    },
+  ],
   mageCards: [],
   nemeses: [nemesis('rageborne', 3), nemesis('crooked-mask', 5), nemesis('blight-lord', 7)],
   nemesisCards: [nemesisCard('skewer'), nemesisCard('cleave', { nemesisId: 'rageborne' })],

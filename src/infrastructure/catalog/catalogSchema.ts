@@ -1,5 +1,6 @@
 import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
+import { BREACH_POSITIONS } from '@domain/catalog/Mage';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
 import { NEMESIS_TOKEN_SYMBOLS, SIDE_DECK_TYPES } from '@domain/catalog/Nemesis';
 import {
@@ -48,6 +49,26 @@ const supplyCardSchema = z.strictObject({
   text: localizedText,
 });
 
+const breachPosition = z.enum(BREACH_POSITIONS);
+
+const startingBreachSchema = z.union([
+  z.literal(['none', 'open']),
+  breachPosition,
+  z
+    .strictObject({ position: breachPosition, openCosts: z.array(z.int().positive()) })
+    .refine(
+      ({ position, openCosts }) =>
+        openCosts.length === BREACH_POSITIONS.length - BREACH_POSITIONS.indexOf(position),
+      { message: 'One cost per position, from the starting one', path: ['openCosts'] },
+    ),
+]);
+
+/** The usual breach I starts open: a closed one is special, and says its costs. */
+const firstBreachSchema = startingBreachSchema.refine(
+  (breach) => !BREACH_POSITIONS.some((position) => position === breach),
+  { message: 'A closed breach I needs its costs' },
+);
+
 const mageSchema = z.strictObject({
   id,
   expansionId: id,
@@ -56,6 +77,11 @@ const mageSchema = z.strictObject({
   abilityName: localizedText,
   ability: localizedText,
   charges: z.int().min(0),
+  breaches: z
+    .tuple([firstBreachSchema, startingBreachSchema, startingBreachSchema, startingBreachSchema])
+    .refine((breaches) => breaches.some((breach) => breach !== 'none'), {
+      message: 'Every mage has a breach',
+    }),
 });
 
 const mageCardSchema = z

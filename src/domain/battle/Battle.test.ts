@@ -48,7 +48,7 @@ describe('Battle', () => {
       [10, 0],
       [10, 0],
     ]);
-    expect(battle.mages[0]?.breaches.map(({ opened }) => opened)).toEqual([
+    expect(battle.mages[0]?.breaches.map((breach) => breach?.opened)).toEqual([
       true,
       false,
       false,
@@ -112,13 +112,26 @@ describe('Battle', () => {
 
   describe('breaches', () => {
     const turns = (battle: Battle) =>
-      battle.mages.map(({ breaches }) => breaches.map(({ quarterTurns }) => quarterTurns));
+      battle.mages.map(({ breaches }) => breaches.map((breach) => breach?.quarterTurns));
 
     it('changes one breach of one mage', () => {
       expect(turns(changeMageBreach(battleFor(2), 1, 2, 'focus'))).toEqual([
         [0, 0, 0, 0],
         [0, 0, 1, 0],
       ]);
+    });
+
+    it('starts as on the board of the mage, and leaves out the breaches they do not have', () => {
+      const setup = drawnFor(1);
+      const mages = setup.mages.map((mage) => ({
+        ...mage,
+        breaches: ['none', 'open', 'down', 'left'] as const,
+      }));
+      const battle = startBattle({ ...setup, mages }, random);
+      expect(turns(battle)).toEqual([[undefined, 0, 1, 2]]);
+      expect(battle.mages[0]?.breaches[1]?.opened).toBe(true);
+      expect(changeMageBreach(battle, 0, 0, 'destroy')).toEqual(battle);
+      expect(turns(drawBattleTurn(battle, random))).toEqual([[undefined, 0, 1, 2]]);
     });
 
     it('forgets which breaches were focused when the next turn is drawn', () => {
@@ -130,7 +143,11 @@ describe('Battle', () => {
       );
       const next = drawBattleTurn(focused, random);
       expect(turns(next)).toEqual(turns(focused));
-      expect(next.mages.flatMap(({ breaches }) => breaches).some(isFocusedThisTurn)).toBe(false);
+      expect(
+        next.mages
+          .flatMap(({ breaches }) => breaches)
+          .some((breach) => breach && isFocusedThisTurn(breach)),
+      ).toBe(false);
     });
   });
 

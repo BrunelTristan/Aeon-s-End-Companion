@@ -40,6 +40,7 @@ const validFile = () => ({
         en: 'Activate during your main phase:\nDiscard the top card of the nemesis deck.',
       },
       charges: 5,
+      breaches: ['open', 'right', 'down', 'down'],
     },
   ],
   mageCards: [
@@ -97,6 +98,12 @@ const withNemesisCard = (index: 0 | 1, change: object) => {
 const withMageCard = (change: object) => {
   const file = validFile();
   return { ...file, mageCards: file.mageCards.map((card) => ({ ...card, ...change })) };
+};
+
+/** The valid file with other breaches for its mage. */
+const withBreaches = (...breaches: unknown[]) => {
+  const file = validFile();
+  return { ...file, mages: file.mages.map((mage) => ({ ...mage, breaches })) };
 };
 
 describe('parseCatalog', () => {
@@ -205,6 +212,25 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withMageCard({ health: 6 }))).toThrow(/have a life/);
     expect(() => parseCatalog(withMageCard({ ...treasure, level: undefined }))).toThrow(
       /have a level/,
+    );
+  });
+
+  it('accepts missing and special breaches, with one cost per position left', () => {
+    const special = { position: 'left', openCosts: [3, 2] };
+    expect(() => parseCatalog(withBreaches('none', 'none', 'none', special))).not.toThrow();
+    expect(() =>
+      parseCatalog(withBreaches('open', 'none', 'none', { ...special, openCosts: [4, 3, 2] })),
+    ).toThrow(/One cost per position/);
+  });
+
+  it('rejects a mage without a breach, an unknown position and a closed breach I without costs', () => {
+    expect(() => parseCatalog(withBreaches('none', 'none', 'none', 'none'))).toThrow(
+      /has a breach/,
+    );
+    expect(() => parseCatalog(withBreaches('open', 'closed', 'down', 'down'))).toThrow(/breaches/);
+    expect(() => parseCatalog(withBreaches('open', 'down', 'down'))).toThrow(/breaches/);
+    expect(() => parseCatalog(withBreaches('right', 'down', 'down', 'down'))).toThrow(
+      /needs its costs/,
     );
   });
 

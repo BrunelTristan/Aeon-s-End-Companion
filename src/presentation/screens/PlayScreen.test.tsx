@@ -1308,6 +1308,28 @@ describe('PlayScreen', () => {
       expect(screen.getByRole('button', { name: /^Breach III:/ })).toBeInTheDocument();
     });
 
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('shows only the breaches that the mage has on %s', async (_, wide) => {
+      const catalog = testCatalog();
+      await startGame({
+        wide,
+        catalog: {
+          ...catalog,
+          mages: catalog.mages.map((mage) => ({
+            ...mage,
+            breaches: ['none', 'open', 'none', 'left'],
+          })),
+        },
+      });
+      for (const list of mages().getAllByRole('list', { name: 'Breaches' })) {
+        expect(within(list).getAllByRole('listitem')).toHaveLength(2);
+        expect(within(list).getByText('Breach II: Open')).toBeInTheDocument();
+        expect(within(list).getByText('Breach IV: Closed')).toBeInTheDocument();
+      }
+    });
+
     it('goes back to the breaches with another tap, without changing anything', async () => {
       await playing();
       const before = battle();
@@ -1399,7 +1421,7 @@ describe('PlayScreen', () => {
         userEvent.click(firstMage().getByRole('button', { name }));
       await press(/^Focus breach III/);
       await press(/^Open breach II /);
-      expect(battle().mages[0]?.breaches.map(({ opened }) => opened)).toEqual([
+      expect(battle().mages[0]?.breaches.map((breach) => breach?.opened)).toEqual([
         true,
         true,
         false,

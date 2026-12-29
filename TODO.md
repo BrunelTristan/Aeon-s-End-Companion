@@ -90,7 +90,7 @@ Everything is built and must work in **English** first. The **French translation
 - [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
 - [x] Market: cards left in each pile (7 gems, 5 relics or 5 spells when full), with - / + and the text of each card; a window on a phone, directly on the table on a wide screen
 - [ ] One view per zone (mage, nemesis, market), opened from the main view
-- [ ] Starting breaches of each mage in the catalogue, breach I closed included: until then, every mage starts with breach I open and the others closed
+- [x] Starting breaches of each mage in the catalogue, missing breaches and breach I closed included
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
 - [ ] Large +/- buttons, long press for ±5, or double tap
 - [ ] End-of-game screen: victory or defeat
@@ -142,7 +142,10 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Breaches: focus, open, destroy or undo it, with the usual costs; a breach focused this turn glows
   - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
   - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell
-  - [ ] Special breaches and their costs (Gygar, Lucien, Stake, Raven, …) in the catalogue
+  - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
+  - [ ] What an opened breach adds to a spell (+1 damage, Raven's Knowledge, …), and its special name
+  - [ ] Breaches gained during the game: Dezmodia's Sigil breaches, Rhys's Artificial breaches, the Phoenix breach
+  - [ ] Breaches that cannot be destroyed (Kiri, Stake)
 - [ ] Unique cards of the mages
   - [x] Card data: starting cards and side cards (swap zone, facet deck, …) of every mage of the catalogue, in English
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)

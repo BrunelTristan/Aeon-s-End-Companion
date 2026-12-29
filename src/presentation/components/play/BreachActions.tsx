@@ -26,9 +26,9 @@ export function AetherCost({ cost }: { cost: number }) {
 }
 
 /** What a breach shows while it holds no spell: open, destroyed, or what it costs to open. */
-export function BreachLabel({ breach, index }: Omit<BreachActionsProps, 'onAction'>) {
+export function BreachLabel({ breach }: Pick<BreachActionsProps, 'breach'>) {
   const t = useMessages();
-  const costs = breachCosts(breach, index);
+  const costs = breachCosts(breach);
   if (costs) {
     return (
       <span className="text-slate-300">
@@ -52,7 +52,7 @@ export function BreachLabel({ breach, index }: Omit<BreachActionsProps, 'onActio
 /** What a closed breach is paid for: focusing it, unless that costs as much as opening it. */
 export function PaidBreachActions({ breach, index, onAction }: BreachActionsProps) {
   const t = useMessages();
-  const costs = breachCosts(breach, index);
+  const costs = breachCosts(breach);
   const named = (
     <span className="sr-only">{format(t.play.thisBreach, { breach: breachNumeral(index) })}</span>
   );

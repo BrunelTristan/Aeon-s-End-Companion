@@ -112,6 +112,32 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(mageCards.filter((card) => card.side)).toHaveLength(105);
   });
 
+  it('places the breaches of the mages as on their boards', async () => {
+    const { mages } = await catalogPromise;
+    const breachesOf = (box: string) =>
+      Object.fromEntries(
+        mages
+          .filter(({ expansionId }) => expansionId === box)
+          .map(({ id, breaches }) => [id, breaches]),
+      );
+    expect(breachesOf('aeons-end')).toEqual({
+      Adelheim: ['open', 'left', 'right', 'down'],
+      Brama: ['open', 'down', 'right', 'left'],
+      Jian: ['open', 'open', 'right', 'down'],
+      Kadir: ['open', 'left', 'down', 'left'],
+      Lash: ['open', 'left', 'right', 'left'],
+      Mist: ['open', 'left', 'down', 'down'],
+      Phaedraxa: ['none', 'open', 'down', 'left'],
+      Xaxos: ['open', 'right', 'right', 'down'],
+    });
+    expect(breachesOf('southern-village')['Lucien']).toEqual([
+      'open',
+      { position: 'up', openCosts: [2] },
+      { position: 'up', openCosts: [4] },
+      { position: 'up', openCosts: [5] },
+    ]);
+  });
+
   it('has mages with several unique cards', async () => {
     const { mageCards } = await catalogPromise;
     const cardsOf = (mageId: string) =>

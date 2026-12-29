@@ -9,13 +9,7 @@ import {
   drawTurn,
   type TurnOrder,
 } from '@domain/turn-order/TurnOrder';
-import {
-  changeBreach,
-  endBreachTurn,
-  STARTING_BREACHES,
-  type Breach,
-  type BreachAction,
-} from './Breach';
+import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachAction } from './Breach';
 import { moveDeckCard, putOnDeck, showDeckCard } from './NemesisDeckMoves';
 import {
   changeCounter,
@@ -48,8 +42,8 @@ export interface MageState {
   readonly charges: number;
   /** Charges the mage's power needs, which are also the most they can have. */
   readonly maxCharges: number;
-  /** Breaches I to IV. */
-  readonly breaches: readonly Breach[];
+  /** Breaches I to IV; null for one that the mage does not have. */
+  readonly breaches: readonly (Breach | null)[];
 }
 
 /** The cards left in a market pile. */
@@ -111,7 +105,7 @@ export const startBattle = (
     life: MAGE_LIFE,
     charges: 0,
     maxCharges: mage.charges,
-    breaches: STARTING_BREACHES,
+    breaches: mage.breaches.map(startBreach),
   })),
   market: setup.market.map(({ card }) => ({
     count: PILE_SIZES[card.type],
@@ -212,7 +206,10 @@ export function drawBattleTurn(before: Battle, random: RandomSource): Battle {
     turnOrder,
     nemesisCards: nemesisCards && begin(nemesisCards),
     sideDeck: sideDeck && { ...sideDeck, lastDrawn: false },
-    mages: battle.mages.map((mage) => ({ ...mage, breaches: mage.breaches.map(endBreachTurn) })),
+    mages: battle.mages.map((mage) => ({
+      ...mage,
+      breaches: mage.breaches.map((breach) => breach && endBreachTurn(breach)),
+    })),
   };
   return drawSideCardIfDue(next, random);
 }
@@ -345,6 +342,6 @@ export const changeMageBreach = (
   withMage(battle, seat, (mage) => ({
     ...mage,
     breaches: mage.breaches.map((breach, at) =>
-      at === index ? changeBreach(breach, action) : breach,
+      breach && at === index ? changeBreach(breach, action) : breach,
     ),
   }));

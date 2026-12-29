@@ -30,6 +30,9 @@ export const en = {
     minion: 'Minion',
     power: 'Power',
   },
+  sideDeck: {
+    strike: { card: 'Strike', position: 'Strike {n} of {total}', next: 'Next strike' },
+  },
   cardTypeNoun: {
     gem: 'gem',
     relic: 'relic',
@@ -235,6 +238,9 @@ export const en = {
     nemesisTokenCount: '{name}: {n}',
     addNemesisToken: '{name}: add 1',
     removeNemesisToken: '{name}: remove 1',
+    sideCardFrom: '{n} {token} or more',
+    lastSideCardHint: 'End of the nemesis turn',
+    sideCardLoss: '{token}: remove {n}',
   },
   failure: {
     emptyCollection: 'Your collection is empty. Choose your boxes in Settings.',

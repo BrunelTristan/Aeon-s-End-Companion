@@ -206,6 +206,32 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(nemesisCards.filter(({ toDeckBottom }) => toDeckBottom)).toHaveLength(4);
   });
 
+  it('counts the side cards that a card makes its nemesis draw', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    const drawsOf = (text: string) =>
+      /\bStrikes twice\b/.test(text) ? 2 : /\bStrikes\b/.test(text) ? 1 : undefined;
+    for (const { id, text, sideDraws } of nemesisCards) {
+      expect(sideDraws, id).toBe(drawsOf(text.en));
+    }
+    const drawing = nemesisCards.filter(({ sideDraws }) => sideDraws).map(({ id }) => id);
+    expect(drawing.sort()).toEqual(['AvatarOfWrath', 'Cleave', 'RollingDeath']);
+
+    // Every nemesis with a side deck of strikes has the rule to use them, and the other way round.
+    const decks = nemesisCards.filter(({ type }) => type === 'strike');
+    for (const { id, sideDeck } of nemeses) {
+      expect(
+        decks.some(({ nemesisId }) => nemesisId === id),
+        id,
+      ).toBe(sideDeck !== undefined);
+    }
+    expect(nemeses.find(({ id }) => id === 'Rageborne')?.sideDeck).toEqual({
+      type: 'strike',
+      from: 4,
+      tokensLost: 3,
+    });
+    expect(decks).toHaveLength(6);
+  });
+
   it('has the basic nemesis cards of every box', async () => {
     const { nemesisCards } = await catalogPromise;
     const counts: Record<string, number[]> = {};

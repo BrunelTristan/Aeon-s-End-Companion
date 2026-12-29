@@ -13,6 +13,23 @@ export interface NemesisToken {
   readonly start: number | readonly [number, number, number, number];
 }
 
+/** The types of side cards that a nemesis draws during its turn, from a deck of their own. */
+export const SIDE_DECK_TYPES = ['strike'] as const;
+export type SideDeckType = (typeof SIDE_DECK_TYPES)[number];
+
+/**
+ * How a nemesis uses its side deck. Example: when Rageborne Strikes, it draws a strike card, resolves
+ * it and shuffles it back.
+ */
+export interface SideDeckRule {
+  /** The type of the side cards that make up the deck. */
+  readonly type: SideDeckType;
+  /** With this many tokens or more at the end of its turn, the nemesis draws one more side card. */
+  readonly from: number;
+  /** Tokens the nemesis loses for each side card. */
+  readonly tokensLost: number;
+}
+
 /** A nemesis. Difficulty goes from 1 (easiest) to 10, as printed on the nemesis board. */
 export interface Nemesis {
   readonly id: string;
@@ -23,4 +40,6 @@ export interface Nemesis {
   readonly health?: number | undefined;
   /** Missing for the many nemeses that collect no token. */
   readonly token?: NemesisToken | undefined;
+  /** Missing for a nemesis that draws no side card during its turn. */
+  readonly sideDeck?: SideDeckRule | undefined;
 }

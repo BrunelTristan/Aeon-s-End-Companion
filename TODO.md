@@ -129,9 +129,10 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Token counter of the nemesis: none, generic, or with its own name (Fury, husks, rubble); starting numbers in the catalogue
   - [ ] Final symbols of the nemesis tokens (`NemesisTokenIcon`) are placeholders
   - [ ] Starting tokens to check on the nemesis boards: The Wailing, The Infecter, The Wrath, Twice-Dead Prophet, The Timeless, Bishop of Scrolls and Mist Revealed (0 for now)
-  - [ ] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks, Rageborne Strikes from 4 Fury
+  - [ ] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks
   - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
-  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes), Rageborne's strike deck, Crooked Mask's corruption deck
+  - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury
+  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes), Crooked Mask's corruption deck
   - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board
@@ -158,7 +159,7 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Collection profiles, one per player's collection
 - [ ] Give mages informations on the setup phase
 - [ ] Adjust diffculity :
-  - nemesis hard rules
+  - nemesis hard rules (Rageborne loses 1 Fury instead of 3 after a strike, …)
   - game adpatation (player -2 life, gravehold -5 life, Nemesis + 10 life)
 - [ ] Promos
 

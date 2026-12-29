@@ -58,6 +58,8 @@ export interface TableProps extends CardActions, PileActions, PowerActions, Brea
   onNextCard: () => void;
   onChangeLife: (target: LifeTarget, change: number) => void;
   onChangeNemesisTokens: (change: number) => void;
+  /** Removes the tokens that the current side card costs the nemesis. */
+  onLoseSideCardTokens: () => void;
   onQuit: () => void;
 }
 

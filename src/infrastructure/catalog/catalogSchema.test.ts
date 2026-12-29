@@ -236,6 +236,16 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withNemesisCard(1, { power: 2 }))).toThrow(/power tokens/);
   });
 
+  it('requires tokens on a nemesis with a side deck', () => {
+    const sideDeck = { type: 'strike', from: 4, tokensLost: 3 };
+    const withNemesis = (changes: object) => {
+      const file = validFile();
+      return { ...file, nemeses: file.nemeses.map((nemesis) => ({ ...nemesis, ...changes })) };
+    };
+    expect(() => parseCatalog(withNemesis({ sideDeck, token: { start: 1 } }))).not.toThrow();
+    expect(() => parseCatalog(withNemesis({ sideDeck }))).toThrow(/side deck collects tokens/);
+  });
+
   it('rejects unknown fields and a wrong expansion kind', () => {
     const extraField = { ...validFile(), promos: [] };
     expect(() => parseCatalog(extraField)).toThrow(/Invalid card catalogue/);

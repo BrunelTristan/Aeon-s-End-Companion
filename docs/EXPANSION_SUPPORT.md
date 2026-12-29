@@ -82,7 +82,7 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 - **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
 - **Breaches**: every mage starts with breach I open and the others closed, at the usual costs. The starting and special breaches of each mage are not in the catalogue yet.
 - **Nemesis cards, manual**:
-  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. The side decks are not in the app yet. For the Aeon's End box, it lacks the husks with 2 life (Foul Multitudes), Rageborne's strike deck and Crooked Mask's corruption deck. The players use the physical ones.
+  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck is in the app, but not the other side decks yet. For the Aeon's End box, it lacks the husks with 2 life (Foul Multitudes) and Crooked Mask's corruption deck. The players use the physical ones.
   - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.
   - The turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet; the Aeon's End box has none. The players can reorder the turn order deck, and discard or put back its cards.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

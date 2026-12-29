@@ -10662,6 +10662,11 @@
         },
         "symbol": "fury",
         "start": 1
+      },
+      "sideDeck": {
+        "type": "strike",
+        "from": 4,
+        "tokensLost": 3
       }
     },
     {
@@ -12248,6 +12253,7 @@
       "nemesisId": "Rageborne",
       "type": "attack",
       "tier": 1,
+      "sideDraws": 1,
       "name": {
         "en": "Cleave",
         "fr": "Fendre"
@@ -12342,6 +12348,7 @@
       "nemesisId": "Rageborne",
       "type": "minion",
       "tier": 3,
+      "sideDraws": 1,
       "name": {
         "en": "Avatar of Wrath",
         "fr": "Avatar de la Colère"
@@ -12373,6 +12380,7 @@
       "nemesisId": "Rageborne",
       "type": "power",
       "tier": 3,
+      "sideDraws": 2,
       "name": {
         "en": "Rolling Death",
         "fr": "Mort Inarrêtable"

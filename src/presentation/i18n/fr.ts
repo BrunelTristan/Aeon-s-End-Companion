@@ -28,6 +28,9 @@ export const fr: Messages = {
     minion: 'Serviteur',
     power: 'Pouvoir',
   },
+  sideDeck: {
+    strike: { card: 'Frappe', position: 'Frappe {n} sur {total}', next: 'Frappe suivante' },
+  },
   cardTypeNoun: {
     gem: 'gemme',
     relic: 'relique',
@@ -234,6 +237,9 @@ export const fr: Messages = {
     nemesisTokenCount: '{name} : {n}',
     addNemesisToken: '{name} : ajouter 1',
     removeNemesisToken: '{name} : retirer 1',
+    sideCardFrom: '{n} {token} ou plus',
+    lastSideCardHint: 'Fin du tour de la némésis',
+    sideCardLoss: '{token} : retirer {n}',
   },
   failure: {
     emptyCollection: 'Votre collection est vide. Choisissez vos boîtes dans les Réglages.',

@@ -183,7 +183,7 @@ describe('Battle', () => {
     it('does not draw a turn before every nemesis card is resolved', () => {
       const nemesisTurn = drawBattleTurn(withTurns(NEMESIS, PLAYER), random);
       expect(drawBattleTurn(nemesisTurn, random)).toBe(nemesisTurn);
-      const revealed = resolveBattleCard(nemesisTurn);
+      const revealed = resolveBattleCard(nemesisTurn, random);
       expect(inPlay(revealed)).toEqual(['haze', 'skewer']);
       const playerTurn = drawBattleTurn(revealed, random);
       expect(playerTurn.turnOrder.drawn).toEqual([NEMESIS, PLAYER]);
@@ -191,7 +191,7 @@ describe('Battle', () => {
     });
 
     it('starts again with the oldest card when the nemesis plays twice in a row', () => {
-      const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random));
+      const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random), random);
       const second = drawBattleTurn(first, random);
       expect(inPlay(second)).toEqual(['haze']);
       expect(second.nemesisCards?.turn).toMatchObject({ current: 0, resolved: 0, revealed: false });
@@ -200,7 +200,7 @@ describe('Battle', () => {
     it('leaves the nemesis cards alone during a player turn', () => {
       const battle = drawBattleTurn(withTurns(PLAYER), random);
       expect(battle.nemesisCards?.turn).toBeNull();
-      expect(changeBattleCard(battle, 0, 'life', -2).nemesisCards?.inPlay[0]?.life).toBe(3);
+      expect(changeBattleCard(battle, 0, 'life', -2, random).nemesisCards?.inPlay[0]?.life).toBe(3);
       expect(inPlay(discardBattleCard(battle, 0))).toEqual([]);
     });
   });

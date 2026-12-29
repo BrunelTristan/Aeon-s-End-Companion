@@ -144,6 +144,27 @@ describe('battle use cases', () => {
     expect(dependencies.changeNemesisTokens.execute(battle, 2).nemesisTokens).toBe(3);
   });
 
+  it('starts with the side deck of the nemesis, then draws a side card', async () => {
+    const sideCard = (id: string, nemesisId: string) =>
+      nemesisCard(id, { type: 'strike', tier: 0, nemesisId });
+    const { dependencies, battle } = await startedGame(
+      [...basicNemesisCards(), sideCard('raze', 'rageborne'), sideCard('other', 'crooked-mask')],
+      {
+        ...nemesis('rageborne', 3),
+        token: { start: 4 },
+        sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+      },
+    );
+    expect(battle.sideDeck?.cards).toEqual(['raze']);
+
+    const turnOrder = { deck: [{ kind: 'nemesis' }] as const, drawn: [] };
+    const turn = dependencies.drawTurn.execute({ ...battle, turnOrder });
+    const struck = dependencies.resolveNemesisCard.execute(turn);
+    expect(struck.sideDeck?.current).toMatchObject({ cardId: 'raze', by: null });
+    expect(struck.nemesisTokens).toBe(4);
+    expect(dependencies.loseSideCardTokens.execute(struck).nemesisTokens).toBe(1);
+  });
+
   it('changes a life total', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.changeLife.execute(battle, { kind: 'gravehold' }, -2).graveholdLife).toBe(

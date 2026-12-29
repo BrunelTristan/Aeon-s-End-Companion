@@ -60,6 +60,8 @@ export interface NemesisCard {
   readonly pileEffect?: PileEffect | undefined;
   /** Its text puts it at the bottom of the nemesis deck instead of the discard pile. */
   readonly toDeckBottom?: DeckBottomRule | undefined;
+  /** How many side cards its text makes the nemesis draw, as with "Rageborne Strikes twice". */
+  readonly sideDraws?: number | undefined;
   readonly name: LocalizedText;
   /** Empty in English for the few minions printed without any rule. */
   readonly text: LocalizedText;

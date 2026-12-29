@@ -416,6 +416,148 @@ describe('PlayScreen', () => {
     );
   });
 
+  describe('side deck', () => {
+    const catalog = testCatalog({
+      nemeses: [
+        {
+          ...testNemesis('rageborne', 3),
+          token: { name: { en: 'Fury' }, symbol: 'fury', start: 1 },
+          sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+        },
+      ],
+      nemesisCards: [
+        ...basicNemesisCards(),
+        nemesisCard('raze', {
+          nemesisId: 'rageborne',
+          type: 'strike',
+          tier: 0,
+          text: { en: 'Gravehold suffers 3 damage.' },
+        }),
+      ],
+    });
+    /** A game where the nemesis plays next, with this deck and this much Fury. */
+    const playing = async (
+      deck: Parameters<typeof createNemesisPlay>[0],
+      fury: number,
+      wide: boolean,
+      inPlay = 0,
+    ) => {
+      await startGame({
+        catalog: { ...catalog, nemesisCards: [...catalog.nemesisCards, ...deck] },
+        wide,
+      });
+      const play = createNemesisPlay(deck);
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          nemesisTokens: fury,
+          nemesisCards: {
+            ...play,
+            deck: play.deck.slice(inPlay),
+            inPlay: play.deck.slice(0, inPlay),
+          },
+          turnOrder: { deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }], drawn: [] },
+        }),
+      );
+      await click(/^Draw turn/);
+    };
+    const headings = () =>
+      within(screen.getByRole('list', { name: 'Nemesis cards in play' }))
+        .getAllByRole('listitem')
+        .map((item) => {
+          const name = within(item).queryByRole('heading')?.textContent ?? 'placeholder';
+          return item.getAttribute('aria-current') ? `> ${name}` : name;
+        });
+    const cleave = nemesisCard('cleave', { sideDraws: 1, text: { en: 'rageborne Strikes.' } });
+    const skewer = nemesisCard('skewer');
+
+    it.each([{ wide: false }, { wide: true }])(
+      'draws the side card of a card right after it, without another tap (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing([cleave, skewer], 2, wide);
+        expect(headings()).toEqual(['cleave', '> raze']);
+        expect(status()).toBe('The nemesis is playing: raze');
+        expect(screen.getByText('Gravehold suffers 3 damage.')).toBeInTheDocument();
+        expect(screen.getByText('Strike · cleave')).toBeInTheDocument();
+        await click(/^Draw turn/);
+        expect(battle().nemesisTokens).toBe(2);
+        expect(screen.queryByText('raze')).not.toBeInTheDocument();
+      },
+    );
+
+    it.each([
+      { wide: false, fury: 3, loss: 3 },
+      { wide: true, fury: 2, loss: 2 },
+    ])(
+      'removes Fury with the button of the side card, once (wide screen: $wide, $fury Fury)',
+      async ({ wide, fury, loss }) => {
+        await playing([cleave, skewer], fury, wide);
+        const button = screen.getByRole('button', { name: `Fury: remove ${String(loss)}` });
+        expect(button).toHaveAttribute('aria-disabled', 'false');
+        await userEvent.click(button);
+        expect(battle().nemesisTokens).toBe(0);
+        expect(button).toHaveAttribute('aria-disabled', 'true');
+        expect(button).toHaveTextContent(`−${String(loss)}`);
+        expect(within(button).getByText('Resolved')).toBeInTheDocument();
+
+        act(() => useGameStore.getState().setBattle({ ...battle(), nemesisTokens: 5 }));
+        await userEvent.click(button);
+        expect(battle().nemesisTokens).toBe(5);
+      },
+    );
+
+    it('has no Fury to remove when the nemesis has no token left', async () => {
+      await playing([cleave, skewer], 0, false);
+      expect(headings()).toEqual(['cleave', '> raze']);
+      expect(screen.queryByRole('button', { name: /^Fury: remove/ })).not.toBeInTheDocument();
+    });
+
+    it.each([{ wide: false }, { wide: true }])(
+      'goes through both side cards of a power before the new card (wide screen: $wide)',
+      async ({ wide }) => {
+        const rolling = nemesisCard('rolling', { type: 'power', power: 1, sideDraws: 2 });
+        await playing([rolling, skewer], 6, wide, 1);
+        expect(headings()).toEqual(['rolling', '> raze', 'placeholder']);
+        expect(screen.queryByText('Triggers now!')).not.toBeInTheDocument();
+        await click('Fury: remove 3');
+        await click('Next strike Strike 1 of 2');
+        expect(screen.getByText('Strike 2 of 2 · rolling')).toBeInTheDocument();
+        await click('Fury: remove 3');
+        await click('Power done Discard it');
+        expect(headings()).toEqual(['> skewer']);
+        expect(battle().nemesisTokens).toBe(0);
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'keeps the place of the side card of the end of the turn as Fury is counted (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing([skewer, cleave], 3, wide);
+        expect(headings()).toEqual(['> skewer']);
+        if (!wide) await click('Fury: 3');
+        await click('Fury: add 1');
+        expect(headings()).toEqual(['> skewer', 'placeholder']);
+        expect(screen.getByText('4 Fury or more')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /^Draw turn/ })).not.toBeInTheDocument();
+
+        await click('Strike End of the nemesis turn');
+        expect(headings()).toEqual(['skewer', '> raze']);
+        expect(screen.getByText('Strike · 4 Fury or more')).toBeInTheDocument();
+        await click('Fury: remove 3');
+        expect(battle().nemesisTokens).toBe(1);
+        await click(/^Draw turn/);
+        expect(battle().nemesisTokens).toBe(1);
+      },
+    );
+
+    it('keeps the text of the side card on a phone while a mage is open', async () => {
+      await playing([cleave, skewer], 2, false);
+      const [first] = mages().getAllByRole('button', { expanded: false });
+      await userEvent.click(first as HTMLElement);
+      expect(screen.getByText('Gravehold suffers 3 damage.')).toBeInTheDocument();
+    });
+  });
+
   describe('charges', () => {
     /** A game where the first mage plays, with some charges. */
     const withCharges = async (charges: number, wide = false) => {

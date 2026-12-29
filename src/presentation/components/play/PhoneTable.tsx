@@ -18,6 +18,7 @@ import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { useNemesisToken } from './useNemesisToken';
+import { useShownSideDeck } from './useShownSideDeck';
 
 interface NemesisPanelProps extends Pick<
   TableProps,
@@ -25,6 +26,7 @@ interface NemesisPanelProps extends Pick<
   | 'battle'
   | 'onChangeLife'
   | 'onChangeNemesisTokens'
+  | 'onLoseSideCardTokens'
   | 'onChangeCard'
   | 'onOpenCard'
   | 'onOpenPile'
@@ -45,6 +47,7 @@ function NemesisPanel({
   onExpand,
   onChangeLife,
   onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCard,
   onOpenCard,
   onOpenPile,
@@ -53,6 +56,7 @@ function NemesisPanel({
 }: NemesisPanelProps) {
   const { nemesisLife: life, nemesisCards, turnOrder } = battle;
   const token = useNemesisToken(nemesis, battle);
+  const sideDeck = useShownSideDeck(nemesis, battle);
   const [changingTokens, setChangingTokens] = useState(false);
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
@@ -130,6 +134,8 @@ function NemesisPanel({
       {nemesisCards && (
         <PhoneNemesisCards
           play={nemesisCards}
+          sideDeck={sideDeck}
+          onLoseSideCardTokens={onLoseSideCardTokens}
           reduced={reduced}
           onChangeCard={onChangeCard}
           onOpenCard={onOpenCard}
@@ -155,6 +161,7 @@ export function PhoneTable({
   onNextCard,
   onChangeLife,
   onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCard,
   onChangeCharges,
   onActivatePower,
@@ -211,6 +218,7 @@ export function PhoneTable({
             onExpand={() => setOpenedSeat(null)}
             onChangeLife={onChangeLife}
             onChangeNemesisTokens={onChangeNemesisTokens}
+            onLoseSideCardTokens={onLoseSideCardTokens}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
             onOpenPile={onOpenPile}

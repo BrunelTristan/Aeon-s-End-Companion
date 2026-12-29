@@ -1,7 +1,7 @@
 import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
-import { NEMESIS_TOKEN_SYMBOLS } from '@domain/catalog/Nemesis';
+import { NEMESIS_TOKEN_SYMBOLS, SIDE_DECK_TYPES } from '@domain/catalog/Nemesis';
 import {
   DECK_BOTTOM_RULES,
   NEMESIS_CARD_TYPES,
@@ -93,20 +93,32 @@ const mageCardSchema = z
 
 const tokenCount = z.int().min(0);
 
-const nemesisSchema = z.strictObject({
-  id,
-  expansionId: id,
-  name: localizedText,
-  difficulty: z.int().min(1).max(10),
-  health: z.int().positive().optional(),
-  token: z
-    .strictObject({
-      name: localizedText.optional(),
-      symbol: z.enum(NEMESIS_TOKEN_SYMBOLS).optional(),
-      start: z.union([tokenCount, z.tuple([tokenCount, tokenCount, tokenCount, tokenCount])]),
-    })
-    .optional(),
-});
+const nemesisSchema = z
+  .strictObject({
+    id,
+    expansionId: id,
+    name: localizedText,
+    difficulty: z.int().min(1).max(10),
+    health: z.int().positive().optional(),
+    token: z
+      .strictObject({
+        name: localizedText.optional(),
+        symbol: z.enum(NEMESIS_TOKEN_SYMBOLS).optional(),
+        start: z.union([tokenCount, z.tuple([tokenCount, tokenCount, tokenCount, tokenCount])]),
+      })
+      .optional(),
+    sideDeck: z
+      .strictObject({
+        type: z.enum(SIDE_DECK_TYPES),
+        from: z.int().positive(),
+        tokensLost: z.int().positive(),
+      })
+      .optional(),
+  })
+  .refine(({ token, sideDeck }) => !sideDeck || token, {
+    message: 'A nemesis with a side deck collects tokens',
+    path: ['sideDeck'],
+  });
 
 const nemesisCardSchema = z
   .strictObject({
@@ -119,6 +131,7 @@ const nemesisCardSchema = z
     upgraded: z.boolean().optional(),
     pileEffect: z.enum(PILE_EFFECTS).optional(),
     toDeckBottom: z.enum(DECK_BOTTOM_RULES).optional(),
+    sideDraws: z.int().positive().optional(),
     name: localizedText,
     text: localizedOptionalText,
     health: z.int().positive().optional(),

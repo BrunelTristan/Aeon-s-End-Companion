@@ -9,6 +9,7 @@ import { ChangeNemesisCard } from '@application/battle/ChangeNemesisCard';
 import { ChangeNemesisTokens } from '@application/battle/ChangeNemesisTokens';
 import { DiscardNemesisCard } from '@application/battle/DiscardNemesisCard';
 import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard';
+import { LoseSideCardTokens } from '@application/battle/LoseSideCardTokens';
 import { MoveNemesisCard } from '@application/battle/MoveNemesisCard';
 import { PutNemesisCardOnDeck } from '@application/battle/PutNemesisCardOnDeck';
 import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
@@ -65,7 +66,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     redrawMage: new RedrawMage(pool, random),
     redrawMarketPile: new RedrawMarketPile(pool, random),
     banMarketCard: new BanMarketCard(pool, bannedCards, random),
-    startGame: new StartGame(new BuildNemesisDecks(catalog, collections, random), random),
+    startGame: new StartGame(catalog, new BuildNemesisDecks(catalog, collections, random), random),
     drawTurn: new DrawTurn(random),
     choosePlayer: new ChoosePlayer(),
     showTurnCards: new ShowTurnCards(),
@@ -74,11 +75,12 @@ export function createUseCases(ports: Ports): AppDependencies {
     returnTurnCard: new ReturnTurnCard(random),
     changeLife: new ChangeLife(),
     changeNemesisTokens: new ChangeNemesisTokens(),
+    loseSideCardTokens: new LoseSideCardTokens(),
     changeCharges: new ChangeCharges(),
     activatePower: new ActivatePower(),
     changeBreach: new ChangeBreach(),
-    resolveNemesisCard: new ResolveNemesisCard(),
-    changeNemesisCard: new ChangeNemesisCard(),
+    resolveNemesisCard: new ResolveNemesisCard(random),
+    changeNemesisCard: new ChangeNemesisCard(random),
     discardNemesisCard: new DiscardNemesisCard(),
     discardTopNemesisCard: new DiscardTopNemesisCard(),
     returnNemesisCard: new ReturnNemesisCard(),

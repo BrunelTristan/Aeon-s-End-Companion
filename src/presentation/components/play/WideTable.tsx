@@ -23,6 +23,7 @@ import { seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { useNemesisToken } from './useNemesisToken';
+import { useShownSideDeck } from './useShownSideDeck';
 import { WideNemesisCards } from './WideNemesisCards';
 
 /** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
@@ -35,6 +36,7 @@ export function WideTable({
   onNextCard,
   onChangeLife,
   onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
@@ -54,6 +56,7 @@ export function WideTable({
   const choosing = awaitsPlayer(turnOrder);
   const nemesisName = name(setup.nemesis.name);
   const token = useNemesisToken(setup.nemesis, battle);
+  const sideDeck = useShownSideDeck(setup.nemesis, battle);
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
@@ -131,6 +134,8 @@ export function WideTable({
           {nemesisCards && (
             <WideNemesisCards
               play={nemesisCards}
+              sideDeck={sideDeck}
+              onLoseSideCardTokens={onLoseSideCardTokens}
               onChangeCard={onChangeCard}
               onDiscardCard={onDiscardCard}
               onDiscardTop={onDiscardTop}

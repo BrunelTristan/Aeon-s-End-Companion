@@ -21,6 +21,8 @@ export interface DeckCard extends CardInPlay {
   readonly tier: DeckTier;
   /** When it goes to the bottom of the deck; other cards go to the discard pile. */
   readonly toDeckBottom?: DeckBottomRule;
+  /** How many side cards it makes the nemesis draw. */
+  readonly sideDraws?: number;
 }
 
 /** A card of the nemesis deck. The players know the cards they have seen, as the deck is never shuffled. */
@@ -85,7 +87,16 @@ export interface NemesisStep {
   readonly next: 'card' | 'reveal';
 }
 
-const toDeck = ({ id, type, tier, health, shield, power, toDeckBottom }: NemesisCard): DeckCard => {
+const toDeck = ({
+  id,
+  type,
+  tier,
+  health,
+  shield,
+  power,
+  toDeckBottom,
+  sideDraws,
+}: NemesisCard): DeckCard => {
   if (tier === 0 || (type !== 'attack' && type !== 'minion' && type !== 'power')) {
     throw new RangeError(`"${id}" does not go in a nemesis deck`);
   }
@@ -97,6 +108,7 @@ const toDeck = ({ id, type, tier, health, shield, power, toDeckBottom }: Nemesis
     shield: shield ?? 0,
     tokens: type === 'power' ? (power ?? 0) : null,
     ...(toDeckBottom && { toDeckBottom }),
+    ...(sideDraws && { sideDraws }),
   };
 };
 

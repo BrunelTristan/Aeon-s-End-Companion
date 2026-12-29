@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { Battle } from '@domain/battle/Battle';
-import { knowsEveryCard } from '@domain/battle/NemesisPlay';
+import { knowsBattleCards, type Battle } from '@domain/battle/Battle';
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { GameSetup, SetupFailure } from '@domain/setup/GameSetup';
 import { restoreGameSetup, saveGameSetup, type SavedGameSetup } from '@domain/setup/SavedGameSetup';
@@ -60,8 +59,7 @@ export const useGameStore = create<GameState>()(
           if (setup || !saved) return { saved: null };
           try {
             const restored = restoreGameSetup(saved, catalog);
-            const cards = battle?.nemesisCards;
-            const playable = !cards || knowsEveryCard(cards, catalog.nemesisCards);
+            const playable = battle && knowsBattleCards(battle, catalog.nemesisCards);
             return { setup: restored, saved: null, battle: restored && playable ? battle : null };
           } catch {
             return { saved: null, battle: null };
@@ -71,7 +69,7 @@ export const useGameStore = create<GameState>()(
     {
       name: 'aec-game',
       // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
-      version: 11,
+      version: 13,
       storage: createJSONStorage(() => sessionStorage),
       partialize: ({ setup, saved, battle }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,

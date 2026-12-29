@@ -7,6 +7,7 @@ import { QuitSheet } from '@presentation/components/play/QuitSheet';
 import { turnMessage } from '@presentation/components/play/tableProps';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
+import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
 import { WideTable } from '@presentation/components/play/WideTable';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -29,7 +30,9 @@ export function PlayScreen() {
   const [pileOpen, setPileOpen] = useState(false);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
-  const cards = useCardsInPlay(battle?.nemesisCards ?? null);
+  const sideCard = battle?.sideDeck?.current ?? null;
+  const cards = useCardsInPlay(battle?.nemesisCards ?? null, sideCard);
+  const findCard = useFindNemesisCard();
   const localize = useLocalize();
   const openCard = cards.find(({ card }) => card.id === openCardId);
   // A wide screen already shows the text of every power.
@@ -53,13 +56,15 @@ export function PlayScreen() {
   if (!started) return null;
 
   const turn = turnMessage(battle.turnOrder, t);
-  const resolving = cards.find(({ status }) => status === 'current');
+  const resolving = sideCard
+    ? findCard(sideCard.cardId)
+    : cards.find(({ status }) => status === 'current')?.card;
   const Table = wide ? WideTable : PhoneTable;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <h1 className="sr-only">{t.play.title}</h1>
       <p role="status" className="sr-only">
-        {resolving ? format(t.play.resolving, { turn, card: localize(resolving.card.name) }) : turn}
+        {resolving ? format(t.play.resolving, { turn, card: localize(resolving.name) }) : turn}
       </p>
       <Table
         setup={setup}
@@ -70,6 +75,7 @@ export function PlayScreen() {
         onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
         onChangeNemesisTokens={actions.changeNemesisTokens}
+        onLoseSideCardTokens={actions.loseSideCardTokens}
         onChangeCharges={actions.changeCharges}
         onActivatePower={actions.activatePower}
         onChangeBreach={actions.changeBreach}

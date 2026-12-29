@@ -8,6 +8,7 @@ import {
   type CardInPlay,
   type NemesisPlay,
 } from '@domain/battle/NemesisPlay';
+import type { CurrentSideCard } from '@domain/battle/SideDeck';
 import { isDiscardable, type NemesisCard } from '@domain/catalog/NemesisCard';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useCatalog } from '@presentation/state/appDataStore';
@@ -23,9 +24,10 @@ export interface SeenCard {
   state: CardInPlay;
   /**
    * `current` is the card the nemesis turn has reached; `resolved` only lasts for the nemesis turn.
-   * A minion or a power brought back stays `waiting`: the turn skips it.
+   * A minion or a power brought back stays `waiting`: the turn skips it. The players resolve the
+   * side card that a `drawing` card has drawn, not the card itself.
    */
-  status: 'waiting' | 'current' | 'resolved';
+  status: 'waiting' | 'current' | 'drawing' | 'resolved';
   /** To resolve now. A minion that has just been revealed is `current` but has no effect yet. */
   active: boolean;
   /** Back from the discard pile during this nemesis turn. */
@@ -40,8 +42,11 @@ export interface SeenCard {
   discardable: boolean;
 }
 
-/** The nemesis cards in play, oldest first. */
-export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
+/** The nemesis cards in play, oldest first. While a side card is resolved, none of them is current. */
+export function useCardsInPlay(
+  play: NemesisPlay | null,
+  sideCard: CurrentSideCard | null = null,
+): SeenCard[] {
   const { nemesisCards } = useCatalog();
   const t = useMessages();
   const byId = useMemo(() => {
@@ -55,7 +60,9 @@ export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
   }, [nemesisCards, t]);
   if (!play) return [];
   const current = currentCard(play);
-  const active = activeCard(play);
+  const active = sideCard ? null : activeCard(play);
+  // The side card at the end of the turn comes once every card is resolved.
+  const currentStatus = !sideCard ? 'current' : sideCard.by === null ? 'resolved' : 'drawing';
   const reached = play.turn?.current ?? 0;
   return play.inPlay.flatMap((state, index): SeenCard[] => {
     const card = byId.get(state.cardId);
@@ -69,14 +76,14 @@ export function useCardsInPlay(play: NemesisPlay | null): SeenCard[] {
         state,
         status:
           index === current
-            ? 'current'
+            ? currentStatus
             : index < reached && !(broughtBack && state.type !== 'attack')
               ? 'resolved'
               : 'waiting',
         active: index === active,
         broughtBack,
         justRevealed: broughtBack || (index === current && play.turn?.revealed === true),
-        triggered: spent && state.type === 'power',
+        triggered: spent && state.type === 'power' && sideCard?.by !== card.id,
         dead: spent && state.type === 'minion',
         discardable: isDiscardable({ type: state.type, text: card.text }),
       },

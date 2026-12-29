@@ -13,7 +13,7 @@ interface NemesisTokenBoxProps {
 
 /** The tokens of the nemesis: their name, then a box to change them like a life total. */
 export function NemesisTokenBox({
-  token: { name, look, count },
+  token: { name, look, count, limits },
   onChange,
   ...size
 }: NemesisTokenBoxProps) {
@@ -28,6 +28,8 @@ export function NemesisTokenBox({
         counter="nemesisTokens"
         name={name}
         value={count}
+        min={limits.min}
+        max={limits.max}
         onChange={onChange}
         icon={<NemesisTokenIcon look={look} />}
       />

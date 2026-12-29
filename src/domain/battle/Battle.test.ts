@@ -103,6 +103,18 @@ describe('Battle', () => {
       expect(startBattle({ ...setup, nemesis }, random).nemesisTokens).toBe(expected);
     });
 
+    it('stays within the limits of the nemesis', () => {
+      const setup = drawnFor(2);
+      const nemesis = { ...setup.nemesis, token: { start: 4, min: 2, max: 8 } };
+      const battle = startBattle({ ...setup, nemesis }, random);
+      const fewest = changeNemesisTokens(battle, -3);
+      const most = changeNemesisTokens(battle, 5);
+      expect(fewest.nemesisTokens).toBe(2);
+      expect(changeNemesisTokens(fewest, -1).nemesisTokens).toBe(2);
+      expect(most.nemesisTokens).toBe(8);
+      expect(changeNemesisTokens(most, 1).nemesisTokens).toBe(8);
+    });
+
     it('has none, and never gains any, with a nemesis that collects no token', () => {
       const battle = battleFor(2);
       expect(battle.nemesisTokens).toBeNull();

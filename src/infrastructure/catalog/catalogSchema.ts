@@ -131,7 +131,14 @@ const nemesisSchema = z
         name: localizedText.optional(),
         symbol: z.enum(NEMESIS_TOKEN_SYMBOLS).optional(),
         start: z.union([tokenCount, z.tuple([tokenCount, tokenCount, tokenCount, tokenCount])]),
+        min: z.int().positive().optional(),
+        max: z.int().positive().optional(),
       })
+      .refine(
+        ({ start, min = 0, max = Infinity }) =>
+          [start].flat().every((count) => count >= min && count <= max),
+        { message: 'A nemesis starts with a number of tokens within its limits', path: ['start'] },
+      )
       .optional(),
     sideDeck: z
       .strictObject({

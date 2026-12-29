@@ -506,6 +506,23 @@ describe('PlayScreen', () => {
       ]);
     });
 
+    it.each([false, true])('stops at the limits of the nemesis (wide screen: %s)', async (wide) => {
+      await startGame({ catalog: withToken({ start: 3, min: 2, max: 4 }), wide });
+      if (!wide) await click('Nemesis tokens: 3');
+      const remove = screen.getByRole('button', { name: 'Nemesis tokens: remove 1' });
+      const add = screen.getByRole('button', { name: 'Nemesis tokens: add 1' });
+      expect(remove).toHaveAttribute('aria-disabled', 'false');
+      expect(add).toHaveAttribute('aria-disabled', 'false');
+
+      await userEvent.dblClick(remove);
+      expect(battle().nemesisTokens).toBe(2);
+      expect(remove).toHaveAttribute('aria-disabled', 'true');
+
+      await userEvent.tripleClick(add);
+      expect(battle().nemesisTokens).toBe(4);
+      expect(add).toHaveAttribute('aria-disabled', 'true');
+    });
+
     it('calls the generic ones nemesis tokens', async () => {
       await startGame({ catalog: withToken({ start: 0 }) });
       expect(screen.getByRole('button', { name: 'Nemesis tokens: 0' })).toBeInTheDocument();

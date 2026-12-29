@@ -10,8 +10,10 @@ interface SplitCounterProps {
   counter?: CardCounter | 'nemesisTokens' | 'pileCards';
   /** Null when the card's text has yet to set it. */
   value: number | null;
+  /** The fewest they can have. */
+  min?: number | undefined;
   /** The most they can have, if there is a limit. */
-  max?: number;
+  max?: number | undefined;
   /** Writes the limit after the number. */
   showMax?: boolean;
   onChange: (change: number) => void;
@@ -30,6 +32,7 @@ export function SplitCounter({
   name,
   counter = 'life',
   value,
+  min = 0,
   max = Infinity,
   showMax = false,
   onChange,
@@ -57,7 +60,7 @@ export function SplitCounter({
       <button
         type="button"
         aria-label={format(labels.remove, { name })}
-        aria-disabled={!value}
+        aria-disabled={value === null || value <= min}
         onClick={() => onChange(-1)}
         className={`${HALF} left-0 justify-start bg-linear-to-r`}
       >

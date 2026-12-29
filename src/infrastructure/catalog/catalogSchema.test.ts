@@ -262,12 +262,20 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withNemesisCard(1, { power: 2 }))).toThrow(/power tokens/);
   });
 
+  const withNemesis = (changes: object) => {
+    const file = validFile();
+    return { ...file, nemeses: file.nemeses.map((nemesis) => ({ ...nemesis, ...changes })) };
+  };
+
+  it('requires a nemesis to start with a number of tokens within its limits', () => {
+    const withToken = (token: object) => () => parseCatalog(withNemesis({ token }));
+    expect(withToken({ start: 4, min: 2, max: 8 })).not.toThrow();
+    expect(withToken({ start: 1, min: 2 })).toThrow(/within its limits/);
+    expect(withToken({ start: [2, 2, 3, 2], max: 2 })).toThrow(/within its limits/);
+  });
+
   it('requires tokens on a nemesis with a side deck', () => {
     const sideDeck = { type: 'strike', from: 4, tokensLost: 3 };
-    const withNemesis = (changes: object) => {
-      const file = validFile();
-      return { ...file, nemeses: file.nemeses.map((nemesis) => ({ ...nemesis, ...changes })) };
-    };
     expect(() => parseCatalog(withNemesis({ sideDeck, token: { start: 1 } }))).not.toThrow();
     expect(() => parseCatalog(withNemesis({ sideDeck }))).toThrow(/side deck collects tokens/);
   });

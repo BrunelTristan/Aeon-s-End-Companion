@@ -1,3 +1,4 @@
+import type { NemesisTokenLimits } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import { PILE_SIZES } from '@domain/market/pileSizes';
 import type { GameSetup } from '@domain/setup/GameSetup';
@@ -63,6 +64,8 @@ export interface Battle {
   readonly nemesisLife: number | null;
   /** Fury, husks, … or generic tokens. Null for a nemesis that collects none. */
   readonly nemesisTokens: number | null;
+  /** The fewest and the most tokens the nemesis can have. Empty without a rule about it. */
+  readonly nemesisTokenLimits: NemesisTokenLimits;
   /** Null when the players use their own nemesis deck. */
   readonly nemesisCards: NemesisPlay | null;
   /** Null for a nemesis without a side deck, or when the players use their own cards. */
@@ -99,6 +102,7 @@ export const startBattle = (
   graveholdLife: GRAVEHOLD_LIFE,
   nemesisLife: setup.nemesis.health ?? null,
   nemesisTokens: startingTokens(setup),
+  nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
   nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
   sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
   mages: setup.mages.map((mage) => ({
@@ -122,10 +126,11 @@ export type BattleStep =
   /** The nemesis has enough tokens to draw a side card at the end of its turn. */
   | { readonly next: 'last-side-card' };
 
-/** The tokens the current side card costs the nemesis, already removed or not: never more than it has. */
-export const sideCardLoss = ({ sideDeck, nemesisTokens }: Battle): number =>
+/** The tokens the current side card costs the nemesis, already removed or not: never more than it can lose. */
+export const sideCardLoss = ({ sideDeck, nemesisTokens, nemesisTokenLimits }: Battle): number =>
   sideDeck?.current
-    ? (sideDeck.current.tokensLost ?? Math.min(sideDeck.rule.tokensLost, nemesisTokens ?? 0))
+    ? (sideDeck.current.tokensLost ??
+      Math.min(sideDeck.rule.tokensLost, (nemesisTokens ?? 0) - (nemesisTokenLimits.min ?? 0)))
     : 0;
 
 /** The players removed the tokens of the current side card. */
@@ -274,8 +279,8 @@ export const knowsBattleCards = (
   (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
   (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId)));
 
-const changed = (value: number, change: number, max: number): number =>
-  Math.min(max, Math.max(0, value + change));
+const changed = (value: number, change: number, max: number, min = 0): number =>
+  Math.min(max, Math.max(min, value + change));
 
 const withMage = (
   battle: Battle,
@@ -303,11 +308,13 @@ export function changeLife(battle: Battle, target: LifeTarget, change: number): 
   }
 }
 
-/** Adds or removes tokens of the nemesis. Never below 0; changes nothing if it collects none. */
-export const changeNemesisTokens = (battle: Battle, change: number): Battle =>
-  battle.nemesisTokens === null
-    ? battle
-    : { ...battle, nemesisTokens: changed(battle.nemesisTokens, change, Infinity) };
+/** Adds or removes tokens of the nemesis, within its limits. Changes nothing if it collects none. */
+export function changeNemesisTokens(battle: Battle, change: number): Battle {
+  const { nemesisTokens, nemesisTokenLimits } = battle;
+  if (nemesisTokens === null) return battle;
+  const { min, max = Infinity } = nemesisTokenLimits;
+  return { ...battle, nemesisTokens: changed(nemesisTokens, change, max, min) };
+}
 
 /** Adds or removes charges of a mage. Never below 0, nor more than their power needs. */
 export const changeCharges = (battle: Battle, seat: number, change: number): Battle =>

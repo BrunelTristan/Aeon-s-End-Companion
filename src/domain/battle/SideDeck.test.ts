@@ -110,6 +110,9 @@ describe('SideDeck', () => {
     expect(sideCardLoss(turn)).toBe(loss);
     expect(loseSideCardTokens(turn).nemesisTokens).toBe(0);
     expect(changeNemesisTokens(turn, -99).nemesisTokens).toBe(0);
+    const limited = { ...turn, nemesisTokens: 3, nemesisTokenLimits: { min: 2 } };
+    expect(sideCardLoss(limited)).toBe(1);
+    expect(loseSideCardTokens(limited).nemesisTokens).toBe(2);
   });
 
   it('shuffles the side card back: the same card can be drawn again', () => {

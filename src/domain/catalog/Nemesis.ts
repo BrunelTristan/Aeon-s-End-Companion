@@ -4,8 +4,16 @@ import type { LocalizedText } from '@domain/shared/Language';
 export const NEMESIS_TOKEN_SYMBOLS = ['fury', 'husk'] as const;
 export type NemesisTokenSymbol = (typeof NEMESIS_TOKEN_SYMBOLS)[number];
 
+/** How many tokens a nemesis can have, whatever adds or removes them. */
+export interface NemesisTokenLimits {
+  /** The fewest it can have; 0 when missing. */
+  readonly min?: number | undefined;
+  /** The most it can have; no limit when missing. */
+  readonly max?: number | undefined;
+}
+
 /** What a nemesis collects during the game, counted on its board. */
-export interface NemesisToken {
+export interface NemesisToken extends NemesisTokenLimits {
   /** Its own name, such as "Fury". Missing for the generic "nemesis token". */
   readonly name?: LocalizedText | undefined;
   readonly symbol?: NemesisTokenSymbol | undefined;

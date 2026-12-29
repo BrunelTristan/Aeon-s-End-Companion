@@ -204,6 +204,15 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
+  it('limits the tokens of the nemeses whose board says so', async () => {
+    const { nemeses } = await catalogPromise;
+    const limited = nemeses.filter(({ token }) => token?.min ?? token?.max);
+    expect(limited.map(({ id, token }) => [id, token?.min, token?.max])).toEqual([
+      ['CarapaceQueen', undefined, 15],
+      ['MagusOfCloaks', 2, 8],
+    ]);
+  });
+
   it('marks the cards whose text the app can apply to the nemesis deck or discard pile', async () => {
     const { nemesisCards } = await catalogPromise;
     const effectOf = (text: string) => {

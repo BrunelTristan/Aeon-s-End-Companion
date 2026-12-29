@@ -10758,7 +10758,8 @@
           "fr": "Bogues"
         },
         "symbol": "husk",
-        "start": 2
+        "start": 2,
+        "max": 15
       }
     },
     {
@@ -10867,7 +10868,9 @@
       "difficulty": 7,
       "health": 35,
       "token": {
-        "start": 4
+        "start": 4,
+        "min": 2,
+        "max": 8
       }
     },
     {

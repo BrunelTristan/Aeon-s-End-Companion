@@ -56,16 +56,13 @@ export function SettingsScreen() {
           </div>
         </Section>
 
-        {collection && (
-          <Section title={t.collection.title}>
-            <CollectionEditor
-              expansions={catalog.expansions}
-              collection={collection}
-              onChange={changeCollection}
-              headingLevel={3}
-            />
-          </Section>
-        )}
+        <Section title={t.collection.title}>
+          <CollectionEditor
+            expansions={catalog.expansions}
+            collection={collection}
+            onChange={changeCollection}
+          />
+        </Section>
 
         <Section title={t.settings.bannedCards}>
           {banned?.length === 0 && (

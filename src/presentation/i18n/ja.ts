@@ -169,9 +169,6 @@ export const ja: Messages = {
     power: 'パワー{n}：',
   },
   collection: {
-    firstLaunchTitle: 'どのボックスを持っていますか？',
-    firstLaunchHint:
-      'ウェーブをタップするとそのボックスをすべて選べます。1つずつ選ぶこともできます。後から「設定」で変更できます。',
     title: 'コレクション',
     selectAll: 'すべて選択',
     clear: '選択を解除',
@@ -183,8 +180,6 @@ export const ja: Messages = {
     noStandalone:
       '単独で遊べるボックスが選ばれていません。遊ぶには、単独で遊べるボックスの基本カード（水晶、スパーク、ネメシスカード）が必要です。',
     empty: 'ボックスを1つ以上選んでください。',
-    continueOne: 'ボックス1個で続ける',
-    continueMany: 'ボックス{count}個で続ける',
   },
   prepare: {
     title: '新しいゲーム',

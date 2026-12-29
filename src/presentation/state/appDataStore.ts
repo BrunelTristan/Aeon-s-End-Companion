@@ -1,23 +1,27 @@
 import { create } from 'zustand';
 import type { Catalog } from '@domain/catalog/Catalog';
-import type { Collection } from '@domain/collection/Collection';
+import { Collection } from '@domain/collection/Collection';
 
 interface AppData {
   status: 'loading' | 'ready' | 'error';
   catalog: Catalog | null;
-  /** null once loaded means the app is opened for the first time. */
-  collection: Collection | null;
+  /** Empty until the player chooses boxes in Settings. */
+  collection: Collection;
 }
 
 interface AppDataState extends AppData {
-  loaded: (catalog: Catalog, collection: Collection | null) => void;
+  loaded: (catalog: Catalog, collection: Collection) => void;
   /** The same catalogue, with the texts of one more language. */
   translated: (catalog: Catalog) => void;
   failed: () => void;
   setCollection: (collection: Collection) => void;
 }
 
-export const INITIAL_APP_DATA: AppData = { status: 'loading', catalog: null, collection: null };
+export const INITIAL_APP_DATA: AppData = {
+  status: 'loading',
+  catalog: null,
+  collection: Collection.empty(),
+};
 
 /** The catalogue and the collection, loaded once when the app starts. */
 export const useAppDataStore = create<AppDataState>()((set) => ({

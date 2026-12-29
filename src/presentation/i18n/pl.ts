@@ -173,9 +173,6 @@ export const pl: Messages = {
     power: 'Moc {n}:',
   },
   collection: {
-    firstLaunchTitle: 'Które pudełka posiadasz?',
-    firstLaunchHint:
-      'Dotknij fali, aby wziąć wszystkie jej pudełka, lub dotykaj pudełek po kolei. Możesz to później zmienić w Ustawieniach.',
     title: 'Kolekcja',
     selectAll: 'Zaznacz wszystko',
     clear: 'Wyczyść',
@@ -187,8 +184,6 @@ export const pl: Messages = {
     noStandalone:
       'Nie wybrano samodzielnego pudełka. Do gry potrzebne są podstawowe karty (Kryształy, Iskry, karty Nemezis) z samodzielnego pudełka.',
     empty: 'Wybierz co najmniej jedno pudełko.',
-    continueOne: 'Dalej (1 pudełko)',
-    continueMany: 'Dalej (pudełka: {count})',
   },
   prepare: {
     title: 'Nowa gra',

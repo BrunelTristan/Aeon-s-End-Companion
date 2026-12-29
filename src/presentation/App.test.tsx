@@ -9,25 +9,34 @@ import { constantRandom, testCatalog } from '../test/catalogFixtures';
 import { renderApp } from '../test/renderApp';
 
 describe('App', () => {
-  it('asks for the collection on first launch, then shows the main page', async () => {
+  it('opens the main page on first launch, in the language of the player', async () => {
+    renderApp({ collection: null, locale: 'fr' });
+    expect(await screen.findByRole('button', { name: 'Nouvelle partie' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Réglages' })).toBeInTheDocument();
+  });
+
+  it('explains that a new game needs boxes, until some are chosen in Settings', async () => {
     const { ports } = renderApp({ collection: null });
-    expect(
-      await screen.findByRole('heading', { name: 'Which boxes do you own?' }),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('Wave 1');
-    const continueButton = screen.getByRole('button', { name: 'Continue with 0 boxes' });
-    expect(continueButton).toBeDisabled();
+    await userEvent.click(await screen.findByRole('button', { name: 'New game' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Your collection is empty. Choose your boxes in Settings.',
+    );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Wave 1: all boxes' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Continue with 3 boxes' }));
-
-    expect(await screen.findByRole('button', { name: 'New game' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Wave 1: all boxes' }));
     expect(ports.collections.collection?.expansionIds).toEqual([
       'aeons-end',
       'the-depths',
       'the-nameless',
     ]);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    const draw = await screen.findByRole('button', { name: 'Draw the game' });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    await userEvent.click(draw);
+    expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
   });
 
   it('draws a game in one tap with the default choices', async () => {

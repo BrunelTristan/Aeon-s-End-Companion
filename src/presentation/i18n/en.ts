@@ -178,9 +178,6 @@ export const en = {
     power: 'Power {n}:',
   },
   collection: {
-    firstLaunchTitle: 'Which boxes do you own?',
-    firstLaunchHint:
-      'Tap a wave to take all its boxes, or tap boxes one by one. You can change this later in Settings.',
     title: 'Collection',
     selectAll: 'Select all',
     clear: 'Clear',
@@ -192,8 +189,6 @@ export const en = {
     noStandalone:
       'No standalone box selected. You will need the basic cards (crystals, sparks, nemesis cards) of a standalone box to play.',
     empty: 'Select at least one box.',
-    continueOne: 'Continue with 1 box',
-    continueMany: 'Continue with {count} boxes',
   },
   prepare: {
     title: 'New game',

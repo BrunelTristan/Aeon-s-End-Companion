@@ -1,7 +1,7 @@
-import type { Collection } from '@domain/collection/Collection';
+import { Collection } from '@domain/collection/Collection';
 import type { CollectionRepository } from './CollectionRepository';
 
-/** Returns the saved collection, or null on first launch. */
+/** Returns the saved collection, empty until the player chooses boxes. */
 export class GetCollection {
   private readonly collections: CollectionRepository;
 
@@ -9,7 +9,7 @@ export class GetCollection {
     this.collections = collections;
   }
 
-  execute(): Promise<Collection | null> {
-    return this.collections.load();
+  async execute(): Promise<Collection> {
+    return (await this.collections.load()) ?? Collection.empty();
   }
 }

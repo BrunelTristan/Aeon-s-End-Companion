@@ -170,9 +170,6 @@ export const fr: Messages = {
     power: 'Puissance {n} :',
   },
   collection: {
-    firstLaunchTitle: 'Quelles boîtes avez-vous ?',
-    firstLaunchHint:
-      'Touchez une vague pour prendre toutes ses boîtes, ou touchez les boîtes une par une. Vous pourrez changer cela plus tard dans les Réglages.',
     title: 'Collection',
     selectAll: 'Tout prendre',
     clear: 'Tout retirer',
@@ -184,8 +181,6 @@ export const fr: Messages = {
     noStandalone:
       "Aucune boîte autonome choisie. Pour jouer, il vous faudra les cartes de base (cristaux, étincelles, cartes némésis) d'une boîte autonome.",
     empty: 'Choisissez au moins une boîte.',
-    continueOne: 'Continuer avec 1 boîte',
-    continueMany: 'Continuer avec {count} boîtes',
   },
   prepare: {
     title: 'Nouvelle partie',

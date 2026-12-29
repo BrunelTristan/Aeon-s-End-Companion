@@ -4,7 +4,6 @@ import { loadMessages, useMessagesStore } from './i18n/messagesStore';
 import { useMessages } from './i18n/useMessages';
 import { useRoute } from './navigation/router';
 import { AboutScreen } from './screens/AboutScreen';
-import { FirstLaunchScreen } from './screens/FirstLaunchScreen';
 import { GameScreen } from './screens/GameScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -47,7 +46,6 @@ export function App() {
   const locale = usePreferencesStore((state) => state.locale);
   const hasMessages = useMessagesStore((loaded) => locale in loaded);
   const status = useAppDataStore((state) => state.status);
-  const collection = useAppDataStore((state) => state.collection);
   const route = useRoute();
   useAppData();
 
@@ -71,13 +69,6 @@ export function App() {
         <p role="alert" className="m-auto px-6 text-center text-red-200">
           {t.app.loadError}
         </p>
-      </Shell>
-    );
-  }
-  if (collection === null) {
-    return (
-      <Shell>
-        <FirstLaunchScreen />
       </Shell>
     );
   }

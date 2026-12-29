@@ -175,9 +175,6 @@ export const de: Messages = {
     power: 'Zeit {n}:',
   },
   collection: {
-    firstLaunchTitle: 'Welche Boxen besitzt du?',
-    firstLaunchHint:
-      'Tippe auf eine Welle, um alle ihre Boxen zu nehmen, oder tippe die Boxen einzeln an. Du kannst das später in den Einstellungen ändern.',
     title: 'Sammlung',
     selectAll: 'Alle auswählen',
     clear: 'Leeren',
@@ -189,8 +186,6 @@ export const de: Messages = {
     noStandalone:
       'Keine eigenständige Box ausgewählt. Zum Spielen brauchst du die Grundkarten (Splitter, Funken, Erzfeind-Karten) einer eigenständigen Box.',
     empty: 'Wähle mindestens eine Box.',
-    continueOne: 'Weiter mit 1 Box',
-    continueMany: 'Weiter mit {count} Boxen',
   },
   prepare: {
     title: 'Neue Partie',

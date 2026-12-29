@@ -57,8 +57,14 @@ export function useGameActions() {
       banCard: (index: number) =>
         withSetup((setup) => dependencies.banMarketCard.execute(setup, index)),
       clearFailure: () => store().setFailure(null),
-      /** The collection changed: reload the choices so they only name owned content. */
-      forgetChoices: () => store().setChoices(null),
+      /**
+       * The collection changed: reload the choices so they only name owned content, and drop the
+       * failure of the last draw, which may no longer be true.
+       */
+      forgetChoices(): void {
+        store().setChoices(null);
+        store().setFailure(null);
+      },
     };
   }, [dependencies]);
 }

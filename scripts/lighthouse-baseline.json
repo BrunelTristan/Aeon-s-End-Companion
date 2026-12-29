@@ -1,10 +1,5 @@
 {
   "phone": {
-    "first-launch": {
-      "performance": 97,
-      "accessibility": 100,
-      "best-practices": 100
-    },
     "prepare": {
       "performance": 99,
       "accessibility": 100,
@@ -42,11 +37,6 @@
     }
   },
   "computer": {
-    "first-launch": {
-      "performance": 100,
-      "accessibility": 100,
-      "best-practices": 100
-    },
     "prepare": {
       "performance": 100,
       "accessibility": 100,

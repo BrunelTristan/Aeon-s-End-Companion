@@ -80,9 +80,9 @@ async function clickButton(page, text) {
 
 /** Owns every box and draws a game, so that the other screens have real content. */
 async function prepareGame(page, url) {
-  await page.goto(url);
+  await page.goto(`${url}#/settings`);
   await clickButton(page, 'Select all');
-  await clickButton(page, 'Continue');
+  await page.goto(`${url}#/`);
   await clickButton(page, 'New game');
   await clickButton(page, 'Draw the game');
   await page.waitForFunction(() => location.hash === '#/game', { timeout: STEP_TIMEOUT });
@@ -162,7 +162,7 @@ try {
 
   // One device at a time: audits running together would slow each other down.
   for (const device of Object.keys(DEVICES)) {
-    // A new context has empty storage, so each device starts from the first launch.
+    // A new context has empty storage, so each device starts without boxes nor game.
     const context = await browser.createBrowserContext();
     const page = await context.newPage();
     results[device] = {};
@@ -176,7 +176,6 @@ try {
       failed.forEach((line) => console.log(`    - ${line}`));
     };
 
-    await check('first-launch', '#/', 'Which boxes do you own?');
     await prepareGame(page, url);
     await check('prepare', '#/prepare', 'New game');
     await check('game', '#/game', 'Your game');

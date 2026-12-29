@@ -10,7 +10,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 ## Mechanics
 
-- **Manual**: the app has the controls the players need to apply every effect by hand, on a phone too
+- **Manual**: the app has the controls the players need to apply every effect by hand, on a phone too. The tokens and side decks of a mage or nemesis (husks, Fury, strikes, corruptions, …) must be in the app: using the physical ones does not count
 - **Automatic**: the app applies every effect by itself
 
 | Wave | Box                    | Mage: manual | Mage: automatic | Nemesis: manual | Nemesis: automatic |
@@ -80,6 +80,9 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 ## What is missing
 
 - **Mage cards**: the catalogue has them all in English, but the app does not show or use them yet.
-- **Breaches**: every mage starts with breach I open and the others closed, at the usual costs. The starting and special breaches of each mage are not in the catalogue yet.
-- **Nemesis cards, manual**: the turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet. The players can reorder the deck, and discard or put back its cards.
+- **Breaches**: every mage starts with the breaches of their board, special costs included. Three things are not in the app yet: what an opened breach adds to a spell (+1 damage, a charge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
+- **Nemesis cards, manual**:
+  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck is in the app, but not the other side decks yet. For the Aeon's End box, it lacks the husks with 2 life (Foul Multitudes) and Crooked Mask's corruption deck. The players use the physical ones.
+  - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.
+  - The turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet; the Aeon's End box has none. The players can reorder the turn order deck, and discard or put back its cards.
 - **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.

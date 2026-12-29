@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { renderApp } from '../../test/renderApp';
 
 const drawGame = async () => {
-  const test = renderApp();
+  const test = renderApp({ at: 'prepare' });
   await userEvent.click(await screen.findByRole('button', { name: 'Draw the game' }));
   await screen.findByRole('heading', { name: 'Your game' });
   return test;
@@ -38,6 +38,7 @@ describe('GameScreen', () => {
     expect(ports.bannedCards.cardIds.size).toBe(1);
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
 
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
     await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
     const [bannedId] = [...ports.bannedCards.cardIds];
     expect(bannedName).toContain(bannedId);
@@ -65,7 +66,7 @@ describe('GameScreen', () => {
   });
 
   it('keeps chosen items: no die, a lock', async () => {
-    renderApp();
+    renderApp({ at: 'prepare' });
     await userEvent.click(await screen.findByRole('button', { name: /Random nemesis/ }));
     await userEvent.click(screen.getByRole('button', { name: /rageborne/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Draw the game' }));

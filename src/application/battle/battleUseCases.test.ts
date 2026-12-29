@@ -2,15 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import { Collection } from '@domain/collection/Collection';
 import { createNemesisPlay, startNemesisTurn } from '@domain/battle/NemesisPlay';
+import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import { basicNemesisCards, nemesis, nemesisCard, testCatalog } from '../../test/catalogFixtures';
 import { createTestDependencies } from '../../test/testDependencies';
 
-async function startedGame(nemesisCards?: readonly NemesisCard[]) {
+async function startedGame(
+  nemesisCards?: readonly NemesisCard[],
+  rageborne: Nemesis = nemesis('rageborne', 3),
+) {
   const { dependencies } = createTestDependencies({
     collection: Collection.of(['aeons-end']),
     catalog: testCatalog({
-      nemeses: [nemesis('rageborne', 3)],
+      nemeses: [rageborne],
       ...(nemesisCards && { nemesisCards }),
     }),
   });
@@ -55,6 +59,12 @@ describe('battle use cases', () => {
     expect(battle.nemesisCards).toBeNull();
   });
 
+  it('takes a card from a market pile', async () => {
+    const { dependencies, battle } = await startedGame();
+    const [pile] = dependencies.changeMarketPile.execute(battle, 0, -1).market;
+    expect(pile).toEqual({ count: 6, max: 7 });
+  });
+
   it('resolves, changes and discards nemesis cards', async () => {
     const { dependencies, battle } = await startedGame();
     const play = createNemesisPlay([
@@ -68,6 +78,28 @@ describe('battle use cases', () => {
     expect(discarded.nemesisCards?.inPlay).toHaveLength(1);
     const turn = { ...inPlay, nemesisCards: startNemesisTurn(inPlay.nemesisCards) };
     expect(dependencies.resolveNemesisCard.execute(turn).nemesisCards?.turn?.current).toBe(1);
+  });
+
+  it('discards the top card of the nemesis deck, then puts it into play', async () => {
+    const { dependencies, battle } = await startedGame();
+    const nemesisCards = createNemesisPlay([nemesisCard('haze', { type: 'minion', health: 5 })]);
+    const discarded = dependencies.discardTopNemesisCard.execute({ ...battle, nemesisCards });
+    expect(discarded.nemesisCards).toMatchObject({ deck: [], discarded: [{ cardId: 'haze' }] });
+    const back = dependencies.returnNemesisCard.execute(discarded, 0);
+    expect(back.nemesisCards).toMatchObject({ inPlay: [{ cardId: 'haze' }], discarded: [] });
+  });
+
+  it('shows and moves cards of the nemesis deck, and puts one in play on top', async () => {
+    const { dependencies, battle } = await startedGame();
+    const play = createNemesisPlay(['haze', 'skewer', 'topple'].map((id) => nemesisCard(id)));
+    const [haze, ...deck] = play.deck;
+    const start = { ...battle, nemesisCards: { ...play, deck, inPlay: haze ? [haze] : [] } };
+    const shown = dependencies.showNemesisCard.execute(start, 0);
+    expect(shown.nemesisCards?.deck[0]).toMatchObject({ cardId: 'skewer', seen: true });
+    const moved = dependencies.moveNemesisCard.execute(shown, 1, 0);
+    expect(moved.nemesisCards?.deck).toMatchObject([{ cardId: 'topple' }, { cardId: 'skewer' }]);
+    const back = dependencies.putNemesisCardOnDeck.execute(moved, 0);
+    expect(back.nemesisCards).toMatchObject({ inPlay: [], deck: [{ cardId: 'haze' }, {}, {}] });
   });
 
   it('draws a turn', async () => {
@@ -108,6 +140,35 @@ describe('battle use cases', () => {
     const { dependencies, battle } = await startedGame();
     const focused = dependencies.changeBreach.execute(battle, 0, 1, 'focus');
     expect(focused.mages[0]?.breaches[1]?.quarterTurns).toBe(1);
+  });
+
+  it('changes the tokens of the nemesis', async () => {
+    const { dependencies, battle } = await startedGame(undefined, {
+      ...nemesis('rageborne', 3),
+      token: { start: 1 },
+    });
+    expect(dependencies.changeNemesisTokens.execute(battle, 2).nemesisTokens).toBe(3);
+  });
+
+  it('starts with the side deck of the nemesis, then draws a side card', async () => {
+    const sideCard = (id: string, nemesisId: string) =>
+      nemesisCard(id, { type: 'strike', tier: 0, nemesisId });
+    const { dependencies, battle } = await startedGame(
+      [...basicNemesisCards(), sideCard('raze', 'rageborne'), sideCard('other', 'crooked-mask')],
+      {
+        ...nemesis('rageborne', 3),
+        token: { start: 4 },
+        sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+      },
+    );
+    expect(battle.sideDeck?.cards).toEqual(['raze']);
+
+    const turnOrder = { deck: [{ kind: 'nemesis' }] as const, drawn: [] };
+    const turn = dependencies.drawTurn.execute({ ...battle, turnOrder });
+    const struck = dependencies.resolveNemesisCard.execute(turn);
+    expect(struck.sideDeck?.current).toMatchObject({ cardId: 'raze', by: null });
+    expect(struck.nemesisTokens).toBe(4);
+    expect(dependencies.loseSideCardTokens.execute(struck).nemesisTokens).toBe(1);
   });
 
   it('changes a life total', async () => {

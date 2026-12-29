@@ -21,7 +21,8 @@ export function whenHistorySettled(change: () => void): void {
   else change();
 }
 
-function removeEntry(): void {
+/** Goes back in the history. Changes asked meanwhile wait until it is done. */
+export function travelBack(steps: number): void {
   waiting = [];
   const settle = () => {
     const changes = waiting ?? [];
@@ -30,7 +31,7 @@ function removeEntry(): void {
     changes.forEach(whenHistorySettled);
   };
   window.addEventListener('popstate', settle, { once: true });
-  window.history.back();
+  window.history.go(-steps);
 }
 
 /** Adds the entry of an overlay. Call the returned function when the overlay is gone. */
@@ -55,6 +56,6 @@ export function openOverlayEntry(onBack: () => void): () => void {
     open = false;
     window.removeEventListener('popstate', onPopState);
     // After a back gesture, or if another page was opened, there is no entry left to remove.
-    if (added && isOverlayEntry()) removeEntry();
+    if (added && isOverlayEntry()) travelBack(1);
   };
 }

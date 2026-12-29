@@ -1,10 +1,14 @@
 import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
+import { BREACH_POSITIONS } from '@domain/catalog/Mage';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
+import { NEMESIS_TOKEN_SYMBOLS, SIDE_DECK_TYPES } from '@domain/catalog/Nemesis';
 import {
+  DECK_BOTTOM_RULES,
   NEMESIS_CARD_TYPES,
   NEMESIS_DECK_CARD_TYPES,
   NEMESIS_DECK_HALVES,
+  PILE_EFFECTS,
 } from '@domain/catalog/NemesisCard';
 import { CARD_TYPES } from '@domain/catalog/SupplyCard';
 
@@ -45,6 +49,26 @@ const supplyCardSchema = z.strictObject({
   text: localizedText,
 });
 
+const breachPosition = z.enum(BREACH_POSITIONS);
+
+const startingBreachSchema = z.union([
+  z.literal(['none', 'open']),
+  breachPosition,
+  z
+    .strictObject({ position: breachPosition, openCosts: z.array(z.int().positive()) })
+    .refine(
+      ({ position, openCosts }) =>
+        openCosts.length === BREACH_POSITIONS.length - BREACH_POSITIONS.indexOf(position),
+      { message: 'One cost per position, from the starting one', path: ['openCosts'] },
+    ),
+]);
+
+/** The usual breach I starts open: a closed one is special, and says its costs. */
+const firstBreachSchema = startingBreachSchema.refine(
+  (breach) => !BREACH_POSITIONS.some((position) => position === breach),
+  { message: 'A closed breach I needs its costs' },
+);
+
 const mageSchema = z.strictObject({
   id,
   expansionId: id,
@@ -53,6 +77,11 @@ const mageSchema = z.strictObject({
   abilityName: localizedText,
   ability: localizedText,
   charges: z.int().min(0),
+  breaches: z
+    .tuple([firstBreachSchema, startingBreachSchema, startingBreachSchema, startingBreachSchema])
+    .refine((breaches) => breaches.some((breach) => breach !== 'none'), {
+      message: 'Every mage has a breach',
+    }),
 });
 
 const mageCardSchema = z
@@ -88,13 +117,41 @@ const mageCardSchema = z
     path: ['level'],
   });
 
-const nemesisSchema = z.strictObject({
-  id,
-  expansionId: id,
-  name: localizedText,
-  difficulty: z.int().min(1).max(10),
-  health: z.int().positive().optional(),
-});
+const tokenCount = z.int().min(0);
+
+const nemesisSchema = z
+  .strictObject({
+    id,
+    expansionId: id,
+    name: localizedText,
+    difficulty: z.int().min(1).max(10),
+    health: z.int().positive().optional(),
+    token: z
+      .strictObject({
+        name: localizedText.optional(),
+        symbol: z.enum(NEMESIS_TOKEN_SYMBOLS).optional(),
+        start: z.union([tokenCount, z.tuple([tokenCount, tokenCount, tokenCount, tokenCount])]),
+        min: z.int().positive().optional(),
+        max: z.int().positive().optional(),
+      })
+      .refine(
+        ({ start, min = 0, max = Infinity }) =>
+          [start].flat().every((count) => count >= min && count <= max),
+        { message: 'A nemesis starts with a number of tokens within its limits', path: ['start'] },
+      )
+      .optional(),
+    sideDeck: z
+      .strictObject({
+        type: z.enum(SIDE_DECK_TYPES),
+        from: z.int().positive(),
+        tokensLost: z.int().positive(),
+      })
+      .optional(),
+  })
+  .refine(({ token, sideDeck }) => !sideDeck || token, {
+    message: 'A nemesis with a side deck collects tokens',
+    path: ['sideDeck'],
+  });
 
 const nemesisCardSchema = z
   .strictObject({
@@ -105,6 +162,9 @@ const nemesisCardSchema = z
     tier: z.literal([0, 1, 2, 3]),
     half: z.enum(NEMESIS_DECK_HALVES).optional(),
     upgraded: z.boolean().optional(),
+    pileEffect: z.enum(PILE_EFFECTS).optional(),
+    toDeckBottom: z.enum(DECK_BOTTOM_RULES).optional(),
+    sideDraws: z.int().positive().optional(),
     name: localizedText,
     text: localizedOptionalText,
     health: z.int().positive().optional(),

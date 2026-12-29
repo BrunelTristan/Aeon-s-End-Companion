@@ -40,6 +40,7 @@ const validFile = () => ({
         en: 'Activate during your main phase:\nDiscard the top card of the nemesis deck.',
       },
       charges: 5,
+      breaches: ['open', 'right', 'down', 'down'],
     },
   ],
   mageCards: [
@@ -97,6 +98,12 @@ const withNemesisCard = (index: 0 | 1, change: object) => {
 const withMageCard = (change: object) => {
   const file = validFile();
   return { ...file, mageCards: file.mageCards.map((card) => ({ ...card, ...change })) };
+};
+
+/** The valid file with other breaches for its mage. */
+const withBreaches = (...breaches: unknown[]) => {
+  const file = validFile();
+  return { ...file, mages: file.mages.map((mage) => ({ ...mage, breaches })) };
 };
 
 describe('parseCatalog', () => {
@@ -208,6 +215,25 @@ describe('parseCatalog', () => {
     );
   });
 
+  it('accepts missing and special breaches, with one cost per position left', () => {
+    const special = { position: 'left', openCosts: [3, 2] };
+    expect(() => parseCatalog(withBreaches('none', 'none', 'none', special))).not.toThrow();
+    expect(() =>
+      parseCatalog(withBreaches('open', 'none', 'none', { ...special, openCosts: [4, 3, 2] })),
+    ).toThrow(/One cost per position/);
+  });
+
+  it('rejects a mage without a breach, an unknown position and a closed breach I without costs', () => {
+    expect(() => parseCatalog(withBreaches('none', 'none', 'none', 'none'))).toThrow(
+      /has a breach/,
+    );
+    expect(() => parseCatalog(withBreaches('open', 'closed', 'down', 'down'))).toThrow(/breaches/);
+    expect(() => parseCatalog(withBreaches('open', 'down', 'down'))).toThrow(/breaches/);
+    expect(() => parseCatalog(withBreaches('right', 'down', 'down', 'down'))).toThrow(
+      /needs its costs/,
+    );
+  });
+
   it('rejects a nemesis card of an unknown nemesis, or of a nemesis from another box', () => {
     expect(() => parseCatalog(withNemesisCard(1, { nemesisId: 'Rageborne' }))).toThrow(
       /Unknown nemesis "Rageborne"/,
@@ -234,6 +260,24 @@ describe('parseCatalog', () => {
   it('requires a number of power tokens on powers, and only on them', () => {
     expect(() => parseCatalog(withNemesisCard(0, { power: undefined }))).toThrow(/power tokens/);
     expect(() => parseCatalog(withNemesisCard(1, { power: 2 }))).toThrow(/power tokens/);
+  });
+
+  const withNemesis = (changes: object) => {
+    const file = validFile();
+    return { ...file, nemeses: file.nemeses.map((nemesis) => ({ ...nemesis, ...changes })) };
+  };
+
+  it('requires a nemesis to start with a number of tokens within its limits', () => {
+    const withToken = (token: object) => () => parseCatalog(withNemesis({ token }));
+    expect(withToken({ start: 4, min: 2, max: 8 })).not.toThrow();
+    expect(withToken({ start: 1, min: 2 })).toThrow(/within its limits/);
+    expect(withToken({ start: [2, 2, 3, 2], max: 2 })).toThrow(/within its limits/);
+  });
+
+  it('requires tokens on a nemesis with a side deck', () => {
+    const sideDeck = { type: 'strike', from: 4, tokensLost: 3 };
+    expect(() => parseCatalog(withNemesis({ sideDeck, token: { start: 1 } }))).not.toThrow();
+    expect(() => parseCatalog(withNemesis({ sideDeck }))).toThrow(/side deck collects tokens/);
   });
 
   it('rejects unknown fields and a wrong expansion kind', () => {

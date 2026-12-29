@@ -1,28 +1,30 @@
 import { MAGE_LIFE } from '@domain/battle/Battle';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideScreen';
-import { CardText } from '../CardText';
-import { HeaderButton } from '../HeaderButton';
-import { HeartIcon, HomeIcon } from '../icons';
+import { AppMenu } from '../AppMenu';
+import { HeartIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { GUTTER } from '../Screen';
-import { SettingsButton } from '../SettingsButton';
 import { BreachList, BreachRow } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
+import { DiscardPileButton } from './DiscardPileButton';
 import { GraveholdTile } from './GraveholdTile';
-import { MarketBand } from './MarketSummary';
+import { MarketBand } from './MarketBand';
 import { NemesisDeckBar } from './NemesisDeckBar';
+import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
-import { seatedMages, turnMessage, type TableProps } from './tableProps';
+import { PowerButton } from './PowerButton';
+import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
+import { useNemesisToken } from './useNemesisToken';
+import { useShownSideDeck } from './useShownSideDeck';
 import { WideNemesisCards } from './WideNemesisCards';
 
-/** The table on a tablet or computer, in bands: turns, nemesis, mages, then Gravehold and market. After a wild card, a tap on a mage gives them the turn. */
+/** The table on a tablet or computer, in bands: Gravehold and turns, nemesis, mages, then market. After a wild card, a tap on a mage gives them the turn. */
 export function WideTable({
   setup,
   battle,
@@ -31,12 +33,20 @@ export function WideTable({
   onChoosePlayer,
   onNextCard,
   onChangeLife,
+  onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
   onChangeCard,
   onDiscardCard,
-  onQuit,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
+  onOpenPower,
+  onChangeMarketPile,
+  openMarketCard,
+  onOpenMarketCard,
 }: TableProps) {
   const t = useMessages();
   const name = useLocalize();
@@ -46,21 +56,28 @@ export function WideTable({
   const { nemesisCards, turnOrder } = battle;
   const choosing = awaitsPlayer(turnOrder);
   const nemesisName = name(setup.nemesis.name);
+  const token = useNemesisToken(setup.nemesis, battle);
+  const sideDeck = useShownSideDeck(setup.nemesis, battle);
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
       <header className="flex shrink-0 items-center gap-1">
+        <GraveholdTile
+          life={battle.graveholdLife}
+          onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
+          className="mr-2 w-32.5 self-stretch rounded-xl min-[1100px]:w-42.5 min-[1280px]:w-47.5"
+        />
         <div className="mr-2 flex min-h-15 flex-1 items-center gap-4 rounded-xl border border-slate-700 bg-slate-900 p-1.5">
           <TurnOrderZone turnOrder={turnOrder} onOpen={onOpenTurnOrder} />
-          <p aria-hidden="true" className="min-w-0 flex-1 text-lg font-semibold text-violet-200">
+          <p
+            aria-hidden="true"
+            className="min-w-0 flex-1 text-[13px] leading-tight font-semibold text-violet-200 min-[800px]:text-[15px] min-[1100px]:text-lg"
+          >
             {turnMessage(turnOrder, t)}
           </p>
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
         </div>
-        <HeaderButton label={t.play.quit} onClick={onQuit}>
-          <HomeIcon />
-        </HeaderButton>
-        <SettingsButton />
+        <AppMenu />
       </header>
 
       <main className="flex flex-1 flex-col gap-3">
@@ -68,33 +85,46 @@ export function WideTable({
           aria-label={t.prepare.nemesis}
           className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
-          <div className="flex items-center gap-7">
-            <div>
-              <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
-              <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
+          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens need more room. */}
+          <div
+            className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${token ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
+          >
+            <div className={`flex items-center ${token ? 'gap-5' : 'gap-7'}`}>
+              <div>
+                <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
+                <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
+              </div>
+              {token && (
+                <div className="flex shrink-0 items-center gap-3">
+                  <NemesisTokenBox
+                    token={token}
+                    onChange={onChangeNemesisTokens}
+                    className="h-15 w-37.5 shrink-0 min-[1100px]:w-42.5"
+                    numberSize="text-4xl"
+                  />
+                </div>
+              )}
+              {battle.nemesisLife === null ? (
+                <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
+              ) : (
+                <CounterBox
+                  look="nemesis"
+                  name={nemesisName}
+                  value={battle.nemesisLife}
+                  onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
+                  className="h-15 w-50 shrink-0"
+                  numberSize="text-5xl"
+                />
+              )}
             </div>
-            {battle.nemesisLife === null ? (
-              <p className="text-lg font-semibold text-rose-200">{t.game.specialHealth}</p>
-            ) : (
-              <CounterBox
-                look="nemesis"
-                name={nemesisName}
-                value={battle.nemesisLife}
-                onChange={(change) => onChangeLife({ kind: 'nemesis' }, change)}
-                className="h-15 w-50 shrink-0"
-                numberSize="text-5xl"
-              />
-            )}
-            <div className="ml-auto max-w-118 min-w-0 flex-1 text-right text-sm text-rose-200">
+            <div
+              className={`ml-auto min-w-0 flex-1 basis-full text-right text-sm text-rose-200 ${token ? 'min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'min-[1100px]:max-w-118 min-[1100px]:basis-0'}`}
+            >
               {nemesisCards ? (
-                <>
-                  <NemesisDeckBar play={nemesisCards} />
-                  <p aria-hidden="true" className="mt-1.5">
-                    {nemesisCards.deck.length === 1
-                      ? t.play.cardLeft
-                      : format(t.play.cardsLeft, { n: nemesisCards.deck.length })}
-                  </p>
-                </>
+                <div className="flex items-center gap-4">
+                  <NemesisDeckBar play={nemesisCards} className="min-w-0 flex-1" />
+                  <DiscardPileButton count={nemesisCards.discarded.length} onOpen={onOpenPile} />
+                </div>
               ) : (
                 <p>{t.play.physicalDeck}</p>
               )}
@@ -103,8 +133,12 @@ export function WideTable({
           {nemesisCards && (
             <WideNemesisCards
               play={nemesisCards}
+              sideDeck={sideDeck}
+              onLoseSideCardTokens={onLoseSideCardTokens}
               onChangeCard={onChangeCard}
               onDiscardCard={onDiscardCard}
+              onDiscardTop={onDiscardTop}
+              onReturnCard={onReturnCard}
             />
           )}
         </section>
@@ -158,10 +192,9 @@ export function WideTable({
                   onActivatePower={onActivatePower}
                   className="h-12 max-w-90! shrink-0"
                 />
-                <div className="flex-1 space-y-1.5 min-[1100px]:min-h-25 min-[1100px]:flex-none">
-                  <h3 className="font-bold">{name(mage.abilityName)}</h3>
-                  <CardText text={name(mage.ability)} />
-                </div>
+                <h3 className="flex-1 min-[1100px]:flex-none">
+                  <PowerButton mage={mage} onOpen={() => onOpenPower(seat)} className="w-full" />
+                </h3>
                 {computer ? (
                   <BreachList seated={seated} onChangeBreach={onChangeBreach} complete={complete} />
                 ) : (
@@ -172,14 +205,12 @@ export function WideTable({
           })}
         </ul>
 
-        <div className="flex shrink-0 gap-3">
-          <GraveholdTile
-            life={battle.graveholdLife}
-            onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
-            className="w-47.5 rounded-xl min-[1100px]:w-57.5"
-          />
-          <MarketBand market={setup.market} />
-        </div>
+        <MarketBand
+          piles={countedPiles(setup, battle)}
+          openIndex={openMarketCard}
+          onOpen={onOpenMarketCard}
+          onChangeMarketPile={onChangeMarketPile}
+        />
       </main>
     </div>
   );

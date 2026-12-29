@@ -3,7 +3,7 @@ import { useLocalize } from '@presentation/state/useLocalize';
 import { CardText } from '../CardText';
 import { Sheet } from '../Sheet';
 
-/** The text of a mage's power, opened from its name on a phone. */
+/** The text of a mage's power, opened from its name. */
 export function PowerSheet({ mage, onClose }: { mage: Mage; onClose: () => void }) {
   const localize = useLocalize();
   return (

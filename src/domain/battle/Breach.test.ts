@@ -6,17 +6,48 @@ import {
   endBreachTurn,
   isFocusedThisTurn,
   isInLastPosition,
-  STARTING_BREACHES,
+  startBreach,
   type Breach,
   type BreachAction,
 } from './Breach';
 
-const [first, second] = STARTING_BREACHES;
-if (!first || !second) throw new Error('Missing breaches');
+const started = (...[start, index]: Parameters<typeof startBreach>): Breach => {
+  const breach = startBreach(start, index);
+  if (!breach) throw new Error('Missing breach');
+  return breach;
+};
+const first = started('open', 0);
+const second = started('right', 1);
 
 const after = (breach: Breach, ...actions: BreachAction[]) => actions.reduce(changeBreach, breach);
 
 describe('Breach', () => {
+  it('starts open, missing, or closed in the position of the board', () => {
+    expect(first).toMatchObject({ opened: true, startedOpen: true });
+    expect(startBreach('none', 0)).toBeNull();
+    const costs = (['right', 'down', 'left', 'up'] as const).map((position) =>
+      breachCosts(started(position, 2)),
+    );
+    expect(costs).toEqual([
+      { focus: 3, open: 9 },
+      { focus: 3, open: 7 },
+      { focus: 3, open: 5 },
+      { focus: 3, open: 3 },
+    ]);
+    expect(isInLastPosition(started('up', 2))).toBe(true);
+  });
+
+  it('has its own costs when it is special, from its starting position', () => {
+    const incanted = started({ position: 'down', openCosts: [4, 3, 2] }, 3);
+    expect(breachCosts(incanted)).toEqual({ focus: 2, open: 4 });
+    expect(breachCosts(after(incanted, 'focus'))).toEqual({ focus: 2, open: 3 });
+    expect(breachCosts(after(incanted, 'focus', 'focus'))).toEqual({ focus: 2, open: 2 });
+    const flood = started({ position: 'up', openCosts: [5] }, 3);
+    expect(breachCosts(flood)?.open).toBe(5);
+    expect(after(flood, 'focus').opened).toBe(true);
+    expect(after(flood, 'open', 'turnBack')).toEqual(flood);
+  });
+
   it('turns by a quarter at each focus, and opens at the fourth', () => {
     expect(after(second, 'focus')).toMatchObject({ quarterTurns: 1, opened: false });
     const last = after(second, 'focus', 'focus', 'focus');
@@ -32,7 +63,7 @@ describe('Breach', () => {
 
   it('costs less to open after each focus, until it costs as much as a focus', () => {
     const costs = (index: number) =>
-      [0, 1, 2, 3].map((quarterTurns) => breachCosts({ ...second, quarterTurns }, index));
+      [0, 1, 2, 3].map((quarterTurns) => breachCosts({ ...started('right', index), quarterTurns }));
     expect(costs(1).map((cost) => cost?.open)).toEqual([5, 4, 3, 2]);
     expect(costs(2).map((cost) => cost?.open)).toEqual([9, 7, 5, 3]);
     expect(costs(3).map((cost) => cost?.open)).toEqual([13, 10, 7, 4]);
@@ -40,9 +71,9 @@ describe('Breach', () => {
   });
 
   it('costs nothing once opened or destroyed', () => {
-    expect(breachCosts(first, 0)).toBeNull();
-    expect(breachCosts(after(second, 'open'), 1)).toBeNull();
-    expect(breachCosts(after(second, 'destroy'), 1)).toBeNull();
+    expect(breachCosts(first)).toBeNull();
+    expect(breachCosts(after(second, 'open'))).toBeNull();
+    expect(breachCosts(after(second, 'destroy'))).toBeNull();
   });
 
   it('is focused this turn while closed, until the turn ends', () => {
@@ -72,6 +103,9 @@ describe('Breach', () => {
     expect([first, second].map(canTurnBack)).toEqual([false, false]);
     expect(after(first, 'turnBack')).toEqual(first);
     expect(after(second, 'turnBack')).toEqual(second);
+    const turned = started('left', 1);
+    expect(canTurnBack(turned)).toBe(false);
+    expect(after(turned, 'focus', 'turnBack')).toEqual(turned);
   });
 
   it('does not focus an opened breach', () => {

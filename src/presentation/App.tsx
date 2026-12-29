@@ -2,8 +2,11 @@ import { useEffect, type ReactNode } from 'react';
 import { useDependencies } from './dependencies/DependenciesContext';
 import { useMessages } from './i18n/useMessages';
 import { useRoute } from './navigation/router';
+import { AboutScreen } from './screens/AboutScreen';
 import { FirstLaunchScreen } from './screens/FirstLaunchScreen';
 import { GameScreen } from './screens/GameScreen';
+import { HelpScreen } from './screens/HelpScreen';
+import { HomeScreen } from './screens/HomeScreen';
 import { PlayScreen } from './screens/PlayScreen';
 import { PrepareScreen } from './screens/PrepareScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -20,8 +23,8 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 /**
- * Loads the catalogue and the collection once, when the app starts, and gives back the game drawn
- * before a reload with the catalogue's current content.
+ * Loads the catalogue and the collection once, when the app starts, and gives back the game kept on
+ * the device with the catalogue's current content.
  */
 function useAppData() {
   const { getCatalog, getCollection } = useDependencies();
@@ -76,7 +79,10 @@ export function App() {
   }
   return (
     <Shell>
+      {route === 'home' && <HomeScreen />}
       {route === 'settings' && <SettingsScreen />}
+      {route === 'help' && <HelpScreen />}
+      {route === 'about' && <AboutScreen />}
       {route === 'game' && <GameScreen />}
       {route === 'play' && <PlayScreen />}
       {route === 'prepare' && <PrepareScreen />}

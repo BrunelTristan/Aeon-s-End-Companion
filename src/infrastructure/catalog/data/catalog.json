@@ -829,7 +829,7 @@
       },
       "text": {
         "en": "Gain 2 Æ.\nGain an additional 2 Æ if there is at least one nemesis turn order card in the turn order discard pile.",
-        "fr": "Gagnez 2 Æ.\nGagnez 2 Æ supplémentaires s'il y a au moins carte Ordre du tour de la némésis dans la défausse des cartes Ordre du tour."
+        "fr": "Gagnez 2 Æ.\nGagnez 2 Æ supplémentaires s'il y a au moins une carte Ordre du tour de la némésis dans la défausse des cartes Ordre du tour."
       }
     },
     {
@@ -5593,7 +5593,8 @@
         "en": "Activate during the nemesis draw phase:\nWhen a nemesis attack or power card is drawn but before it is resolved, you may discard it. It has no effect. _(The nemesis does not draw a replacement card)_",
         "fr": "S'active durant la phase de pioche de la némésis :\nAprès qu'une carte Attaque ou Pouvoir a été piochée, mais avant qu'elle soit résolue, vous pouvez la défausser sans appliquer son effet. _La némésis ne pioche pas de nouvelle carte à la place_"
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "right", "down"]
     },
     {
       "id": "Brama",
@@ -5613,7 +5614,8 @@
         "en": "Activate during your main phase:\nAny player gains 4 life.",
         "fr": "S'active durant votre phase principale :\nUn joueur gagne 4 Vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "right", "left"]
     },
     {
       "id": "Jian",
@@ -5633,7 +5635,8 @@
         "en": "Activate during your main phase:\nCast any player's prepped spell without discarding it.\nThen cast that prepped spell again. _(Discard it afterward.)_",
         "fr": "S'active durant votre phase principale :\nLancez le sort préparer d'un joueur sans le défausser. Puis lancer ce sort à nouveau. _Défaussez-le ensuite._"
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "open", "right", "down"]
     },
     {
       "id": "Kadir",
@@ -5653,7 +5656,8 @@
         "en": "Activate during any player's main phase:\nThat player may return up to three spells in their discard pile to their hand. That player may prep up to two spells to each of their opened breaches this turn.",
         "fr": "S'active durant la phase principale d'un joueur :\nCe joueur peut reprendre en main jusqu'à trois sorts de sa défausse. Durant ce tour, ce joueur peut préparer jusqu'à deux sorts sur chacune de ses brèches ouvertes."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "left"]
     },
     {
       "id": "Lash",
@@ -5673,7 +5677,8 @@
         "en": "Activate during any player's main phase:\nShuffle any player's turn order card into the turn order deck. That player suffers 1 damage. _(You may not choose the wildcard turn order card.)_",
         "fr": "S'active durant la phase principale d'un joueur :\nMélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour. Ce joueur subit 1 dégât. _Vous ne pouvez pas choisir la carte Ordre du jour Joker._"
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "right", "left"]
     },
     {
       "id": "Mist",
@@ -5693,7 +5698,8 @@
         "en": "Activate during your main phase:\nAny ally draws 4 cards.",
         "fr": "S'active durant votre phase principale :\nUn allié pioche quatre cartes."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Phaedraxa",
@@ -5713,7 +5719,8 @@
         "en": "Activate immediately after a turn order card is drawn:\nPrevent any damage that the players or Gravehold would suffer during that turn.",
         "fr": "S'active au moment où une carte Ordre du tour est révélée :\nTous les dégâts que les joueurs ou Gravehold devraient subir ce tour-ci sont annulés."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "open", "down", "left"]
     },
     {
       "id": "Xaxos",
@@ -5733,7 +5740,8 @@
         "en": "Activate during any player's main phase:\nAllies collectively gain 4 charges. Reveal the turn order deck and return the revealed cards in any order.",
         "fr": "S'active durant la phase principale d'un joueur :\nLes alliés reçoivent collectivement 4 charges. Révélez puis replacez les cartes de la pioche d'Ordre du tour dans l'ordre de votre choix."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "right", "right", "down"]
     },
     {
       "id": "Nym",
@@ -5753,7 +5761,8 @@
         "en": "Activate during your main phase:\nDiscard the top card of the nemesis deck.\nIf you discarded an attack card, discard an additional card.",
         "fr": "S'active durant votre phase principale :\nDéfaussez la première carte de la pioche Némésis _S'il s'agit d'une carte Attaque, défaussez une carte supplémentaire de la pioche Némésis_"
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "right", "down", "down"]
     },
     {
       "id": "Reeve",
@@ -5773,7 +5782,8 @@
         "en": "Activate during your main phase:\nDeal 5 damage to a minion.\nDeal 3 damage to a different minion.",
         "fr": "S'active durant votre phase principale :\nInfligez 5 dégâts à un serviteur _Infligez 3 dégâts à un autre serviteur_"
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "left"]
     },
     {
       "id": "Zhana",
@@ -5793,7 +5803,8 @@
         "en": "Activate during your main phase:\nGravehold gains 7 life.",
         "fr": "S'active durant votre phase principale :\nGravehold gagne 7 points de vie"
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "right", "down", "up"]
     },
     {
       "id": "Malastar",
@@ -5813,7 +5824,8 @@
         "en": "Activate during your main phase:\nGain a spell from any supply pile. You may prep that spell to any player's opened breach.",
         "fr": "S'active durant votre phase principale :\nGagnez un sort de n'importe quelle pile de la réserve. Vous pouvez préparer ce sort sur une brèche ouverte de n'importe quel joueur."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["none", "right", "up", "down"]
     },
     {
       "id": "Dezmodia",
@@ -5833,7 +5845,8 @@
         "en": "Activate during your main phase:\nAny player destroys an opened I or II breach and returns any spells prepped to that breach to their hand. That player gains a Sigil breach and places it where the destroyed breach was. Then, that player may prep a spell from their hand to a breach.",
         "fr": "S'active durant votre phase principale :\nN'importe quel joueur détruit une brèche ouverte I ou II et reprend en main chaque sort qui y était préparé. Ce joueur gagne une brèche scellée qu'il place à la place de la brèche détruite. Il peut ensuite préparer un sort de sa main sur la brèche scellée."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "Garu",
@@ -5853,7 +5866,8 @@
         "en": "Activate during your main phase:\nDiscard up to four of your prepped spells.\nDeal 2 damage plus 4 additional damage for each spell you discarded divided however you choose to the nemesis or any number of minions.",
         "fr": "S'active durant votre phase principale :\nDéfaussez jusqu'à quatre de vos sorts préparés. Infligez 2 dégâts plus 4 dégâts supplémentaires pour chaque sort défaussé, librement répartis entre la némésis et n'importe quel nombre de serviteurs."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "right", "down", "down"]
     },
     {
       "id": "Gex",
@@ -5873,7 +5887,8 @@
         "en": "Activate during your main phase:\nDestroy up to two cards in your discard pile that cost 0 Æ.\nAny ally draws one card and gains 2 life.",
         "fr": "S'active durant votre phase principale :\nDétruisez jusqu'à deux cartes de votre défausse coûtant 0 Æ. N'importe quel allié pioche une carte et gagne 2 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "open", "down", "down"]
     },
     {
       "id": "Mazahaedron",
@@ -5893,7 +5908,8 @@
         "en": "Activate during your main phase:\nYou may gain a gem that costs 4 Æ or less from any supply pile.\nGravehold gains 4 life.",
         "fr": "S'active durant votre phase principale :\nVous pouvez acquérir une gemme coûtant 4 Æ ou moins de la réserve. Gravehold gagne 4 points de vie."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "MistWE",
@@ -5913,7 +5929,8 @@
         "en": "Activate during your main phase:\nCast up to three different spells prepped by any number of players. For each spell cast this way, place that spell into any ally's hand.",
         "fr": "S'active durant votre phase principale :\nLancez jusqu'à trois sorts différents préparés par n'importe quel nombre de joueurs. Chaque sort ainsi lancé est placé dans la main de n'importe quel allié."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Quilius",
@@ -5933,7 +5950,8 @@
         "en": "Activate during your main phase:\nDeal 2 damage for each Trophy token you have.",
         "fr": "S'active durant votre phase principale :\nInfligez 2 dégâts pour chaque jeton Trophée en votre possession."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "open", "right", "down"]
     },
     {
       "id": "Ulgimor",
@@ -5953,7 +5971,8 @@
         "en": "Activate during your main phase:\nGain 6 life.\nIf you are exhausted, any ally gains 5 life instead.",
         "fr": "S'active durant votre phase principale :\nGagnez 6 points de vie. Si vous êtes épuisé, n'importe quel allié gagne 5 points de vie à la place."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "YanMagda",
@@ -5973,7 +5992,8 @@
         "en": "Activate during your main phase:\nGain a card from any supply pile. If you have four opened breaches, any ally gains a card from any supply pile and places it on top of their deck.",
         "fr": "S'active durant votre phase principale :\nAcquérez n'importe quelle carte de la réserve. Si vous avez quatre brèches ouvertes, un allié acquiert n'importe quelle carte de la réserve et la place au-dessus de sa pioche."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "right", "right", "right"]
     },
     {
       "id": "Sparrow",
@@ -5994,7 +6014,8 @@
         "en": "Activate during your main phase:\nFocus any player's breach. Repeat this three additional times.\n{or}\nAny ally with no closed breaches draws three cards and then preps up to three spells from their hand.",
         "fr": "S'active durant votre phase principale:\nStabilisez la brèche de n'importe quel joueur. Répétez ceci trois fois.\n{or}\nUn allié n'ayant aucune brèche fermée pioche trois cartes et prépare jusqu'à trois sorts de sa main."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "down", "down", "right"]
     },
     {
       "id": "XaxosTV",
@@ -6014,7 +6035,8 @@
         "en": "Activate during your casting or main phase:\nAny ally gains 1 charge and discards a random card in hand. Focus one of your breaches. Gain 1 life. Destroy a card in your hand or discard pile.",
         "fr": "S'active durant votre phase principale:\nUn allié gagne 1 charge et défausse au hasard une carte de sa main. Stabilisez une de vos brèches. Gagnez 1 Vie. Détruisez une carte de votre main ou de votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "Indira",
@@ -6034,7 +6056,8 @@
         "en": "Activate during your main phase:\nCast any number of spells in hand. Those spells each deal 1 additional damage.\nYou may destroy a card in your discard pile.",
         "fr": "S'active durant votre phase principale:\nLancez autant de sorts que vous le voulez de votre main. Chacun de ces sorts inflige 1 de dégât supplémentaire.\nVous pouvez détuire une carte de votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "none", "down", "none"]
     },
     {
       "id": "Remnant",
@@ -6055,7 +6078,8 @@
         "en": "Activate during your main phase:\nAny ally returns two cards in their discard pile to their hand.\n{or}\nGravehold gains 5 life.",
         "fr": "S'active durant votre phase principale:\nUn allié choisit deux cartes de sa défausse qu'il reprend en main.\n{or}\nGravehold gagne 5 Vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "right", "right", "down"]
     },
     {
       "id": "Sahala",
@@ -6074,7 +6098,8 @@
         "en": "Activate during your casting or main phase:\nReveal the top three cards of your deck. Place a spell revealed this way into your hand. If there are no spells prepped to your Celestial Breach, prep up to two spells in hand to your Celestial Breach.",
         "fr": "S'active durant votre phase principale ou d'incantation :\nRévélez les trois premières cartes de votre pioche. Prenez en main un sort révélé de cette façon. Si aucun sort n'est préparé sur votre Brèche céleste, préparez jusqu'à deux sorts en main sur votre Brèche céleste ouverte."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "right", "right"]
     },
     {
       "id": "Gygar",
@@ -6094,7 +6119,8 @@
         "en": "Activate during your main phase:\nPlace a Surge token on your Ancient Breach.\n{or}\nCast a spell prepped to your Ancient Breach. Gain 2 charges.",
         "fr": "S'active durant votre phase principale :\nPlacez un jeton Vague sur votre Brèche ancienne. OU Lancez un sort préparé sur votre Brèche ancienne. Gagnez 2 charges."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "open", "down", "down"]
     },
     {
       "id": "Soskel",
@@ -6114,7 +6140,8 @@
         "en": "Activate during your main phase:\nPlace an Energize token on any player's breach that doesn't have one.\n{or}\nDiscard an Energize token on any player's breach. That player gains 4 life.",
         "fr": "S'active durant votre phase principale :\nPlacez un jeton Énergie sur la brèche d'un joueur qui n'en présente pas. OU Défaussez un jeton Énergie présent sur la brèche d'un joueur. Ce joueur gagne 4 points de vie."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "right", "right"]
     },
     {
       "id": "Taqren",
@@ -6134,7 +6161,8 @@
         "en": "Activate during your main phase:\nFocus any player's breach. Any player gains 1 life for each opened breach you have.",
         "fr": "S'active durant votre phase principale :\nStabilisez la brèche d'un joueur. Un joueur gagne 1 point de vie par brèche ouverte que vous possédez."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "Talix",
@@ -6154,7 +6182,8 @@
         "en": "Activate during your main phase:\nDestroy two sparks in hand. If you do, shuffle your turn order card into the turn order deck.\n{or}\nGravehold gains 5 life.",
         "fr": "S'active durant votre phase principale :\nDétruisez deux Étincelles de votre main. Puis, remettez votre carte Ordre du tour dans le paquet d'ordre du tour et mélangez-le. OU Gravehold gagne 5 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Rhia",
@@ -6174,7 +6203,8 @@
         "en": "Activate during your main phase:\nReturn a card in your hand or discard pile to its supply pile. If you returned a relic, gain a card from any supply pile that costs up to 3 Æ more than the returned card. Otherwise, gain a card from any supply pile that costs up to 2 Æ more than the returned card. Either way, place the gained card into your hand.",
         "fr": "S'active durant votre phase principale :\nRemettez une carte de votre main ou de votre défausse dans la réserve, à sa place. Si c'est une relique, acquérez une carte d'une pile qui coûte jusqu'à 3 Æ de plus que votre ancienne carte. Sinon, acquérez une carte d'une pile qui coûte jusqu'à 2 Æ de plus que votre ancienne carte. Ensuite, prenez la carte acquise en main."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "left", "down", "down"]
     },
     {
       "id": "Claudia",
@@ -6194,7 +6224,8 @@
         "en": "Activate during any ally's main phase:\nThat ally gains 2 Æ. The next time that ally gains a card from a supply pile this turn, you gain a copy of that card from that supply pile.\n{or}\nThat ally gains 5 Æ.",
         "fr": "S'active durant la phase principale d'un allié :\nCet allié gagne 2 Æ. Ce tour, la prochaine fois que cet allié acquiert une carte d'une pile de la réserve, vous acquérez un exemplaire d'une carte de cette même pile. OU Cet allié gagne 5 Æ."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "right", "down", "up"]
     },
     {
       "id": "Lost",
@@ -6214,7 +6245,8 @@
         "en": "Activate during your main phase:\nReturn up to four cards that cost 0 Æ in your discard pile to your hand.",
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à quatre cartes de coût 0 Æ présentes dans votre défausse."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "right", "right"]
     },
     {
       "id": "Mazra",
@@ -6234,7 +6266,8 @@
         "en": "Activate during your main phase:\nDestroy a card with \"Mazra\" in its name in your hand. Gain a card with \"Mazra\" in its name from the personal upgrade deck that costs 3 Æ more than the destroyed card and place that card into your hand.\n{or}\nReturn to your hand all cards with \"Mazra\" in their name in your discard pile.",
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom finit par « Mazra ». Acquérez une carte du paquet Amélioration de Mazra coûtant 3 Æ de plus que la carte détruite, puis placez la carte acquise dans votre main. OU Reprenez en main toutes les cartes dont le nom finit par « Mazra » qui se trouvent dans votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "right", "down", "right"]
     },
     {
       "id": "Qu",
@@ -6254,7 +6287,8 @@
         "en": "Activate during your main phase:\nIf you are in Destroyer form, cast up to two different spells prepped by any number of players, and then flip over the Form token. Otherwise, any player preps up to two spells in their discard pile to their opened breaches, and then flip over the Form token.",
         "fr": "S'active durant votre phase principale :\nSi vous êtes dans la forme Destruction, lancez jusqu'à deux sorts différents préparés par les joueurs, puis retournez la tuile Forme. Sinon, un joueur prépare jusqu'à deux sorts de sa défausse sur ses brèches ouvertes, puis retournez la tuile Forme."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "Nook",
@@ -6274,7 +6308,8 @@
         "en": "Activate during your main phase:\nYou my destroy a card in your hand or discard pile. Gain 4 Æ.\nYou may place the next spell you gain this turn into your hand.",
         "fr": "S'active durant votre phase principale :\nVous pouvez détruire une carte de votre main ou de votre défausse. Gagnez 4 Æ. Vous pouvez placer le prochain sort que vous acquérez ce tour dans votre main."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "none", "down", "none"]
     },
     {
       "id": "Inco",
@@ -6294,7 +6329,8 @@
         "en": "Activate during your main phase:\nCast any number of Rose Thorns prepped by any number of players. Those spells deal 2 additional damage.",
         "fr": "S'active durant votre phase principale :\nLancez le nombre d'Épines de rose de votre choix préparées par les joueurs. Ces sorts infligent 2 dégâts supplémentaires."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "Razra",
@@ -6314,7 +6350,8 @@
         "en": "Activate during your main phase:\nDestroy a card with \"Rip\" in its name in your hand. Gain a card with \"Rip\" in its name from the personal upgrade deck that costs 3 Æ more than the destroyed card and place that card into your hand.\n{or}\nReturn to your hand all cards with \"Rip\" in their name you have played this turn or are in your discard pile.",
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom commence par « Rip ». Acquérez une carte du paquet Dressage coûtant 3 Æ de plus que la carte détruite, puis placez la carte acquise dans votre main. OU Reprenez en main toutes les cartes dont le nom commence par « Rip » que vous avez jouées ce tour ou qui se trouvent dans votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "right", "right"]
     },
     {
       "id": "Ilya",
@@ -6333,7 +6370,8 @@
         "en": "Activate during your main phase:\nCast all of your prepped spells without discarding them. Any ally returns a card in their discard pile to their hand.",
         "fr": "S'active durant votre phase principale :\nLancez tous vos sorts préparés sans les défausser. Un allié reprend en main une carte de sa défausse."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Kel",
@@ -6352,7 +6390,8 @@
         "en": "Activate during your main phase:\nReturn up to two gems or relics you played this turn to your hand. Any ally draws a card and may prep a spell in hand to an opened or closed breach.",
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à deux gemmes ou reliques jouées ce tour-ci. Un allié pioche une carte et peut préparer un sort de sa main sur une brèche ouverte ou fermée."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "right", "right", "right"]
     },
     {
       "id": "ZhanaO",
@@ -6371,7 +6410,8 @@
         "en": "Activate during any player's main phase:\nGravehold gains 5 life. Place two glyph tokens on top of any card in the supply.",
         "fr": "S'active durant la phase principale d'un joueur :\nGravehold gagne 5 points de vie. Placez deux jetons Glyphe sur une carte de la réserve."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "right", "down", "up"]
     },
     {
       "id": "TaqrenO",
@@ -6390,7 +6430,8 @@
         "en": "Activate during your main phase:\nIf you are not exhausted, gain 3 life.\nOtherwise, Gravehold gains 3 life.",
         "fr": "S'active durant votre phase principale :\nSi vous n'êtes pas épuisé, gagnez 3 points de vie. Sinon, Gravehold gagne 3 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "QuO",
@@ -6409,7 +6450,8 @@
         "en": "Activate at the end of your draw phase:\nDraw three cards.",
         "fr": "S'active à la fin de votre phase de pioche :\nPiochez trois cartes."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "open", "right", "right"]
     },
     {
       "id": "Thraxir",
@@ -6428,7 +6470,16 @@
         "en": "Activate during your main phase:\nCast up to three spells prepped by any players. If you have three opened breaches, those spells deal 1 additional damage. If you have four opened breaches, you may cast up to four spells and those spells deal 2 additional damage instead.",
         "fr": "S'active durant votre phase principale :\nLancez jusqu'à trois sorts préparés par les joueurs. Si vous possédez trois brèches ouvertes, ces sorts infligent 1 dégât supplémentaire. Si vous possédez quatre brèches ouvertes, vous pouvez lancer jusqu'à quatre sorts. Ceux-ci infligent 2 dégâts supplémentaires à la place."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": [
+        {
+          "position": "right",
+          "openCosts": [4, 3, 2, 1]
+        },
+        "right",
+        "right",
+        "right"
+      ]
     },
     {
       "id": "DezmodiaO",
@@ -6447,7 +6498,8 @@
         "en": "Activate during your main phase:\nAny ally draws three cards. Then, place any number of cards in your hand into their hand. Then, that ally places the same number of cards in their hand into your hand.",
         "fr": "S'active durant votre phase principale :\nUn allié pioche trois cartes. Puis, placez le nombre de cartes de votre main de votre choix dans sa main. Puis, cet allié place ce même nombre de cartes de sa main dans votre main."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "none", "none", "down"]
     },
     {
       "id": "Arachnos",
@@ -6466,7 +6518,8 @@
         "en": "Activate during your main phase:\nCast any player's prepped spell. That spell deals 3 additional damage.",
         "fr": "S'active durant votre phase principale :\nLancez le sort préparé d'un joueur. Ce sort inflige 3 dégâts supplémentaires."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "open", "down", "down"]
     },
     {
       "id": "OhatAndUlgimor",
@@ -6486,7 +6539,8 @@
         "en": "Activate during your main phase:\nOhat mode: Suffer 2 damage. Any ally draws five cards and discards two cards in hand.\nUlgimor mode: Cast a spell prepped to Ulgimor's IV breach without discarding it.",
         "fr": "S'active durant votre phase principale :\nMode Ohat : Subissez 2 dégâts. Un allié pioche cinq cartes, puis défausse deux cartes de sa main. Mode Ulgimor : Lancez un sort préparé sur votre brèche IV sans le défausser."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "Cairna",
@@ -6506,7 +6560,8 @@
         "en": "Activate during your main phase:\nGain a spell that costs 5 Æ or less from a supply pile. You may lose two charges to gain any spell from a supply pile instead. You may lose a charge to prep a spell in your discard pile to one of your opened breaches.",
         "fr": "S'active durant votre phase principale :\nAcquérez un sort d'une pile de la réserve coûtant 5 Æ ou moins. Vous pouvez perdre deux charges pour acquérir un sort de n'importe quelle pile de la réserve à la place. Vous pouvez perdre une charge pour préparer un sort de votre défausse sur une de vos brèches ouvertes. (Cairna a 6 emplacements de charge : la capacité en dépense 3.)"
       },
-      "charges": 3
+      "charges": 3,
+      "breaches": ["open", "up", "left", "down"]
     },
     {
       "id": "Lucien",
@@ -6525,7 +6580,22 @@
         "en": "Activate during your casting phase:\nOpen all of your breaches. Prep any number of spells in hand to your opened breaches.",
         "fr": "S'active durant votre phase d'incantation :\nOuvrez toutes vos brèches. Préparez le nombre de sorts de votre choix sur vos brèches ouvertes."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": [
+        "open",
+        {
+          "position": "up",
+          "openCosts": [2]
+        },
+        {
+          "position": "up",
+          "openCosts": [4]
+        },
+        {
+          "position": "up",
+          "openCosts": [5]
+        }
+      ]
     },
     {
       "id": "Reth",
@@ -6544,7 +6614,8 @@
         "en": "Activate during your main phase:\nReveal your deck. Place up to two spells with the same name from your deck into your hand, and up to two spells with that same name from your discard into your hand. Return your deck in the same order.",
         "fr": "S'active durant votre phase principale :\nRévélez votre pioche. Prenez en main jusqu'à deux sorts du même nom de votre pioche et jusqu'à deux sorts de ce même nom de votre défausse. Replacez les cartes de votre pioche dans le même ordre."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "ArachnosLOG",
@@ -6564,7 +6635,8 @@
         "en": "Activate during your main phase:\nReturn up to three cards that cost 4 Æ or less from your discard pile to your hand.\n{or}\nAny player gains 3 life.",
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à trois cartes coûtant 4 Æ ou moins de votre défausse. OU Un joueur gagne 3 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "ClaudiaLOG",
@@ -6584,7 +6656,8 @@
         "en": "Activate during your main phase:\nAny player gains 3 life.\n{or}\nThe next time you gain a card this turn, you may place it into an ally's hand. Then, that ally gains a copy of the same card and places it into their hand.",
         "fr": "S'active durant votre phase principale :\nUn joueur gagne 3 points de vie. OU La prochaine fois que vous acquérez une carte ce tour, vous pouvez la placer dans la main d'un allié. Puis un allié acquiert un exemplaire de la même carte et le prend en main."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "right"]
     },
     {
       "id": "DezmodiaLOG",
@@ -6604,7 +6677,8 @@
         "en": "Activate during any player's main phase:\nReturn up to two spells from your discard pile to your hand.\nYou may prep two additional spells to each of your opened breaches this turn.",
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer deux sorts supplémentaires sur chacune de vos brèches ouvertes."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "down", "right", "none"]
     },
     {
       "id": "GygarLOG",
@@ -6624,7 +6698,8 @@
         "en": "Activate during your main phase:\nCast two of your prepped spells without discarding them.",
         "fr": "S'active durant votre phase principale :\nLancez deux de vos sorts préparés sans les défausser."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "IlyaLOG",
@@ -6644,7 +6719,8 @@
         "en": "Activate during your main phase:\nReveal the top four cards of your deck. Place any number of spells revealed this way into you hand. You may prep spells to closed breaches this turn. You may prep up to two spells to each of your breaches this turn.",
         "fr": "S'active durant votre phase principale :\nRévélez les quatre premières cartes de votre pioche. Prenez en main autant de sorts révélés ainsi que vous le souhaitez. Ce tour, vous pouvez préparer des sorts sur des brèches fermées, et jusqu'à deux sorts sur chacune de vos brèches."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "open", "right", "right"]
     },
     {
       "id": "IncoLOG",
@@ -6664,7 +6740,8 @@
         "en": "Activate during your main phase:\nHarvest up to two cards in your hand or discard pile. Resolve the Harvest effects of these cards twice.\n{or}\nGravehold gains 5 life.",
         "fr": "S'active durant votre phase principale :\nRécoltez jusqu'à deux cartes de votre main ou de votre défausse. Appliquez deux fois leurs effets de Récolte. OU Gravehold gagne 5 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "IndiraLOG",
@@ -6684,7 +6761,8 @@
         "en": "Activate during your main phase:\nCast up to two spells from your discard pile. You may destroy a card in your discard pile.",
         "fr": "S'active durant votre phase principale :\nLancez jusqu'à deux sorts de votre défausse. Vous pouvez détruire une carte de votre défausse."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["none", "open", "down", "none"]
     },
     {
       "id": "KadirLOG",
@@ -6704,7 +6782,8 @@
         "en": "Activate during your main phase:\nEither choose a side of a path token that is not on your mat and place it on you mat, or flip over one of your path tokens on your mat. Then, if you have four path tokens on your mat, set one aside.\nResolve all of the path tokens on your mat in any order.",
         "fr": "S'active durant votre phase principale :\nChoisissez une face d'un jeton Voie absent de votre plateau et placez-le sur votre plateau, ou retournez l'un des jetons Voie de votre plateau. Puis, si vous avez quatre jetons Voie sur votre plateau, mettez-en un de côté. Appliquez tous les jetons Voie de votre plateau dans l'ordre de votre choix."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "KelLOG",
@@ -6724,7 +6803,8 @@
         "en": "Activate during your main phase:\nAny ally places up to two cards from their hand or discard pile into your discard pile. Then, if you have ten or more card in your discard pile, shuffle any player's turn order card into the turn order deck.",
         "fr": "S'active durant votre phase principale :\nUn allié place jusqu'à deux cartes de sa main ou de sa défausse dans votre défausse. Puis, si votre défausse contient dix cartes ou plus, mélangez la carte Ordre du tour d'un joueur dans le paquet d'ordre du tour."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "right", "right"]
     },
     {
       "id": "LostLOG",
@@ -6744,7 +6824,8 @@
         "en": "Activate during your main phase:\nDeal damage equal to the number of spells in your discard pile.",
         "fr": "S'active durant votre phase principale :\nInfligez autant de dégâts que de sorts dans votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "open", "right", "down"]
     },
     {
       "id": "MalastarLOG",
@@ -6764,7 +6845,8 @@
         "en": "Activate during your main phase:\nDraw a card from the top or bottom of the Inventions deck and place it into an ally's hand.",
         "fr": "S'active durant votre phase principale :\nPiochez une carte du dessus ou du dessous du paquet Inventions et placez-la dans la main d'un allié."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "MazraLOG",
@@ -6784,7 +6866,8 @@
         "en": "Activate during your main phase:\nDestroy a card with \"Mazra\" in its name in your hand. Gain a card with \"Mazra\" in its name from the personal upgrade deck that costs up to 3 Æ more than the destroyed card and place that card into your hand.\n{or}\nReturn to your hand all cards with \"Mazra\" in their name in your discard pile.",
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom contient « Mazra ». Acquérez une carte dont le nom contient « Mazra » du paquet Amélioration personnel coûtant jusqu'à 3 Æ de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes de votre défausse dont le nom contient « Mazra »."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "right", "down", "right"]
     },
     {
       "id": "NookLOG",
@@ -6804,7 +6887,8 @@
         "en": "Activate during your main phase:\nReturn up to three Crystals from your hand or discard pile to the Regularity deck. Place up to three Anomaly cards from the Regularity deck into your hand.",
         "fr": "S'active durant votre phase principale :\nRemettez dans le paquet Régularité jusqu'à trois Cristaux de votre main ou de votre défausse. Prenez en main jusqu'à trois cartes Anomalie du paquet Régularité."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "down", "right", "right"]
     },
     {
       "id": "QuLOG",
@@ -6824,7 +6908,8 @@
         "en": "Activate during your main phase:\nAny ally draws two cards. Any player destroys up to two cards in hand or discard pile.",
         "fr": "S'active durant votre phase principale :\nUn allié pioche deux cartes. Un joueur détruit jusqu'à deux cartes de sa main ou de sa défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "right", "right", "down"]
     },
     {
       "id": "RazraLOG",
@@ -6844,7 +6929,8 @@
         "en": "Activate during your main phase:\nDestroy a card with \"Rip\" in its name in your hand. Gain a card with \"Rip\" in its name from the personal upgrade deck that costs up to 3 Æ more than the destroyed card and place that card into your hand.\n{or}\nReturn to your hand all cards with \"Rip\" in their name that you have played this turn or that are in your discard pile.",
         "fr": "S'active durant votre phase principale :\nDétruisez une carte de votre main dont le nom contient « Rip ». Acquérez une carte dont le nom contient « Rip » du paquet Amélioration personnel coûtant 3 Æ de plus que la carte détruite, puis prenez-la en main. OU Reprenez en main toutes les cartes dont le nom contient « Rip » jouées ce tour ou présentes dans votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "right", "right"]
     },
     {
       "id": "SoskelLOG",
@@ -6864,7 +6950,8 @@
         "en": "Activate during your main phase:\nPlayers collectively return up to two cards from their discard piles to their hands. Reveal the turn order deck and return it in any order.",
         "fr": "S'active durant votre phase principale :\nLes joueurs reprennent collectivement en main jusqu'à deux cartes de leur défausse. Révélez le paquet d'ordre du tour et replacez-le dans l'ordre de votre choix."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "right", "right"]
     },
     {
       "id": "TalixLOG",
@@ -6884,7 +6971,8 @@
         "en": "Activate during your main phase:\nCast any number of your prepped Sparks.\nThose spells deal 2 additional damage.\nYou may destroy a Spark in your discard pile.",
         "fr": "S'active durant votre phase principale :\nLancez autant de vos Étincelles préparées que vous le souhaitez. Ces sorts infligent 2 dégâts supplémentaires. Vous pouvez détruire une Étincelle de votre défausse."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "open", "down", "right"]
     },
     {
       "id": "TaqrenLOG",
@@ -6904,7 +6992,8 @@
         "en": "Activate during your turn:\nFocus any player's breach or any ally preps a spell to one of their opened or closed breaches. Repeat this three times.",
         "fr": "S'active durant votre tour :\nStabilisez la brèche d'un joueur, ou un allié prépare un sort sur l'une de ses brèches ouvertes ou fermées. Répétez ceci trois fois."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "right", "right"]
     },
     {
       "id": "ThraxirLOG",
@@ -6924,7 +7013,8 @@
         "en": "Activate after the turn order deck is shuffled:\nReveal cards from the top of the turn order deck equal to the number of open breaches you have. Return those cards to the top of the turn order deck in any order. You may place the top card of the turn order deck in the turn order discard pile.",
         "fr": "S'active après le mélange du paquet d'ordre du tour :\nRévélez autant de cartes du dessus du paquet d'ordre du tour que vous avez de brèches ouvertes. Replacez-les sur le dessus du paquet dans l'ordre de votre choix. Vous pouvez placer la première carte du paquet d'ordre du tour dans sa défausse."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "right", "right", "right"]
     },
     {
       "id": "XaxosLOG",
@@ -6944,7 +7034,8 @@
         "en": "Activate during your main phase:\nLook at and gain the top card of the Reckoning deck. Then, place it on top of your deck.\n{or}\nReturn one Reckoning card from your discard pile to your hand.",
         "fr": "S'active durant votre phase principale :\nRegardez et acquérez la première carte du paquet Jugement, puis placez-la sur le dessus de votre pioche. OU Reprenez en main une carte Jugement de votre défausse."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "left", "right", "right"]
     },
     {
       "id": "YanMagdaLOG",
@@ -6964,7 +7055,19 @@
         "en": "Activate during your main phase:\nCast a spell prepped to an opened Incanted breach three times, then reset that breach to its starting position.",
         "fr": "S'active durant votre phase principale :\nLancez trois fois un sort préparé sur une brèche Intonée ouverte, puis remettez cette brèche dans sa position de départ."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": [
+        "open",
+        "left",
+        {
+          "position": "down",
+          "openCosts": [4, 3, 2]
+        },
+        {
+          "position": "down",
+          "openCosts": [4, 3, 2]
+        }
+      ]
     },
     {
       "id": "Auren",
@@ -6984,7 +7087,8 @@
         "en": "Activate during your main phase:\nCast any number of spells prepped to breaches with relics attached to them without discarding those spells.",
         "fr": "S'active durant votre phase principale :\nLancez n'importe quel nombre de sorts préparés sur les brèches avec des reliques attachées à elles sans défausser ces sorts."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Willow",
@@ -7004,7 +7108,8 @@
         "en": "Activate during your main phase:\nGain 5 Knowledge Cards you gain this turn may be placed on top of your deck.\n{or}\nGravehold gains 5 life",
         "fr": "S'active durant votre phase principale :\nGagnez 5 Savoir. Les cartes que vous acquérez durant ce tour sont placées sur votre pioche. OU Gravehold gagne 5 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "Ona",
@@ -7024,7 +7129,8 @@
         "en": "Activate during your main phase:\nCast one of your prepped spells without discarding it. Then, resolve all effects on cards in the ability zone in any order.",
         "fr": "S'active durant votre phase principale :\nLancez un de vos sorts préparés sans le défausser. Ensuite, résolvez tous les effets sur les cartes dans la zone de capacité dans n'importe quel ordre."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Nadea",
@@ -7044,7 +7150,8 @@
         "en": "Activate during your main phase:\nAny player gains 3 life.\nIf you have five or more cards that cost more than 0 Æ in your discard pile, any ally gains a spell and places it into their hand.",
         "fr": "S'active durant votre phase principale :\nN'importe quel joueur gagne 3 points de vie. Si vous avez cinq cartes ou plus coûtant 0 Æ dans votre défausse, n'importe quel joueur acquiert un sort et le place dans sa main."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "right"]
     },
     {
       "id": "Kavoc",
@@ -7064,7 +7171,8 @@
         "en": "Activate during your main phase:\nAny ally draws two cards. Gain 3 Knowledge.",
         "fr": "S'active durant votre phase principale :\nN'importe quel allié pioche deux cartes. Gagnez 3 Savoir."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Bayli",
@@ -7084,7 +7192,8 @@
         "en": "Activate during your main phase:\nReturn up to two spells from your discard pile to your hand. Choose up to two of your prepped spells. Cast those spells. Then, cast one of your prepped spells.",
         "fr": "S'active durant votre phase principale :\nReprenez jusqu'à deux sorts de votre défausse dans votre main. Choisissez jusqu'à deux de vos sorts préparés. Lancez ces sorts. Ensuite, lancez un de vos sorts préparés."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "right", "right"]
     },
     {
       "id": "Shoshana",
@@ -7104,7 +7213,8 @@
         "en": "Activate during your main phase:\nAfter the end of your turn, before another card is drawn from the turn order deck, your Tether takes a turn.",
         "fr": "S'active durant votre phase principale :\nAprès la fin de votre tour, avant qu'une autre carte soit révélée du paquet d'ordre de tour, votre attache joue un tour."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["none", "up", "down", "right"]
     },
     {
       "id": "Rhys",
@@ -7124,7 +7234,8 @@
         "en": "Activate during your main phase:\nGain up to two spells from the supply that cost 5 Æ or less. You may place up to two spells from your discard pile into your hand.",
         "fr": "S'active durant votre phase principale :\nAcquérez jusqu'à deux sorts de la réserve coûtant 5 Æ ou moins. Vous pouvez placer jusqu'à deux sorts de votre défausse dans votre main."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "none", "none", "none"]
     },
     {
       "id": "Naftir",
@@ -7144,7 +7255,8 @@
         "en": "Activate during your main phase:\nPlace a Link token on any opened breach.\n{or}\nCast all the spells prepped to one breach with a Link token on it.",
         "fr": "S'active durant votre phase principale :\nPlacez un jeton Lien sur n'importe quelle brèche ouverte. OU Lancez tous les sorts préparés d'une brèche ayant un jeton Lien dessus."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Lilly",
@@ -7164,7 +7276,8 @@
         "en": "Activate during your main phase:\nReturn up to two minions from your discard pile to your hand. you may prep up to two spells to each of your opened breaches this turn.\n{or}\nDeal 3 damage to a minion. If you defeat a minion from the nemesis deck this way, place it into your discard pile.",
         "fr": "S'active durant votre phase principale :\nRécupérez jusqu'à deux serviteurs de votre défausse dans votre main. Vous pouvez préparer jusqu'à deux sorts sur chacune de vos brèches ouvertes ce tour. OU Infligez 3 dégâts à un serviteur. Si ces dégâts permettent de tuer un serviteur du paquet de la némésis, placez-le sur votre défausse."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "open", "right", "right"]
     },
     {
       "id": "KiriAndPhoenix",
@@ -7185,7 +7298,8 @@
         "en": "Activate during your main phase:\nPrep the top card of the Phoenix deck to the Phoenix breach. Cast that spell. Repeat this once.",
         "fr": "S'active durant votre phase principale :\nPréparez la première carte du paquet Phénix sur la brèche du Phénix et lancez ce sort. Répétez une fois."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "none", "none", "left"]
     },
     {
       "id": "Dorian",
@@ -7205,7 +7319,8 @@
         "en": "Activate during your main phase:\nGain 3 Æ.\nThe next time you gain a spell this turn, prep it to any player's opened breach.",
         "fr": "S'active durant votre phase principale :\nGagnez 3 Æ. La prochaine fois que vous acquérez un sort durant ce tour, préparez-le sur la brèche ouverte de n'importe quel joueur."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "left", "right"]
     },
     {
       "id": "BramaATD",
@@ -7225,7 +7340,8 @@
         "en": "Activate during any player's main phase:\nGain 4 life.\nYou may suffer 2 damage. If you do, Gravehold gains 4 life.",
         "fr": "S'active durant la phase principale d'un joueur :\nGagnez 4 points de vie. Vous pouvez subir 2 dégâts. Si vous le faites, Gravehold gagne 4 points de vie."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "right", "down"]
     },
     {
       "id": "Janti",
@@ -7245,7 +7361,8 @@
         "en": "Activate during your main phase:\nGain the top card of the Infusion deck and place it into your hand.\n{or}\nDestroy an Infusion in play. If you do, deal 8 damage.",
         "fr": "S'active durant votre phase principale :\nAcquérez la première carte de la pioche des infusions et prenez-la en main. OU Détruisez une infusion en jeu. Si vous le faites, infligez 8 dégâts."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "down", "left", "left"]
     },
     {
       "id": "Leisan",
@@ -7265,7 +7382,8 @@
         "en": "Activate during your main phase:\nPlace the Manifest token on your player mat so it covers this ability and resolve its “**IMMEDIATELY**” effects. You cannot activate this ability again this game.",
         "fr": "S'active durant votre phase principale :\nPlacez la tuile Bestialité sur votre plateau Joueur pour recouvrir cette capacité et appliquez ses effets « IMMÉDIATEMENT ». Vous ne pouvez plus utiliser cette capacité pendant cette partie."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "MazahaedronATD",
@@ -7285,7 +7403,8 @@
         "en": "Activate during any player's main phase:\nGain a card that costs 4 Æ or less from any supply pile. Any ally gains a destiny token.\n{or}\nAny player returns a destiny token to its supply and draws five cards.",
         "fr": "S'active durant la phase principale d'un joueur :\nAcquérez une carte d'une pile de la réserve coûtant 4 Æ ou moins. Un allié gagne un jeton Destin. OU Un joueur replace un jeton Destin dans la réserve de jetons et pioche cinq cartes."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Raven",
@@ -7305,7 +7424,8 @@
         "en": "Activate during your main phase:\nGain 4 knowledge. Reveal the top three cards of the Forgotten Ritual deck. You may gain any number of the revealed cards by paying their cost using Knowledge. Place the gained cards into your hand. Place the rest on the bottom of the Forgotten Ritual deck.",
         "fr": "S'active durant votre phase principale :\nGagnez 4 jetons Savoir. Révélez les trois premières cartes du paquet des rituels oubliés. Vous pouvez acquérir le nombre de cartes révélées de votre choix en payant leur coût avec des jetons Savoir. Prenez les cartes acquises en main. Placez les cartes restantes sous le paquet des rituels oubliés."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "up", "left", "down"]
     },
     {
       "id": "ThraxirATD",
@@ -7325,7 +7445,8 @@
         "en": "Activate during any player's main phase:\nThat player focuses a breach. Then, you gain a card from the supply that costs up to twice the focus cost of their opened breach with the highest focus cost.\n{or}\nIf that player has no closed breaches, deal 8 damage.",
         "fr": "S'active durant la phase principale d'un joueur :\nCe joueur stabilise une brèche. Puis, consultez la brèche ouverte ayant le coût de stabilisation le plus élevé de ce joueur. Acquérez une carte de la réserve coûtant jusqu'à deux fois le coût de stabilisation de cette brèche. OU Si ce joueur ne possède aucune brèche fermée, infligez 8 dégâts."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "down", "right"]
     },
     {
       "id": "QuiliusTC",
@@ -7345,7 +7466,8 @@
         "en": "Activate during your main phase:\nPlace the top card of the Challenger deck on top of the nemesis deck. Then, resolve any effects added to your ability by minions in your ability zone.",
         "fr": "S'active durant votre phase principale :\nPlacez la première carte du paquet Adversaire sur le dessus du paquet Némésis. Puis appliquez les effets ajoutés à votre capacité par les serviteurs de votre zone de capacité."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "open", "right", "down"]
     },
     {
       "id": "Alcheia",
@@ -7365,7 +7487,8 @@
         "en": "Activate during any ally's casting phase:\nDestroy up to three cards in hand. Draw a card for each card destroyed this way.\n{or}\nWhen a player casts a spell this turn, it deals 1 additional damage for each card that costs 1 Æ or more in your hand.",
         "fr": "S'active durant la phase d'incantation d'un allié :\nDétruisez jusqu'à trois cartes de votre main et piochez une carte par carte détruite. OU Ce tour, chaque sort lancé inflige 1 dégât supplémentaire par carte coûtant 1 Æ ou plus dans votre main. Cette capacité peut aussi être activée durant la phase d'incantation d'un allié."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "XaxosAB",
@@ -7385,7 +7508,8 @@
         "en": "Activate during your main phase:\nGain 3 Æ. You may place any cards you gain this turn into your hand.\nYou may place a nemesis turn order card in the turn order discard pile on the bottom of the turn order deck. If you do, gain an additional 7 Æ.",
         "fr": "S'active durant votre phase principale :\nGagnez 3 Æ. Vous pouvez prendre en main les cartes que vous acquérez ce tour. Vous pouvez placer une carte Ordre du tour de la némésis de la défausse d'ordre du tour sous le paquet d'ordre du tour. Si vous le faites, gagnez 7 Æ supplémentaires."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "Kain",
@@ -7405,7 +7529,8 @@
         "en": "Activate during your main phase:\nIf Gravehold has 15 life or more, Gravehold suffers 2 damage and any player gains 6 Æ tokens. Otherwise, Gravehold gains 5 life.",
         "fr": "S'active durant votre phase principale :\nSi Gravehold a 15 points de vie ou plus, Gravehold subit 2 dégâts et un joueur gagne 6 jetons Æ. Sinon, Gravehold gagne 5 points de vie."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "open", "down", "right"]
     },
     {
       "id": "IndiraBTB",
@@ -7425,7 +7550,8 @@
         "en": "Activate during your main phase:\nCast a spell in any ally's hand without discarding it. Then, cast it again.\n{or}\nGain 5 Æ that can only be used to gain a spell.",
         "fr": "S'active durant votre phase principale :\nLancez un sort de la main d'un allié sans le défausser, puis lancez-le à nouveau. OU Gagnez 5 Æ utilisables uniquement pour acquérir un sort."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["none", "down", "right", "none"]
     },
     {
       "id": "NookBTB",
@@ -7445,7 +7571,8 @@
         "en": "Activate during your main phase:\nPlace up to three cards with Crystal or Spark in their name in your hand or discard pile into the Swap zone. Gain a card from the Swap zone with Crystal or Spark in its name.",
         "fr": "S'active durant votre phase principale :\nPlacez dans la zone d'échange jusqu'à trois cartes de votre main ou de votre défausse dont le nom contient Cristal ou Étincelle. Acquérez une carte de la zone d'échange dont le nom contient Cristal ou Étincelle."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "right", "right", "right"]
     },
     {
       "id": "Stake",
@@ -7465,7 +7592,8 @@
         "en": "Activate during your main phase:\nReturn a spell in your discard pile to hand. Until end of turn, you may prep any number of spells to your breach.\n{or}\nChoose a set-aside breach upgrade. Spend Knowledge equal to its cost. Then, add that card and its effect to the Prototype breach.",
         "fr": "S'active durant votre phase principale :\nReprenez en main un sort de votre défausse ; jusqu'à la fin du tour, vous pouvez préparer autant de sorts que vous le souhaitez sur votre brèche. OU Choisissez une amélioration de brèche mise de côté, dépensez autant de Savoir que son coût, puis ajoutez cette carte et son effet à la brèche Prototype."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "none", "none", "up"]
     },
     {
       "id": "Wolf",
@@ -7485,7 +7613,8 @@
         "en": "Activate during your main phase:\nLose all of your doom.\nAny ally draws a card. Repeat this for each doom lost this way.",
         "fr": "S'active durant votre phase principale :\nPerdez tous vos jetons Fatalité. Un allié pioche une carte ; répétez autant de fois que de jetons Fatalité perdus ainsi."
       },
-      "charges": 6
+      "charges": 6,
+      "breaches": ["none", "right", "right", "right"]
     },
     {
       "id": "DezmodiaBTB",
@@ -7505,7 +7634,8 @@
         "en": "Activate during your main phase:\nReveal the top two cards of Dezmodia's Stash and choose one to put into play and one to put on the bottom of that deck.\n{or}\nAny player gains 3 life.",
         "fr": "S'active durant votre phase principale :\nRévélez les deux premières cartes de la Cachette de Dezmodia : mettez-en une en jeu et placez l'autre sous ce paquet. OU Un joueur gagne 3 points de vie."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "RemnantBTB",
@@ -7525,7 +7655,8 @@
         "en": "Activate during your main phase:\nReturn up to two spells from your discard pile to your hand. You may prep one additional spell to your III and IV breaches this turn.\n{or}\nGravehold gains 4 life.",
         "fr": "S'active durant votre phase principale :\nReprenez en main jusqu'à deux sorts de votre défausse. Ce tour, vous pouvez préparer un sort supplémentaire sur vos brèches III et IV. OU Gravehold gagne 4 points de vie."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "right", "down", "left"]
     },
     {
       "id": "IncoTS",
@@ -7545,7 +7676,8 @@
         "en": "Activate during your main phase:\nCast any player's prepped spell. Two different players reveal their decks. They each place up to two Firethorns from their deck and discard pile into their hand. They return their decks in the same order.",
         "fr": "S'active durant votre phase principale :\nLancez le sort préparé d'un joueur. Deux joueurs différents révèlent leur pioche : chacun prend en main jusqu'à deux Ronces ardentes de sa pioche et de sa défausse, puis remet sa pioche dans le même ordre."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "down", "down", "down"]
     },
     {
       "id": "QuTS",
@@ -7565,7 +7697,8 @@
         "en": "Activate during your main phase:\nIf you are in Giver Form, allies collectively draw three cards. Flip over the Form card.\nOtherwise, cast any ally's prepped spell and place it into your hand. Flip over the Form card.",
         "fr": "S'active durant votre phase principale :\nEn forme Don : les alliés piochent collectivement trois cartes. Sinon : lancez le sort préparé d'un allié et prenez-le en main. Dans les deux cas, retournez la carte Forme."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["open", "left", "down", "down"]
     },
     {
       "id": "YanMagdaTR",
@@ -7585,7 +7718,8 @@
         "en": "Activate during your main phase:\nGain a card from any supply pile. Any ally may reset one of their opened III or IV breaches to its starting position. If they do, that ally gains a card from any supply pile and places that card on top of their deck.",
         "fr": "S'active durant votre phase principale :\nAcquérez une carte de n'importe quelle pile de la réserve. Un allié peut remettre l'une de ses brèches III ou IV ouvertes dans sa position de départ. S'il le fait, il acquiert une carte de n'importe quelle pile de la réserve et la place sur le dessus de sa pioche."
       },
-      "charges": 5
+      "charges": 5,
+      "breaches": ["open", "open", "right", "right"]
     },
     {
       "id": "Tressa",
@@ -7605,7 +7739,8 @@
         "en": "Activate during your main phase:\nAny ally gains 2 charges and may destroy a card in hand or discard pile.\nYou may place one of your level 3 treasures in play on the bottom of Tressa's Vault. If you do, place the top card of Tressa's Vault into play. If the new card has an effect that resolves \"At the start of your first turn of the game,\" resolve that effect now.",
         "fr": "S'active durant votre phase principale :\nUn allié gagne 2 charges et peut détruire une carte de sa main ou de sa défausse. Vous pouvez placer l'un de vos trésors de niveau 3 en jeu sous le Coffre de Tressa. Si vous le faites, mettez en jeu la première carte du Coffre ; si elle a un effet « Au début de votre premier tour de la partie », appliquez-le maintenant."
       },
-      "charges": 4
+      "charges": 4,
+      "breaches": ["none", "left", "right", "left"]
     }
   ],
   "mageCards": [
@@ -10616,7 +10751,16 @@
         "fr": "Reine Carapace"
       },
       "difficulty": 3,
-      "health": 60
+      "health": 60,
+      "token": {
+        "name": {
+          "en": "Husks",
+          "fr": "Bogues"
+        },
+        "symbol": "husk",
+        "start": 2,
+        "max": 15
+      }
     },
     {
       "id": "CrookedMask",
@@ -10646,7 +10790,20 @@
         "fr": "Rage Incarnée"
       },
       "difficulty": 2,
-      "health": 70
+      "health": 70,
+      "token": {
+        "name": {
+          "en": "Fury",
+          "fr": "Furie"
+        },
+        "symbol": "fury",
+        "start": 1
+      },
+      "sideDeck": {
+        "type": "strike",
+        "from": 4,
+        "tokensLost": 3
+      }
     },
     {
       "id": "HordeCrone",
@@ -10686,7 +10843,10 @@
         "fr": "Sorcière du Portail"
       },
       "difficulty": 7,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 1
+      }
     },
     {
       "id": "HollowCrown",
@@ -10706,7 +10866,12 @@
         "fr": "Démon des Voiles"
       },
       "difficulty": 7,
-      "health": 35
+      "health": 35,
+      "token": {
+        "start": 4,
+        "min": 2,
+        "max": 8
+      }
     },
     {
       "id": "UmbraTitan",
@@ -10716,7 +10881,10 @@
         "fr": "Titan de l'Ombre"
       },
       "difficulty": 3,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 8
+      }
     },
     {
       "id": "KnightOfShackles",
@@ -10736,7 +10904,10 @@
         "fr": "Demoiselle des Épines"
       },
       "difficulty": 4,
-      "health": 80
+      "health": 80,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "ThriceDeadProphet",
@@ -10746,7 +10917,10 @@
         "fr": "Prophète aux Trois Trépas"
       },
       "difficulty": 5,
-      "health": 40
+      "health": 40,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "Wraithmonger",
@@ -10833,7 +11007,10 @@
         "en": "Arachnos"
       },
       "difficulty": 4,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "AgelessWalker",
@@ -10851,7 +11028,10 @@
         "en": "Fenrix"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": [2, 2, 1, 0]
+      }
     },
     {
       "id": "TheWanderer",
@@ -10870,7 +11050,10 @@
         "fr": "La Lamentation"
       },
       "difficulty": 6,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "Necroswarm",
@@ -10937,7 +11120,13 @@
         "en": "Fortress"
       },
       "difficulty": 5,
-      "health": 90
+      "health": 90,
+      "token": {
+        "name": {
+          "en": "Rubble"
+        },
+        "start": [3, 3, 3, 0]
+      }
     },
     {
       "id": "TheBurningKor",
@@ -10955,7 +11144,10 @@
         "en": "Bishop of Scrolls"
       },
       "difficulty": 2,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "BishopReturned",
@@ -10964,7 +11156,10 @@
         "en": "Bishop: Returned"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "FateShepherd",
@@ -10991,7 +11186,10 @@
         "en": "Mist Revealed"
       },
       "difficulty": 10,
-      "health": 80
+      "health": 80,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "MotherOfRust",
@@ -10999,7 +11197,10 @@
       "name": {
         "en": "Mother of Rust"
       },
-      "difficulty": 4
+      "difficulty": 4,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "ParadoxOfBone",
@@ -11054,7 +11255,10 @@
         "fr": "Marchand de pierres"
       },
       "difficulty": 4,
-      "health": 75
+      "health": 75,
+      "token": {
+        "start": [1, 1, 1, 0]
+      }
     },
     {
       "id": "InfestedMutation",
@@ -11084,7 +11288,10 @@
         "fr": "Héraut de la fin"
       },
       "difficulty": 4,
-      "health": 10
+      "health": 10,
+      "token": {
+        "start": [2, 2, 1, 0]
+      }
     },
     {
       "id": "TheChangelingNest",
@@ -11114,7 +11321,10 @@
         "fr": "Déclin sans fin"
       },
       "difficulty": 5,
-      "health": 70
+      "health": 70,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "CloudedMesmer",
@@ -11133,7 +11343,10 @@
         "en": "The Infecter"
       },
       "difficulty": 4,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "TheCoven",
@@ -11150,7 +11363,10 @@
         "en": "The Blight"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "TheWrath",
@@ -11159,7 +11375,10 @@
         "en": "The Wrath"
       },
       "difficulty": 8,
-      "health": 6
+      "health": 6,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "AbsorbingWraith",
@@ -11199,7 +11418,10 @@
         "fr": "Prophète deux fois mort"
       },
       "difficulty": 6,
-      "health": 50
+      "health": 50,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "OracleOfFilth",
@@ -11239,7 +11461,10 @@
         "fr": "Sans-Âge"
       },
       "difficulty": 7,
-      "health": 60
+      "health": 60,
+      "token": {
+        "start": 0
+      }
     },
     {
       "id": "RampagingVin",
@@ -11273,6 +11498,7 @@
       "expansionId": "aeons-end",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "return-minion",
       "name": {
         "en": "Awaken",
         "fr": "Réveil"
@@ -11797,6 +12023,7 @@
       "nemesisId": "CrookedMask",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Vex",
         "fr": "Vexer"
@@ -12164,6 +12391,7 @@
       "nemesisId": "Rageborne",
       "type": "attack",
       "tier": 1,
+      "sideDraws": 1,
       "name": {
         "en": "Cleave",
         "fr": "Fendre"
@@ -12258,6 +12486,7 @@
       "nemesisId": "Rageborne",
       "type": "minion",
       "tier": 3,
+      "sideDraws": 1,
       "name": {
         "en": "Avatar of Wrath",
         "fr": "Avatar de la Colère"
@@ -12289,6 +12518,7 @@
       "nemesisId": "Rageborne",
       "type": "power",
       "tier": 3,
+      "sideDraws": 2,
       "name": {
         "en": "Rolling Death",
         "fr": "Mort Inarrêtable"
@@ -12973,6 +13203,7 @@
       "expansionId": "war-eternal",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-attack",
       "name": {
         "en": "Engulf",
         "fr": "Engloutissement"
@@ -13238,6 +13469,7 @@
       "nemesisId": "GateWitch",
       "type": "attack",
       "tier": 1,
+      "toDeckBottom": "resolved",
       "name": {
         "en": "Hasten",
         "fr": "Empressement"
@@ -13317,6 +13549,7 @@
       "nemesisId": "GateWitch",
       "type": "attack",
       "tier": 3,
+      "toDeckBottom": "resolved",
       "name": {
         "en": "Distort",
         "fr": "Distorsion"
@@ -13332,6 +13565,7 @@
       "nemesisId": "GateWitch",
       "type": "power",
       "tier": 3,
+      "toDeckBottom": "resolved",
       "name": {
         "en": "Infinite Enmity",
         "fr": "Inimité Infinie"
@@ -13348,6 +13582,7 @@
       "nemesisId": "GateWitch",
       "type": "minion",
       "tier": 3,
+      "toDeckBottom": "discarded",
       "name": {
         "en": "Rift Scourge",
         "fr": "Fléau du Rift"
@@ -13884,6 +14119,7 @@
       "nemesisId": "UmbraTitan",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-minion",
       "name": {
         "en": "Crumble",
         "fr": "Ruines"
@@ -14341,6 +14577,7 @@
       "nemesisId": "ThriceDeadProphet",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Endure"
       },
@@ -14354,6 +14591,7 @@
       "nemesisId": "ThriceDeadProphet",
       "type": "minion",
       "tier": 3,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Lost Watcher"
       },
@@ -17329,6 +17567,7 @@
       "nemesisId": "TheWanderer",
       "type": "power",
       "tier": 1,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Regenerative Light"
       },
@@ -19624,6 +19863,7 @@
       "expansionId": "legacy-of-gravehold",
       "type": "attack",
       "tier": 3,
+      "pileEffect": "return-minion",
       "upgraded": true,
       "name": {
         "en": "Revive"
@@ -24152,6 +24392,7 @@
       "expansionId": "the-descent",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "upgraded": true,
       "name": {
         "en": "Winter's Bite"
@@ -26622,6 +26863,7 @@
       "nemesisId": "CrookedMask-BTB",
       "type": "attack",
       "tier": 2,
+      "pileEffect": "discard-top",
       "name": {
         "en": "Vex"
       },

@@ -1,5 +1,8 @@
+import type { NemesisTokenLimits } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
+import { PILE_SIZES } from '@domain/market/pileSizes';
 import type { GameSetup } from '@domain/setup/GameSetup';
+import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import {
   createTurnOrder,
@@ -7,24 +10,30 @@ import {
   drawTurn,
   type TurnOrder,
 } from '@domain/turn-order/TurnOrder';
-import {
-  changeBreach,
-  endBreachTurn,
-  STARTING_BREACHES,
-  type Breach,
-  type BreachAction,
-} from './Breach';
+import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachAction } from './Breach';
+import { moveDeckCard, putOnDeck, showDeckCard } from './NemesisDeckMoves';
 import {
   changeCounter,
   createNemesisPlay,
   discardFromPlay,
+  discardTopCard,
   endNemesisTurn,
+  knowsEveryCard,
   nemesisStep,
   resolveNextCard,
+  returnToPlay,
   startNemesisTurn,
   type CardCounter,
   type NemesisPlay,
+  type NemesisStep,
 } from './NemesisPlay';
+import {
+  createSideDeck,
+  drawSideCard,
+  sideDrawCause,
+  type SideDrawCause,
+  type SideDeck,
+} from './SideDeck';
 
 export const GRAVEHOLD_LIFE = 30;
 export const MAGE_LIFE = 10;
@@ -34,21 +43,35 @@ export interface MageState {
   readonly charges: number;
   /** Charges the mage's power needs, which are also the most they can have. */
   readonly maxCharges: number;
-  /** Breaches I to IV. */
-  readonly breaches: readonly Breach[];
+  /** Breaches I to IV; null for one that the mage does not have. */
+  readonly breaches: readonly (Breach | null)[];
+}
+
+/** The cards left in a market pile. */
+export interface PileCount {
+  readonly count: number;
+  /** Cards of the full pile, which are also the most it can have. */
+  readonly max: number;
 }
 
 /**
  * What changes while playing. It holds no catalogue content: names and texts come from the
- * GameSetup it was started from, whose `mages` have the same order.
+ * GameSetup it was started from, whose `mages` and `market` have the same order.
  */
 export interface Battle {
   readonly graveholdLife: number;
   /** Null for a nemesis without a life total, which is beaten another way. */
   readonly nemesisLife: number | null;
+  /** Fury, husks, … or generic tokens. Null for a nemesis that collects none. */
+  readonly nemesisTokens: number | null;
+  /** The fewest and the most tokens the nemesis can have. Empty without a rule about it. */
+  readonly nemesisTokenLimits: NemesisTokenLimits;
   /** Null when the players use their own nemesis deck. */
   readonly nemesisCards: NemesisPlay | null;
+  /** Null for a nemesis without a side deck, or when the players use their own cards. */
+  readonly sideDeck: SideDeck | null;
   readonly mages: readonly MageState[];
+  readonly market: readonly PileCount[];
   readonly turnOrder: TurnOrder;
 }
 
@@ -57,60 +80,207 @@ export type LifeTarget =
   | { readonly kind: 'nemesis' }
   | { readonly kind: 'mage'; readonly seat: number };
 
+const startingTokens = ({ nemesis: { token }, choices }: GameSetup): number | null => {
+  if (!token) return null;
+  return typeof token.start === 'number'
+    ? token.start
+    : (token.start[PLAYER_COUNTS.indexOf(choices.playerCount)] ?? 0);
+};
+
 /**
- * The first moment of a game: full life, no charge, and a shuffled turn order deck.
+ * The first moment of a game: full life, no charge, full market piles and a shuffled turn order deck.
  *
  * @param nemesisDeck next card first; null when the players use their own
+ * @param sideCards the side deck of the nemesis, if it has one
  */
 export const startBattle = (
   setup: GameSetup,
   random: RandomSource,
   nemesisDeck: readonly NemesisCard[] | null = null,
+  sideCards: readonly NemesisCard[] = [],
 ): Battle => ({
   graveholdLife: GRAVEHOLD_LIFE,
   nemesisLife: setup.nemesis.health ?? null,
+  nemesisTokens: startingTokens(setup),
+  nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
   nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
+  sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
   mages: setup.mages.map((mage) => ({
     life: MAGE_LIFE,
     charges: 0,
     maxCharges: mage.charges,
-    breaches: STARTING_BREACHES,
+    breaches: mage.breaches.map(startBreach),
+  })),
+  market: setup.market.map(({ card }) => ({
+    count: PILE_SIZES[card.type],
+    max: PILE_SIZES[card.type],
   })),
   turnOrder: createTurnOrder(setup.choices.playerCount, random),
 });
 
-/** Draws the next turn. Changes nothing while the nemesis turn has a card left to resolve. */
-export function drawBattleTurn(battle: Battle, random: RandomSource): Battle {
-  const { nemesisCards } = battle;
-  if (nemesisCards && nemesisStep(nemesisCards)) return battle;
+/** What is left to do before the nemesis turn can end. */
+export type BattleStep =
+  | NemesisStep
+  /** The current card draws another side card after this one. */
+  | { readonly next: 'side-card'; readonly position: number; readonly total: number }
+  /** The nemesis has enough tokens to draw a side card at the end of its turn. */
+  | { readonly next: 'last-side-card' };
+
+/** The tokens the current side card costs the nemesis, already removed or not: never more than it can lose. */
+export const sideCardLoss = ({ sideDeck, nemesisTokens, nemesisTokenLimits }: Battle): number =>
+  sideDeck?.current
+    ? (sideDeck.current.tokensLost ??
+      Math.min(sideDeck.rule.tokensLost, (nemesisTokens ?? 0) - (nemesisTokenLimits.min ?? 0)))
+    : 0;
+
+/** The players removed the tokens of the current side card. */
+export const isSideCardPaid = ({ sideDeck }: Battle): boolean =>
+  (sideDeck?.current?.tokensLost ?? null) !== null;
+
+/** Removes the tokens of the current side card, once. Only the players do it: going on does not. */
+export function loseSideCardTokens(battle: Battle): Battle {
+  const { sideDeck } = battle;
+  const loss = sideCardLoss(battle);
+  if (!sideDeck?.current || isSideCardPaid(battle) || loss === 0) return battle;
+  return {
+    ...changeNemesisTokens(battle, -loss),
+    sideDeck: { ...sideDeck, current: { ...sideDeck.current, tokensLost: loss } },
+  };
+}
+
+/** Counts the tokens that the players still have to remove for the current side card as lost. */
+const awaitsLastSideCard = (battle: Battle): boolean => {
+  const { sideDeck, nemesisCards, nemesisTokens } = battle;
+  if (!sideDeck || sideDeck.lastDrawn || !nemesisCards?.turn) return false;
+  const toLose = isSideCardPaid(battle) ? 0 : sideCardLoss(battle);
+  return (nemesisTokens ?? 0) - toLose >= sideDeck.rule.from;
+};
+
+/** The next step of the nemesis turn, or null when the next turn can be drawn. */
+export function battleStep(battle: Battle): BattleStep | null {
+  const { nemesisCards, sideDeck } = battle;
+  if (!nemesisCards) return null;
+  const sideCard = sideDeck?.current;
+  if (sideCard && sideCard.position < sideCard.total) {
+    return { next: 'side-card', position: sideCard.position, total: sideCard.total };
+  }
+  return (
+    nemesisStep(nemesisCards) ?? (awaitsLastSideCard(battle) ? { next: 'last-side-card' } : null)
+  );
+}
+
+/** The current side card is resolved: it goes back into the side deck. */
+const finishSideCard = (battle: Battle): Battle =>
+  battle.sideDeck?.current
+    ? { ...battle, sideDeck: { ...battle.sideDeck, current: null } }
+    : battle;
+
+const withSideCard = (
+  battle: Battle,
+  cause: SideDrawCause,
+  position: number,
+  random: RandomSource,
+): Battle => ({
+  ...battle,
+  sideDeck: battle.sideDeck && drawSideCard(battle.sideDeck, cause, position, random),
+});
+
+/**
+ * Draws the side card of the card to resolve now. Takes it back when that card no longer asks for
+ * it, as when the players give a token back to a power.
+ */
+function drawSideCardIfDue(battle: Battle, random: RandomSource): Battle {
+  const { nemesisCards, sideDeck } = battle;
+  if (!nemesisCards || !sideDeck || sideDeck.current?.by === null) return battle;
+  const cause = sideDrawCause(nemesisCards);
+  if (cause?.by === sideDeck.current?.by) return battle;
+  return cause
+    ? withSideCard(battle, cause, 1, random)
+    : { ...battle, sideDeck: { ...sideDeck, current: null } };
+}
+
+/** Draws the next turn. Changes nothing while the nemesis turn has a card left to resolve, side cards included. */
+export function drawBattleTurn(before: Battle, random: RandomSource): Battle {
+  if (battleStep(before)) return before;
+  const battle = finishSideCard(before);
+  const { nemesisCards, sideDeck } = battle;
   const turnOrder = drawTurn(battle.turnOrder, random);
   const begin = currentTurn(turnOrder)?.kind === 'nemesis' ? startNemesisTurn : endNemesisTurn;
-  return {
+  const next: Battle = {
     ...battle,
     turnOrder,
     nemesisCards: nemesisCards && begin(nemesisCards),
-    mages: battle.mages.map((mage) => ({ ...mage, breaches: mage.breaches.map(endBreachTurn) })),
+    sideDeck: sideDeck && { ...sideDeck, lastDrawn: false },
+    mages: battle.mages.map((mage) => ({
+      ...mage,
+      breaches: mage.breaches.map((breach) => breach && endBreachTurn(breach)),
+    })),
   };
+  return drawSideCardIfDue(next, random);
 }
 
 const withCards = (battle: Battle, change: (play: NemesisPlay) => NemesisPlay): Battle =>
   battle.nemesisCards ? { ...battle, nemesisCards: change(battle.nemesisCards) } : battle;
 
-/** Goes to the next card of the nemesis turn. */
-export const resolveBattleCard = (battle: Battle): Battle => withCards(battle, resolveNextCard);
+/** Goes to the next card of the nemesis turn, side cards included. */
+export function resolveBattleCard(before: Battle, random: RandomSource): Battle {
+  const step = battleStep(before);
+  if (!step) return before;
+  const battle = finishSideCard(before);
+  switch (step.next) {
+    case 'side-card': {
+      const { by = null } = before.sideDeck?.current ?? {};
+      return withSideCard(battle, { by, total: step.total }, step.position + 1, random);
+    }
+    case 'last-side-card':
+      return withSideCard(battle, { by: null, total: 1 }, 1, random);
+    default:
+      return drawSideCardIfDue(withCards(battle, resolveNextCard), random);
+  }
+}
 
 export const changeBattleCard = (
   battle: Battle,
   index: number,
   counter: CardCounter,
   change: number,
-): Battle => withCards(battle, (play) => changeCounter(play, index, counter, change));
+  random: RandomSource,
+): Battle =>
+  drawSideCardIfDue(
+    withCards(battle, (play) => changeCounter(play, index, counter, change)),
+    random,
+  );
 
 export const discardBattleCard = (battle: Battle, index: number): Battle =>
   withCards(battle, (play) => discardFromPlay(play, index));
 
-const changed = (value: number, change: number, max: number): number =>
-  Math.min(max, Math.max(0, value + change));
+export const discardTopBattleCard = (battle: Battle): Battle => withCards(battle, discardTopCard);
+
+export const returnBattleCard = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => returnToPlay(play, index));
+
+/** Reveals a card of the nemesis deck, 0 being the next one. */
+export const showBattleCard = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => showDeckCard(play, index));
+
+/** Moves a card of the nemesis deck to another place. */
+export const moveBattleCard = (battle: Battle, from: number, to: number): Battle =>
+  withCards(battle, (play) => moveDeckCard(play, from, to));
+
+/** Puts a nemesis card in play on top of its deck. */
+export const putBattleCardOnDeck = (battle: Battle, index: number): Battle =>
+  withCards(battle, (play) => putOnDeck(play, index));
+
+/** Whether the catalogue still has every nemesis card of the game. */
+export const knowsBattleCards = (
+  { nemesisCards, sideDeck }: Battle,
+  known: readonly Pick<NemesisCard, 'id'>[],
+): boolean =>
+  (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
+  (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId)));
+
+const changed = (value: number, change: number, max: number, min = 0): number =>
+  Math.min(max, Math.max(min, value + change));
 
 const withMage = (
   battle: Battle,
@@ -138,12 +308,28 @@ export function changeLife(battle: Battle, target: LifeTarget, change: number): 
   }
 }
 
+/** Adds or removes tokens of the nemesis, within its limits. Changes nothing if it collects none. */
+export function changeNemesisTokens(battle: Battle, change: number): Battle {
+  const { nemesisTokens, nemesisTokenLimits } = battle;
+  if (nemesisTokens === null) return battle;
+  const { min, max = Infinity } = nemesisTokenLimits;
+  return { ...battle, nemesisTokens: changed(nemesisTokens, change, max, min) };
+}
+
 /** Adds or removes charges of a mage. Never below 0, nor more than their power needs. */
 export const changeCharges = (battle: Battle, seat: number, change: number): Battle =>
   withMage(battle, seat, (mage) => ({
     ...mage,
     charges: changed(mage.charges, change, mage.maxCharges),
   }));
+
+/** Adds or removes cards of a market pile. Never below 0, nor more than the full pile. */
+export const changeMarketPile = (battle: Battle, index: number, change: number): Battle => ({
+  ...battle,
+  market: battle.market.map((pile, at) =>
+    at === index ? { ...pile, count: changed(pile.count, change, pile.max) } : pile,
+  ),
+});
 
 /** The mage has every charge their power needs. */
 export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
@@ -163,6 +349,6 @@ export const changeMageBreach = (
   withMage(battle, seat, (mage) => ({
     ...mage,
     breaches: mage.breaches.map((breach, at) =>
-      at === index ? changeBreach(breach, action) : breach,
+      breach && at === index ? changeBreach(breach, action) : breach,
     ),
   }));

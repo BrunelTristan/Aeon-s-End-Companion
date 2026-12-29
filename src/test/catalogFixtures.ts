@@ -35,6 +35,7 @@ export const mage = (id: string, expansionId = 'aeons-end'): Mage => ({
   abilityName: { en: `${id} ability` },
   ability: { en: 'Do something.' },
   charges: 4,
+  breaches: ['open', 'right', 'right', 'right'],
 });
 
 export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end'): Nemesis => ({

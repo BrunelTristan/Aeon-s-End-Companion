@@ -2,22 +2,34 @@ import { useState } from 'react';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
-import { HeaderButton } from '../HeaderButton';
-import { HomeIcon } from '../icons';
-import { SettingsButton } from '../SettingsButton';
+import { AppMenu } from '../AppMenu';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
-import { MarketStrip } from './MarketSummary';
+import { DiscardPileButton } from './DiscardPileButton';
+import { MarketStrip } from './MarketStrip';
 import { NemesisDeckBar } from './NemesisDeckBar';
+import { NemesisTokenBox } from './NemesisTokenBox';
+import { NemesisTokenButton } from './NemesisTokenButton';
 import { PhoneMage } from './PhoneMage';
 import { PhoneNemesisCards } from './PhoneNemesisCards';
-import { seatedMages, turnMessage, type TableProps } from './tableProps';
+import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
+import { useNemesisToken } from './useNemesisToken';
+import { useShownSideDeck } from './useShownSideDeck';
 
 interface NemesisPanelProps extends Pick<
   TableProps,
-  'setup' | 'battle' | 'onChangeLife' | 'onChangeCard' | 'onOpenCard'
+  | 'setup'
+  | 'battle'
+  | 'onChangeLife'
+  | 'onChangeNemesisTokens'
+  | 'onLoseSideCardTokens'
+  | 'onChangeCard'
+  | 'onOpenCard'
+  | 'onOpenPile'
+  | 'onDiscardTop'
+  | 'onReturnCard'
 > {
   /** A mage is open: the nemesis stays small, even during its turn. */
   reduced: boolean;
@@ -28,13 +40,22 @@ interface NemesisPanelProps extends Pick<
 /** The nemesis. Only the highlight tells that it is its turn while a mage is open. */
 function NemesisPanel({
   setup: { nemesis },
-  battle: { nemesisLife: life, nemesisCards, turnOrder },
+  battle,
   reduced,
   onExpand,
   onChangeLife,
+  onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCard,
   onOpenCard,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
 }: NemesisPanelProps) {
+  const { nemesisLife: life, nemesisCards, turnOrder } = battle;
+  const token = useNemesisToken(nemesis, battle);
+  const sideDeck = useShownSideDeck(nemesis, battle);
+  const [changingTokens, setChangingTokens] = useState(false);
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
   const t = useMessages();
@@ -52,7 +73,7 @@ function NemesisPanel({
             </p>
           )}
           <h2
-            className={`leading-tight font-bold text-rose-100 ${open ? 'text-2xl' : 'text-[17px]'}`}
+            className={`leading-tight font-bold text-rose-100 ${open && !token ? 'text-2xl' : 'text-[17px]'}`}
           >
             {playing && reduced ? (
               <button
@@ -69,6 +90,13 @@ function NemesisPanel({
           </h2>
           {!nemesisCards && <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>}
         </div>
+        {token && (
+          <NemesisTokenButton
+            token={token}
+            open={changingTokens}
+            onToggle={() => setChangingTokens(!changingTokens)}
+          />
+        )}
         {life === null ? (
           <span className="shrink-0 text-sm font-semibold text-rose-200">
             {t.game.specialHealth}
@@ -84,16 +112,34 @@ function NemesisPanel({
           />
         )}
       </div>
-      {nemesisCards && (
-        <>
-          <NemesisDeckBar play={nemesisCards} />
-          <PhoneNemesisCards
-            play={nemesisCards}
-            reduced={reduced}
-            onChangeCard={onChangeCard}
-            onOpenCard={onOpenCard}
+      {token && changingTokens ? (
+        <div className="flex items-center justify-between gap-2.5">
+          <NemesisTokenBox
+            token={token}
+            onChange={onChangeNemesisTokens}
+            className="h-11.5 w-49 shrink-0"
+            numberSize="text-[26px]"
           />
-        </>
+        </div>
+      ) : (
+        nemesisCards && (
+          <div className="flex items-center gap-2.5">
+            <NemesisDeckBar play={nemesisCards} className="min-w-0 flex-1" />
+            <DiscardPileButton count={nemesisCards.discarded.length} onOpen={onOpenPile} />
+          </div>
+        )
+      )}
+      {nemesisCards && (
+        <PhoneNemesisCards
+          play={nemesisCards}
+          sideDeck={sideDeck}
+          onLoseSideCardTokens={onLoseSideCardTokens}
+          reduced={reduced}
+          onChangeCard={onChangeCard}
+          onOpenCard={onOpenCard}
+          onDiscardTop={onDiscardTop}
+          onReturnCard={onReturnCard}
+        />
       )}
     </section>
   );
@@ -112,13 +158,18 @@ export function PhoneTable({
   onChoosePlayer,
   onNextCard,
   onChangeLife,
+  onChangeNemesisTokens,
+  onLoseSideCardTokens,
   onChangeCard,
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
   onOpenCard,
+  onOpenPile,
+  onDiscardTop,
+  onReturnCard,
   onOpenPower,
-  onQuit,
+  onOpenMarket,
 }: TableProps) {
   const t = useMessages();
   const { turnOrder } = battle;
@@ -149,12 +200,9 @@ export function PhoneTable({
             onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
             className="w-23 rounded-xl"
           />
-          <MarketStrip market={setup.market} />
+          <MarketStrip piles={countedPiles(setup, battle)} onOpen={onOpenMarket} />
           <div className="flex items-center">
-            <HeaderButton label={t.play.quit} onClick={onQuit}>
-              <HomeIcon />
-            </HeaderButton>
-            <SettingsButton />
+            <AppMenu />
           </div>
         </div>
         <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-2.5">
@@ -164,8 +212,13 @@ export function PhoneTable({
             reduced={openedSeat !== null}
             onExpand={() => setOpenedSeat(null)}
             onChangeLife={onChangeLife}
+            onChangeNemesisTokens={onChangeNemesisTokens}
+            onLoseSideCardTokens={onLoseSideCardTokens}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
+            onOpenPile={onOpenPile}
+            onDiscardTop={onDiscardTop}
+            onReturnCard={onReturnCard}
           />
           {(currentTurn(turnOrder) === null || choosing) && (
             <p

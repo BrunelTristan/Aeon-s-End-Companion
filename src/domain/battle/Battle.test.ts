@@ -12,7 +12,9 @@ import {
   changeBattleCard,
   changeCharges,
   changeLife,
+  changeMarketPile,
   changeMageBreach,
+  changeNemesisTokens,
   discardBattleCard,
   drawBattleTurn,
   isPowerReady,
@@ -46,7 +48,7 @@ describe('Battle', () => {
       [10, 0],
       [10, 0],
     ]);
-    expect(battle.mages[0]?.breaches.map(({ opened }) => opened)).toEqual([
+    expect(battle.mages[0]?.breaches.map((breach) => breach?.opened)).toEqual([
       true,
       false,
       false,
@@ -55,15 +57,93 @@ describe('Battle', () => {
     expect(battle.turnOrder.deck).toHaveLength(6);
   });
 
+  describe('market piles', () => {
+    it('start full: 7 gems, 5 relics or 5 spells', () => {
+      const setup = drawnFor(2);
+      const sizes = { gem: 7, relic: 5, spell: 5 };
+      expect(startBattle(setup, random).market).toEqual(
+        setup.market.map(({ card }) => ({ count: sizes[card.type], max: sizes[card.type] })),
+      );
+    });
+
+    it('go down and up one by one, never below 0 nor above the full pile', () => {
+      const battle = battleFor(2);
+      const max = battle.market[1]?.max;
+      const counts = (after: Battle) => after.market.map(({ count }) => count);
+      const bought = changeMarketPile(battle, 1, -1);
+      expect(counts(bought)).toEqual(
+        counts(battle).map((count, index) => (index === 1 ? count - 1 : count)),
+      );
+      expect(changeMarketPile(bought, 1, 1).market).toEqual(battle.market);
+      expect(changeMarketPile(battle, 1, 1).market[1]?.count).toBe(max);
+      expect(changeMarketPile(battle, 1, -99).market[1]).toEqual({ count: 0, max });
+    });
+  });
+
+  describe('nemesis tokens', () => {
+    const withTokens = (start: number) => {
+      const setup = drawnFor(2);
+      return startBattle({ ...setup, nemesis: { ...setup.nemesis, token: { start } } }, random);
+    };
+
+    it('starts with the number of the nemesis, then goes up and down, never below 0', () => {
+      const battle = withTokens(1);
+      expect(battle.nemesisTokens).toBe(1);
+      expect(changeNemesisTokens(battle, 14).nemesisTokens).toBe(15);
+      expect(changeNemesisTokens(battle, -3).nemesisTokens).toBe(0);
+    });
+
+    it.each([
+      [1, 2],
+      [3, 1],
+      [4, 0],
+    ] as const)('starts with the number for %i players', (playerCount, expected) => {
+      const setup = drawnFor(playerCount);
+      const nemesis = { ...setup.nemesis, token: { start: [2, 2, 1, 0] as const } };
+      expect(startBattle({ ...setup, nemesis }, random).nemesisTokens).toBe(expected);
+    });
+
+    it('stays within the limits of the nemesis', () => {
+      const setup = drawnFor(2);
+      const nemesis = { ...setup.nemesis, token: { start: 4, min: 2, max: 8 } };
+      const battle = startBattle({ ...setup, nemesis }, random);
+      const fewest = changeNemesisTokens(battle, -3);
+      const most = changeNemesisTokens(battle, 5);
+      expect(fewest.nemesisTokens).toBe(2);
+      expect(changeNemesisTokens(fewest, -1).nemesisTokens).toBe(2);
+      expect(most.nemesisTokens).toBe(8);
+      expect(changeNemesisTokens(most, 1).nemesisTokens).toBe(8);
+    });
+
+    it('has none, and never gains any, with a nemesis that collects no token', () => {
+      const battle = battleFor(2);
+      expect(battle.nemesisTokens).toBeNull();
+      expect(changeNemesisTokens(battle, 1)).toBe(battle);
+    });
+  });
+
   describe('breaches', () => {
     const turns = (battle: Battle) =>
-      battle.mages.map(({ breaches }) => breaches.map(({ quarterTurns }) => quarterTurns));
+      battle.mages.map(({ breaches }) => breaches.map((breach) => breach?.quarterTurns));
 
     it('changes one breach of one mage', () => {
       expect(turns(changeMageBreach(battleFor(2), 1, 2, 'focus'))).toEqual([
         [0, 0, 0, 0],
         [0, 0, 1, 0],
       ]);
+    });
+
+    it('starts as on the board of the mage, and leaves out the breaches they do not have', () => {
+      const setup = drawnFor(1);
+      const mages = setup.mages.map((mage) => ({
+        ...mage,
+        breaches: ['none', 'open', 'down', 'left'] as const,
+      }));
+      const battle = startBattle({ ...setup, mages }, random);
+      expect(turns(battle)).toEqual([[undefined, 0, 1, 2]]);
+      expect(battle.mages[0]?.breaches[1]?.opened).toBe(true);
+      expect(changeMageBreach(battle, 0, 0, 'destroy')).toEqual(battle);
+      expect(turns(drawBattleTurn(battle, random))).toEqual([[undefined, 0, 1, 2]]);
     });
 
     it('forgets which breaches were focused when the next turn is drawn', () => {
@@ -75,7 +155,11 @@ describe('Battle', () => {
       );
       const next = drawBattleTurn(focused, random);
       expect(turns(next)).toEqual(turns(focused));
-      expect(next.mages.flatMap(({ breaches }) => breaches).some(isFocusedThisTurn)).toBe(false);
+      expect(
+        next.mages
+          .flatMap(({ breaches }) => breaches)
+          .some((breach) => breach && isFocusedThisTurn(breach)),
+      ).toBe(false);
     });
   });
 
@@ -131,7 +215,9 @@ describe('Battle', () => {
           shield: 0,
           tokens: null,
         })),
-        tierSizes: { 1: 2, 2: 0, 3: 0 },
+        reached: null,
+        cards: [],
+        discarded: [],
         inPlay: [{ cardId: 'haze', type: 'minion', life: 5, shield: 0, tokens: null }],
         turn: null,
       },
@@ -150,7 +236,7 @@ describe('Battle', () => {
     it('does not draw a turn before every nemesis card is resolved', () => {
       const nemesisTurn = drawBattleTurn(withTurns(NEMESIS, PLAYER), random);
       expect(drawBattleTurn(nemesisTurn, random)).toBe(nemesisTurn);
-      const revealed = resolveBattleCard(nemesisTurn);
+      const revealed = resolveBattleCard(nemesisTurn, random);
       expect(inPlay(revealed)).toEqual(['haze', 'skewer']);
       const playerTurn = drawBattleTurn(revealed, random);
       expect(playerTurn.turnOrder.drawn).toEqual([NEMESIS, PLAYER]);
@@ -158,16 +244,16 @@ describe('Battle', () => {
     });
 
     it('starts again with the oldest card when the nemesis plays twice in a row', () => {
-      const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random));
+      const first = resolveBattleCard(drawBattleTurn(withTurns(NEMESIS, NEMESIS), random), random);
       const second = drawBattleTurn(first, random);
       expect(inPlay(second)).toEqual(['haze']);
-      expect(second.nemesisCards?.turn).toEqual({ current: 0, resolved: 0, revealed: false });
+      expect(second.nemesisCards?.turn).toMatchObject({ current: 0, resolved: 0, revealed: false });
     });
 
     it('leaves the nemesis cards alone during a player turn', () => {
       const battle = drawBattleTurn(withTurns(PLAYER), random);
       expect(battle.nemesisCards?.turn).toBeNull();
-      expect(changeBattleCard(battle, 0, 'life', -2).nemesisCards?.inPlay[0]?.life).toBe(3);
+      expect(changeBattleCard(battle, 0, 'life', -2, random).nemesisCards?.inPlay[0]?.life).toBe(3);
       expect(inPlay(discardBattleCard(battle, 0))).toEqual([]);
     });
   });

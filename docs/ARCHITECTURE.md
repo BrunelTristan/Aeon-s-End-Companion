@@ -38,7 +38,8 @@ src/
     turn-order/      TurnOrder: deck by player count, draw, new round; TurnOrderPiles: what card
                      effects do to the draw and discard piles
     battle/          Battle: life totals, charges; Breach: positions and costs; NemesisDeck;
-                     NemesisPlay: cards in play and the steps of the nemesis turn
+                     NemesisPlay: cards in play and the steps of the nemesis turn;
+                     NemesisDeckMoves: what the players' cards do to the nemesis deck
                      (end of game: M6)
   application/
     AppDependencies.ts   what the UI may obtain
@@ -70,7 +71,7 @@ Example: the player taps "Draw the game".
 
 ## State
 
-- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the session storage, so it survives a reload; a `GameRepository` port will save it, so that it also survives closing the app (M7).
+- **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten.
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
 - **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
 

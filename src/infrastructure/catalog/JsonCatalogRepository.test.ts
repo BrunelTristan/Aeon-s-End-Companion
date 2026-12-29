@@ -112,6 +112,32 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(mageCards.filter((card) => card.side)).toHaveLength(105);
   });
 
+  it('places the breaches of the mages as on their boards', async () => {
+    const { mages } = await catalogPromise;
+    const breachesOf = (box: string) =>
+      Object.fromEntries(
+        mages
+          .filter(({ expansionId }) => expansionId === box)
+          .map(({ id, breaches }) => [id, breaches]),
+      );
+    expect(breachesOf('aeons-end')).toEqual({
+      Adelheim: ['open', 'left', 'right', 'down'],
+      Brama: ['open', 'down', 'right', 'left'],
+      Jian: ['open', 'open', 'right', 'down'],
+      Kadir: ['open', 'left', 'down', 'left'],
+      Lash: ['open', 'left', 'right', 'left'],
+      Mist: ['open', 'left', 'down', 'down'],
+      Phaedraxa: ['none', 'open', 'down', 'left'],
+      Xaxos: ['open', 'right', 'right', 'down'],
+    });
+    expect(breachesOf('southern-village')['Lucien']).toEqual([
+      'open',
+      { position: 'up', openCosts: [2] },
+      { position: 'up', openCosts: [4] },
+      { position: 'up', openCosts: [5] },
+    ]);
+  });
+
   it('has mages with several unique cards', async () => {
     const { mageCards } = await catalogPromise;
     const cardsOf = (mageId: string) =>
@@ -160,6 +186,85 @@ describe('JsonCatalogRepository with the bundled data', () => {
       'MotherOfRust',
       'TheCoven',
     ]);
+  });
+
+  it('gives a token to every nemesis whose own cards add, remove or count its tokens', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    const collects = /(?<!\b(this|it) )\b(gains?|loses?|has) [^.,]*\b(nemesis|Fury|rubble) tokens?/;
+    for (const { id, name, token } of nemeses) {
+      const texts = nemesisCards.filter((c) => c.nemesisId === id).map(({ text }) => text.en);
+      if (texts.some((text) => collects.test(text))) expect(token, name.en).toBeDefined();
+    }
+    expect(
+      nemeses.flatMap(({ id, token }) => (token?.name ? [[id, token.name.en, token.start]] : [])),
+    ).toEqual([
+      ['CarapaceQueen', 'Husks', 2],
+      ['Rageborne', 'Fury', 1],
+      ['Fortress', 'Rubble', [3, 3, 3, 0]],
+    ]);
+  });
+
+  it('limits the tokens of the nemeses whose board says so', async () => {
+    const { nemeses } = await catalogPromise;
+    const limited = nemeses.filter(({ token }) => token?.min ?? token?.max);
+    expect(limited.map(({ id, token }) => [id, token?.min, token?.max])).toEqual([
+      ['CarapaceQueen', undefined, 15],
+      ['MagusOfCloaks', 2, 8],
+    ]);
+  });
+
+  it('marks the cards whose text the app can apply to the nemesis deck or discard pile', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const effectOf = (text: string) => {
+      if (/discard the top (card|two cards) of the nemesis deck/i.test(text)) return 'discard-top';
+      if (/most recently discarded minion.* in the nemesis discard pile/i.test(text))
+        return 'return-minion';
+      if (/most recently discarded attack/i.test(text)) return 'return-attack';
+      return undefined;
+    };
+    for (const { id, tier, text, pileEffect } of nemesisCards) {
+      expect(pileEffect, id).toBe(tier === 0 ? undefined : effectOf(text.en));
+    }
+  });
+
+  it('marks the cards whose text puts them at the bottom of the nemesis deck', async () => {
+    const { nemesisCards } = await catalogPromise;
+    const ruleOf = (text: string) => {
+      if (/when this minion is discarded .* on the bottom of the nemesis deck/i.test(text))
+        return 'discarded';
+      if (/place this card on the bottom of the nemesis deck/i.test(text)) return 'resolved';
+      return undefined;
+    };
+    for (const { id, text, toDeckBottom } of nemesisCards) {
+      expect(toDeckBottom, id).toBe(ruleOf(text.en));
+    }
+    expect(nemesisCards.filter(({ toDeckBottom }) => toDeckBottom)).toHaveLength(4);
+  });
+
+  it('counts the side cards that a card makes its nemesis draw', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    const drawsOf = (text: string) =>
+      /\bStrikes twice\b/.test(text) ? 2 : /\bStrikes\b/.test(text) ? 1 : undefined;
+    for (const { id, text, sideDraws } of nemesisCards) {
+      expect(sideDraws, id).toBe(drawsOf(text.en));
+    }
+    const drawing = nemesisCards.filter(({ sideDraws }) => sideDraws).map(({ id }) => id);
+    expect(drawing.sort()).toEqual(['AvatarOfWrath', 'Cleave', 'RollingDeath']);
+
+    // Every nemesis with a side deck of strikes has the rule to use them, and the other way round.
+    const decks = nemesisCards.filter(({ type }) => type === 'strike');
+    for (const { id, sideDeck } of nemeses) {
+      expect(
+        decks.some(({ nemesisId }) => nemesisId === id),
+        id,
+      ).toBe(sideDeck !== undefined);
+    }
+    expect(nemeses.find(({ id }) => id === 'Rageborne')?.sideDeck).toEqual({
+      type: 'strike',
+      from: 4,
+      tokensLost: 3,
+    });
+    expect(decks).toHaveLength(6);
   });
 
   it('has the basic nemesis cards of every box', async () => {

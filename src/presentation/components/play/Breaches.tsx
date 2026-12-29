@@ -1,4 +1,5 @@
-import type { Breach, BreachAction } from '@domain/battle/Breach';
+import type { MageState } from '@domain/battle/Battle';
+import type { BreachAction } from '@domain/battle/Breach';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { BreachLabel, PaidBreachActions, RareBreachActions } from './BreachActions';
 import { BreachRing } from './BreachRing';
@@ -9,16 +10,23 @@ interface BreachesProps extends BreachActions {
   seated: SeatedMage;
 }
 
+/*
+ * A breach that the mage does not have is not shown: the others keep their number.
+ */
+
 /** Small rings only, for a mage who is reduced to one line. Taps go through, to open the mage. */
-export function CompactBreaches({ breaches }: { breaches: readonly Breach[] }) {
+export function CompactBreaches({ breaches }: Pick<MageState, 'breaches'>) {
   const t = useMessages();
   return (
     <ul aria-label={t.play.breaches} className="pointer-events-none flex shrink-0 gap-1.25">
-      {breaches.map((breach, index) => (
-        <li key={index}>
-          <BreachRing breach={breach} index={index} compact />
-        </li>
-      ))}
+      {breaches.map(
+        (breach, index) =>
+          breach && (
+            <li key={index}>
+              <BreachRing breach={breach} index={index} compact />
+            </li>
+          ),
+      )}
     </ul>
   );
 }
@@ -33,6 +41,7 @@ export function BreachRow({ seated: { seat, state }, onChangeBreach }: BreachesP
   return (
     <ul ref={list} aria-label={t.play.breaches} className="relative flex min-h-19 wide:max-w-90!">
       {state.breaches.map((breach, index) => {
+        if (!breach) return null;
         const open = selected === index;
         if (selected !== null && !open) return null;
         const props = {
@@ -53,13 +62,13 @@ export function BreachRow({ seated: { seat, state }, onChangeBreach }: BreachesP
               className={`flex flex-col items-center rounded-[10px] text-xs ${open ? 'min-h-13 w-13 shrink-0 justify-center' : 'flex-1 gap-1.5 py-1 hover:bg-slate-800/70'}`}
             >
               <BreachRing breach={breach} index={index} />
-              {!open && <BreachLabel breach={breach} index={index} />}
+              {!open && <BreachLabel breach={breach} />}
             </button>
             {open && (
               <>
                 {breach.opened || breach.destroyed ? (
                   <span className="flex-1 text-sm">
-                    <BreachLabel breach={breach} index={index} />
+                    <BreachLabel breach={breach} />
                   </span>
                 ) : (
                   <PaidBreachActions {...props} />
@@ -93,6 +102,7 @@ export function BreachList({
       className="relative flex max-w-90! flex-col gap-2 text-sm"
     >
       {state.breaches.map((breach, index) => {
+        if (!breach) return null;
         const open = selected === index;
         const closed = !breach.opened && !breach.destroyed;
         const props = {
@@ -122,7 +132,7 @@ export function BreachList({
               <PaidBreachActions {...props} />
             ) : (
               <span className="flex-1">
-                <BreachLabel breach={breach} index={index} />
+                <BreachLabel breach={breach} />
               </span>
             )}
             {(complete || open) && <RareBreachActions {...props} aligned={complete} />}

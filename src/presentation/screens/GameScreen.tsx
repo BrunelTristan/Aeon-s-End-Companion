@@ -8,7 +8,7 @@ import { MageSheet } from '@presentation/components/MageSheet';
 import { MarketCardGrid } from '@presentation/components/MarketGrid';
 import { RedrawControl } from '@presentation/components/RedrawControl';
 import { Screen, Section } from '@presentation/components/Screen';
-import { SettingsButton } from '@presentation/components/SettingsButton';
+import { AppMenu } from '@presentation/components/AppMenu';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { goBackTo, navigate } from '@presentation/navigation/router';
@@ -64,7 +64,7 @@ export function GameScreen() {
           <ChevronLeftIcon />
         </HeaderButton>
       }
-      corner={<SettingsButton />}
+      corner={<AppMenu />}
       alert={!opened && <FailureAlert failure={failure} />}
       action={
         <div className="flex gap-2">

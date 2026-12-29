@@ -1,5 +1,43 @@
 import type { LocalizedText } from '@domain/shared/Language';
 
+/** The symbols drawn for a token of its own. Any other token has the generic one. */
+export const NEMESIS_TOKEN_SYMBOLS = ['fury', 'husk'] as const;
+export type NemesisTokenSymbol = (typeof NEMESIS_TOKEN_SYMBOLS)[number];
+
+/** How many tokens a nemesis can have, whatever adds or removes them. */
+export interface NemesisTokenLimits {
+  /** The fewest it can have; 0 when missing. */
+  readonly min?: number | undefined;
+  /** The most it can have; no limit when missing. */
+  readonly max?: number | undefined;
+}
+
+/** What a nemesis collects during the game, counted on its board. */
+export interface NemesisToken extends NemesisTokenLimits {
+  /** Its own name, such as "Fury". Missing for the generic "nemesis token". */
+  readonly name?: LocalizedText | undefined;
+  readonly symbol?: NemesisTokenSymbol | undefined;
+  /** How many the nemesis has when the game starts: always, or with 1, 2, 3 and 4 players. */
+  readonly start: number | readonly [number, number, number, number];
+}
+
+/** The types of side cards that a nemesis draws during its turn, from a deck of their own. */
+export const SIDE_DECK_TYPES = ['strike'] as const;
+export type SideDeckType = (typeof SIDE_DECK_TYPES)[number];
+
+/**
+ * How a nemesis uses its side deck. Example: when Rageborne Strikes, it draws a strike card, resolves
+ * it and shuffles it back.
+ */
+export interface SideDeckRule {
+  /** The type of the side cards that make up the deck. */
+  readonly type: SideDeckType;
+  /** With this many tokens or more at the end of its turn, the nemesis draws one more side card. */
+  readonly from: number;
+  /** Tokens the nemesis loses for each side card. */
+  readonly tokensLost: number;
+}
+
 /** A nemesis. Difficulty goes from 1 (easiest) to 10, as printed on the nemesis board. */
 export interface Nemesis {
   readonly id: string;
@@ -8,4 +46,8 @@ export interface Nemesis {
   readonly difficulty: number;
   /** Starting life. Missing when the nemesis has no life of its own and is beaten another way. */
   readonly health?: number | undefined;
+  /** Missing for the many nemeses that collect no token. */
+  readonly token?: NemesisToken | undefined;
+  /** Missing for a nemesis that draws no side card during its turn. */
+  readonly sideDeck?: SideDeckRule | undefined;
 }

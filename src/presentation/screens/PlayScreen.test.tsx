@@ -3,9 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
 import { createNemesisPlay } from '@domain/battle/NemesisPlay';
+import type { NemesisToken } from '@domain/catalog/Nemesis';
 import {
   basicNemesisCards,
   lifelessNemesis,
+  nemesis as testNemesis,
   nemesisCard,
   testCatalog,
 } from '../../test/catalogFixtures';
@@ -17,7 +19,7 @@ const click = async (name: string | RegExp) =>
 
 const startGame = async ({ players = 2, wide = false, catalog = testCatalog() } = {}) => {
   setWideScreen(wide);
-  const test = renderApp({ catalog });
+  const test = renderApp({ at: 'prepare', catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
   await click('Draw the game');
@@ -80,7 +82,7 @@ describe('PlayScreen', () => {
   it('shows that a life total cannot go over its maximum', async () => {
     await startGame({ wide: true });
     const add = (name: string) => screen.getByRole('button', { name: `Add 1 life to ${name}` });
-    const [nemesis, mage] = screen
+    const [, nemesis, mage] = screen
       .getAllByRole('button', { name: /^Add 1 life to/ })
       .map((button) => button);
     expect(add('Gravehold')).toHaveAttribute('aria-disabled', 'true');
@@ -106,13 +108,119 @@ describe('PlayScreen', () => {
     await startGame({ wide: true });
     const { nemesisLife } = battle();
     const buttons = screen.getAllByRole('button', { name: /^Remove 1 life from/ });
-    // In page order: the nemesis, the two mages, Gravehold.
+    // In page order: Gravehold, the nemesis, the two mages.
     expect(buttons).toHaveLength(4);
-    await userEvent.click(buttons[0] as HTMLElement);
-    await userEvent.click(buttons[2] as HTMLElement);
+    await userEvent.click(buttons[1] as HTMLElement);
+    await userEvent.click(buttons[3] as HTMLElement);
     expect(battle().nemesisLife).toBe((nemesisLife ?? 0) - 1);
     expect(battle().mages.map(({ life }) => life)).toEqual([10, 9]);
     expect(mages().getByText('9 life')).toBeInTheDocument();
+  });
+
+  describe('market', () => {
+    /** The first pile is a gem: 7 cards. */
+    const firstCard = () => {
+      const card = useGameStore.getState().setup?.market[0]?.card;
+      if (!card) throw new Error('No market');
+      return { name: card.name.en, text: card.text.en };
+    };
+    const button = (name: string) => screen.getByRole('button', { name });
+    const nameButton = (name: string) =>
+      screen.getByRole('button', { name: new RegExp(`^Costs \\d+ aether ${name}$`) });
+    const count = () => battle().market[0]?.count;
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('changes the cards of a pile between 0 and the full pile on %s', async (_, wide) => {
+      await startGame({ wide });
+      if (!wide) await click('Open the market');
+      const { name } = firstCard();
+      const add = button(`Add 1 card to ${name}`);
+      const remove = button(`Remove 1 card from ${name}`);
+      expect(add).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(add);
+      expect(count()).toBe(7);
+
+      await userEvent.click(remove);
+      expect(count()).toBe(6);
+      expect(add).toHaveAttribute('aria-disabled', 'false');
+      expect(screen.getAllByText('6 of 7 cards left').length).toBeGreaterThan(0);
+
+      for (let left = 6; left > 0; left -= 1) await userEvent.click(remove);
+      expect(remove).toHaveAttribute('aria-disabled', 'true');
+      await userEvent.click(remove);
+      expect(count()).toBe(0);
+      await userEvent.click(add);
+      expect(count()).toBe(1);
+    });
+
+    it('says how many cards are left without opening the market on a phone', async () => {
+      await startGame();
+      const [first] = within(screen.getByRole('list', { name: 'Market' })).getAllByRole('listitem');
+      expect(first).toHaveTextContent(/, Gem, Costs \d+ aether, 7 of 7 cards left$/);
+    });
+
+    it('shows the text of a card in the market of a phone', async () => {
+      await startGame();
+      await click('Open the market');
+      const { name, text } = firstCard();
+      expect(screen.getByText('Tap a name to read the card.')).toBeInTheDocument();
+      await userEvent.click(nameButton(name));
+      expect(screen.getByText(text)).toBeInTheDocument();
+      await userEvent.click(nameButton(name));
+      expect(screen.queryByText(text)).not.toBeInTheDocument();
+      await click('Close');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    describe('with a card open on a wide screen', () => {
+      const openFirst = async () => {
+        await startGame({ wide: true });
+        await userEvent.click(nameButton(firstCard().name));
+        expect(screen.getByRole('region', { name: firstCard().name })).toHaveTextContent(
+          firstCard().text,
+        );
+      };
+      const isOpen = () => screen.queryByText(firstCard().text) !== null;
+
+      it('keeps the counters usable, and switches to another card', async () => {
+        await openFirst();
+        await click(`Remove 1 card from ${firstCard().name}`);
+        expect(count()).toBe(6);
+        expect(isOpen()).toBe(true);
+        const second = useGameStore.getState().setup?.market[1]?.card;
+        await userEvent.click(nameButton(second?.name.en ?? ''));
+        expect(isOpen()).toBe(false);
+        expect(screen.getByText(second?.text.en ?? '')).toBeInTheDocument();
+      });
+
+      it('closes with its button, which gives the focus back to the name', async () => {
+        await openFirst();
+        await click('Close');
+        expect(isOpen()).toBe(false);
+        expect(nameButton(firstCard().name)).toHaveFocus();
+      });
+
+      it('closes with Escape or a tap elsewhere, which still does its action', async () => {
+        await openFirst();
+        await userEvent.keyboard('{Escape}');
+        expect(isOpen()).toBe(false);
+        await userEvent.click(nameButton(firstCard().name));
+        await click('Remove 1 life from Gravehold');
+        expect(isOpen()).toBe(false);
+        expect(battle().graveholdLife).toBe(29);
+      });
+
+      it('closes with the back button, without leaving the game', async () => {
+        await openFirst();
+        act(() => window.history.back());
+        await waitFor(() => expect(isOpen()).toBe(false));
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        act(() => window.history.back());
+        expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
+      });
+    });
   });
 
   describe('life on a phone', () => {
@@ -358,6 +466,221 @@ describe('PlayScreen', () => {
     });
   });
 
+  describe('nemesis tokens', () => {
+    const withToken = (token?: NemesisToken) =>
+      testCatalog({
+        nemeses: [{ ...testNemesis('rageborne', 3), token }],
+        nemesisCards: basicNemesisCards(),
+      });
+    const fury: NemesisToken = { name: { en: 'Fury' }, symbol: 'fury', start: 1 };
+    const deckBar = () => screen.queryByRole('img', { name: /^Nemesis deck/ });
+
+    it('shows them in a tile on a phone, which opens in the place of the deck', async () => {
+      await startGame({ catalog: withToken(fury) });
+      expect(deckBar()).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Fury: add 1' })).not.toBeInTheDocument();
+
+      await click('Fury: 1');
+      expect(deckBar()).not.toBeInTheDocument();
+      await click('Fury: add 1');
+      await click('Fury: add 1');
+      await click('Fury: remove 1');
+      expect(battle().nemesisTokens).toBe(2);
+
+      await click('Fury: 2');
+      expect(screen.queryByRole('button', { name: 'Fury: add 1' })).not.toBeInTheDocument();
+      expect(deckBar()).toBeInTheDocument();
+    });
+
+    it('changes them directly on a wide screen, before the life', async () => {
+      await startGame({ catalog: withToken(fury), wide: true });
+      await click('Fury: add 1');
+      expect(battle().nemesisTokens).toBe(2);
+      const labels = within(screen.getByRole('region', { name: 'Nemesis' }))
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label'));
+      expect(labels.slice(0, 3)).toEqual([
+        'Fury: remove 1',
+        'Fury: add 1',
+        'Remove 1 life from rageborne',
+      ]);
+    });
+
+    it.each([false, true])('stops at the limits of the nemesis (wide screen: %s)', async (wide) => {
+      await startGame({ catalog: withToken({ start: 3, min: 2, max: 4 }), wide });
+      if (!wide) await click('Nemesis tokens: 3');
+      const remove = screen.getByRole('button', { name: 'Nemesis tokens: remove 1' });
+      const add = screen.getByRole('button', { name: 'Nemesis tokens: add 1' });
+      expect(remove).toHaveAttribute('aria-disabled', 'false');
+      expect(add).toHaveAttribute('aria-disabled', 'false');
+
+      await userEvent.dblClick(remove);
+      expect(battle().nemesisTokens).toBe(2);
+      expect(remove).toHaveAttribute('aria-disabled', 'true');
+
+      await userEvent.tripleClick(add);
+      expect(battle().nemesisTokens).toBe(4);
+      expect(add).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('calls the generic ones nemesis tokens', async () => {
+      await startGame({ catalog: withToken({ start: 0 }) });
+      expect(screen.getByRole('button', { name: 'Nemesis tokens: 0' })).toBeInTheDocument();
+    });
+
+    it.each([false, true])(
+      'shows nothing for a nemesis without tokens (wide screen: %s)',
+      async (wide) => {
+        await startGame({ catalog: withToken(), wide });
+        expect(battle().nemesisTokens).toBeNull();
+        expect(screen.queryByText(/nemesis tokens/i)).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /nemesis tokens/i })).not.toBeInTheDocument();
+      },
+    );
+  });
+
+  describe('side deck', () => {
+    const catalog = testCatalog({
+      nemeses: [
+        {
+          ...testNemesis('rageborne', 3),
+          token: { name: { en: 'Fury' }, symbol: 'fury', start: 1 },
+          sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+        },
+      ],
+      nemesisCards: [
+        ...basicNemesisCards(),
+        nemesisCard('raze', {
+          nemesisId: 'rageborne',
+          type: 'strike',
+          tier: 0,
+          text: { en: 'Gravehold suffers 3 damage.' },
+        }),
+      ],
+    });
+    /** A game where the nemesis plays next, with this deck and this much Fury. */
+    const playing = async (
+      deck: Parameters<typeof createNemesisPlay>[0],
+      fury: number,
+      wide: boolean,
+      inPlay = 0,
+    ) => {
+      await startGame({
+        catalog: { ...catalog, nemesisCards: [...catalog.nemesisCards, ...deck] },
+        wide,
+      });
+      const play = createNemesisPlay(deck);
+      act(() =>
+        useGameStore.getState().setBattle({
+          ...battle(),
+          nemesisTokens: fury,
+          nemesisCards: {
+            ...play,
+            deck: play.deck.slice(inPlay),
+            inPlay: play.deck.slice(0, inPlay),
+          },
+          turnOrder: { deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }], drawn: [] },
+        }),
+      );
+      await click(/^Draw turn/);
+    };
+    const headings = () =>
+      within(screen.getByRole('list', { name: 'Nemesis cards in play' }))
+        .getAllByRole('listitem')
+        .map((item) => {
+          const name = within(item).queryByRole('heading')?.textContent ?? 'placeholder';
+          return item.getAttribute('aria-current') ? `> ${name}` : name;
+        });
+    const cleave = nemesisCard('cleave', { sideDraws: 1, text: { en: 'rageborne Strikes.' } });
+    const skewer = nemesisCard('skewer');
+
+    it.each([{ wide: false }, { wide: true }])(
+      'draws the side card of a card right after it, without another tap (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing([cleave, skewer], 2, wide);
+        expect(headings()).toEqual(['cleave', '> raze']);
+        expect(status()).toBe('The nemesis is playing: raze');
+        expect(screen.getByText('Gravehold suffers 3 damage.')).toBeInTheDocument();
+        expect(screen.getByText('Strike · cleave')).toBeInTheDocument();
+        await click(/^Draw turn/);
+        expect(battle().nemesisTokens).toBe(2);
+        expect(screen.queryByText('raze')).not.toBeInTheDocument();
+      },
+    );
+
+    it.each([
+      { wide: false, fury: 3, loss: 3 },
+      { wide: true, fury: 2, loss: 2 },
+    ])(
+      'removes Fury with the button of the side card, once (wide screen: $wide, $fury Fury)',
+      async ({ wide, fury, loss }) => {
+        await playing([cleave, skewer], fury, wide);
+        const button = screen.getByRole('button', { name: `Fury: remove ${String(loss)}` });
+        expect(button).toHaveAttribute('aria-disabled', 'false');
+        await userEvent.click(button);
+        expect(battle().nemesisTokens).toBe(0);
+        expect(button).toHaveAttribute('aria-disabled', 'true');
+        expect(button).toHaveTextContent(`−${String(loss)}`);
+        expect(within(button).getByText('Resolved')).toBeInTheDocument();
+
+        act(() => useGameStore.getState().setBattle({ ...battle(), nemesisTokens: 5 }));
+        await userEvent.click(button);
+        expect(battle().nemesisTokens).toBe(5);
+      },
+    );
+
+    it('has no Fury to remove when the nemesis has no token left', async () => {
+      await playing([cleave, skewer], 0, false);
+      expect(headings()).toEqual(['cleave', '> raze']);
+      expect(screen.queryByRole('button', { name: /^Fury: remove/ })).not.toBeInTheDocument();
+    });
+
+    it.each([{ wide: false }, { wide: true }])(
+      'goes through both side cards of a power before the new card (wide screen: $wide)',
+      async ({ wide }) => {
+        const rolling = nemesisCard('rolling', { type: 'power', power: 1, sideDraws: 2 });
+        await playing([rolling, skewer], 6, wide, 1);
+        expect(headings()).toEqual(['rolling', '> raze', 'placeholder']);
+        expect(screen.queryByText('Triggers now!')).not.toBeInTheDocument();
+        await click('Fury: remove 3');
+        await click('Next strike Strike 1 of 2');
+        expect(screen.getByText('Strike 2 of 2 · rolling')).toBeInTheDocument();
+        await click('Fury: remove 3');
+        await click('Power done Discard it');
+        expect(headings()).toEqual(['> skewer']);
+        expect(battle().nemesisTokens).toBe(0);
+      },
+    );
+
+    it.each([{ wide: false }, { wide: true }])(
+      'keeps the place of the side card of the end of the turn as Fury is counted (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing([skewer, cleave], 3, wide);
+        expect(headings()).toEqual(['> skewer']);
+        if (!wide) await click('Fury: 3');
+        await click('Fury: add 1');
+        expect(headings()).toEqual(['> skewer', 'placeholder']);
+        expect(screen.getByText('4 Fury or more')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /^Draw turn/ })).not.toBeInTheDocument();
+
+        await click('Strike End of the nemesis turn');
+        expect(headings()).toEqual(['skewer', '> raze']);
+        expect(screen.getByText('Strike · 4 Fury or more')).toBeInTheDocument();
+        await click('Fury: remove 3');
+        expect(battle().nemesisTokens).toBe(1);
+        await click(/^Draw turn/);
+        expect(battle().nemesisTokens).toBe(1);
+      },
+    );
+
+    it('keeps the text of the side card on a phone while a mage is open', async () => {
+      await playing([cleave, skewer], 2, false);
+      const [first] = mages().getAllByRole('button', { expanded: false });
+      await userEvent.click(first as HTMLElement);
+      expect(screen.getByText('Gravehold suffers 3 damage.')).toBeInTheDocument();
+    });
+  });
+
   describe('charges', () => {
     /** A game where the first mage plays, with some charges. */
     const withCharges = async (charges: number, wide = false) => {
@@ -418,16 +741,20 @@ describe('PlayScreen', () => {
       expect(charges()).toEqual([0, 0]);
     });
 
-    it("shows the power's text from its name on a phone", async () => {
-      await withCharges(0);
-      expect(screen.queryByText('Do something.')).not.toBeInTheDocument();
-      await userEvent.click(button(/ ability$/));
-      const sheet = within(screen.getByRole('dialog', { name: / ability$/ }));
-      expect(sheet.getByText('Do something.')).toBeInTheDocument();
-      await userEvent.click(sheet.getByRole('button', { name: 'Close' }));
-      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-      expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
-    });
+    it.each(['phone', 'tablet', 'computer', 'large'] as const)(
+      "shows the power's text from its name (%s)",
+      async (device) => {
+        await withCharges(0, device !== 'phone');
+        act(() => setScreen(device));
+        expect(screen.queryByText('Do something.')).not.toBeInTheDocument();
+        await userEvent.click(button(/^(?!Add|Remove).* ability$/));
+        const sheet = within(screen.getByRole('dialog', { name: / ability$/ }));
+        expect(sheet.getByText('Do something.')).toBeInTheDocument();
+        await userEvent.click(sheet.getByRole('button', { name: 'Close' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
+      },
+    );
   });
 
   it.each([{ wide: false }, { wide: true }])(
@@ -465,7 +792,11 @@ describe('PlayScreen', () => {
       act(() =>
         useGameStore.getState().setBattle({
           ...battle(),
-          nemesisCards: { ...play, deck, inPlay: [haze, { ...sky, tokens }] },
+          nemesisCards: {
+            ...play,
+            deck,
+            inPlay: [haze, { ...sky, tokens }],
+          },
           turnOrder: {
             deck: [{ kind: 'nemesis' }, { kind: 'player', seat: 0 }],
             drawn: [{ kind: 'player', seat: 1 }],
@@ -572,6 +903,251 @@ describe('PlayScreen', () => {
       },
     );
 
+    describe('with a discard pile', () => {
+      const AWAKEN = nemesisCard('awaken', { pileEffect: 'return-minion', tier: 2 });
+      const VEX = nemesisCard('vex', { pileEffect: 'discard-top', tier: 2 });
+      const ENGULF = nemesisCard('engulf', { pileEffect: 'return-attack', tier: 2 });
+      const TOPPLE = nemesisCard('topple', { tier: 3 });
+      const MITE = nemesisCard('mite', { type: 'minion', health: 9, tier: 2 });
+      const all = [HAZE, SKY, SKEWER, AWAKEN, VEX, ENGULF, TOPPLE, MITE];
+
+      /** The nemesis plays next. The discard pile is given the most recent card first. */
+      const withPile = async (
+        deck: readonly (typeof HAZE)[],
+        pile: readonly (typeof HAZE)[],
+        wide = false,
+      ) => {
+        await startGame({ wide, catalog: testCatalog({ nemesisCards: all }) });
+        act(() =>
+          useGameStore.getState().setBattle({
+            ...battle(),
+            nemesisCards: {
+              ...createNemesisPlay([...pile, ...deck]),
+              deck: createNemesisPlay(deck).deck,
+              discarded: createNemesisPlay(pile).deck.toReversed(),
+            },
+            turnOrder: { deck: [{ kind: 'nemesis' }], drawn: [] },
+          }),
+        );
+      };
+      const openPile = async () => {
+        await click(/^Nemesis cards, /);
+        return within(screen.getByRole('dialog', { name: 'Nemesis cards' }));
+      };
+      type Dialog = Awaited<ReturnType<typeof openPile>>;
+      const lines = (dialog: Dialog) =>
+        within(dialog.getByRole('region', { name: 'Discard pile' }))
+          .getAllByRole('listitem')
+          .map((line) => line.textContent);
+      const inPlay = () => battle().nemesisCards?.inPlay.map(({ cardId }) => cardId);
+      const PILE = [SKEWER, TOPPLE, HAZE, MITE, SKY];
+
+      it('shows the last card of each type in the real order, then every card', async () => {
+        await withPile([VEX], PILE);
+        const dialog = await openPile();
+        expect(lines(dialog)).toEqual([
+          'LastITier 1skewer AttackPut back into play',
+          '•••1 card',
+          '3ITier 1haze MinionPut back into play',
+          '•••1 card',
+          'FirstITier 1sky PowerPut back into play',
+        ]);
+        await click('Show all (2 more)');
+        expect(dialog.getAllByRole('button', { name: /^Put .* back into play$/ })).toHaveLength(5);
+        await click('Show less');
+        expect(dialog.queryByText('topple')).not.toBeInTheDocument();
+      });
+
+      it('shows every card at once on a wide screen', async () => {
+        await withPile([VEX], PILE, true);
+        const dialog = await openPile();
+        expect(lines(dialog)).toHaveLength(5);
+        expect(screen.queryByRole('button', { name: /^Show all/ })).not.toBeInTheDocument();
+      });
+
+      it('says which types are missing, and only "Last" for a single card', async () => {
+        await withPile([VEX], [SKEWER]);
+        const dialog = await openPile();
+        expect(dialog.getByText('Last')).toBeInTheDocument();
+        expect(dialog.queryByText('First')).not.toBeInTheDocument();
+        expect(dialog.getByText('No minion · No power')).toBeInTheDocument();
+      });
+
+      it('opens a card in its place, and puts it back into play from there', async () => {
+        await withPile([VEX], PILE);
+        const dialog = await openPile();
+        await userEvent.click(dialog.getByRole('button', { name: /haze/, expanded: false }));
+        expect(dialog.getByText('Persistent:')).toBeInTheDocument();
+        await click('Put haze back into play');
+        expect(inPlay()).toEqual(['haze']);
+        expect(battle().nemesisCards?.inPlay[0]).toMatchObject({ life: 5, shield: 2 });
+      });
+
+      it('discards the top card of the deck, until the deck is empty', async () => {
+        await withPile([VEX], []);
+        const dialog = await openPile();
+        expect(dialog.getByText('No card discarded yet')).toBeInTheDocument();
+        await click('Discard the top card');
+        expect(dialog.getByText('vex')).toBeInTheDocument();
+        expect(dialog.getByText('Empty nemesis deck')).toBeInTheDocument();
+        expect(
+          dialog.queryByRole('button', { name: 'Discard the top card' }),
+        ).not.toBeInTheDocument();
+      });
+
+      describe.each([{ wide: false }, { wide: true }])('and its deck (wide: $wide)', ({ wide }) => {
+        const deckLines = (dialog: Dialog) =>
+          within(dialog.getByRole('region', { name: 'Nemesis deck' }))
+            .getAllByRole('listitem')
+            .map((line) => line.textContent);
+        const deck = () => battle().nemesisCards?.deck.map(({ cardId }) => cardId);
+
+        it('looks at the next two cards and changes their order', async () => {
+          await withPile([VEX, MITE, TOPPLE, AWAKEN, ENGULF], [], wide);
+          const dialog = await openPile();
+          expect(deckLines(dialog)[0]).toMatch(/^Next.*Tier 2Hidden/);
+          expect(deckLines(dialog)[2]).toBe('•••2 cards');
+          await click('Show this card: card 1');
+          await click('Show this card: card 2');
+          await click('Move up: mite');
+          expect(deck()).toEqual(['mite', 'vex', 'topple', 'awaken', 'engulf']);
+          expect(deckLines(dialog)[0]).toMatch(/^Next.*mite Minion/);
+          await userEvent.click(dialog.getByRole('button', { name: /mite Minion/ }));
+          expect(dialog.getByRole('button', { name: 'Move down: mite' })).toBeInTheDocument();
+        });
+
+        it('puts the bottom cards on top, without showing them', async () => {
+          await withPile([VEX, MITE, TOPPLE, AWAKEN], [], wide);
+          const dialog = await openPile();
+          await click('Put on top of the deck: card 4');
+          await click('Put on top of the deck: card 4');
+          expect(deck()).toEqual(['topple', 'awaken', 'vex', 'mite']);
+          expect(dialog.queryByText('topple')).not.toBeInTheDocument();
+        });
+
+        it('puts a card in play on top, whose name then waits in the place of the new card', async () => {
+          await withPile([MITE, VEX], [HAZE, SKY], wide);
+          await openPile();
+          await click('Put haze back into play');
+          await click('Put sky back into play');
+          await click('Put on top of the deck: haze');
+          expect(inPlay()).toEqual(['sky']);
+          expect(deck()).toEqual(['haze', 'mite', 'vex']);
+          await click('Close');
+          await click(/^Draw turn/);
+          expect(cards().getByText('New card: haze')).toBeInTheDocument();
+        });
+
+        it('has no card to put on top during the nemesis turn', async () => {
+          await withPile([MITE, VEX], [], wide);
+          await click(/^Draw turn/);
+          const dialog = await openPile();
+          expect(
+            dialog.queryByRole('region', { name: 'Nemesis cards in play' }),
+          ).not.toBeInTheDocument();
+        });
+      });
+
+      it('says that a card was discarded, even when it goes to the bottom of the deck', async () => {
+        const scourge = nemesisCard('scourge', { tier: 3, toDeckBottom: 'discarded' });
+        all.push(scourge);
+        await withPile([VEX, scourge, MITE], []);
+        await click(/^Draw turn/);
+        await click('Discard the top card');
+        expect(cards().getByText('Discarded:').parentElement).toHaveTextContent('scourge III');
+        expect(battle().nemesisCards?.deck.map(({ cardId }) => cardId)).toEqual([
+          'mite',
+          'scourge',
+        ]);
+      });
+
+      it('closes with the back button, without leaving the game', async () => {
+        await withPile([VEX], PILE);
+        await openPile();
+        act(() => window.history.back());
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
+      });
+
+      it.each([{ wide: false }, { wide: true }])(
+        'brings back the last minion or attack from the card that says it, once (wide screen: $wide)',
+        async ({ wide }) => {
+          await withPile([AWAKEN, ENGULF], PILE, wide);
+          await click(/^Draw turn/);
+          await click('Put haze back into play');
+          expect(inPlay()).toEqual(['awaken', 'haze']);
+          expect(cards().getByText('Persistent:')).toBeInTheDocument();
+          expect(screen.queryByRole('button', { name: /back into play$/ })).not.toBeInTheDocument();
+
+          await click(/^Draw turn/);
+          await click(/^Reveal card/);
+          // Awaken is the most recent attack now.
+          await click('Put awaken back into play');
+          expect(inPlay()).toEqual(['haze', 'engulf', 'awaken']);
+        },
+      );
+
+      it('applies the "Immediately" effect of a minion brought back', async () => {
+        const engine = nemesisCard('engine', {
+          type: 'minion',
+          text: { en: '{immediately} Set its life.' },
+        });
+        all.push(engine);
+        await withPile([AWAKEN], [engine]);
+        await click(/^Draw turn/);
+        await click('Put engine back into play');
+        expect(cards().getByText('Immediately:')).toBeInTheDocument();
+        expect(cards().queryByText('Resolved')).not.toBeInTheDocument();
+      });
+
+      it.each([{ wide: false }, { wide: true }])(
+        'resolves an attack brought back after the card that did it (wide screen: $wide)',
+        async ({ wide }) => {
+          await withPile([ENGULF, TOPPLE], [VEX], wide);
+          await click(/^Draw turn/);
+          await click('Put vex back into play');
+          expect(items()).toEqual(['engulf', 'vex']);
+          expect(current()).toEqual(['engulf']);
+          const [engulf, vex] = cards()
+            .getAllByRole('listitem')
+            .map((item) => item.firstElementChild);
+          expect(engulf).toHaveClass('border-violet-400');
+          expect(vex).not.toHaveClass('border-violet-400');
+          // Its own button belongs to the active card only.
+          const vexButton = () => screen.queryByRole('button', { name: 'Discard the top card' });
+          expect(vexButton()).not.toBeInTheDocument();
+          expect(screen.queryByRole('button', { name: /^Draw turn/ })).not.toBeInTheDocument();
+
+          await click('Next card Card 1 of 2');
+          expect(current()).toEqual(['vex']);
+          expect(vexButton()).toBeInTheDocument();
+          expect(screen.getByRole('button', { name: /^Draw turn/ })).toBeInTheDocument();
+        },
+      );
+
+      it('has no button when there is nothing to bring back', async () => {
+        await withPile([AWAKEN], [SKEWER]);
+        await click(/^Draw turn/);
+        expect(current()).toEqual(['awaken']);
+        expect(screen.queryByRole('button', { name: /back into play$/ })).not.toBeInTheDocument();
+      });
+
+      it('discards the top cards from the card that says it, with their tiers', async () => {
+        await withPile([VEX, MITE, TOPPLE], []);
+        await click(/^Draw turn/);
+        await click('Discard the top card');
+        await click('Discard the top card');
+        expect(battle().nemesisCards?.discarded.map(({ cardId }) => cardId)).toEqual([
+          'mite',
+          'topple',
+        ]);
+        expect(cards().getByText('Discarded:').parentElement).toHaveTextContent(
+          'Discarded:mite IITier 2topple IIITier 3',
+        );
+        expect(screen.getByRole('button', { name: 'Discard the top card' })).toBeDisabled();
+      });
+    });
+
     describe('when a mage is open on a phone, during the nemesis turn', () => {
       const openMage = async () => {
         await playing();
@@ -657,7 +1233,7 @@ describe('PlayScreen', () => {
       },
     );
 
-    it('closes a card with its button or the back button, without asking to quit', async () => {
+    it('closes a card with its button or the back button, without leaving the game', async () => {
       await playing();
       await click(/^sky/);
       await click('Close');
@@ -667,7 +1243,7 @@ describe('PlayScreen', () => {
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
       expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
       act(() => window.history.back());
-      expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
     });
 
     it("changes a power's tokens on a wide screen, even during the nemesis turn", async () => {
@@ -747,6 +1323,28 @@ describe('PlayScreen', () => {
       });
       expect(focused).toHaveFocus();
       expect(screen.getByRole('button', { name: /^Breach III:/ })).toBeInTheDocument();
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('shows only the breaches that the mage has on %s', async (_, wide) => {
+      const catalog = testCatalog();
+      await startGame({
+        wide,
+        catalog: {
+          ...catalog,
+          mages: catalog.mages.map((mage) => ({
+            ...mage,
+            breaches: ['none', 'open', 'none', 'left'],
+          })),
+        },
+      });
+      for (const list of mages().getAllByRole('list', { name: 'Breaches' })) {
+        expect(within(list).getAllByRole('listitem')).toHaveLength(2);
+        expect(within(list).getByText('Breach II: Open')).toBeInTheDocument();
+        expect(within(list).getByText('Breach IV: Closed')).toBeInTheDocument();
+      }
     });
 
     it('goes back to the breaches with another tap, without changing anything', async () => {
@@ -840,7 +1438,7 @@ describe('PlayScreen', () => {
         userEvent.click(firstMage().getByRole('button', { name }));
       await press(/^Focus breach III/);
       await press(/^Open breach II /);
-      expect(battle().mages[0]?.breaches.map(({ opened }) => opened)).toEqual([
+      expect(battle().mages[0]?.breaches.map((breach) => breach?.opened)).toEqual([
         true,
         true,
         false,
@@ -853,66 +1451,52 @@ describe('PlayScreen', () => {
     });
   });
 
-  it('asks before quitting, and can go on playing', async () => {
+  it('goes to the main page from the menu, and back to the game', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
-    await click('Quit the game');
-    expect(screen.getByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
-    await click('Keep playing');
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await click('Menu');
+    await click('Home');
+    await click(/^Continue/);
+    await screen.findByRole('heading', { name: 'Game in progress' });
     expect(gravehold().getByText('29')).toBeInTheDocument();
   });
 
-  it('quits to New game', async () => {
-    await startGame();
-    await click('Quit the game');
-    await click('Quit');
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
-    expect(useGameStore.getState().battle).toBeNull();
-  });
-
-  it('asks the same question on the back button, every time', async () => {
+  it('goes to the main page with the back button, skipping the choices', async () => {
     await startGame();
     act(() => window.history.back());
-    expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
-    act(() => window.history.back());
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-    expect(screen.getByRole('heading', { name: 'Game in progress' })).toBeInTheDocument();
-    act(() => window.history.back());
-    await screen.findByRole('dialog');
-    await click('Quit');
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
   });
 
   it('keeps the game while visiting Settings', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
+    await click('Menu');
     await click('Settings');
     await click('Close');
     await screen.findByRole('heading', { name: 'Game in progress' });
     expect(gravehold().getByText('29')).toBeInTheDocument();
     act(() => window.history.back());
-    expect(await screen.findByRole('dialog', { name: 'Quit the game?' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeEnabled();
   });
 
-  it('keeps the game in the session storage, for a reload', async () => {
+  it('keeps the game on the device, for the next time', async () => {
     await startGame();
     await click('Remove 1 life from Gravehold');
     await click(/^Draw turn/);
     const played = battle();
-    const kept = sessionStorage.getItem('aec-game') ?? '';
+    const kept = localStorage.getItem('aec-game') ?? '';
     act(() => useGameStore.getState().setBattle(null));
-    sessionStorage.setItem('aec-game', kept);
+    localStorage.setItem('aec-game', kept);
     await act(async () => {
       await useGameStore.persist.rehydrate();
     });
     expect(battle()).toEqual(played);
   });
 
-  it('opens on New game when no game is in progress', async () => {
+  it('opens on the main page when no game is in progress', async () => {
     window.history.replaceState(null, '', '/#/play');
     renderApp();
-    expect(await screen.findByRole('heading', { name: 'New game' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /^Continue/ })).toBeDisabled();
   });
 
   it('forgets the game in progress when another one is drawn', async () => {

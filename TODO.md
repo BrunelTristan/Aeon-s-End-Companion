@@ -22,7 +22,8 @@ Backlog for Aeon's End Companion. Tick items as they are done.
 - [x] Push to GitHub
   - [x] Import the branch rulesets in `.github/rulesets/`: only the owner can push to `main`, and nobody can force-push or delete it
   - [x] Make the GHCR package public if wanted
-- [x] App navigation: routing, with Settings behind a gear icon at the top right; no tab bar, to leave the room to the game
+- [x] App navigation: routing, with a menu at the top right (home, settings, help, about); no tab bar, to leave the room to the game
+- [x] Main page: continue the game in progress, start a new one (with a warning), settings, help and about
 - [ ] Playwright end-to-end tests at phone sizes (360×640, 390×844), run in CI
 
 ---
@@ -86,10 +87,11 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M6. Battle tracking (`battle`)
 
-- [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a home button to quit
+- [x] Main view of the table: Gravehold, market, nemesis, mages and turn order on one screen, with a menu that leads home without losing the game
 - [x] Health of Gravehold (30), the nemesis (from its data) and each mage (10) on every device; on a phone, a tap opens a mage who is not playing in place of whoever plays (_Némésis management_, basic version)
+- [x] Market: cards left in each pile (7 gems, 5 relics or 5 spells when full), with - / + and the text of each card; a window on a phone, directly on the table on a wide screen
 - [ ] One view per zone (mage, nemesis, market), opened from the main view
-- [ ] Starting breaches of each mage in the catalogue: until then, every mage starts with breach I open and the others closed
+- [x] Starting breaches of each mage in the catalogue, missing breaches and breach I closed included
 - [ ] Manual minion list: add a minion with name and HP, damage it, remove it (_Minions Management_, basic version)
 - [ ] Large +/- buttons, long press for ±5, or double tap
 - [ ] End-of-game screen: victory or defeat
@@ -97,7 +99,8 @@ Everything is built and must work in **English** first. The **French translation
 
 ### M7. Persistence and play UX
 
-- [ ] Save the game in progress automatically and resume it after closing the app (`GameRepository` port)
+- [x] Save the game in progress automatically and resume it after closing the app (kept by `gameStore` in the local storage)
+  - [ ] Keep the game through an update of the app that changes its shape: it is forgotten for now
 - [ ] Keep the screen awake during a game (`WakeLock` port)
 - [ ] Undo the last action
 - [ ] On tablet/computer allow player orientations
@@ -119,10 +122,21 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Guided nemesis turn: one card at a time, oldest first, then the new card; life, shields and power tokens of the cards in play
   - [x] State of the deck in the main view: one tick per card, by tier
   - [x] Empty nemesis deck: the nemesis unleashes three times instead of drawing
-  - [ ] Cards that use the nemesis discard pile or deck (Awaken, Engulf, Punish, Elsewhere Invocation, Infinite Enmity, …)
+  - [x] Nemesis discard pile, in the real order: bring a card back into play or discard the top card of the deck, also from the card that says it (Awaken, Engulf, Vex, …)
+  - [x] Cards that place or look at cards of the nemesis deck: Hasten, Distort, Infinite Enmity and Rift Scourge go to its bottom by themselves; the players look at the next cards, change their order, put the bottom card or a card in play on top (Scrying Bolt, Fate's Edge, All Out Barrage, Dimensional Key)
+  - [ ] Cards that also need a side deck: the prophecies of Twice-Dead Prophet, which take the bottom card of the nemesis deck, and Quilius's Challenger deck
+  - [ ] Discard any power, even during the nemesis turn and without a printed cost, as when Adelheim's Aethereal Ward cancels it
   - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
-- [ ] Nemesis-specific mechanics and tokens (Rageborne's Fury, Carapace Queen's husks, …)
+- [ ] Nemesis-specific mechanics and tokens
+  - [x] Token counter of the nemesis: none, generic, or with its own name (Fury, husks, rubble); starting numbers in the catalogue
+  - [ ] Final symbols of the nemesis tokens (`NemesisTokenIcon`) are placeholders
+  - [ ] Starting tokens to check on the nemesis boards: The Wailing, The Infecter, The Wrath, Twice-Dead Prophet, The Timeless, Bishop of Scrolls and Mist Revealed (0 for now)
+  - [x] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks
+  - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
+  - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury
+  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes), Crooked Mask's corruption deck
+  - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board
   - [x] Charges: add or remove them, and activate the power once they are full
@@ -130,7 +144,10 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Breaches: focus, open, destroy or undo it, with the usual costs; a breach focused this turn glows
   - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
   - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell
-  - [ ] Special breaches and their costs (Gygar, Lucien, Stake, Raven, …) in the catalogue
+  - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
+  - [ ] What an opened breach adds to a spell (+1 damage, Raven's Knowledge, …), and its special name
+  - [ ] Breaches gained during the game: Dezmodia's Sigil breaches, Rhys's Artificial breaches, the Phoenix breach
+  - [ ] Breaches that cannot be destroyed (Kiri, Stake)
 - [ ] Unique cards of the mages
   - [x] Card data: starting cards and side cards (swap zone, facet deck, …) of every mage of the catalogue, in English
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
@@ -148,7 +165,7 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Collection profiles, one per player's collection
 - [ ] Give mages informations on the setup phase
 - [ ] Adjust diffculity :
-  - nemesis hard rules
+  - nemesis hard rules (Rageborne loses 1 Fury instead of 3 after a strike, …)
   - game adpatation (player -2 life, gravehold -5 life, Nemesis + 10 life)
 - [ ] Promos
 
@@ -159,10 +176,10 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Browser for cards, mages and nemeses, with search and filters
 - [ ] Favourites and personal notes
 - [ ] Help page
-  - explain mecanics
-  - show interractions
-  - link to github for thanks
-  - link to github for contribution
+  - [x] Buttons and symbols, only those of the device in use (`buttonGroups.tsx`)
+  - [x] Short explanations of the turn order, the nemesis turn, the mages and the market
+  - [ ] Explain the mechanics of the game in more detail
+- [x] About page: version, credits, links to GitHub to contribute or report a problem
 - [x] Better display on tablet and computer screens: whole cards, nothing to open
 
 ### Languages
@@ -175,6 +192,8 @@ Everything is built and must work in **English** first. The **French translation
 
 - [ ] Game history: win/loss per nemesis and mage, difficulty
 - [ ] Export and import of all saved data (JSON backup)
+- [ ] Global Undo
+- [ ] Global Undo full Turn
 
 ### Look and feel
 

@@ -1,22 +1,12 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BUTTON_GROUPS } from '@presentation/components/help/buttonGroups';
-import { UNDO_LIMIT } from '@domain/battle/BattleHistory';
-import { format } from '@presentation/i18n/format';
 import { en } from '@presentation/i18n/en';
 import { renderApp } from '../../test/renderApp';
 import { setScreen } from '../../test/wideScreen';
 
 const { buttons, holdHint, hoverHint } = en.help;
-const undoText = format(buttons.undo, { n: UNDO_LIMIT });
-const PHONE_ONLY = [
-  buttons.otherMage,
-  buttons.closeMage,
-  buttons.nemesisTokens,
-  buttons.marketStrip,
-  buttons.banPhone,
-];
 
 const openHelp = async (device: Parameters<typeof setScreen>[0]) => {
   setScreen(device);
@@ -29,7 +19,7 @@ describe('HelpScreen', () => {
 
   it('opens a topic with a tap on a phone', async () => {
     await openHelp('phone');
-    const text = screen.getByText(undoText);
+    const text = screen.getByText(buttons.undo);
     expect(text).not.toBeVisible();
     await userEvent.click(screen.getByText('Buttons and symbols'));
     expect(text).toBeVisible();
@@ -37,22 +27,37 @@ describe('HelpScreen', () => {
 
   it('explains the buttons that only a phone has', async () => {
     await openHelp('phone');
-    PHONE_ONLY.forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
-    expect(screen.getByText(buttons.breach)).toBeInTheDocument();
-    // Once for each group with such buttons: the mages' cards, the corruptions and the nemesis' cards.
-    expect(screen.getAllByText(holdHint)).toHaveLength(3);
-    expect(screen.queryByText(buttons.marketCard)).not.toBeInTheDocument();
+    expect(screen.getByText(buttons.nemesisTokens)).toBeInTheDocument();
+    expect(screen.getByText(holdHint)).toBeInTheDocument();
   });
 
   it.each([
-    { device: 'tablet', breach: buttons.breach, hint: holdHint },
-    { device: 'computer', breach: buttons.breachComputer, hint: hoverHint },
-  ] as const)('leaves them out on a $device, in full', async ({ device, breach, hint }) => {
+    { device: 'tablet', hint: holdHint },
+    { device: 'computer', hint: hoverHint },
+  ] as const)('leaves them out on a $device, in full', async ({ device, hint }) => {
     await openHelp(device);
-    PHONE_ONLY.forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
-    screen.getAllByText(hint).forEach((text) => expect(text).toBeVisible());
-    [breach, buttons.marketCard, buttons.ban, undoText].forEach((text) =>
+    expect(screen.queryByText(buttons.nemesisTokens)).not.toBeInTheDocument();
+    [hint, buttons.closedBreach, buttons.undo].forEach((text) =>
       expect(screen.getByText(text)).toBeVisible(),
+    );
+  });
+
+  it.each(['phone', 'tablet', 'computer'] as const)(
+    'explains each symbol only once on a %s',
+    async (device) => {
+      await openHelp(device);
+      Object.values(buttons)
+        .filter((text) => device === 'phone' || text !== buttons.nemesisTokens)
+        .forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
+    },
+  );
+
+  it('says what the colours of the borders mean', async () => {
+    await openHelp('phone');
+    const cards = screen.getByRole('heading', { name: en.help.groups.cards, hidden: true });
+    const section = within(cards.closest('section') as HTMLElement);
+    [en.play.turnOrder, en.help.groups.mages, en.help.groups.nemesis, 'Corruptions'].forEach(
+      (place) => expect(section.getByText(place)).toBeInTheDocument(),
     );
   });
 
@@ -60,18 +65,20 @@ describe('HelpScreen', () => {
     renderApp({ at: 'help', mageCards: false });
     await screen.findByRole('heading', { name: 'Help' });
     [
-      buttons.handCard,
-      buttons.mageDeck,
-      buttons.gainCard,
-      buttons.takeBack,
+      buttons.market,
+      buttons.hand,
+      buttons.spellBreach,
+      buttons.sidePile,
+      en.sidePile.corruption.name,
       en.help.topics.mageCards.text,
     ].forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
-    expect(screen.getByText(buttons.power)).toBeInTheDocument();
-    expect(screen.getAllByText(holdHint)).toHaveLength(1);
+    [buttons.power, buttons.discard].forEach((text) =>
+      expect(screen.getByText(text)).toBeInTheDocument(),
+    );
   });
 
   it('uses every text about a button', () => {
-    const used = BUTTON_GROUPS.flatMap(({ entries }) => entries.map(({ text }) => text));
-    expect(used.sort()).toEqual(Object.keys(buttons).sort());
+    const used = BUTTON_GROUPS.flatMap(({ states = [], entries }) => [...states, ...entries]);
+    expect([...new Set(used.map(({ text }) => text))].sort()).toEqual(Object.keys(buttons).sort());
   });
 });

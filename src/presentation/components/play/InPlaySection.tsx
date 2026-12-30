@@ -4,7 +4,8 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { IconButton } from '../IconButton';
-import { DestroyIcon, PileTopIcon } from '../icons';
+import { DiscardIcon, PileTopIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { PileCardItem } from './PileCardItem';
 import { PileTitle } from './PileTitle';
 import type { CardActions, DeckActions } from './tableProps';
@@ -66,14 +67,16 @@ export function InPlaySection({
                       label={format(t.play.cardAction, { action: t.play.putOnDeck, card: name })}
                       icon={<PileTopIcon />}
                       onClick={() => onPutOnDeck(index)}
+                      className={PLACE_LOOKS.nemesis}
                     />
                   )}
                   {canDiscard(play, index) && (
                     <IconButton
                       tooltip={t.play.discardCard}
                       label={format(t.play.discardNamed, { name })}
-                      icon={<DestroyIcon />}
+                      icon={<DiscardIcon />}
                       onClick={() => onDiscardCard(index)}
+                      className={PLACE_LOOKS.nemesis}
                     />
                   )}
                 </>

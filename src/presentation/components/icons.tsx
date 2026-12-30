@@ -244,10 +244,19 @@ export const LinkIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
-/** Discarding a card of a mage. Not the symbol of a destroyed breach: a destroyed card is gone. */
+/** Discarding any card: it goes down to a pile. A destroyed card is gone: see DestroyIcon. */
 export const DiscardIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
-    <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+    <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+    <path d="M12 7.5v9M8.7 13.2l3.3 3.3 3.3-3.3" />
+  </Icon>
+);
+
+/** Putting a discarded card back into play: the opposite of DiscardIcon. */
+export const BackInPlayIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <rect x="5" y="2.5" width="14" height="19" rx="2.5" />
+    <path d="M12 16.5v-9M8.7 10.8 12 7.5l3.3 3.3" />
   </Icon>
 );
 

@@ -14,6 +14,7 @@ import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 import { IconButton } from '../IconButton';
 import { DestroyIcon, DiscardIcon, EyeIcon, HandIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { Sheet } from '../Sheet';
 import { collapsePile } from './collapsePile';
 import { groupHand } from './groupHand';
@@ -87,6 +88,7 @@ export function MageCardsSheet({
       tooltip={t.play.moveMageCard[move]}
       label={format(t.play.cardAction, { action: t.play.moveMageCard[move], card: localize(name) })}
       icon={icon}
+      className={PLACE_LOOKS.mages}
       onClick={() => {
         leave(MOVE_FROM[move]);
         onMoveMageCard(seat, move, index);
@@ -229,7 +231,7 @@ export function MageCardsSheet({
                         card: format(t.play.hiddenCardNumber, { n: lookedAt + 1 }),
                       })}
                       icon={<EyeIcon />}
-                      className="border-violet-600 text-violet-300"
+                      className={PLACE_LOOKS.mages}
                       onClick={() => {
                         onLookAtDeck(seat, lookedAt + 1);
                         setOpenKey(`deck ${String(lookedAt)}`);

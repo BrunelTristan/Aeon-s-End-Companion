@@ -6,9 +6,10 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { IconButton } from '../IconButton';
 import { HandIcon, PileTopIcon, ShuffleIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { Sheet } from '../Sheet';
 import { PlayerNumber } from './PlayerNumber';
-import { SIDE_PILE_LOOK, SUFFER_LOOK } from './sidePileLooks';
+import { SUFFER_LOOK } from './sidePileLooks';
 import type { SeatedMage } from './tableProps';
 
 interface SidePileSheetProps {
@@ -82,7 +83,7 @@ export function SidePileSheet({
                           card: name,
                         })}
                         icon={PLACE_ICONS[place]}
-                        className={`text-teal-200 enabled:hover:bg-teal-900 ${SIDE_PILE_LOOK}`}
+                        className={`enabled:hover:bg-teal-900 ${PLACE_LOOKS.corruptions}`}
                         onClick={() => {
                           setActed(true);
                           onGain(seat, place);

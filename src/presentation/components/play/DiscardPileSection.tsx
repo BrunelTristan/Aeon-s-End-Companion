@@ -6,7 +6,8 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useComputerScreen, useWideScreen } from '@presentation/state/useWideScreen';
 import { IconButton } from '../IconButton';
-import { UndoIcon } from '../icons';
+import { BackInPlayIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { collapsePile } from './collapsePile';
 import { HiddenCardsGap } from './HiddenCardsGap';
 import { NEMESIS_CARD_STYLES } from './nemesisCardStyles';
@@ -64,8 +65,9 @@ export function DiscardPileSection({
           <IconButton
             tooltip={t.play.putBack}
             label={label}
-            icon={<UndoIcon />}
+            icon={<BackInPlayIcon />}
             onClick={putBack}
+            className={PLACE_LOOKS.nemesis}
           />
         }
         openActions={
@@ -75,7 +77,7 @@ export function DiscardPileSection({
             onClick={putBack}
             className={`mt-2.5 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-current text-sm font-semibold hover:bg-white/10 ${NEMESIS_CARD_STYLES[type].accent}`}
           >
-            <UndoIcon className="size-5" />
+            <BackInPlayIcon className="size-5" />
             <span className="text-slate-50">{t.play.putBack}</span>
           </button>
         }
@@ -98,7 +100,7 @@ export function DiscardPileSection({
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="min-h-11 rounded-[10px] border border-violet-600 px-3 text-[13px] font-semibold text-violet-300 hover:bg-slate-800"
+              className={`min-h-11 rounded-[10px] border px-3 text-[13px] font-semibold hover:bg-slate-800 ${PLACE_LOOKS.nemesis}`}
             >
               {showAll ? t.play.showLess : format(t.play.showMore, { n: hidden })}
             </button>

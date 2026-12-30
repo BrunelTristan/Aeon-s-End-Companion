@@ -4,7 +4,8 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { IconButton } from '../IconButton';
-import { ArrowDownIcon, ArrowUpIcon, DestroyIcon, EyeIcon, PileTopIcon } from '../icons';
+import { ArrowDownIcon, ArrowUpIcon, DiscardIcon, EyeIcon, PileTopIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { HiddenCardItem } from './HiddenCardItem';
 import { HiddenCardsGap } from './HiddenCardsGap';
 import { PileCardItem } from './PileCardItem';
@@ -43,6 +44,7 @@ export function NemesisDeckSection({
       label: format(t.play.cardAction, { action: tooltip, card: name }),
       icon,
       onClick,
+      className: PLACE_LOOKS.nemesis,
     });
     const place = {
       place:
@@ -52,10 +54,7 @@ export function NemesisDeckSection({
     const actions = (
       <>
         {canShow && (
-          <IconButton
-            {...button(t.play.showCard, <EyeIcon />, () => onShowCard(index))}
-            className="border-violet-600 text-violet-300"
-          />
+          <IconButton {...button(t.play.showCard, <EyeIcon />, () => onShowCard(index))} />
         )}
         {canMoveUp && (
           <IconButton
@@ -68,7 +67,12 @@ export function NemesisDeckSection({
           />
         )}
         {index === 0 && (
-          <IconButton tooltip={t.play.discardTop} icon={<DestroyIcon />} onClick={onDiscardTop} />
+          <IconButton
+            tooltip={t.play.discardTop}
+            icon={<DiscardIcon />}
+            onClick={onDiscardTop}
+            className={PLACE_LOOKS.nemesis}
+          />
         )}
         {index === last && index > 0 && (
           <IconButton {...button(t.play.putOnDeck, <PileTopIcon />, () => onMoveCard(index, 0))} />

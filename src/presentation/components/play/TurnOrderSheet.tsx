@@ -7,7 +7,7 @@ import { IconButton } from '../IconButton';
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  DestroyIcon,
+  DiscardIcon,
   EyeIcon,
   PileBottomIcon,
   PileTopIcon,
@@ -102,7 +102,6 @@ export function TurnOrderSheet({
                   <CardLine key={index} card={null} name={t.play.hiddenCard} hint={hint}>
                     <IconButton
                       {...button(t.play.showCard, place, <EyeIcon />, () => onShow(index))}
-                      className="border-violet-600 text-violet-300"
                     />
                   </CardLine>
                 );
@@ -112,7 +111,7 @@ export function TurnOrderSheet({
                 <CardLine key={index} card={card} name={name} hint={hint}>
                   {index === 0 && canDiscard(turnOrder) && (
                     <IconButton
-                      {...button(t.play.discardCard, name, <DestroyIcon />, () => onDiscard(0))}
+                      {...button(t.play.discardCard, name, <DiscardIcon />, () => onDiscard(0))}
                     />
                   )}
                   {index === 0 && last > 0 && (

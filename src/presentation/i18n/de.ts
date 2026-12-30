@@ -74,82 +74,42 @@ export const de: Messages = {
     },
     groups: {
       everywhere: 'Überall',
+      cards: 'Karten',
       mages: 'Magier',
-      mageCards: 'Karten der Magier',
       nemesis: 'Erzfeind',
-      sidePile: 'Verderbnis-Karten des Königs der Masken',
-      piles: 'Reihenfolge- und Erzfeind-Karten',
-      market: 'Markt',
       prepare: 'Ausgeloste Partie',
     },
-    holdHint: 'Halte eine dieser Schaltflächen gedrückt, um zu lesen, was sie tut.',
-    hoverHint: 'Zeige auf eine dieser Schaltflächen, um zu lesen, was sie tut.',
+    holdHint: 'Halte die meisten dieser Schaltflächen gedrückt, um zu lesen, was sie tun.',
+    hoverHint: 'Zeige auf die meisten dieser Schaltflächen, um zu lesen, was sie tun.',
     buttons: {
-      menu: 'Öffnet das Menü: Startseite, Einstellungen, Hilfe und Über die App.',
-      undo: 'Macht während einer Partie die letzte Aktion rückgängig, bis zu {n} nacheinander. Dieselbe Zahl mehrmals nacheinander zu ändern, zählt als eine Aktion. Halte die Schaltfläche gedrückt oder zeige darauf, um die Aktion zu lesen.',
-      counter: 'Linke Hälfte: zieht 1 ab. Rechte Hälfte: fügt 1 hinzu.',
-      otherMage: 'Tippe auf einen Magier, der nur als Zeile zu sehen ist, um ihn zu öffnen.',
-      closeMage: 'Schließt den geöffneten Magier und kehrt zu dem zurück, der am Zug ist.',
-      breach:
-        'Ein dunkler Riss. Tippe darauf, um seine Schaltflächen zu zeigen: Bündeln, Aktivieren und Zerstören. Tippe erneut, um sie auszublenden.',
-      breachComputer:
-        'Ein dunkler Riss. Seine Schaltflächen stehen daneben. Fehlt Zerstören, klicke auf den Riss.',
-      focusedBreach:
-        'Dieser Riss wurde in diesem Zug gebündelt: Ein Zauber kann an ihn gebunden werden.',
-      openBreach: 'Ein aktiver Riss.',
-      spellBreach:
-        'An diesen Riss ist ein Zauber gebunden. Tippe darauf, um ihn zu lesen. „Wirken“ wirft den Zauber ab und zeigt den Schaden, den der aktive Riss hinzufügt.',
-      destroyBreach: 'Zerstört einen Riss.',
-      power:
-        'Ersetzt +, wenn die Fähigkeit ihre volle Energie hat: setzt sie ein und verbraucht die Energie.',
-      ability: 'Tippe auf den Namen einer Fähigkeit, um sie zu lesen.',
-      handSpell:
-        'Ein Zauber auf der Hand. Tippe darauf, um ihn zu lesen, und dann auf einen Riss, um ihn dort zu binden.',
-      prepOverTwo:
-        'Erscheint, wenn der angetippte Zauber auf der Hand zwei Risse braucht. Tippe zwischen zwei Rissen darauf, um den Zauber an beide zu binden.',
-      handCard:
-        'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen, außer bei einem Zauber.',
-      mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
-      gainCard:
-        'Der Magier erwirbt eine Karte vom Markt, auch wenn jemand anderes am Zug ist. Sie kommt auf seinen Ablagestapel; danach kannst du sie oben auf sein Deck oder auf seine Hand schicken.',
-      lookAtMageCard:
-        'Zeigt die nächste Karte des Decks. Sie bleibt oben, außer du wirfst sie ab oder zerstörst sie.',
-      discardMageCard:
-        'Wirft eine Karte aus der Hand ab oder eine Karte des Decks, die du angesehen hast.',
-      takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
-      destroyMageCard:
-        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder eine Karte des Decks, die du angesehen hast: Sie ist aus dem Spiel. Eine Verderbnis kommt stattdessen unter ihren Stapel.',
-      nemesisTokens:
-        'Die Marker des Erzfeindes. Tippe darauf, um − und + zu zeigen, und erneut, um sie auszublenden.',
-      sidePile:
-        'Die übrigen Verderbnis-Karten im Stapel des Königs der Masken. Öffnet ein Fenster, um sie den Magiern zu geben.',
-      emptySidePile:
-        'Erscheint, wenn keine Verderbnis mehr übrig ist: Die Feste erleidet diesen Schaden anstelle einer Verderbnis.',
-      sideCardOnDeck:
-        'Legt eine Verderbnis oben auf das Deck des Magiers. Niemand darf sie ansehen.',
-      sideCardShuffled:
-        'Für SPEZIAL: Legt eine Verderbnis oben auf das Deck und mischt dann den Ablagestapel in das Deck.',
-      sideCardInHand: 'Gibt dem Magier eine Verderbnis auf die Hand.',
-      nemesisCards:
-        'Die Anzahl der abgeworfenen Erzfeind-Karten. Öffnet den Erzfeind-Stapel, die Karten im Spiel und den Ablagestapel.',
-      shield: 'Die Schilde einer Erzfeind-Karte.',
-      resolved: 'Diese Karte ist in diesem Zug schon abgehandelt.',
-      show: 'Deckt eine verdeckte Karte auf.',
-      moveUp: 'Schiebt eine Karte nach oben: Sie wird früher gezogen.',
-      moveDown: 'Schiebt eine Karte nach unten: Sie wird später gezogen.',
-      discard: 'Wirft die nächste Karte oder eine Erzfeind-Karte im Spiel ab.',
-      top: 'Legt eine Karte oben auf den Nachziehstapel.',
-      bottom: 'Legt eine Karte unter den Nachziehstapel.',
-      shuffle: 'Mischt eine Reihenfolgekarte in den Nachziehstapel.',
-      putBack: 'Bringt eine abgeworfene Erzfeind-Karte zurück ins Spiel.',
-      marketStrip:
-        'Ein Stapel des Marktes: seine Kosten, dann die übrigen Karten. Tippe auf die Zeile, um den Markt zu öffnen.',
-      marketCard: 'Ein Stapel des Marktes. Klicke oder tippe auf den Namen, um die Karte zu lesen.',
-      redraw:
-        'Lost etwas anderes aus: eine Karte, einen Magier, den Erzfeind oder die ganze Partie.',
-      chosen: 'Das hast du selbst gewählt: Es wird nicht ausgelost.',
-      ban: 'Sperrt eine Marktkarte: Sie wird nie wieder gezogen.',
-      banPhone: 'Sperrt eine Marktkarte: Sie wird nie wieder gezogen. Tippe zuerst auf die Karte.',
+      menu: 'Menü',
+      undo: 'Rückgängig',
+      counter: '1 abziehen oder hinzufügen',
+      openClose: 'Öffnen oder schließen',
+      cards: 'Karten öffnen',
+      market: 'Karte erwerben',
+      show: 'Aufdecken',
+      hand: 'Auf die Hand',
+      discard: 'Abwerfen',
+      destroy: 'Zerstören',
+      top: 'Oben auf den Stapel',
+      bottom: 'Unter den Stapel',
+      shuffle: 'Einmischen',
+      move: 'Nach oben oder unten',
+      backInPlay: 'Zurück ins Spiel',
+      closedBreach: 'Dunkel',
+      focusedBreach: 'In diesem Zug gebündelt',
+      openBreach: 'Aktiv',
+      spellBreach: 'Mit Zauber',
+      prepOverTwo: 'An zwei Risse binden',
+      power: 'Fähigkeit einsetzen',
+      nemesisTokens: 'Marker',
+      sidePile: 'Verderbnis geben',
+      shield: 'Schilde',
+      resolved: 'In diesem Zug abgehandelt',
+      redraw: 'Neu auslosen',
+      chosen: 'Selbst gewählt',
+      ban: 'Karte sperren',
     },
   },
   about: {

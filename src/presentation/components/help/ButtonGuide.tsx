@@ -1,28 +1,36 @@
-import type { ReactNode } from 'react';
-import type { Messages } from '@presentation/i18n/en';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useComputerScreen, useWideScreen } from '@presentation/state/useWideScreen';
 import { usePreferencesStore } from '@presentation/state/preferencesStore';
-import { BUTTON_GROUPS, type Device } from './buttonGroups';
+import { PLACE_COLORS, type CardPlace } from '../placeLooks';
+import { BUTTON_GROUPS, type GuideEntry } from './buttonGroups';
+import { SplitBorder } from './SplitBorder';
 
-function Entry({ icon, look, text }: { icon: ReactNode; look: string; text: string }) {
+const PLACES: readonly CardPlace[] = ['turnOrder', 'mages', 'nemesis', 'corruptions'];
+/** What is left of them once the app does not hold the cards of the mages. */
+const PLACES_WITHOUT_MAGE_CARDS: readonly CardPlace[] = ['turnOrder', 'nemesis'];
+
+function Symbol({
+  entry: { icon, look, places },
+  shown,
+}: {
+  entry: GuideEntry;
+  /** The places that this game has. */
+  shown: readonly CardPlace[];
+}) {
   return (
-    <li className="flex items-center gap-3">
-      <span className="flex w-13 shrink-0 justify-center" aria-hidden="true">
+    <span className="shrink-0" aria-hidden="true">
+      {places ? (
+        <SplitBorder places={places.filter((place) => shown.includes(place))}>{icon}</SplitBorder>
+      ) : (
         <span
           className={`flex size-11 items-center justify-center overflow-hidden rounded-[10px] ${look}`}
         >
           {icon}
         </span>
-      </span>
-      <span className="min-w-0 flex-1 text-sm text-slate-300">{text}</span>
-    </li>
+      )}
+    </span>
   );
 }
-
-const hintFor = (device: Device, t: Messages) =>
-  device === 'computer' ? t.help.hoverHint : t.help.holdHint;
 
 /** What each button and symbol does. Those that this device does not show are left out. */
 export function ButtonGuide() {
@@ -31,31 +39,65 @@ export function ButtonGuide() {
   const computer = useComputerScreen();
   const mageCards = usePreferencesStore((state) => state.mageCards);
   const device = computer ? 'computer' : wide ? 'tablet' : 'phone';
+  const places = mageCards ? PLACES : PLACES_WITHOUT_MAGE_CARDS;
+  const placeNames: Readonly<Record<CardPlace, string>> = {
+    turnOrder: t.play.turnOrder,
+    mages: t.help.groups.mages,
+    nemesis: t.help.groups.nemesis,
+    corruptions: t.sidePile.corruption.name,
+  };
+  const isShown = ({ on, needsMageCards }: GuideEntry) =>
+    (!on || on.includes(device)) && (!needsMageCards || mageCards);
+
   return (
     <div className="space-y-5 wide:columns-2 wide:gap-8 min-[1100px]:wide:columns-3">
-      {BUTTON_GROUPS.filter(({ needsMageCards }) => !needsMageCards || mageCards).map(
-        ({ group, hasTooltips, entries }) => (
-          <section key={group} className="wide:break-inside-avoid">
-            <h3 className="mb-2 text-sm font-bold text-violet-300">{t.help.groups[group]}</h3>
-            {hasTooltips && <p className="mb-2 text-sm text-slate-400">{hintFor(device, t)}</p>}
-            <ul className="space-y-2.5">
-              {entries
-                .filter(
-                  ({ on, needsMageCards }) =>
-                    (!on || on.includes(device)) && (!needsMageCards || mageCards),
-                )
-                .map(({ text, values = {}, icon, look }) => (
-                  <Entry
-                    key={text}
-                    icon={icon}
-                    look={look}
-                    text={format(t.help.buttons[text], values)}
-                  />
+      {BUTTON_GROUPS.map(({ group, isAboutCards, states, entries }) => (
+        <section key={group} className="wide:break-inside-avoid">
+          <h3 className="mb-2 text-sm font-bold text-violet-300">{t.help.groups[group]}</h3>
+          {isAboutCards && (
+            <>
+              <p className="text-sm text-slate-400">
+                {device === 'computer' ? t.help.hoverHint : t.help.holdHint}
+              </p>
+              {/* What the colours of the borders mean. */}
+              <ul className="mt-1 mb-3 flex flex-wrap gap-x-3 text-sm text-slate-300">
+                {places.map((place) => (
+                  <li key={place} className="flex items-center gap-1.5">
+                    <span
+                      className="size-3 rounded-sm"
+                      style={{ backgroundColor: PLACE_COLORS[place] }}
+                    />
+                    {placeNames[place]}
+                  </li>
                 ))}
+              </ul>
+            </>
+          )}
+          {states && (
+            <ul className="mb-3 flex gap-1">
+              {states.filter(isShown).map((entry) => (
+                <li
+                  key={entry.text}
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center text-xs leading-tight text-slate-300"
+                >
+                  <Symbol entry={entry} shown={places} />
+                  {t.help.buttons[entry.text]}
+                </li>
+              ))}
             </ul>
-          </section>
-        ),
-      )}
+          )}
+          <ul className="grid grid-cols-2 gap-2.5">
+            {entries.filter(isShown).map((entry) => (
+              <li key={entry.text} className="flex items-center gap-2.5">
+                <Symbol entry={entry} shown={places} />
+                <span className="min-w-0 flex-1 text-sm leading-tight wrap-break-word text-slate-300">
+                  {t.help.buttons[entry.text]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

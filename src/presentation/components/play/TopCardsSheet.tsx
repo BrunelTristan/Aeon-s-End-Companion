@@ -4,6 +4,7 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { IconButton } from '../IconButton';
 import { DiscardIcon } from '../icons';
+import { PLACE_LOOKS } from '../placeLooks';
 import { Sheet } from '../Sheet';
 import { MageCardItem } from './MageCardItem';
 import { PlayerNumber } from './PlayerNumber';
@@ -60,6 +61,7 @@ export function TopCardsSheet({ mages, onMoveMageCard, onClose }: TopCardsSheetP
                             card: localize(card.name),
                           })}
                           icon={<DiscardIcon />}
+                          className={PLACE_LOOKS.mages}
                           onClick={() => {
                             setDiscarded({ ...discarded, [seat]: card.id });
                             onMoveMageCard(seat, 'discardFromDeck', 0);

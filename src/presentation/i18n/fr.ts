@@ -70,81 +70,42 @@ export const fr: Messages = {
     },
     groups: {
       everywhere: 'Partout',
+      cards: 'Cartes',
       mages: 'Mages',
-      mageCards: 'Cartes des mages',
       nemesis: 'Némésis',
-      sidePile: 'Corruptions de Masque Tordu',
-      piles: 'Ordre du tour et cartes de la némésis',
-      market: 'Marché',
       prepare: 'Partie tirée',
     },
-    holdHint: "Maintenez l'un de ces boutons pour lire ce qu'il fait.",
-    hoverHint: "Pointez l'un de ces boutons pour lire ce qu'il fait.",
+    holdHint: "Maintenez la plupart de ces boutons pour lire ce qu'ils font.",
+    hoverHint: "Pointez la plupart de ces boutons pour lire ce qu'ils font.",
     buttons: {
-      menu: 'Ouvre le menu : accueil, réglages, aide et à propos.',
-      undo: "Pendant une partie, annule la dernière action, jusqu'à {n} de suite. Changer plusieurs fois de suite le même nombre compte pour une seule action. Maintenez le bouton, ou pointez-le, pour lire quelle était l'action.",
-      counter: 'Moitié gauche : retire 1. Moitié droite : ajoute 1.',
-      otherMage: "Touchez un mage réduit à une ligne pour l'ouvrir.",
-      closeMage: 'Referme le mage ouvert et revient à qui joue.',
-      breach:
-        'Une brèche fermée. Touchez-la pour voir ses boutons : Stabiliser, Ouvrir et détruire. Touchez-la encore pour les cacher.',
-      breachComputer:
-        'Une brèche fermée. Ses boutons sont à côté. Si détruire manque, cliquez sur la brèche.',
-      focusedBreach: 'Cette brèche a été stabilisée ce tour-ci : un sort peut y être préparé.',
-      openBreach: 'Une brèche ouverte.',
-      spellBreach:
-        "Cette brèche porte un sort. Touchez-la pour lire le sort. Son bouton « Lancer » défausse le sort et indique les dégâts qu'ajoute la brèche ouverte.",
-      destroyBreach: 'Détruit une brèche.',
-      power:
-        'Remplace + quand la capacité a toutes ses charges : active la capacité et les dépense.',
-      ability: "Touchez le nom d'une capacité pour la lire.",
-      handSpell:
-        "Un sort en main. Touchez-le pour le lire, puis touchez une brèche pour l'y préparer.",
-      prepOverTwo:
-        'Apparaît quand le sort touché en main occupe deux brèches. Touchez ce bouton entre deux brèches pour y préparer le sort.',
-      handCard:
-        "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage, sauf si c'est un sort.",
-      mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
-      gainCard:
-        "Fait gagner au mage une carte du marché, même pendant le tour d'un autre. Elle va dans sa défausse ; vous pouvez ensuite l'envoyer au-dessus de sa pioche ou dans sa main.",
-      lookAtMageCard:
-        'Montre la prochaine carte de la pioche. Elle reste au-dessus, sauf si vous la défaussez ou la détruisez.',
-      discardMageCard:
-        'Défausse une carte de la main, ou une carte de la pioche que vous avez regardée.',
-      takeBack: 'Reprend en main une carte défaussée.',
-      destroyMageCard:
-        'Détruit une carte de la main ou de la défausse, ou une carte de la pioche que vous avez regardée : elle quitte la partie. Une corruption va plutôt en dessous de sa pile.',
-      nemesisTokens:
-        'Les jetons de la némésis. Touchez-les pour voir − et +, touchez encore pour les cacher.',
-      sidePile:
-        'Les corruptions restantes dans la pile de Masque Tordu. Ouvre une fenêtre qui les donne aux mages.',
-      emptySidePile:
-        "S'affiche quand il n'y a plus de corruption : Gravehold subit ces dégâts au lieu d'une corruption à gagner.",
-      sideCardOnDeck:
-        'Place une corruption au-dessus de la pioche du mage. Personne ne peut la regarder.',
-      sideCardShuffled:
-        'Pour Déchaîné : place une corruption au-dessus de la pioche, puis mélange la défausse dans la pioche.',
-      sideCardInHand: 'Place une corruption dans la main du mage.',
-      nemesisCards:
-        'Le nombre de cartes de la némésis défaussées. Ouvre le paquet némésis, les cartes en jeu et la défausse.',
-      shield: "Les boucliers d'une carte de la némésis.",
-      resolved: 'Cette carte est déjà résolue ce tour-ci.',
-      show: 'Retourne une carte cachée.',
-      moveUp: 'Monte une carte : elle sera tirée plus tôt.',
-      moveDown: 'Descend une carte : elle sera tirée plus tard.',
-      discard: 'Défausse la prochaine carte, ou une carte de la némésis en jeu.',
-      top: 'Place une carte au-dessus de la pioche.',
-      bottom: 'Place une carte en dessous de la pioche.',
-      shuffle: "Mélange une carte d'ordre du tour dans la pioche.",
-      putBack: 'Remet en jeu une carte de la némésis défaussée.',
-      marketStrip:
-        'Une pile du marché : son coût, puis les cartes restantes. Touchez la ligne pour ouvrir le marché.',
-      marketCard: 'Une pile du marché. Cliquez sur son nom, ou touchez-le, pour lire la carte.',
-      redraw: 'Tire autre chose au hasard : une carte, un mage, la némésis ou toute la partie.',
-      chosen: "Votre choix : cet élément n'est pas tiré au hasard.",
-      ban: "Bannit une carte du marché : elle n'est plus jamais tirée.",
-      banPhone:
-        "Bannit une carte du marché : elle n'est plus jamais tirée. Touchez d'abord la carte.",
+      menu: 'Menu',
+      undo: 'Annuler',
+      counter: 'Retirer ou ajouter 1',
+      openClose: 'Ouvrir ou fermer',
+      cards: 'Ouvrir les cartes',
+      market: 'Gagner une carte',
+      show: 'Voir',
+      hand: 'Prendre en main',
+      discard: 'Défausser',
+      destroy: 'Détruire',
+      top: 'Placer au-dessus',
+      bottom: 'Placer en dessous',
+      shuffle: 'Mélanger',
+      move: 'Monter ou descendre',
+      backInPlay: 'Remettre en jeu',
+      closedBreach: 'Fermée',
+      focusedBreach: 'Stabilisée ce tour-ci',
+      openBreach: 'Ouverte',
+      spellBreach: 'Porte un sort',
+      prepOverTwo: 'Préparer sur deux brèches',
+      power: 'Activer la capacité',
+      nemesisTokens: 'Jetons',
+      sidePile: 'Donner des corruptions',
+      shield: 'Boucliers',
+      resolved: 'Résolue ce tour-ci',
+      redraw: 'Tirer autre chose',
+      chosen: 'Votre choix',
+      ban: 'Bannir une carte',
     },
   },
   about: {

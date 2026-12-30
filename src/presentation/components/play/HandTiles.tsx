@@ -92,7 +92,7 @@ export function HandTiles({
         aria-haspopup="dialog"
         aria-label={format(t.play.openMageCards, { name: localize(mage.name), n: deck.length })}
         onClick={() => onOpen()}
-        className={`${tile} w-11 shrink-0 gap-1.5 border-slate-600 bg-slate-800 text-slate-100 hover:bg-slate-700 wide:col-start-[-3] wide:row-start-1 wide:w-full`}
+        className={`${tile} w-11 shrink-0 gap-1.5 border-violet-600 bg-slate-800 text-slate-100 hover:bg-slate-700 wide:col-start-[-3] wide:row-start-1 wide:w-full`}
       >
         <CardsIcon className="size-5" />
         {wide && <span className="text-[17px]">{deck.length}</span>}

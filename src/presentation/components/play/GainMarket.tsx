@@ -66,7 +66,7 @@ export function GainMarket({
                   card: gainedName,
                 })}
                 onClick={() => onMoveGained(place)}
-                className="flex min-h-11 min-w-11 items-center gap-1.5 rounded-[10px] border border-slate-600 px-2 text-left text-[13px] leading-tight font-semibold text-slate-100 hover:bg-slate-800 wide:px-3"
+                className="flex min-h-11 min-w-11 items-center gap-1.5 rounded-[10px] border border-violet-600 px-2 text-left text-[13px] leading-tight font-semibold text-slate-100 hover:bg-slate-800 wide:px-3"
               >
                 {PLACE_ICONS[place]}
                 {t.play.gainPlace[place]}

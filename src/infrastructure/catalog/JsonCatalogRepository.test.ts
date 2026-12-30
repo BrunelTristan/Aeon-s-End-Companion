@@ -190,6 +190,16 @@ describe('JsonCatalogRepository with the bundled data', () => {
     );
   });
 
+  it('knows every spell that touches two breaches, as its text says', async () => {
+    const { cards } = await catalogPromise;
+    const idsOf = (found: typeof cards) => found.map(({ id }) => id);
+    const twoBreaches = cards.filter(({ touchesTwoBreaches }) => touchesTwoBreaches);
+    expect(idsOf(twoBreaches)).toHaveLength(4);
+    expect(idsOf(twoBreaches)).toEqual(
+      idsOf(cards.filter(({ text }) => text.en.includes('touches both breaches'))),
+    );
+  });
+
   it('has mages with several unique cards', async () => {
     const { mageCards } = await catalogPromise;
     const cardsOf = (mageId: string) =>

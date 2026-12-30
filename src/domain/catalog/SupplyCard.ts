@@ -14,4 +14,6 @@ export interface SupplyCard {
   readonly cost: number;
   readonly name: LocalizedText;
   readonly text: LocalizedText;
+  /** A spell prepped over two adjacent breaches at once. */
+  readonly touchesTwoBreaches?: boolean | undefined;
 }

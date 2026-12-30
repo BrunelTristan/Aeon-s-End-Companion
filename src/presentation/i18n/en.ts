@@ -110,6 +110,8 @@ export const en = {
       power: 'Replaces + when the ability has all its charges: activates it and spends them.',
       ability: 'Tap the name of an ability to read it.',
       handSpell: 'A spell in hand. Tap it to read it, then tap a breach to prep it there.',
+      prepOverTwo:
+        'Shown when the spell you tapped in hand needs two breaches. Tap it between two breaches to prep the spell over both.',
       handCard:
         'A card in hand, with the number of copies. The most expensive cards come first. Tap it to open all the cards of the mage, except for a spell.',
       mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
@@ -326,6 +328,9 @@ export const en = {
     openMageCards: 'Cards of {name}, {n} in the deck',
     emptyHand: 'No card in hand',
     prepHere: 'Prep here',
+    prepOverTwo: 'Prep between {breach} and {next}',
+    /** Beside the name of a spell that two breaches hold. */
+    onTwoBreaches: 'on {breach} and {next}',
     castSpell: 'Cast',
     /** What an open breach adds to the spell. */
     castDamage: { one: '+{n} damage', many: '+{n} damage' },
@@ -449,6 +454,7 @@ export const en = {
       takeBack: '{name} takes {card} back in hand',
     },
     prepSpell: '{name} preps {card} to breach {breach}',
+    prepSpellOverTwo: '{name} preps {card} to breaches {breach} and {next}',
     castSpell: '{name} casts {card}',
     destroyMageCard: '{name} destroys {card}',
     gainCard: {

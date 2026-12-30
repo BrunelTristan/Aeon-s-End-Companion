@@ -1,7 +1,7 @@
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import type { Battle, CardGain, LifeTarget } from './Battle';
 import type { BreachAction } from './Breach';
-import type { DestroyZone, MageCardMove } from './MageCards';
+import type { DestroyZone, MageCardMove, PreppedSpell } from './MageCards';
 import type { CardCounter } from './NemesisPlay';
 
 /** A number that the players change one by one. Seats and places are indexes. */
@@ -34,14 +34,9 @@ export type BattleAction =
       readonly kind: 'prepSpell';
       readonly seat: number;
       readonly index: number;
-      readonly breach: number;
+      readonly breaches: PreppedSpell['breaches'];
     }
-  | {
-      readonly kind: 'castSpell';
-      readonly seat: number;
-      readonly breach: number;
-      readonly index: number;
-    }
+  | { readonly kind: 'castSpell'; readonly seat: number; readonly index: number }
   | {
       readonly kind: 'destroyMageCard';
       readonly seat: number;

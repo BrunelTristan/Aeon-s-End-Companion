@@ -5,12 +5,12 @@ import { useLocalize } from '@presentation/state/useLocalize';
 
 interface CastButtonProps {
   card: PlayerCard;
-  /** What its breach adds to the damage of the spell. */
+  /** What its breaches add to the damage of the spell. */
   damage: number;
   onCast: () => void;
 }
 
-/** Casts a prepped spell, which discards it. Says what the opened breach adds to its damage. */
+/** Casts a prepped spell, which discards it. Says what the opened breaches add to its damage. */
 export function CastButton({ card, damage, onCast }: CastButtonProps) {
   const t = useMessages();
   const { one, many } = t.play.castDamage;

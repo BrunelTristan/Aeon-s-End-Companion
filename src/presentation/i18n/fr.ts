@@ -99,6 +99,8 @@ export const fr: Messages = {
       ability: "Touchez le nom d'une capacité pour la lire.",
       handSpell:
         "Un sort en main. Touchez-le pour le lire, puis touchez une brèche pour l'y préparer.",
+      prepOverTwo:
+        'Apparaît quand le sort touché en main occupe deux brèches. Touchez ce bouton entre deux brèches pour y préparer le sort.',
       handCard:
         "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage, sauf si c'est un sort.",
       mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
@@ -318,6 +320,8 @@ export const fr: Messages = {
     openMageCards: 'Cartes de {name}, {n} dans la pioche',
     emptyHand: 'Aucune carte en main',
     prepHere: 'Préparer ici',
+    prepOverTwo: 'Préparer sur {breach} et {next}',
+    onTwoBreaches: 'sur {breach} et {next}',
     castSpell: 'Lancer',
     castDamage: { one: '+{n} dégât', many: '+{n} dégâts' },
     emptyMageDeck: 'Vide : la prochaine pioche retourne la défausse.',
@@ -444,6 +448,7 @@ export const fr: Messages = {
       takeBack: '{name} reprend {card} en main',
     },
     prepSpell: '{name} prépare {card} sur la brèche {breach}',
+    prepSpellOverTwo: '{name} prépare {card} sur les brèches {breach} et {next}',
     castSpell: '{name} lance {card}',
     destroyMageCard: '{name} détruit {card}',
     gainCard: {

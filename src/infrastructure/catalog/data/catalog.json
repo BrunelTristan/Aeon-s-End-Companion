@@ -912,6 +912,7 @@
       "expansionId": "the-depths",
       "type": "spell",
       "cost": 8,
+      "touchesTwoBreaches": true,
       "name": {
         "en": "Monstrous Inferno",
         "fr": "Brasier monstrueux",
@@ -1071,6 +1072,7 @@
       "expansionId": "the-nameless",
       "type": "spell",
       "cost": 7,
+      "touchesTwoBreaches": true,
       "name": {
         "en": "Sages Brand",
         "fr": "La marque du sage",
@@ -1338,6 +1340,7 @@
       "expansionId": "war-eternal",
       "type": "spell",
       "cost": 8,
+      "touchesTwoBreaches": true,
       "name": {
         "en": "Crystallize",
         "fr": "Cristallisation",
@@ -1528,6 +1531,7 @@
       "expansionId": "war-eternal",
       "type": "spell",
       "cost": 4,
+      "touchesTwoBreaches": true,
       "name": {
         "en": "Pyrotechnic Surge",
         "fr": "Afflux pyrotechnique",

@@ -3,6 +3,12 @@ import type { Mage } from '@domain/catalog/Mage';
 /** The players draw until they have this many cards at the end of their turn. */
 export const HAND_SIZE = 5;
 
+export interface PreppedSpell {
+  readonly cardId: string;
+  /** The breach that holds it, 0 for breach I; or both, when the spell touches two. */
+  readonly breaches: readonly [number] | readonly [number, number];
+}
+
 /**
  * The cards of a mage, by id. The same id is there several times when the mage has several copies.
  * They are never shuffled: the players know and choose their order.
@@ -13,8 +19,8 @@ export interface MageCards {
   readonly deck: readonly string[];
   /** The most recent card first. */
   readonly discarded: readonly string[];
-  /** The spells prepped to breaches I to IV, the oldest first. A breach can hold several. */
-  readonly prepped: readonly (readonly string[])[];
+  /** The oldest first. A breach can hold several. */
+  readonly prepped: readonly PreppedSpell[];
 }
 
 /** What the players do with one card: `discard` a card in hand, or `takeBack` a discarded one. */
@@ -37,12 +43,11 @@ export type GainPlace = (typeof GAIN_PLACES)[number];
 export const startMageCards = ({
   startingHand,
   startingDeck,
-  breaches,
-}: Pick<Mage, 'startingHand' | 'startingDeck' | 'breaches'>): MageCards => ({
+}: Pick<Mage, 'startingHand' | 'startingDeck'>): MageCards => ({
   hand: startingHand,
   deck: startingDeck,
   discarded: [],
-  prepped: breaches.map(() => []),
+  prepped: [],
 });
 
 /** The card that a move takes, given its place in the zone it comes from. */
@@ -67,44 +72,45 @@ export function moveMageCard(cards: MageCards, move: MageCardMove, index: number
   };
 }
 
-const withPrepped = (
-  cards: MageCards,
-  breach: number,
-  spells: readonly string[],
-): MageCards['prepped'] => cards.prepped.map((held, at) => (at === breach ? spells : held));
-
 /**
- * Preps a card in hand to a breach. No rule limits it: the players know which breaches can take a
- * spell. Changes nothing without such a card or breach.
+ * Preps a card in hand to a breach, or over two of them. No rule limits it: the players know which
+ * breaches can take a spell. Changes nothing without such a card.
  *
- * @param breach 0 for breach I
+ * @param breaches 0 for breach I
  */
-export function prepSpell(cards: MageCards, index: number, breach: number): MageCards {
+export function prepSpell(
+  cards: MageCards,
+  index: number,
+  breaches: PreppedSpell['breaches'],
+): MageCards {
   const cardId = cards.hand[index];
-  const held = cards.prepped[breach];
-  if (cardId === undefined || !held) return cards;
-  return {
-    ...cards,
-    hand: without(cards.hand, index),
-    prepped: withPrepped(cards, breach, [...held, cardId]),
-  };
-}
-
-/** Casts a spell, given its place in its breach: it goes to the discard pile. */
-export function castSpell(cards: MageCards, breach: number, index: number): MageCards {
-  const held = cards.prepped[breach] ?? [];
-  const cardId = held[index];
   if (cardId === undefined) return cards;
   return {
     ...cards,
-    prepped: withPrepped(cards, breach, without(held, index)),
-    discarded: [cardId, ...cards.discarded],
+    hand: without(cards.hand, index),
+    prepped: [...cards.prepped, { cardId, breaches }],
   };
 }
 
+const discardSpells = (cards: MageCards, spells: readonly PreppedSpell[]): MageCards =>
+  spells.length === 0
+    ? cards
+    : {
+        ...cards,
+        prepped: cards.prepped.filter((spell) => !spells.includes(spell)),
+        discarded: [...spells.map(({ cardId }) => cardId).toReversed(), ...cards.discarded],
+      };
+
+/** Casts a spell, given its place among the prepped ones: it goes to the discard pile. */
+export const castSpell = (cards: MageCards, index: number): MageCards =>
+  discardSpells(cards, cards.prepped.slice(index, index + 1));
+
 /** Discards every spell of a breach without casting them, as when it is destroyed. */
 export const discardPrepped = (cards: MageCards, breach: number): MageCards =>
-  (cards.prepped[breach] ?? []).reduce((left) => castSpell(left, breach, 0), cards);
+  discardSpells(
+    cards,
+    cards.prepped.filter(({ breaches }) => breaches.includes(breach)),
+  );
 
 /** The card is out of the game. Changes nothing when there is no such card to destroy. */
 export function destroyMageCard(cards: MageCards, from: DestroyZone, index: number): MageCards {

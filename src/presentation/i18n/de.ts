@@ -104,6 +104,8 @@ export const de: Messages = {
       ability: 'Tippe auf den Namen einer Fähigkeit, um sie zu lesen.',
       handSpell:
         'Ein Zauber auf der Hand. Tippe darauf, um ihn zu lesen, und dann auf einen Riss, um ihn dort zu binden.',
+      prepOverTwo:
+        'Erscheint, wenn der angetippte Zauber auf der Hand zwei Risse braucht. Tippe zwischen zwei Rissen darauf, um den Zauber an beide zu binden.',
       handCard:
         'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen, außer bei einem Zauber.',
       mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
@@ -323,6 +325,8 @@ export const de: Messages = {
     openMageCards: 'Karten von {name}, {n} im Deck',
     emptyHand: 'Keine Karte auf der Hand',
     prepHere: 'Hier binden',
+    prepOverTwo: 'An {breach} und {next} binden',
+    onTwoBreaches: 'an {breach} und {next}',
     castSpell: 'Wirken',
     castDamage: { one: '+{n} Schaden', many: '+{n} Schaden' },
     emptyMageDeck: 'Leer: Beim nächsten Ziehen wird der Ablagestapel umgedreht.',
@@ -443,6 +447,7 @@ export const de: Messages = {
       takeBack: '{name} nimmt {card} zurück auf die Hand',
     },
     prepSpell: '{name} bindet {card} an Riss {breach}',
+    prepSpellOverTwo: '{name} bindet {card} an Riss {breach} und {next}',
     castSpell: '{name} wirkt {card}',
     destroyMageCard: '{name} zerstört {card}',
     gainCard: {

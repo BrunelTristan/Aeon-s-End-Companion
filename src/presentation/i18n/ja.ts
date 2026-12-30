@@ -100,6 +100,8 @@ export const ja: Messages = {
       ability: '能力の名前をタップすると、効果を読めます。',
       handSpell:
         '手札の呪文です。タップすると読めます。続けて破孔をタップすると、そこにセットします。',
+      prepOverTwo:
+        '2つの破孔が必要な手札の呪文をタップすると表示されます。破孔の間のこのボタンをタップすると、両方の破孔にセットします。',
       handCard:
         '手札のカードと枚数です。コストの高い順に並びます。呪文以外をタップすると、その魔術師のすべてのカードを開きます。',
       mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
@@ -317,6 +319,8 @@ export const ja: Messages = {
     openMageCards: '{name}のカード、デッキ{n}枚',
     emptyHand: '手札はありません',
     prepHere: 'ここにセット',
+    prepOverTwo: '{breach}と{next}にセット',
+    onTwoBreaches: '{breach}と{next}',
     castSpell: 'キャスト',
     castDamage: { one: '+{n}ダメージ', many: '+{n}ダメージ' },
     emptyMageDeck: '空です。次に引くとき、捨て山を裏返してデッキにします。',
@@ -443,6 +447,7 @@ export const ja: Messages = {
       takeBack: '{name}が{card}を手札に戻す',
     },
     prepSpell: '{name}が{card}を破孔{breach}にセット',
+    prepSpellOverTwo: '{name}が{card}を破孔{breach}と{next}にセット',
     castSpell: '{name}が{card}をキャスト',
     destroyMageCard: '{name}が{card}を破壊',
     gainCard: {

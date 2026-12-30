@@ -1,6 +1,6 @@
 import type { Battle, CardGain, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { DestroyZone, GainPlace, MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
@@ -43,10 +43,10 @@ export interface BreachActions {
 
 /** What the players can do with the spells of a mage, given their seat. Breach I has the index 0. */
 export interface SpellActions {
-  /** Preps a spell, given its place in the hand. */
-  onPrepSpell: (seat: number, index: number, breach: number) => void;
-  /** Casts a spell, given its place in its breach. */
-  onCastSpell: (seat: number, breach: number, index: number) => void;
+  /** Preps a spell to one breach or over two, given its place in the hand. */
+  onPrepSpell: (seat: number, index: number, breaches: PreppedSpell['breaches']) => void;
+  /** Casts a spell, given its place among the prepped ones. */
+  onCastSpell: (seat: number, index: number) => void;
 }
 
 /** What the players can do with the cards of a mage, given their seat. */

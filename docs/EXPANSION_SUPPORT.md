@@ -79,11 +79,11 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 
 ## What is missing
 
-- **Mage cards**: the catalogue has them all in English. The app holds the hand, deck and discard pile of each mage, starting cards included. The players can draw, prep, cast, discard, take back, destroy and gain cards. Any breach takes any spell: the app does not check the rules of prepping yet. It does not have the side cards yet.
+- **Mage cards**: the catalogue has them all in English. The app holds the hand, deck and discard pile of each mage, starting cards included. The players can draw, prep, cast, discard, take back, destroy and gain cards. A spell that touches two breaches is prepped over both. Any breach takes any spell: the app does not check the rules of prepping yet. It does not have the side cards yet.
 - **Mages of the Aeon's End box, manual**: every unique card can be applied, and these mages have no side cards. Two effects outside these cards cannot be applied yet:
   - Adelheim's Aethereal Ward: a power cannot be discarded during the nemesis turn.
   - Sifter's Pearl, a market card: the players cannot look at the top card of the deck of a mage, then discard it or put it back.
-- **Breaches**: every mage starts with the breaches of their board, special costs included. The Cast button shows the damage that an opened breach adds. Three things are not in the app yet: what special breaches add besides a fixed damage (a charge, Raven's Knowledge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
+- **Breaches**: every mage starts with the breaches of their board, special costs included. The Cast button shows the damage that the opened breaches of the spell add. Three things are not in the app yet: what special breaches add besides a fixed damage (a charge, Raven's Knowledge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
 - **Nemesis cards, manual**:
   - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck is in the app, but not the other side decks yet. For the Aeon's End box, it lacks the husks with 2 life (Foul Multitudes) and Crooked Mask's corruption deck. The players use the physical ones.
   - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.

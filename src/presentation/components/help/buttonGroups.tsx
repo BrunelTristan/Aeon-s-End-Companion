@@ -16,6 +16,7 @@ import {
   DiscardIcon,
   EyeIcon,
   HandIcon,
+  LinkIcon,
   LockIcon,
   MarketIcon,
   MenuIcon,
@@ -153,6 +154,12 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'handSpell',
         icon: <span className={`text-lg font-bold ${CARD_STYLES.spell.accent}`}>2</span>,
         look: `border ${CARD_STYLES.spell.tile}`,
+        needsMageCards: true,
+      },
+      {
+        text: 'prepOverTwo',
+        icon: <LinkIcon className="size-5" />,
+        look: 'bg-violet-600 text-white',
         needsMageCards: true,
       },
       {

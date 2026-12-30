@@ -251,6 +251,18 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withDamages(0, 0, -1, 1))).toThrow(/castDamages/);
   });
 
+  it('only lets spells touch two breaches', () => {
+    const withCard = (type: string) => {
+      const file = validFile();
+      return {
+        ...file,
+        cards: file.cards.map((card) => ({ ...card, type, touchesTwoBreaches: true })),
+      };
+    };
+    expect(parseCatalog(withCard('spell')).cards[0]?.touchesTwoBreaches).toBe(true);
+    expect(() => parseCatalog(withCard('gem'))).toThrow(/Only spells touch two breaches/);
+  });
+
   it('accepts missing and special breaches, with one cost per position left', () => {
     const special = { position: 'left', openCosts: [3, 2] };
     expect(() => parseCatalog(withBreaches('none', 'none', 'none', special))).not.toThrow();

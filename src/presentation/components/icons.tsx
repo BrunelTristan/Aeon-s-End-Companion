@@ -230,6 +230,13 @@ export const MarketIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** Joining two breaches with one spell. */
+export const LinkIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8" />
+  </Icon>
+);
+
 /** Discarding a card of a mage. Not the symbol of a destroyed breach: a destroyed card is gone. */
 export const DiscardIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>

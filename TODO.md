@@ -147,7 +147,7 @@ Everything is built and must work in **English** first. The **French translation
     - [x] Several spells in the same breach (Kadir's Otherworldly Gate, Link)
     - [x] A destroyed breach sends its spells to the discard pile
     - [ ] Rules of prepping: for now every breach takes any spell, even closed or already holding one
-    - [ ] One spell over two breaches
+    - [x] One spell over two breaches: tap between them; each open breach gives its bonus, and destroying either one discards the spell
   - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
   - [x] Damage that an opened breach adds to a spell, on the Cast button: +1 for III and IV, special mages in the catalogue (`castDamages`)
     - [ ] Check Indira, Kiri, Remnant (The Outer Dark) and Gygar (Legacy of Gravehold), whose special breaches could not be read: +1 for III and IV for now

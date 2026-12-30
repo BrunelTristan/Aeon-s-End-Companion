@@ -18,19 +18,21 @@ const cards: MageCards = {
   hand: ['Crystal', 'Spark', 'Crystal'],
   deck: ['Jade'],
   discarded: ['Ruby', 'Opal', 'Flare'],
-  prepped: [['Ignite'], [], ['Spark'], []],
+  prepped: [
+    { cardId: 'Ignite', breaches: [0] },
+    { cardId: 'Spark', breaches: [2] },
+  ],
 };
 
 describe('MageCards', () => {
   it('starts with the cards of the board, in its order', () => {
     const startingHand = ['Shard', 'Crystal', 'Crystal', 'Spark', 'Spark'];
     const startingDeck = ['Spark', 'Crystal', 'Crystal', 'Crystal', 'Crystal'];
-    const breaches = ['open', 'none', 'left', 'down'] as const;
-    expect(startMageCards({ startingHand, startingDeck, breaches })).toEqual({
+    expect(startMageCards({ startingHand, startingDeck })).toEqual({
       hand: startingHand,
       deck: startingDeck,
       discarded: [],
-      prepped: [[], [], [], []],
+      prepped: [],
     });
   });
 
@@ -43,31 +45,41 @@ describe('MageCards', () => {
   });
 
   it('keeps a prepped spell out of the discard pile until it is cast', () => {
-    const prepped = prepSpell(cards, 1, 0);
+    const prepped = prepSpell(cards, 1, [0]);
     expect(prepped.hand).toEqual(['Crystal', 'Crystal']);
-    expect(prepped.prepped).toEqual([['Ignite', 'Spark'], [], ['Spark'], []]);
+    expect(prepped.prepped).toEqual([...cards.prepped, { cardId: 'Spark', breaches: [0] }]);
     expect(prepped.discarded).toEqual(cards.discarded);
 
-    const cast = castSpell(prepped, 0, 0);
-    expect(cast.prepped).toEqual([['Spark'], [], ['Spark'], []]);
+    const cast = castSpell(prepped, 0);
+    expect(cast.prepped).toEqual(prepped.prepped.slice(1));
     expect(cast.discarded).toEqual(['Ignite', ...cards.discarded]);
   });
 
   it('discards every spell of one breach at once', () => {
-    const two = prepSpell(cards, 1, 0);
+    const two = prepSpell(cards, 1, [0]);
     expect(discardPrepped(two, 0)).toEqual({
       ...two,
-      prepped: [[], [], ['Spark'], []],
+      prepped: [{ cardId: 'Spark', breaches: [2] }],
       discarded: ['Spark', 'Ignite', ...cards.discarded],
     });
     expect(discardPrepped(cards, 1)).toBe(cards);
   });
 
-  it('preps and casts nothing without such a card or breach', () => {
-    expect(prepSpell(cards, 3, 0)).toBe(cards);
-    expect(prepSpell(cards, 0, 4)).toBe(cards);
-    expect(castSpell(cards, 1, 0)).toBe(cards);
-    expect(castSpell(cards, 4, 0)).toBe(cards);
+  it('discards a spell over two breaches once, when either of them is destroyed', () => {
+    const over = prepSpell({ ...cards, prepped: [] }, 1, [1, 2]);
+    expect(over.prepped).toEqual([{ cardId: 'Spark', breaches: [1, 2] }]);
+    expect(discardPrepped(over, 0)).toBe(over);
+    for (const breach of [1, 2]) {
+      expect(discardPrepped(over, breach)).toMatchObject({
+        prepped: [],
+        discarded: ['Spark', ...cards.discarded],
+      });
+    }
+  });
+
+  it('preps and casts nothing without such a card', () => {
+    expect(prepSpell(cards, 3, [0])).toBe(cards);
+    expect(castSpell(cards, 2)).toBe(cards);
   });
 
   it('takes a discarded card back in hand', () => {

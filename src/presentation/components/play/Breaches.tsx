@@ -1,21 +1,34 @@
 import type { MageState } from '@domain/battle/Battle';
-import { castDamage, type Breach, type BreachAction } from '@domain/battle/Breach';
+import {
+  adjacentBreaches,
+  spellDamage,
+  type Breach,
+  type BreachAction,
+} from '@domain/battle/Breach';
+import type { PreppedSpell } from '@domain/battle/MageCards';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { BreachLabel, DestroyBreachButton, PaidBreachActions } from './BreachActions';
-import { breachNumeral } from './breachNumeral';
+import { breachNumeral, pairNumerals } from './breachNumeral';
+import { BreachBar, PrepOverTwoButton } from './BreachPair';
 import { BreachRing } from './BreachRing';
 import { CastButton } from './CastButton';
+import { SpellName, SpellNames } from './SpellNames';
 import { SpellPanel } from './SpellPanel';
 import type { BreachActions, SeatedMage, SpellActions } from './tableProps';
-import { usePreppedSpells, type PreppedSpell } from './usePreppedSpells';
+import { usePreppedSpells, type HeldSpell } from './usePreppedSpells';
 import { useSelectedBreach } from './useSelectedBreach';
 
 interface BreachesProps extends BreachActions, Pick<SpellActions, 'onCastSpell'> {
   seated: SeatedMage;
-  /** Preps the spell picked in the hand to this breach; undefined while there is none. */
-  onPrep: ((breach: number) => void) | undefined;
+  /** The spell picked in the hand; undefined while there is none. */
+  picked:
+    | {
+        readonly touchesTwoBreaches: boolean;
+        readonly onPrep: (breaches: PreppedSpell['breaches']) => void;
+      }
+    | undefined;
 }
 
 /*
@@ -24,36 +37,67 @@ interface BreachesProps extends BreachActions, Pick<SpellActions, 'onCastSpell'>
  */
 
 /** The names of the spells of a breach, for the text of its ring. */
-function useSpellNames(): (spells: readonly PreppedSpell[]) => string[] {
+function useSpellNames(): (spells: readonly HeldSpell[]) => string[] {
   const localize = useLocalize();
   return (spells) => spells.map(({ card }) => localize(card.name));
 }
 
 /** What a breach does on both layouts, and the spells it holds. */
-function useBreaches({ seated, onChangeBreach, onCastSpell, onPrep }: BreachesProps) {
+function useBreaches({ seated, onChangeBreach, onCastSpell, picked }: BreachesProps) {
+  const t = useMessages();
   const { seat, mage, state } = seated;
   const { list, selected, toggle, act } = useSelectedBreach();
   const spellsOf = usePreppedSpells(state);
-  const castButton = (breach: Breach, index: number, { card, index: place }: PreppedSpell) => (
+  const pairs = picked?.touchesTwoBreaches ? adjacentBreaches(state.breaches) : [];
+  const castButton = (index: number, { card, index: place, breaches }: HeldSpell) => (
     <CastButton
       card={card}
-      damage={castDamage(mage, breach, index)}
-      onCast={() => act(index, () => onCastSpell(seat, index, place))}
+      damage={spellDamage(mage, state.breaches, breaches)}
+      onCast={() => act(index, () => onCastSpell(seat, place))}
     />
   );
+  const prep = (breaches: PreppedSpell['breaches']) =>
+    act(breaches[0], () => picked?.onPrep(breaches));
   return {
     list,
     // The breaches are all needed while a spell is picked.
-    selected: onPrep ? null : selected,
+    selected: picked ? null : selected,
     toggle,
-    prep: onPrep && ((index: number) => act(index, () => onPrep(index))),
+    prep,
+    /** The picked spell can go to this breach alone. */
+    isTarget: ({ destroyed }: Breach) =>
+      picked !== undefined && !picked.touchesTwoBreaches && !destroyed,
+    /** The picked spell needs two breaches: a tap on only one does nothing. */
+    prepsOverTwo: picked?.touchesTwoBreaches === true,
+    /** Preps the picked spell over this breach and the next one, when it can. */
+    pairButton: (index: number, direction: 'row' | 'list') => {
+      const pair = pairs.find(([first]) => first === index);
+      return (
+        pair && <PrepOverTwoButton pair={pair} direction={direction} onPrep={() => prep(pair)} />
+      );
+    },
     spellsOf,
+    /** Whether a spell touches this breach and the next one. */
+    isJoinedToNext: (index: number) =>
+      spellsOf(index).some(({ breaches }) => breaches.length === 2 && breaches[0] === index),
     castButton,
     /** Every spell of a breach with its text. */
-    spellPanels: (breach: Breach, index: number) =>
-      spellsOf(index).map((spell) => (
-        <SpellPanel key={spell.index} card={spell.card} action={castButton(breach, index, spell)} />
-      )),
+    spellPanels: (index: number) =>
+      spellsOf(index).map((spell) => {
+        const [first, second] = spell.breaches;
+        return (
+          <SpellPanel
+            key={spell.index}
+            card={spell.card}
+            note={
+              second === undefined
+                ? undefined
+                : format(t.play.onTwoBreaches, pairNumerals([first, second]))
+            }
+            action={castButton(index, spell)}
+          />
+        );
+      }),
     change: (index: number) => (action: BreachAction) =>
       act(index, () => onChangeBreach(seat, index, action)),
   };
@@ -78,65 +122,69 @@ export function CompactBreaches({ state }: { state: MageState }) {
   );
 }
 
-/** The ring already says them. */
-function SpellNames({ names }: { names: readonly string[] }) {
-  return (
-    <span aria-hidden="true" className="w-full divide-y divide-amber-700">
-      {names.map((name, index) => (
-        <span
-          key={index}
-          className="block py-0.5 text-[11px] leading-tight font-bold wrap-break-word hyphens-auto text-amber-200 first:pt-0 last:pb-0 min-[1100px]:wide:text-[13px]"
-        >
-          {name}
-        </span>
-      ))}
-    </span>
-  );
-}
-
 /**
  * The breaches of a mage in one row, on a phone or a tablet. A tap on one gives the whole row to its
  * actions and its spells, and another tap on it gives the row back. While a spell is picked in the
- * hand, a tap preps it.
+ * hand, a tap preps it, between two breaches when it needs both.
  */
 export function BreachRow(props: BreachesProps) {
   const t = useMessages();
   const namesOf = useSpellNames();
-  const { list, selected, toggle, prep, spellsOf, spellPanels, change } = useBreaches(props);
+  const {
+    list,
+    selected,
+    toggle,
+    prep,
+    isTarget,
+    prepsOverTwo,
+    pairButton,
+    spellsOf,
+    isJoinedToNext,
+    spellPanels,
+    change,
+  } = useBreaches(props);
   return (
     <ul ref={list} aria-label={t.play.breaches} className="relative flex min-h-19 wide:max-w-90!">
       {props.seated.state.breaches.map((breach, index) => {
         if (!breach) return null;
         const open = selected === index;
         if (selected !== null && !open) return null;
-        const names = namesOf(spellsOf(index));
-        const target = prep !== undefined && !breach.destroyed;
+        const spells = spellsOf(index);
+        const target = isTarget(breach);
+        const idle = breach.destroyed || prepsOverTwo;
         const actions = { breach, index, onAction: change(index) };
         return (
           <li
             key={index}
-            className={`flex min-w-0 flex-1 ${open ? 'flex-wrap items-center gap-1.5' : ''}`}
+            className={`relative flex min-w-0 flex-1 ${open ? 'flex-wrap items-center gap-1.5' : ''}`}
           >
+            {!open && isJoinedToNext(index) && <BreachBar direction="row" />}
             <button
               type="button"
               data-breach={index}
-              aria-disabled={breach.destroyed}
-              aria-expanded={breach.destroyed || prep ? undefined : open}
+              aria-disabled={idle}
+              aria-expanded={idle || target ? undefined : open}
               onClick={() => {
-                if (breach.destroyed) return;
-                if (prep) prep(index);
+                if (idle) return;
+                if (target) prep([index]);
                 else toggle(index);
               }}
               className={`flex min-w-0 flex-col items-center rounded-[10px] text-xs aria-disabled:cursor-default ${open ? 'min-h-13 w-13 shrink-0 justify-center' : 'flex-1 gap-1.5 px-0.5 py-1 not-aria-disabled:hover:bg-slate-800/70'}`}
             >
-              <BreachRing breach={breach} index={index} spells={names} target={target} />
+              <BreachRing breach={breach} index={index} spells={namesOf(spells)} target={target} />
               {target ? (
                 <span className="leading-tight font-bold text-violet-200">{t.play.prepHere}</span>
               ) : (
                 !open &&
-                (names.length > 0 ? <SpellNames names={names} /> : <BreachLabel breach={breach} />)
+                !prepsOverTwo &&
+                (spells.length > 0 ? (
+                  <SpellNames spells={spells} breach={index} />
+                ) : (
+                  <BreachLabel breach={breach} />
+                ))
               )}
             </button>
+            {pairButton(index, 'row')}
             {open && (
               <>
                 {breach.opened ? (
@@ -147,7 +195,7 @@ export function BreachRow(props: BreachesProps) {
                   <PaidBreachActions {...actions} />
                 )}
                 <DestroyBreachButton {...actions} />
-                {spellPanels(breach, index)}
+                {spellPanels(index)}
               </>
             )}
           </li>
@@ -160,14 +208,27 @@ export function BreachRow(props: BreachesProps) {
 /**
  * The breaches of a mage on a computer, stacked. Focusing, opening and casting are always shown. So
  * is the rest when there is room; otherwise a click on the breach shows it. A click on a breach that
- * holds spells shows their text, and what the closed breach costs.
+ * holds spells shows their text, and what the closed breach costs. A spell over two breaches is
+ * beside both, on the line of the first.
  */
 export function BreachList({ complete, ...props }: BreachesProps & { complete: boolean }) {
   const ring = 'mr-1 flex size-11 shrink-0 items-center justify-center rounded-full';
   const t = useMessages();
   const namesOf = useSpellNames();
-  const { list, selected, toggle, prep, spellsOf, castButton, spellPanels, change } =
-    useBreaches(props);
+  const {
+    list,
+    selected,
+    toggle,
+    prep,
+    isTarget,
+    prepsOverTwo,
+    pairButton,
+    spellsOf,
+    isJoinedToNext,
+    castButton,
+    spellPanels,
+    change,
+  } = useBreaches(props);
   return (
     <ul
       ref={list}
@@ -181,14 +242,24 @@ export function BreachList({ complete, ...props }: BreachesProps & { complete: b
         const spells = spellsOf(index);
         const holds = spells.length > 0;
         const actions = { breach, index, onAction: change(index) };
-        const target = prep !== undefined && !breach.destroyed;
+        const target = isTarget(breach);
+        const joined = !open && isJoinedToNext(index);
+        // Between its two breaches, unless one of them has more to show.
+        const centred =
+          joined &&
+          selected !== index + 1 &&
+          spells.length === 1 &&
+          spellsOf(index + 1).length === 1;
         const shownRing = (
           <BreachRing breach={breach} index={index} spells={namesOf(spells)} target={target} />
         );
         return (
           <li key={index} className="space-y-1.5">
-            <div className={`flex items-center gap-1.5 ${open && holds ? 'flex-wrap' : ''}`}>
-              {target || (complete && !holds) ? (
+            <div
+              className={`relative flex min-h-11 items-center gap-1.5 ${open && holds ? 'flex-wrap' : ''}`}
+            >
+              {joined && <BreachBar direction="list" />}
+              {target || prepsOverTwo || (complete && !holds) ? (
                 // Takes the focus when the button used disappears.
                 <span data-breach={index} tabIndex={-1} className={ring}>
                   {shownRing}
@@ -210,7 +281,7 @@ export function BreachList({ complete, ...props }: BreachesProps & { complete: b
               {target ? (
                 <button
                   type="button"
-                  onClick={() => prep(index)}
+                  onClick={() => prep([index])}
                   className="min-h-11 flex-1 rounded-[10px] border border-violet-400 bg-violet-900 text-[13px] font-bold text-violet-50 hover:bg-violet-800"
                 >
                   {t.play.prepHere}{' '}
@@ -218,16 +289,24 @@ export function BreachList({ complete, ...props }: BreachesProps & { complete: b
                     {format(t.play.thisBreach, { breach: breachNumeral(index) })}
                   </span>
                 </button>
+              ) : prepsOverTwo ? (
+                pairButton(index, 'list')
               ) : holds && !open ? (
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  {spells.map((spell) => (
-                    <div key={spell.index} className="flex items-center gap-1.5">
-                      <span className="min-w-0 flex-1">
-                        <SpellNames names={namesOf([spell])} />
-                      </span>
-                      {castButton(breach, index, spell)}
-                    </div>
-                  ))}
+                  {spells
+                    .filter(({ breaches: [first] }) => first === index)
+                    .map((spell) => (
+                      <div
+                        key={spell.index}
+                        className={`flex items-center gap-1.5 ${centred ? 'relative top-6.5 z-10 pl-2.5 before:absolute before:-inset-y-6.5 before:left-0 before:w-0.5 before:bg-amber-700' : ''}`}
+                      >
+                        <span className="min-w-0 flex-1">
+                          <SpellName spell={spell} />
+                        </span>
+                        {/* When the second breach is open, the button is beside the text. */}
+                        {spell.breaches[1] !== selected && castButton(index, spell)}
+                      </div>
+                    ))}
                 </div>
               ) : closed && (holds || !open) ? (
                 <PaidBreachActions {...actions} />
@@ -236,11 +315,11 @@ export function BreachList({ complete, ...props }: BreachesProps & { complete: b
                   <BreachLabel breach={breach} />
                 </span>
               )}
-              {!target && !breach.destroyed && (complete || open) && (
+              {!target && !prepsOverTwo && !breach.destroyed && (complete || open) && (
                 <DestroyBreachButton {...actions} />
               )}
             </div>
-            {open && spellPanels(breach, index)}
+            {open && spellPanels(index)}
           </li>
         );
       })}

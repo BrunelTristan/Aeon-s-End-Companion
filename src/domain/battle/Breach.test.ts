@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  adjacentBreaches,
   breachCosts,
   castDamage,
   changeBreach,
   endBreachTurn,
   isFocusedThisTurn,
   isInLastPosition,
+  spellDamage,
   startBreach,
   type Breach,
   type BreachAction,
@@ -63,6 +65,31 @@ describe('Breach', () => {
     expect(
       open.map((breach, index) => castDamage({ castDamages: [0, 0, 0, 3] }, breach, index)),
     ).toEqual([0, 0, 0, 3]);
+  });
+
+  it('adds up what each opened breach gives to a spell over two of them', () => {
+    const breaches = [first, second, started('right', 2), after(started('right', 3), 'open')];
+    expect(spellDamage({}, breaches, [2, 3])).toBe(1);
+    const open = breaches.map((breach) => after(breach, 'open'));
+    expect(spellDamage({}, open, [2, 3])).toBe(2);
+    expect(spellDamage({}, open, [1, 2])).toBe(1);
+    expect(spellDamage({ castDamages: [0, 0, 1, 3] }, open, [2, 3])).toBe(4);
+    expect(spellDamage({}, [null, null, null, null], [2, 3])).toBe(0);
+  });
+
+  it('is adjacent to the next one, unless one of them is missing or destroyed', () => {
+    const breaches = [first, second, started('right', 2), started('right', 3)];
+    expect(adjacentBreaches(breaches)).toEqual([
+      [0, 1],
+      [1, 2],
+      [2, 3],
+    ]);
+    const destroyed = breaches.map((breach, at) => (at === 2 ? after(breach, 'destroy') : breach));
+    expect(adjacentBreaches(destroyed)).toEqual([[0, 1]]);
+    expect(adjacentBreaches([null, ...breaches.slice(1)])).toEqual([
+      [1, 2],
+      [2, 3],
+    ]);
   });
 
   it('opens from any position', () => {

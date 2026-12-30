@@ -66,6 +66,35 @@ export const castDamage = (
   index: number,
 ): number => (opened && !destroyed ? (castDamages[index] ?? 0) : 0);
 
+/**
+ * The damage that its breaches add to a spell: each one that is open gives its own.
+ *
+ * @param on the breaches that hold the spell, 0 for breach I
+ */
+export const spellDamage = (
+  mage: Pick<Mage, 'castDamages'>,
+  breaches: readonly (Breach | null)[],
+  on: readonly number[],
+): number =>
+  on.reduce((total, index) => {
+    const breach = breaches[index];
+    return total + (breach ? castDamage(mage, breach, index) : 0);
+  }, 0);
+
+/** Whether spells can be on this breach: the mage has it, and it is not destroyed. */
+export const canHoldSpells = (breach: Breach | null | undefined): boolean =>
+  breach?.destroyed === false;
+
+/** The breaches that one spell can touch together. Those around a destroyed one are not adjacent. */
+export const adjacentBreaches = (
+  breaches: readonly (Breach | null)[],
+): readonly (readonly [number, number])[] =>
+  breaches.flatMap((breach, index) =>
+    canHoldSpells(breach) && canHoldSpells(breaches[index + 1])
+      ? [[index, index + 1] as const]
+      : [],
+  );
+
 /** Focusing it costs as much as opening it, and opens it. */
 export const isInLastPosition = ({ quarterTurns }: Breach): boolean =>
   quarterTurns >= LAST_POSITION;

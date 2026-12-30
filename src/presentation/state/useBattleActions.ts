@@ -3,7 +3,7 @@ import type { Battle, LifeTarget } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { DestroyZone, GainPlace, MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
@@ -106,14 +106,12 @@ export function useBattleActions() {
         act({ kind: 'moveMageCard', seat, move, index }, (battle) =>
           moveMageCard.execute(battle, seat, move, index),
         ),
-      prepSpell: (seat: number, index: number, breach: number) =>
-        act({ kind: 'prepSpell', seat, index, breach }, (battle) =>
-          prepSpell.execute(battle, seat, index, breach),
+      prepSpell: (seat: number, index: number, breaches: PreppedSpell['breaches']) =>
+        act({ kind: 'prepSpell', seat, index, breaches }, (battle) =>
+          prepSpell.execute(battle, seat, index, breaches),
         ),
-      castSpell: (seat: number, breach: number, index: number) =>
-        act({ kind: 'castSpell', seat, breach, index }, (battle) =>
-          castSpell.execute(battle, seat, breach, index),
-        ),
+      castSpell: (seat: number, index: number) =>
+        act({ kind: 'castSpell', seat, index }, (battle) => castSpell.execute(battle, seat, index)),
       destroyMageCard: (seat: number, from: DestroyZone, index: number) =>
         act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
           destroyMageCard.execute(battle, seat, from, index),

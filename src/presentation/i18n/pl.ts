@@ -103,6 +103,8 @@ export const pl: Messages = {
       ability: 'Dotknij nazwy zdolności, aby ją przeczytać.',
       handSpell:
         'Zaklęcie na ręce. Dotknij go, aby je przeczytać, a potem dotknij Bramy, aby je na niej przygotować.',
+      prepOverTwo:
+        'Pojawia się, gdy wybrane Zaklęcie na ręce wymaga dwóch Bram. Dotknij tego przycisku między dwiema Bramami, aby przygotować Zaklęcie na obu.',
       handCard:
         'Karta na ręce z liczbą kopii. Najdroższe karty są pierwsze. Dotknij jej, aby otworzyć wszystkie karty maga, chyba że to Zaklęcie.',
       mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
@@ -322,6 +324,8 @@ export const pl: Messages = {
     openMageCards: 'Karty: {name}, w talii: {n}',
     emptyHand: 'Brak kart na ręce',
     prepHere: 'Przygotuj tutaj',
+    prepOverTwo: 'Przygotuj na {breach} i {next}',
+    onTwoBreaches: 'na {breach} i {next}',
     castSpell: 'Aktywuj',
     castDamage: { one: '+{n} obrażenie', many: '+{n} obrażenia' },
     emptyMageDeck: 'Pusta: następne dobranie odwróci stos kart odrzuconych.',
@@ -443,6 +447,7 @@ export const pl: Messages = {
       takeBack: '{name} bierze na rękę: {card}',
     },
     prepSpell: '{name} przygotowuje na Bramie {breach}: {card}',
+    prepSpellOverTwo: '{name} przygotowuje na Bramach {breach} i {next}: {card}',
     castSpell: '{name} aktywuje: {card}',
     destroyMageCard: '{name} niszczy: {card}',
     gainCard: {

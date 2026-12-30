@@ -58,9 +58,15 @@ const supplyCardSchema = z.strictObject({
   cost: z.int().min(0),
   name: localizedText,
   text: localizedText,
+  touchesTwoBreaches: z.boolean().optional(),
 });
 
-const starterCardSchema = supplyCardSchema.omit({ expansionId: true });
+const starterCardSchema = supplyCardSchema.omit({ expansionId: true, touchesTwoBreaches: true });
+
+const marketCardSchema = supplyCardSchema.refine(
+  ({ type, touchesTwoBreaches }) => !touchesTwoBreaches || type === 'spell',
+  { message: 'Only spells can touch two breaches', path: ['touchesTwoBreaches'] },
+);
 
 const breachPosition = z.enum(BREACH_POSITIONS);
 
@@ -216,7 +222,7 @@ export const catalogFileSchema = z
   .strictObject({
     sources: z.array(sourceSchema),
     expansions: z.array(expansionSchema).min(1),
-    cards: z.array(supplyCardSchema),
+    cards: z.array(marketCardSchema),
     mages: z.array(mageSchema),
     starterCards: z.array(starterCardSchema),
     mageCards: z.array(mageCardSchema),

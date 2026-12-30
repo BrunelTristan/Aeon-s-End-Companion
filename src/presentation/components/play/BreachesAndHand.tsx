@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { PreppedSpell } from '@domain/battle/MageCards';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { IconButton } from '../IconButton';
 import { CloseIcon } from '../icons';
@@ -21,7 +22,7 @@ interface BreachesAndHandProps extends BreachActions, SpellActions {
 
 /**
  * The breaches of a mage with the hand under them. A tap on a spell in hand shows its text, and turns
- * every breach into a place to prep it.
+ * every breach into a place to prep it, or every space between two when the spell touches both.
  */
 export function BreachesAndHand({
   seated,
@@ -45,12 +46,13 @@ export function BreachesAndHand({
     seated,
     onChangeBreach,
     onCastSpell,
-    onPrep: picked
-      ? (breach: number) => {
-          onPrepSpell(seat, place, breach);
-          setPickedId(null);
-        }
-      : undefined,
+    picked: picked && {
+      touchesTwoBreaches: picked.touchesTwoBreaches === true,
+      onPrep: (breaches: PreppedSpell['breaches']) => {
+        onPrepSpell(seat, place, breaches);
+        setPickedId(null);
+      },
+    },
   };
   return (
     <>

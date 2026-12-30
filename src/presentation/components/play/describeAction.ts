@@ -100,17 +100,22 @@ export function describeAction(
       });
     }
     case 'prepSpell': {
-      const { seat, index, breach } = action;
+      const {
+        seat,
+        index,
+        breaches: [first, second],
+      } = action;
       const cardId = before.mages[seat]?.cards.hand[index];
-      return format(words.prepSpell, {
+      return format(second === undefined ? words.prepSpell : words.prepSpellOverTwo, {
         name: mage(seat),
         card: named(findPlayerCard(cardId ?? '')),
-        breach: breachNumeral(breach),
+        breach: breachNumeral(first),
+        next: second === undefined ? '' : breachNumeral(second),
       });
     }
     case 'castSpell': {
-      const { seat, breach, index } = action;
-      const cardId = before.mages[seat]?.cards.prepped[breach]?.[index];
+      const { seat, index } = action;
+      const cardId = before.mages[seat]?.cards.prepped[index]?.cardId;
       return format(words.castSpell, {
         name: mage(seat),
         card: named(findPlayerCard(cardId ?? '')),

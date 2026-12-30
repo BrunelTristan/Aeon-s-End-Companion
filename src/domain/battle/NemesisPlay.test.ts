@@ -3,6 +3,7 @@ import { nemesisCard } from '../../test/catalogFixtures';
 import {
   activeCard,
   awaitsNewCard,
+  canDiscard,
   changeCounter,
   createNemesisPlay,
   currentCard,
@@ -164,11 +165,75 @@ describe('NemesisPlay', () => {
     expect(ids(endNemesisTurn(last))).toEqual(['mite']);
   });
 
-  it('discards a card only outside the nemesis turn', () => {
-    const play = afterTurns([power('sky', 3), minion('haze', 5)], 2);
-    expect(ids(discardFromPlay(play, 0))).toEqual(['haze']);
-    const during = startNemesisTurn(play);
-    expect(discardFromPlay(during, 0)).toBe(during);
+  describe('discarding a card in play', () => {
+    const CARDS = [power('sky', 9), minion('haze', 5), power('ray', 3), power('rot', 2)];
+
+    it('changes nothing else outside the nemesis turn', () => {
+      const play = afterTurns(CARDS, 2);
+      expect(ids(discardFromPlay(play, 0))).toEqual(['haze']);
+      expect(discardFromPlay(play, 5)).toBe(play);
+    });
+
+    it('cancels the new card of the turn, which can then end without another one', () => {
+      const play = discardFromPlay(resolveNextCard(startNemesisTurn(afterTurns(CARDS, 1))), 1);
+      const cancelled = discardFromPlay(startNemesisTurn(createNemesisPlay([attack('skewer')])), 0);
+      expect(ids(play)).toEqual(['sky']);
+      expect(play.deck).toHaveLength(2);
+      for (const turn of [play, cancelled]) {
+        expect(currentCard(turn)).toBeNull();
+        expect(nemesisStep(turn)).toBeNull();
+      }
+      expect(discarded(cancelled)).toEqual(['skewer']);
+      expect(ids(endNemesisTurn(play))).toEqual(['sky']);
+    });
+
+    it('goes on to the next card when it was the one to resolve', () => {
+      const turn = discardFromPlay(startNemesisTurn(afterTurns(CARDS, 3)), 0);
+      expect(ids(turn)).toEqual(['haze', 'ray']);
+      expect(current(turn)).toBe('haze');
+      expect(nemesisStep(turn)).toEqual({ position: 1, total: 3, next: 'card' });
+    });
+
+    it('stays on the card to resolve when an older or a later one leaves', () => {
+      const turn = resolveNextCard(startNemesisTurn(afterTurns(CARDS, 3)));
+      const older = discardFromPlay(turn, 0);
+      expect(current(older)).toBe('haze');
+      expect(current(resolveNextCard(older))).toBe('ray');
+      const later = discardFromPlay(turn, 2);
+      expect(current(later)).toBe('haze');
+      expect(current(resolveNextCard(later))).toBe('rot');
+    });
+
+    it('still resolves the attack that the discarded card brought back', () => {
+      const start = startNemesisTurn(
+        discardTopCard(createNemesisPlay([attack('skewer'), attack('engulf')])),
+      );
+      const turn = discardFromPlay(returnToPlay(start, 0), 0);
+      expect(current(turn)).toBe('skewer');
+      expect(nemesisStep(turn)).toBeNull();
+    });
+
+    it('can put the new card back: an attack is resolved, a power waits', () => {
+      const cancel = (card: Parameters<typeof createNemesisPlay>[0][number]) =>
+        discardFromPlay(startNemesisTurn(createNemesisPlay([card])), 0);
+      expect(current(returnToPlay(cancel(attack('skewer')), 0))).toBe('skewer');
+      const waiting = returnToPlay(cancel(power('sky', 3)), 0);
+      expect(ids(waiting)).toEqual(['sky']);
+      expect(currentCard(waiting)).toBeNull();
+      expect(nemesisStep(waiting)).toBeNull();
+    });
+
+    it('is for any power, and for an attack that is not resolved yet', () => {
+      const between = afterTurns(CARDS, 2);
+      expect([0, 1, 2].map((index) => canDiscard(between, index))).toEqual([true, false, false]);
+      const turn = startNemesisTurn(createNemesisPlay([attack('engulf')]));
+      expect(canDiscard(turn, 0)).toBe(true);
+      const engulfDone = resolveNextCard(
+        returnToPlay({ ...turn, discarded: createNemesisPlay([attack('skewer')]).cards }, 0),
+      );
+      expect([0, 1].map((index) => canDiscard(engulfDone, index))).toEqual([false, true]);
+      expect(canDiscard(startNemesisTurn(createNemesisPlay([])), 0)).toBe(false);
+    });
   });
 
   it('keeps every card that leaves play in the discard pile, the most recent one last', () => {

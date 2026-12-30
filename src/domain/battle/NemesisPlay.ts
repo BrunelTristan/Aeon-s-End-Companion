@@ -51,7 +51,7 @@ export interface BroughtBackCard {
 
 /** Where the players are in the nemesis turn. */
 export interface NemesisTurn {
-  /** Index in `inPlay` of the card to resolve. */
+  /** Index in `inPlay` of the card to resolve; past the last one when that card was discarded. */
   readonly current: number;
   /** How many cards were resolved this turn, those that left play included. */
   readonly resolved: number;
@@ -249,7 +249,10 @@ function leavePlay(
     });
 }
 
-/** Makes the next card from this place the one to resolve. A power loses a token first. */
+/**
+ * Makes the next card from this place the one to resolve. A power loses a token first. Once the new
+ * card of the turn is revealed, there may be none left.
+ */
 function resolveCard(play: NemesisPlay, from: number, resolved: number): NemesisPlay {
   const [current] = cardsToResolve(play, from);
   const broughtBack = play.turn?.broughtBack ?? [];
@@ -263,6 +266,9 @@ function resolveCard(play: NemesisPlay, from: number, resolved: number): Nemesis
       ),
       turn: { current, resolved, revealed: play.turn?.revealed ?? false, broughtBack },
     };
+  }
+  if (play.turn?.revealed) {
+    return { ...play, turn: { ...play.turn, current: play.inPlay.length, resolved } };
   }
   const [top] = play.deck;
   return {
@@ -296,9 +302,28 @@ export const endNemesisTurn = (play: NemesisPlay): NemesisPlay => ({
   turn: null,
 });
 
-/** Discards a card, as when the players pay to get rid of a power. Not during the nemesis turn. */
-export const discardFromPlay = (play: NemesisPlay, index: number): NemesisPlay =>
-  play.turn ? play : leavePlay(play, 'discarded', (_, i) => i === index);
+/**
+ * Whether an effect can discard a card in play without resolving it: any power, whatever it says, or
+ * an attack that is not resolved yet. A minion leaves play when it loses its life.
+ */
+export function canDiscard({ inPlay, turn }: NemesisPlay, index: number): boolean {
+  const card = inPlay[index];
+  if (card?.type !== 'attack') return card?.type === 'power';
+  return turn !== null && index >= turn.current && card.cardId !== EMPTY_DECK_ATTACK.cardId;
+}
+
+/**
+ * Discards a card, as when the players pay to get rid of a power, or cancel the new card of the
+ * nemesis turn. When it was the card to resolve, the turn goes on to the next one.
+ */
+export function discardFromPlay(play: NemesisPlay, index: number): NemesisPlay {
+  const { turn } = play;
+  const next = leavePlay(play, 'discarded', (_, i) => i === index);
+  if (!turn || next === play || index > turn.current) return next;
+  return index === turn.current
+    ? resolveCard(next, index, turn.resolved)
+    : { ...next, turn: { ...turn, current: turn.current - 1 } };
+}
 
 /** Discards the next card of the deck without playing it. Changes nothing once the deck is empty. */
 export function discardTopCard(play: NemesisPlay): NemesisPlay {
@@ -324,12 +349,15 @@ export function returnToPlay(play: NemesisPlay, index: number): NemesisPlay {
   const card = discarded[index];
   if (!card) return play;
   const { cardId } = card;
+  // With no card left to resolve, an attack is the next one; a minion or a power waits.
+  const skipped = turn?.current === inPlay.length && card.type !== 'attack';
   return {
     ...play,
     inPlay: [...inPlay, card],
     discarded: discarded.filter((_, i) => i !== index),
     turn: turn && {
       ...turn,
+      current: turn.current + (skipped ? 1 : 0),
       broughtBack: [
         ...turn.broughtBack.filter((other) => other.cardId !== cardId),
         { cardId, by: inPlay[turn.current]?.cardId },

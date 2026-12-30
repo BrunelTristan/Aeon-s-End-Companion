@@ -5,19 +5,21 @@ import { Sheet } from '../Sheet';
 import { DiscardPileSection } from './DiscardPileSection';
 import { InPlaySection } from './InPlaySection';
 import { NemesisDeckSection } from './NemesisDeckSection';
-import type { DeckActions, PileActions } from './tableProps';
+import type { CardActions, DeckActions, PileActions } from './tableProps';
 
-interface NemesisPileSheetProps extends DeckActions, PileActions {
+interface NemesisPileSheetProps
+  extends DeckActions, PileActions, Pick<CardActions, 'onDiscardCard'> {
   play: NemesisPlay;
   onClose: () => void;
 }
 
-/** Every nemesis card: the deck, the cards in play that can go back on it, then the discard pile. */
+/** Every nemesis card: the deck, the cards in play that can go back on it or be discarded, then the discard pile. */
 export function NemesisPileSheet({
   play,
   onShowCard,
   onMoveCard,
   onPutOnDeck,
+  onDiscardCard,
   onDiscardTop,
   onReturnCard,
   onClose,
@@ -46,7 +48,11 @@ export function NemesisPileSheet({
           onMoveCard={onMoveCard}
           onDiscardTop={closing(onDiscardTop)}
         />
-        <InPlaySection {...opening} onPutOnDeck={closing(onPutOnDeck)} />
+        <InPlaySection
+          {...opening}
+          onPutOnDeck={closing(onPutOnDeck)}
+          onDiscardCard={closing(onDiscardCard)}
+        />
       </div>
       <DiscardPileSection {...opening} onReturnCard={closing(onReturnCard)} />
     </Sheet>

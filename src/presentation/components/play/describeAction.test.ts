@@ -155,7 +155,11 @@ describe('describeAction', () => {
 
   it('names the nemesis card that was moved, unless it is face down', () => {
     expect(
-      say({ kind: 'discardCard', index: 0 }, (battle) => discardBattleCard(battle, 0), later),
+      say(
+        { kind: 'discardCard', index: 0 },
+        (battle) => discardBattleCard(battle, 0, random),
+        later,
+      ),
     ).toBe('Nemesis card discarded (Drone)');
     expect(say({ kind: 'discardTopCard' }, discardTopBattleCard)).toBe(
       'Nemesis card discarded (Drone)',
@@ -163,7 +167,7 @@ describe('describeAction', () => {
     expect(
       say(
         { kind: 'returnCard', index: 0 },
-        (battle) => returnBattleCard(battle, 0),
+        (battle) => returnBattleCard(battle, 0, random),
         discardTopBattleCard(start),
       ),
     ).toBe('Nemesis card put back into play (Drone)');

@@ -125,7 +125,7 @@ export const pl: Messages = {
       show: 'Odkrywa zakrytą kartę.',
       moveUp: 'Przesuwa kartę w górę: zostanie dobrana wcześniej.',
       moveDown: 'Przesuwa kartę w dół: zostanie dobrana później.',
-      discard: 'Odrzuca następną kartę.',
+      discard: 'Odrzuca następną kartę albo kartę Nemezis w grze.',
       top: 'Kładzie kartę na wierzchu talii.',
       bottom: 'Kładzie kartę na spodzie talii.',
       shuffle: 'Wtasowuje kartę tury do talii.',

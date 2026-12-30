@@ -254,7 +254,7 @@ describe('Battle', () => {
       const battle = drawBattleTurn(withTurns(PLAYER), random);
       expect(battle.nemesisCards?.turn).toBeNull();
       expect(changeBattleCard(battle, 0, 'life', -2, random).nemesisCards?.inPlay[0]?.life).toBe(3);
-      expect(inPlay(discardBattleCard(battle, 0))).toEqual([]);
+      expect(inPlay(discardBattleCard(battle, 0, random))).toEqual([]);
     });
   });
 

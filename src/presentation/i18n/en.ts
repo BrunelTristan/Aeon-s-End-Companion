@@ -131,7 +131,7 @@ export const en = {
       show: 'Turns a hidden card face up.',
       moveUp: 'Moves a card up: it will be drawn sooner.',
       moveDown: 'Moves a card down: it will be drawn later.',
-      discard: 'Discards the next card.',
+      discard: 'Discards the next card, or a nemesis card in play.',
       top: 'Puts a card on top of the draw pile.',
       bottom: 'Puts a card at the bottom of the draw pile.',
       shuffle: 'Shuffles a turn order card into the draw pile.',

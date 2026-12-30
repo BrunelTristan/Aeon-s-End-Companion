@@ -122,7 +122,7 @@ export const fr: Messages = {
       show: 'Retourne une carte cachée.',
       moveUp: 'Monte une carte : elle sera tirée plus tôt.',
       moveDown: 'Descend une carte : elle sera tirée plus tard.',
-      discard: 'Défausse la prochaine carte.',
+      discard: 'Défausse la prochaine carte, ou une carte de la némésis en jeu.',
       top: 'Place une carte au-dessus de la pioche.',
       bottom: 'Place une carte en dessous de la pioche.',
       shuffle: "Mélange une carte d'ordre du tour dans la pioche.",

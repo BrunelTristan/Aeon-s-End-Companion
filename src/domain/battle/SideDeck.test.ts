@@ -14,6 +14,7 @@ import {
   battleStep,
   changeBattleCard,
   changeNemesisTokens,
+  discardBattleCard,
   drawBattleTurn,
   knowsBattleCards,
   loseSideCardTokens,
@@ -150,6 +151,19 @@ describe('SideDeck', () => {
     expect(skewer.nemesisCards?.inPlay.map(({ cardId }) => cardId)).toEqual(['skewer']);
   });
 
+  it('takes the side card back when its card is discarded, and draws one if that card returns', () => {
+    const cancelled = discardBattleCard(draw(battleWith([CLEAVE, SKEWER], 3)), 0, first);
+    expect(sideCardOf(cancelled)).toBeNull();
+    expect(battleStep(cancelled)).toBeNull();
+    expect(sideCardOf(returnBattleCard(cancelled, 0, first))).toMatchObject({ by: 'cleave' });
+  });
+
+  it('still draws at the end of the turn once the new card is discarded', () => {
+    const cancelled = discardBattleCard(draw(battleWith([CLEAVE, SKEWER], 4)), 0, first);
+    expect(battleStep(cancelled)).toEqual({ next: 'last-side-card' });
+    expect(sideCardOf(next(cancelled))).toMatchObject({ by: null });
+  });
+
   it('follows the tokens of a power that the players correct', () => {
     const turn = draw(battleWith([{ ...ROLLING, power: 2 }, SKEWER], 7, { inPlay: 1 }));
     expect(sideCardOf(turn)).toBeNull();
@@ -202,7 +216,7 @@ describe('SideDeck', () => {
       const sideCard = next(skewer);
       expect(sideCardOf(sideCard)).toMatchObject({ by: null });
 
-      const back = returnBattleCard(sideCard, 0);
+      const back = returnBattleCard(sideCard, 0, first);
       expect(battleStep(back)).toMatchObject({ next: 'card' });
       const cleave = next(back);
       expect(sideCardOf(cleave)).toMatchObject({ by: 'cleave' });

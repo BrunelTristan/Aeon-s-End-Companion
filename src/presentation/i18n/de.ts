@@ -127,7 +127,7 @@ export const de: Messages = {
       show: 'Deckt eine verdeckte Karte auf.',
       moveUp: 'Schiebt eine Karte nach oben: Sie wird früher gezogen.',
       moveDown: 'Schiebt eine Karte nach unten: Sie wird später gezogen.',
-      discard: 'Wirft die nächste Karte ab.',
+      discard: 'Wirft die nächste Karte oder eine Erzfeind-Karte im Spiel ab.',
       top: 'Legt eine Karte oben auf den Nachziehstapel.',
       bottom: 'Legt eine Karte unter den Nachziehstapel.',
       shuffle: 'Mischt eine Reihenfolgekarte in den Nachziehstapel.',

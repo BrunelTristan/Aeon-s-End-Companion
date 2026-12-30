@@ -1047,7 +1047,51 @@ describe('PlayScreen', () => {
           expect(cards().getByText('New card: haze')).toBeInTheDocument();
         });
 
-        it('has no card to put on top during the nemesis turn', async () => {
+        it('cancels the new power or attack during the nemesis turn', async () => {
+          const rot = nemesisCard('rot', {
+            type: 'power',
+            power: 3,
+            text: { en: '{power} Unleash.' },
+          });
+          all.push(rot);
+          await withPile([rot, VEX], [], wide);
+          act(() =>
+            useGameStore.getState().setBattle({
+              ...battle(),
+              turnOrder: { deck: [{ kind: 'nemesis' }, { kind: 'nemesis' }], drawn: [] },
+            }),
+          );
+          for (const name of ['rot', 'vex']) {
+            await click(/^Draw turn/);
+            const dialog = await openPile();
+            const section = dialog.getByRole('region', { name: 'Nemesis cards in play' });
+            expect(within(section).queryByRole('button', { name: /^Put/ })).not.toBeInTheDocument();
+            await click(`Discard ${name}`);
+            expect(inPlay()).toEqual([]);
+            expect(lines(dialog)[0]).toContain(name);
+            await click('Close');
+          }
+          await click('Undo: Nemesis card discarded (vex)');
+          expect(current()).toEqual(['vex']);
+        });
+
+        it('discards a power without a printed cost between two nemesis turns', async () => {
+          const rot = nemesisCard('rot', {
+            type: 'power',
+            power: 3,
+            text: { en: '{power} Unleash.' },
+          });
+          all.push(rot);
+          await withPile([VEX], [rot, HAZE], wide);
+          await openPile();
+          await click('Put rot back into play');
+          await click('Put haze back into play');
+          expect(screen.queryByRole('button', { name: 'Discard haze' })).not.toBeInTheDocument();
+          await click('Discard rot');
+          expect(inPlay()).toEqual(['haze']);
+        });
+
+        it('has no minion to put on top or discard during the nemesis turn', async () => {
           await withPile([MITE, VEX], [], wide);
           await click(/^Draw turn/);
           const dialog = await openPile();

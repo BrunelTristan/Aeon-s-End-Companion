@@ -278,13 +278,20 @@ export const changeBattleCard = (
     random,
   );
 
-export const discardBattleCard = (battle: Battle, index: number): Battle =>
-  withCards(battle, (play) => discardFromPlay(play, index));
+/** Discards a nemesis card in play. The side card it was drawing goes back into the side deck. */
+export const discardBattleCard = (battle: Battle, index: number, random: RandomSource): Battle =>
+  drawSideCardIfDue(
+    withCards(battle, (play) => discardFromPlay(play, index)),
+    random,
+  );
 
 export const discardTopBattleCard = (battle: Battle): Battle => withCards(battle, discardTopCard);
 
-export const returnBattleCard = (battle: Battle, index: number): Battle =>
-  withCards(battle, (play) => returnToPlay(play, index));
+export const returnBattleCard = (battle: Battle, index: number, random: RandomSource): Battle =>
+  drawSideCardIfDue(
+    withCards(battle, (play) => returnToPlay(play, index)),
+    random,
+  );
 
 /** Reveals a card of the nemesis deck, 0 being the next one. */
 export const showBattleCard = (battle: Battle, index: number): Battle =>

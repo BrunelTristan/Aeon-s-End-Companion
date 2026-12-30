@@ -158,6 +158,7 @@ export function PlayScreen() {
           onShowCard={actions.showDeckCard}
           onMoveCard={actions.moveDeckCard}
           onPutOnDeck={actions.putOnDeck}
+          onDiscardCard={actions.discardCard}
           onClose={() => setPileOpen(false)}
         />
       )}

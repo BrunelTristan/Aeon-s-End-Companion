@@ -10,13 +10,15 @@ interface SpellPanelProps {
   note?: string | undefined;
   /** What to do with it, on its right. */
   action: ReactNode;
+  /** Under its text. */
+  effect?: ReactNode;
 }
 
 /** On a phone, the text may appear past the bottom of the screen. */
 const reveal = (panel: HTMLElement | null) => panel?.scrollIntoView?.({ block: 'nearest' });
 
 /** The name and the text of a spell, with a button. */
-export function SpellPanel({ card, note, action }: SpellPanelProps) {
+export function SpellPanel({ card, note, action, effect }: SpellPanelProps) {
   const localize = useLocalize();
   return (
     <div
@@ -31,6 +33,7 @@ export function SpellPanel({ card, note, action }: SpellPanelProps) {
           {note && <span className="text-xs font-normal text-slate-300"> {note}</span>}
         </p>
         <CardText text={localize(card.text)} />
+        {effect}
       </div>
       {action}
     </div>

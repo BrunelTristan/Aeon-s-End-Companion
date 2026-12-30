@@ -9,6 +9,7 @@ import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
 import { describeAction } from '@presentation/components/play/describeAction';
 import { countedPiles, seatedMages, turnMessage } from '@presentation/components/play/tableProps';
+import { TopCardsSheet } from '@presentation/components/play/TopCardsSheet';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
@@ -37,6 +38,8 @@ export function PlayScreen() {
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const [openCards, setOpenCards] = useState<{ seat: number; cardId?: string } | null>(null);
+  /** The window of the top cards takes the place of the one it was opened from, until it is closed. */
+  const [decksRevealed, setDecksRevealed] = useState(false);
   /** The mage who gains cards of the market, and the last action before that. */
   const [gainer, setGainer] = useState<{ seat: number; since: PastAction | undefined } | null>(
     null,
@@ -63,7 +66,8 @@ export function PlayScreen() {
   const resolving = sideCard
     ? findCard(sideCard.cardId)
     : cards.find(({ status }) => status === 'current')?.card;
-  const openMage = seatedMages(setup, battle).find(({ seat }) => seat === openCards?.seat);
+  const mages = seatedMages(setup, battle);
+  const openMage = mages.find(({ seat }) => seat === openCards?.seat);
   const lastGain =
     pastAction !== gainer?.since && pastAction?.action.kind === 'gainCard'
       ? pastAction.action
@@ -77,6 +81,13 @@ export function PlayScreen() {
       if (gainer) actions.gainCard(gainer.seat, index);
     },
     onMoveGained: actions.moveGainedCard,
+  };
+  const revealDecks = () => {
+    actions.lookAtDecks(
+      mages.map(({ seat }) => seat),
+      1,
+    );
+    setDecksRevealed(true);
   };
   const Table = wide ? WideTable : PhoneTable;
   return (
@@ -103,6 +114,7 @@ export function PlayScreen() {
         onChangeBreach={actions.changeBreach}
         onPrepSpell={actions.prepSpell}
         onCastSpell={actions.castSpell}
+        onRevealDecks={revealDecks}
         onChangeCard={actions.changeCard}
         onDiscardCard={actions.discardCard}
         onOpenCard={setOpenCardId}
@@ -174,15 +186,24 @@ export function PlayScreen() {
           onClose={() => setOpenCardId(null)}
         />
       )}
-      {openMage && (
+      {openMage && !decksRevealed && (
         <MageCardsSheet
           seated={openMage}
           firstCardId={openCards?.cardId}
           onMoveMageCard={actions.moveMageCard}
           onDestroyMageCard={actions.destroyMageCard}
+          onLookAtDeck={(seat, count) => actions.lookAtDecks([seat], count)}
+          onRevealDecks={revealDecks}
           onDrawMageCard={actions.drawMageCard}
           onRefillHand={actions.refillHand}
           onClose={() => setOpenCards(null)}
+        />
+      )}
+      {decksRevealed && (
+        <TopCardsSheet
+          mages={mages}
+          onMoveMageCard={actions.moveMageCard}
+          onClose={() => setDecksRevealed(false)}
         />
       )}
       {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}

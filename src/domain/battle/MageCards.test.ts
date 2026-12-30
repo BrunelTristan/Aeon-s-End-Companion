@@ -9,6 +9,7 @@ import {
   drawMageCard,
   moveMageCard,
   prepSpell,
+  readyNextCards,
   refillHand,
   startMageCards,
   type MageCards,
@@ -92,7 +93,7 @@ describe('MageCards', () => {
     expect(moveMageCard(cards, 'discard', 3)).toBe(cards);
   });
 
-  it('destroys one card in hand, in the discard pile or on top of the deck', () => {
+  it('destroys one card in hand, in the discard pile or in the deck', () => {
     expect(destroyMageCard(cards, 'hand', 0)).toEqual({ ...cards, hand: ['Spark', 'Crystal'] });
     expect(destroyMageCard(cards, 'discarded', 1)).toEqual({
       ...cards,
@@ -100,14 +101,35 @@ describe('MageCards', () => {
     });
     const deck = ['Jade', 'Ruby'];
     expect(destroyMageCard({ ...cards, deck }, 'deck', 0)).toEqual({ ...cards, deck: ['Ruby'] });
+    expect(destroyMageCard({ ...cards, deck }, 'deck', 1)).toEqual({ ...cards, deck: ['Jade'] });
   });
 
-  it('destroys nothing without a card there, nor under the top of the deck', () => {
+  it('discards a card of the deck, on top of the discard pile', () => {
+    const deck = ['Jade', 'Topaz', 'Onyx'];
+    expect(moveMageCard({ ...cards, deck }, 'discardFromDeck', 1)).toEqual({
+      ...cards,
+      deck: ['Jade', 'Onyx'],
+      discarded: ['Topaz', ...cards.discarded],
+    });
+    const empty = { ...cards, deck: [] };
+    expect(moveMageCard(empty, 'discardFromDeck', 0)).toBe(empty);
+  });
+
+  it('puts the discard pile under the deck, turned over, only when cards are missing', () => {
+    expect(readyNextCards(cards, 1)).toBe(cards);
+    expect(readyNextCards(cards, 2)).toEqual({
+      ...cards,
+      deck: ['Jade', 'Flare', 'Opal', 'Ruby'],
+      discarded: [],
+    });
+    const noDiscard = { ...cards, discarded: [] };
+    expect(readyNextCards(noDiscard, 2)).toBe(noDiscard);
+  });
+
+  it('destroys nothing without a card there', () => {
     expect(destroyMageCard(cards, 'hand', 3)).toBe(cards);
     const empty = { ...cards, deck: [] };
     expect(destroyMageCard(empty, 'deck', 0)).toBe(empty);
-    const two = { ...cards, deck: ['Jade', 'Ruby'] };
-    expect(destroyMageCard(two, 'deck', 1)).toBe(two);
   });
 
   it('gains a card on top of the discard pile or of the deck, or in hand', () => {

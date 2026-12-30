@@ -9,6 +9,7 @@ import type { PileEffect } from '@domain/catalog/NemesisCard';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
+import { EFFECT_BUTTON } from './effectButtonStyle';
 import type { PileActions } from './tableProps';
 import { TierBadge } from './TierBadge';
 import { useFindNemesisCard } from './useFindNemesisCard';
@@ -31,9 +32,6 @@ export function PileEffectButton({
   /** The cards this button discarded, to count their tiers. */
   const [discardedIds, setDiscardedIds] = useState<readonly string[]>([]);
 
-  const look =
-    'mt-2 min-h-11 w-full rounded-lg border border-current px-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-40';
-
   if (effect === 'discard-top') {
     const [next] = play.deck;
     // Not read from the discard pile: a card may go to the bottom of the deck instead.
@@ -51,7 +49,7 @@ export function PileEffectButton({
             if (next) setDiscardedIds([...discardedIds, next.cardId]);
             onDiscardTop();
           }}
-          className={look}
+          className={EFFECT_BUTTON}
         >
           {t.play.discardTop}
         </button>
@@ -74,7 +72,7 @@ export function PileEffectButton({
     return null;
   }
   return (
-    <button type="button" onClick={() => onReturnCard(index)} className={look}>
+    <button type="button" onClick={() => onReturnCard(index)} className={EFFECT_BUTTON}>
       {format(t.play.putBackNamed, { name: localize(card.name) })}
     </button>
   );

@@ -30,6 +30,7 @@ export function BreachesAndHand({
   onChangeBreach,
   onPrepSpell,
   onCastSpell,
+  onRevealDecks,
   onOpenCards,
   gaining,
   onToggleGaining,
@@ -46,6 +47,7 @@ export function BreachesAndHand({
     seated,
     onChangeBreach,
     onCastSpell,
+    onRevealDecks,
     picked: picked && {
       touchesTwoBreaches: picked.touchesTwoBreaches === true,
       onPrep: (breaches: PreppedSpell['breaches']) => {

@@ -15,6 +15,7 @@ import type { PrepSpell } from './battle/PrepSpell';
 import type { RefillHand } from './battle/RefillHand';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
 import type { DiscardTopNemesisCard } from './battle/DiscardTopNemesisCard';
+import type { LookAtDecks } from './battle/LookAtDecks';
 import type { LoseSideCardTokens } from './battle/LoseSideCardTokens';
 import type { MoveNemesisCard } from './battle/MoveNemesisCard';
 import type { PutNemesisCardOnDeck } from './battle/PutNemesisCardOnDeck';
@@ -80,6 +81,7 @@ export interface AppDependencies {
   readonly destroyMageCard: DestroyMageCard;
   readonly gainCard: GainCard;
   readonly moveGainedCard: MoveGainedCard;
+  readonly lookAtDecks: LookAtDecks;
   readonly drawMageCard: DrawMageCard;
   readonly refillHand: RefillHand;
   readonly resolveNemesisCard: ResolveNemesisCard;

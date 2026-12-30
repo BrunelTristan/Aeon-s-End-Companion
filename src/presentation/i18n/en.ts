@@ -117,10 +117,12 @@ export const en = {
       mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
       gainCard:
         'Gives the mage a card of the market, even when somebody else plays. It goes to their discard pile; you can then send it to the top of their deck or to their hand.',
-      discardMageCard: 'Discards a card from the hand.',
+      lookAtMageCard:
+        'Shows the next card of the deck. It stays on top unless you discard or destroy it.',
+      discardMageCard: 'Discards a card of the hand, or a card of the deck that you looked at.',
       takeBack: 'Takes a discarded card back in hand.',
       destroyMageCard:
-        'Destroys a card of the hand or the discard pile, or the top card of the deck: it leaves the game.',
+        'Destroys a card of the hand or the discard pile, or a card of the deck that you looked at: it leaves the game.',
       nemesisTokens: 'The tokens of the nemesis. Tap them to show − and +, tap again to hide them.',
       nemesisCards:
         'The number of discarded nemesis cards. Opens the nemesis deck, the cards in play and the discard pile.',
@@ -341,10 +343,13 @@ export const en = {
     moveMageCard: {
       discard: 'Discard',
       takeBack: 'Take back in hand',
+      discardFromDeck: 'Discard',
     },
     destroyMageCard: 'Destroy',
-    destroyTopMageCard: 'Destroy the top card',
-    destroyedMageCard: 'Destroyed: {card}',
+    /** The top cards of every deck, that a card such as Sifters Pearl reveals. */
+    topCards: 'Top card of each deck',
+    revealTopCards: 'Reveal the top card of each deck',
+    noTopCard: 'No card left to draw',
     gainCard: 'Gain a card',
     gainCardFor: 'Gain a card for {name}',
     gaining: 'Player {n} gains a card',
@@ -362,7 +367,7 @@ export const en = {
       deck: 'Top of deck',
       hand: 'Hand',
     },
-    gainDone: 'Done',
+    done: 'Done',
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',
     openDiscardPile: 'Nemesis cards, {n} discarded',
@@ -452,6 +457,7 @@ export const en = {
     moveMageCard: {
       discard: '{name} discards {card}',
       takeBack: '{name} takes {card} back in hand',
+      discardFromDeck: '{name} discards {card} from the deck',
     },
     prepSpell: '{name} preps {card} to breach {breach}',
     prepSpellOverTwo: '{name} preps {card} to breaches {breach} and {next}',
@@ -462,6 +468,7 @@ export const en = {
       deck: '{name} gains {card}, on top of the deck',
       hand: '{name} gains {card} in hand',
     },
+    lookAtDecks: 'Discard pile turned over ({names})',
     drawMageCard: '{name} draws a card',
     refillHand: '{name} refills their hand',
     drawTurn: 'Turn drawn ({card})',

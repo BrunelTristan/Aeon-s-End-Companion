@@ -12,6 +12,7 @@ import {
   moveBattleMageCard,
   prepBattleSpell,
   putBattleCardOnDeck,
+  readyBattleNextCards,
   resolveBattleCard,
   returnBattleCard,
   showBattleCard,
@@ -181,6 +182,13 @@ describe('describeAction', () => {
     const discarded = moveBattleMageCard(start, 0, 'discard', 0);
     expect(say({ ...discard, move: 'takeBack' }, same, discarded)).toBe(
       'Brama takes the Crystal back in hand',
+    );
+    expect(say({ ...discard, move: 'discardFromDeck' }, same)).toBe(
+      `Brama discards the ${String(start.mages[0]?.cards.deck[0])} from the deck`,
+    );
+    const lookAtAll = (battle: Battle) => readyBattleNextCards(battle, [0, 1], 6);
+    expect(say({ kind: 'lookAtDecks' }, lookAtAll, discarded)).toBe(
+      'Discard pile turned over (Brama)',
     );
     expect(say({ kind: 'prepSpell', seat: 1, index: 4, breaches: [2] }, same)).toBe(
       'Xaxos preps the Spark to breach III',

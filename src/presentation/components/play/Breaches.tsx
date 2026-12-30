@@ -14,13 +14,14 @@ import { breachNumeral, pairNumerals } from './breachNumeral';
 import { BreachBar, PrepOverTwoButton } from './BreachPair';
 import { BreachRing } from './BreachRing';
 import { CastButton } from './CastButton';
+import { RevealDecksButton } from './RevealDecksButton';
 import { SpellName, SpellNames } from './SpellNames';
 import { SpellPanel } from './SpellPanel';
 import type { BreachActions, SeatedMage, SpellActions } from './tableProps';
 import { usePreppedSpells, type HeldSpell } from './usePreppedSpells';
 import { useSelectedBreach } from './useSelectedBreach';
 
-interface BreachesProps extends BreachActions, Pick<SpellActions, 'onCastSpell'> {
+interface BreachesProps extends BreachActions, Pick<SpellActions, 'onCastSpell' | 'onRevealDecks'> {
   seated: SeatedMage;
   /** The spell picked in the hand; undefined while there is none. */
   picked:
@@ -43,7 +44,13 @@ function useSpellNames(): (spells: readonly HeldSpell[]) => string[] {
 }
 
 /** What a breach does on both layouts, and the spells it holds. */
-function useBreaches({ seated, onChangeBreach, onCastSpell, picked }: BreachesProps) {
+function useBreaches({
+  seated,
+  onChangeBreach,
+  onCastSpell,
+  onRevealDecks,
+  picked,
+}: BreachesProps) {
   const t = useMessages();
   const { seat, mage, state } = seated;
   const { list, selected, toggle, act } = useSelectedBreach();
@@ -95,6 +102,7 @@ function useBreaches({ seated, onChangeBreach, onCastSpell, picked }: BreachesPr
                 : format(t.play.onTwoBreaches, pairNumerals([first, second]))
             }
             action={castButton(index, spell)}
+            effect={<RevealDecksButton card={spell.card} onReveal={onRevealDecks} />}
           />
         );
       }),

@@ -260,7 +260,7 @@ describe('parseCatalog', () => {
       };
     };
     expect(parseCatalog(withCard('spell')).cards[0]?.touchesTwoBreaches).toBe(true);
-    expect(() => parseCatalog(withCard('gem'))).toThrow(/Only spells touch two breaches/);
+    expect(() => parseCatalog(withCard('gem'))).toThrow(/Only spells can touch two breaches/);
   });
 
   it('accepts missing and special breaches, with one cost per position left', () => {

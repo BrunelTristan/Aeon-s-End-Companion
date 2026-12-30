@@ -47,6 +47,8 @@ export interface SpellActions {
   onPrepSpell: (seat: number, index: number, breaches: PreppedSpell['breaches']) => void;
   /** Casts a spell, given its place among the prepped ones. */
   onCastSpell: (seat: number, index: number) => void;
+  /** Shows the top card of every deck, as some cards say. */
+  onRevealDecks: () => void;
 }
 
 /** What the players can do with the cards of a mage, given their seat. */
@@ -55,6 +57,8 @@ export interface MageCardActions {
   onMoveMageCard: (seat: number, move: MageCardMove, index: number) => void;
   /** Removes a card from the game, given its place in the pile it comes from. */
   onDestroyMageCard: (seat: number, from: DestroyZone, index: number) => void;
+  /** The players look at this many cards of the deck, from the next one. */
+  onLookAtDeck: (seat: number, count: number) => void;
   onDrawMageCard: (seat: number) => void;
   /** Draws up to a full hand. */
   onRefillHand: (seat: number) => void;

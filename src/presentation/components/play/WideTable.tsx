@@ -42,6 +42,7 @@ export function WideTable({
   onChangeBreach,
   onPrepSpell,
   onCastSpell,
+  onRevealDecks,
   onChangeCard,
   onDiscardCard,
   onOpenPile,
@@ -214,6 +215,7 @@ export function WideTable({
                   onChangeBreach={onChangeBreach}
                   onPrepSpell={onPrepSpell}
                   onCastSpell={onCastSpell}
+                  onRevealDecks={onRevealDecks}
                   onOpenCards={(cardId) => onOpenMageCards(seat, cardId)}
                   gaining={seat === gaining?.seat}
                   onToggleGaining={() => onToggleGaining(seat)}

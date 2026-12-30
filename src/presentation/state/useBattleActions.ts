@@ -33,6 +33,7 @@ export function useBattleActions() {
     destroyMageCard,
     gainCard,
     moveGainedCard,
+    lookAtDecks,
     drawMageCard,
     refillHand,
     resolveNemesisCard,
@@ -128,6 +129,9 @@ export function useBattleActions() {
         const moved = moveGainedCard.execute(store().pastActions, place);
         if (moved) store().setBattle(moved.battle, moved.history);
       },
+      /** Gets the next cards of these mages ready to be shown. */
+      lookAtDecks: (seats: readonly number[], count: number) =>
+        act({ kind: 'lookAtDecks' }, (battle) => lookAtDecks.execute(battle, seats, count)),
       drawMageCard: (seat: number) =>
         act({ kind: 'drawMageCard', seat }, (battle) => drawMageCard.execute(battle, seat)),
       refillHand: (seat: number) =>
@@ -175,6 +179,7 @@ export function useBattleActions() {
     destroyMageCard,
     gainCard,
     moveGainedCard,
+    lookAtDecks,
     drawMageCard,
     refillHand,
     resolveNemesisCard,

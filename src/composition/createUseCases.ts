@@ -14,6 +14,7 @@ import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard
 import { DestroyMageCard } from '@application/battle/DestroyMageCard';
 import { DrawMageCard } from '@application/battle/DrawMageCard';
 import { GainCard } from '@application/battle/GainCard';
+import { LookAtDecks } from '@application/battle/LookAtDecks';
 import { LoseSideCardTokens } from '@application/battle/LoseSideCardTokens';
 import { MoveGainedCard } from '@application/battle/MoveGainedCard';
 import { MoveMageCard } from '@application/battle/MoveMageCard';
@@ -97,6 +98,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     destroyMageCard: new DestroyMageCard(),
     gainCard: new GainCard(),
     moveGainedCard: new MoveGainedCard(),
+    lookAtDecks: new LookAtDecks(),
     drawMageCard: new DrawMageCard(),
     refillHand: new RefillHand(),
     resolveNemesisCard: new ResolveNemesisCard(random),

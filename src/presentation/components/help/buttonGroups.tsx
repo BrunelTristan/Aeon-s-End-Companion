@@ -187,6 +187,11 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
     needsMageCards: true,
     hasTooltips: true,
     entries: [
+      {
+        text: 'lookAtMageCard',
+        icon: <EyeIcon />,
+        look: 'border border-violet-600 text-violet-300',
+      },
       { text: 'discardMageCard', icon: <DiscardIcon />, look: BUTTON },
       { text: 'takeBack', icon: <HandIcon />, look: BUTTON },
       {

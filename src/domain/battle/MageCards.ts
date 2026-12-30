@@ -3,6 +3,9 @@ import type { Mage } from '@domain/catalog/Mage';
 /** The players draw until they have this many cards at the end of their turn. */
 export const HAND_SIZE = 5;
 
+/** No card effect looks further into the deck of a mage. */
+export const MAX_LOOKED_AT = 4;
+
 export interface PreppedSpell {
   readonly cardId: string;
   /** The breach that holds it, 0 for breach I; or both, when the spell touches two. */
@@ -23,18 +26,22 @@ export interface MageCards {
   readonly prepped: readonly PreppedSpell[];
 }
 
-/** What the players do with one card: `discard` a card in hand, or `takeBack` a discarded one. */
-export type MageCardMove = 'discard' | 'takeBack';
+/**
+ * What the players do with one card: `discard` a card in hand, `takeBack` a discarded one, or
+ * `discardFromDeck` a card of the deck that they looked at.
+ */
+export type MageCardMove = 'discard' | 'takeBack' | 'discardFromDeck';
 
-type Zone = 'hand' | 'discarded';
+/** Where the players can destroy a card. In the deck, 0 is the place of the next card. */
+export type DestroyZone = 'hand' | 'deck' | 'discarded';
 
-const MOVES: Readonly<Record<MageCardMove, { readonly from: Zone; readonly to: Zone }>> = {
+const MOVES: Readonly<
+  Record<MageCardMove, { readonly from: DestroyZone; readonly to: 'hand' | 'discarded' }>
+> = {
   discard: { from: 'hand', to: 'discarded' },
   takeBack: { from: 'discarded', to: 'hand' },
+  discardFromDeck: { from: 'deck', to: 'discarded' },
 };
-
-/** Where the players can destroy a card. In the deck, only the top card, whose place is 0. */
-export type DestroyZone = 'hand' | 'deck' | 'discarded';
 
 /** Where a gained card can go. Nearly always the discard pile, unless a card says otherwise. */
 export const GAIN_PLACES = ['discarded', 'deck', 'hand'] as const;
@@ -114,7 +121,7 @@ export const discardPrepped = (cards: MageCards, breach: number): MageCards =>
 
 /** The card is out of the game. Changes nothing when there is no such card to destroy. */
 export function destroyMageCard(cards: MageCards, from: DestroyZone, index: number): MageCards {
-  if (cards[from][index] === undefined || (from === 'deck' && index > 0)) return cards;
+  if (cards[from][index] === undefined) return cards;
   return { ...cards, [from]: without(cards[from], index) };
 }
 
@@ -127,18 +134,20 @@ export const gainMageCard = (cards: MageCards, cardId: string, place: GainPlace)
 export const canDraw = ({ deck, discarded }: MageCards): boolean =>
   deck.length + discarded.length > 0;
 
-/** Draws a card. An empty deck is first replaced by the discard pile, turned over without a shuffle. */
+/**
+ * Gets the next cards of the deck ready to be drawn or looked at. When the deck has too few of them,
+ * the discard pile goes under it, turned over without a shuffle.
+ */
+export const readyNextCards = (cards: MageCards, count: number): MageCards =>
+  cards.deck.length >= count || cards.discarded.length === 0
+    ? cards
+    : { ...cards, deck: [...cards.deck, ...cards.discarded.toReversed()], discarded: [] };
+
+/** Draws a card. An empty deck is first replaced by the discard pile. */
 export function drawMageCard(cards: MageCards): MageCards {
-  const turnedOver = cards.deck.length === 0;
-  const deck = turnedOver ? cards.discarded.toReversed() : cards.deck;
-  const [next, ...rest] = deck;
-  if (next === undefined) return cards;
-  return {
-    ...cards,
-    hand: [...cards.hand, next],
-    deck: rest,
-    discarded: turnedOver ? [] : cards.discarded,
-  };
+  const ready = readyNextCards(cards, 1);
+  const [next, ...deck] = ready.deck;
+  return next === undefined ? cards : { ...ready, hand: [...ready.hand, next], deck };
 }
 
 export const canRefillHand = (cards: MageCards): boolean =>

@@ -16,10 +16,12 @@ interface MageCardItemProps {
   onToggle: () => void;
   /** Icon buttons. */
   actions: ReactNode;
+  /** Under its text. */
+  effect?: ReactNode;
 }
 
 /** A card of a mage on one line. A tap shows its text under it; its buttons stay in place. */
-export function MageCardItem({ card, lead, open, onToggle, actions }: MageCardItemProps) {
+export function MageCardItem({ card, lead, open, onToggle, actions, effect }: MageCardItemProps) {
   const t = useMessages();
   const localize = useLocalize();
   const style = CARD_STYLES[card.type];
@@ -55,6 +57,7 @@ export function MageCardItem({ card, lead, open, onToggle, actions }: MageCardIt
       {open && (
         <div className="mt-1.5 px-3">
           <CardText text={localize(card.text)} />
+          {effect}
         </div>
       )}
     </li>

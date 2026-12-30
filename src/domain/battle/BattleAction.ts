@@ -44,6 +44,8 @@ export type BattleAction =
       readonly index: number;
     }
   | ({ readonly kind: 'gainCard' } & CardGain)
+  /** Looking at cards only counts as an action when it turns a discard pile over. */
+  | { readonly kind: 'lookAtDecks' }
   | { readonly kind: 'drawMageCard'; readonly seat: number }
   | { readonly kind: 'refillHand'; readonly seat: number }
   | { readonly kind: 'drawTurn' }

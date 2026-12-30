@@ -48,6 +48,7 @@ export function PhoneMage({
   onChangeBreach,
   onPrepSpell,
   onCastSpell,
+  onRevealDecks,
   ...powerActions
 }: PhoneMageProps) {
   const { seat, mage, state } = seated;
@@ -136,6 +137,7 @@ export function PhoneMage({
             onChangeBreach={onChangeBreach}
             onPrepSpell={onPrepSpell}
             onCastSpell={onCastSpell}
+            onRevealDecks={onRevealDecks}
             onOpenCards={onOpenCards}
             gaining={gaining}
             onToggleGaining={onToggleGaining}

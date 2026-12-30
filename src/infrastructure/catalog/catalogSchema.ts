@@ -59,9 +59,14 @@ const supplyCardSchema = z.strictObject({
   name: localizedText,
   text: localizedText,
   touchesTwoBreaches: z.boolean().optional(),
+  revealsEveryDeck: z.boolean().optional(),
 });
 
-const starterCardSchema = supplyCardSchema.omit({ expansionId: true, touchesTwoBreaches: true });
+const starterCardSchema = supplyCardSchema.omit({
+  expansionId: true,
+  touchesTwoBreaches: true,
+  revealsEveryDeck: true,
+});
 
 const marketCardSchema = supplyCardSchema.refine(
   ({ type, touchesTwoBreaches }) => !touchesTwoBreaches || type === 'spell',

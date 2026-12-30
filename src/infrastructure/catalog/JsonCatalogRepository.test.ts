@@ -200,6 +200,16 @@ describe('JsonCatalogRepository with the bundled data', () => {
     );
   });
 
+  it('knows every card that makes each player reveal their top card, as its text says', async () => {
+    const { cards } = await catalogPromise;
+    const idsOf = (found: typeof cards) => found.map(({ id }) => id);
+    const revealing = idsOf(cards.filter(({ revealsEveryDeck }) => revealsEveryDeck));
+    expect(revealing).toEqual(['SiftersPearl', 'TimeRift']);
+    expect(revealing).toEqual(
+      idsOf(cards.filter(({ text }) => /Each player (may )?reveals? the top card/.test(text.en))),
+    );
+  });
+
   it('has mages with several unique cards', async () => {
     const { mageCards } = await catalogPromise;
     const cardsOf = (mageId: string) =>

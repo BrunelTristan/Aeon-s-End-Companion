@@ -207,6 +207,27 @@ describe('battle use cases', () => {
     expect(dependencies.gainCard.execute(empty, gain)).toBe(empty);
   });
 
+  it('looks at the decks of the chosen mages, which only turns over the discard piles needed', async () => {
+    const { dependencies, battle } = await startedGame();
+    const { lookAtDecks, moveMageCard, refillHand } = dependencies;
+    expect(lookAtDecks.execute(battle, [0, 1], 4)).toEqual(battle);
+
+    // Both mages have an empty deck and one discarded card.
+    const emptied = [0, 1].reduce((before, seat) => {
+      const discarded = [1, 2, 3, 4, 5].reduce(
+        (cards) => moveMageCard.execute(cards, seat, 'discard', 0),
+        before,
+      );
+      return moveMageCard.execute(refillHand.execute(discarded, seat), seat, 'discard', 0);
+    }, battle);
+    expect(emptied.mages[0]?.cards.deck).toEqual([]);
+
+    const looked = lookAtDecks.execute(emptied, [1], 1);
+    expect(looked.mages[1]?.cards.deck).toEqual(emptied.mages[1]?.cards.discarded.toReversed());
+    expect(looked.mages[1]?.cards.discarded).toEqual([]);
+    expect(looked.mages[0]).toEqual(emptied.mages[0]);
+  });
+
   it('moves, destroys, draws and refills the cards of one mage only', async () => {
     const { dependencies, battle } = await startedGame();
     const discarded = dependencies.moveMageCard.execute(battle, 0, 'discard', 0);

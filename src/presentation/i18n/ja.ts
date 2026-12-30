@@ -107,10 +107,11 @@ export const ja: Messages = {
       mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
       gainCard:
         'ほかの人のターンでも、魔術師がサプライのカードを獲得します。カードは捨て山に置かれ、その後デッキの一番上か手札に移せます。',
-      discardMageCard: '手札のカードを捨てます。',
+      lookAtMageCard: 'デッキの次のカードを見ます。捨てるか破壊しないかぎり、一番上に残ります。',
+      discardMageCard: '手札のカード、または見たデッキのカードを捨てます。',
       takeBack: '捨て札のカードを手札に戻します。',
       destroyMageCard:
-        '手札か捨て山のカード、またはデッキの一番上のカードを破壊します。そのカードはゲームから取り除かれます。',
+        '手札か捨て山のカード、または見たデッキのカードを破壊します。そのカードはゲームから取り除かれます。',
       nemesisTokens:
         'ネメシスのトークンです。タップすると−と＋が表示され、もう一度タップすると隠れます。',
       nemesisCards:
@@ -330,10 +331,12 @@ export const ja: Messages = {
     moveMageCard: {
       discard: '捨てる',
       takeBack: '手札に戻す',
+      discardFromDeck: '捨てる',
     },
     destroyMageCard: '破壊',
-    destroyTopMageCard: '一番上のカードを破壊',
-    destroyedMageCard: '破壊：{card}',
+    topCards: '各デッキの一番上のカード',
+    revealTopCards: '各デッキの一番上のカードを公開',
+    noTopCard: '引けるカードがありません',
     gainCard: 'カードを獲得',
     gainCardFor: '{name}がカードを獲得',
     gaining: 'プレイヤー{n}がカードを獲得',
@@ -350,7 +353,7 @@ export const ja: Messages = {
       deck: 'デッキの上',
       hand: '手札',
     },
-    gainDone: '完了',
+    done: '完了',
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',
     openDiscardPile: 'ネメシスカード、捨て札{n}枚',
@@ -445,6 +448,7 @@ export const ja: Messages = {
     moveMageCard: {
       discard: '{name}が{card}を捨てる',
       takeBack: '{name}が{card}を手札に戻す',
+      discardFromDeck: '{name}がデッキの{card}を捨てる',
     },
     prepSpell: '{name}が{card}を破孔{breach}にセット',
     prepSpellOverTwo: '{name}が{card}を破孔{breach}と{next}にセット',
@@ -455,6 +459,7 @@ export const ja: Messages = {
       deck: '{name}が{card}を獲得（デッキの一番上）',
       hand: '{name}が{card}を獲得（手札）',
     },
+    lookAtDecks: '捨て山を裏返してデッキにした（{names}）',
     drawMageCard: '{name}がカードを引く',
     refillHand: '{name}が手札を補充',
     drawTurn: '引いたターン（{card}）',

@@ -134,6 +134,13 @@ export function describeAction(
         name: mage(action.seat),
         card: named(findPlayerCard(action.cardId)),
       });
+    case 'lookAtDecks': {
+      const turnedOver = battle.mages.flatMap(({ cards }, seat) => {
+        const changed = cards.discarded.length !== before.mages[seat]?.cards.discarded.length;
+        return changed ? [mage(seat)] : [];
+      });
+      return format(words.lookAtDecks, { names: turnedOver.join(', ') });
+    }
     case 'drawMageCard':
       return format(words.drawMageCard, { name: mage(action.seat) });
     case 'refillHand':

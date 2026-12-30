@@ -111,10 +111,13 @@ export const de: Messages = {
       mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
       gainCard:
         'Der Magier erwirbt eine Karte vom Markt, auch wenn jemand anderes am Zug ist. Sie kommt auf seinen Ablagestapel; danach kannst du sie oben auf sein Deck oder auf seine Hand schicken.',
-      discardMageCard: 'Wirft eine Karte aus der Hand ab.',
+      lookAtMageCard:
+        'Zeigt die nächste Karte des Decks. Sie bleibt oben, außer du wirfst sie ab oder zerstörst sie.',
+      discardMageCard:
+        'Wirft eine Karte aus der Hand ab oder eine Karte des Decks, die du angesehen hast.',
       takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
       destroyMageCard:
-        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder die oberste Karte des Decks: Sie ist aus dem Spiel.',
+        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder eine Karte des Decks, die du angesehen hast: Sie ist aus dem Spiel.',
       nemesisTokens:
         'Die Marker des Erzfeindes. Tippe darauf, um − und + zu zeigen, und erneut, um sie auszublenden.',
       nemesisCards:
@@ -336,10 +339,12 @@ export const de: Messages = {
     moveMageCard: {
       discard: 'Abwerfen',
       takeBack: 'Zurück auf die Hand',
+      discardFromDeck: 'Abwerfen',
     },
     destroyMageCard: 'Zerstören',
-    destroyTopMageCard: 'Oberste Karte zerstören',
-    destroyedMageCard: 'Zerstört: {card}',
+    topCards: 'Oberste Karte jedes Decks',
+    revealTopCards: 'Oberste Karte jedes Decks aufdecken',
+    noTopCard: 'Keine Karte mehr zum Ziehen',
     gainCard: 'Karte erwerben',
     gainCardFor: 'Karte für {name} erwerben',
     gaining: 'Spieler {n} erwirbt eine Karte',
@@ -356,7 +361,7 @@ export const de: Messages = {
       deck: 'Auf das Deck',
       hand: 'Hand',
     },
-    gainDone: 'Fertig',
+    done: 'Fertig',
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',
     openDiscardPile: 'Erzfeind-Karten, {n} abgeworfen',
@@ -445,6 +450,7 @@ export const de: Messages = {
     moveMageCard: {
       discard: '{name} wirft {card} ab',
       takeBack: '{name} nimmt {card} zurück auf die Hand',
+      discardFromDeck: '{name} wirft {card} vom Deck ab',
     },
     prepSpell: '{name} bindet {card} an Riss {breach}',
     prepSpellOverTwo: '{name} bindet {card} an Riss {breach} und {next}',
@@ -455,6 +461,7 @@ export const de: Messages = {
       deck: '{name} erwirbt {card}, oben auf das Deck',
       hand: '{name} erwirbt {card} auf die Hand',
     },
+    lookAtDecks: 'Ablagestapel umgedreht ({names})',
     drawMageCard: '{name} zieht eine Karte',
     refillHand: '{name} füllt die Hand auf',
     drawTurn: 'Gezogener Zug ({card})',

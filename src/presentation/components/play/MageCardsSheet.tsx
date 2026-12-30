@@ -1,23 +1,32 @@
 import { useState, type ReactNode } from 'react';
-import { canDraw, canRefillHand, HAND_SIZE, type DestroyZone } from '@domain/battle/MageCards';
+import {
+  canDraw,
+  canRefillHand,
+  HAND_SIZE,
+  MAX_LOOKED_AT,
+  type DestroyZone,
+  type MageCardMove,
+} from '@domain/battle/MageCards';
 import type { PlayerCard } from '@domain/catalog/PlayerCard';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 import { IconButton } from '../IconButton';
-import { DestroyIcon, DiscardIcon, HandIcon } from '../icons';
+import { DestroyIcon, DiscardIcon, EyeIcon, HandIcon } from '../icons';
 import { Sheet } from '../Sheet';
 import { collapsePile } from './collapsePile';
 import { groupHand } from './groupHand';
+import { HiddenCardItem } from './HiddenCardItem';
 import { HiddenCardsGap } from './HiddenCardsGap';
 import { MageCardItem } from './MageCardItem';
 import { PilePlace } from './PilePlace';
 import { PileTitle } from './PileTitle';
-import type { MageCardActions, SeatedMage } from './tableProps';
+import { RevealDecksButton } from './RevealDecksButton';
+import type { MageCardActions, SeatedMage, SpellActions } from './tableProps';
 import { useFindPlayerCard } from './useFindPlayerCard';
 
-interface MageCardsSheetProps extends MageCardActions {
+interface MageCardsSheetProps extends MageCardActions, Pick<SpellActions, 'onRevealDecks'> {
   seated: SeatedMage;
   /** The card in hand shown in full at first. */
   firstCardId: string | undefined;
@@ -26,6 +35,12 @@ interface MageCardsSheetProps extends MageCardActions {
 
 const SECTION = 'mt-2 border-t border-slate-800';
 const DESTROY_BUTTON = 'border-rose-800 text-rose-300 enabled:hover:bg-rose-950';
+/** The pile that a card leaves. */
+const MOVE_FROM: Readonly<Record<MageCardMove, DestroyZone>> = {
+  discard: 'hand',
+  takeBack: 'discarded',
+  discardFromDeck: 'deck',
+};
 const TEXT_BUTTON =
   'min-h-11 rounded-[10px] border border-violet-600 px-3 text-[13px] font-semibold text-violet-300 enabled:hover:bg-slate-800 disabled:border-slate-700 disabled:text-slate-500';
 
@@ -35,6 +50,8 @@ export function MageCardsSheet({
   firstCardId,
   onMoveMageCard,
   onDestroyMageCard,
+  onLookAtDeck,
+  onRevealDecks,
   onDrawMageCard,
   onRefillHand,
   onClose,
@@ -46,26 +63,32 @@ export function MageCardsSheet({
   const { cards } = state;
   const [openKey, setOpenKey] = useState(firstCardId === undefined ? null : `hand ${firstCardId}`);
   const [showAll, setShowAll] = useState(false);
-  /** The card just destroyed on top of the deck: the players could not see which one it was. */
-  const [destroyedTop, setDestroyedTop] = useState<PlayerCard | null>(null);
+  /** How many cards of the deck are face up, from the next one. Closing the window hides them. */
+  const [lookedAt, setLookedAt] = useState(0);
 
   const opening = (key: string) => ({
     open: openKey === key,
     onToggle: () => setOpenKey(openKey === key ? null : key),
   });
-  const moveButton = (
-    move: 'discard' | 'takeBack',
-    index: number,
-    { name }: PlayerCard,
-    icon: ReactNode,
-  ) => (
+  const effectOf = (card: PlayerCard) => <RevealDecksButton card={card} onReveal={onRevealDecks} />;
+  /** The first cards of the deck go to the hand. */
+  const draw = (action: (seat: number) => void, stillLookedAt: number) => {
+    setLookedAt(Math.max(0, stillLookedAt));
+    if (openKey?.startsWith('deck')) setOpenKey(null);
+    action(seat);
+  };
+  /** The places of a pile change: another card would open instead. */
+  const leave = (from: DestroyZone) => {
+    if (from !== 'hand') setOpenKey(null);
+    if (from === 'deck') setLookedAt(Math.max(0, lookedAt - 1));
+  };
+  const moveButton = (move: MageCardMove, index: number, { name }: PlayerCard, icon: ReactNode) => (
     <IconButton
       tooltip={t.play.moveMageCard[move]}
       label={format(t.play.cardAction, { action: t.play.moveMageCard[move], card: localize(name) })}
       icon={icon}
       onClick={() => {
-        // The places of a pile change: another card would open instead.
-        if (move === 'takeBack') setOpenKey(null);
+        leave(MOVE_FROM[move]);
         onMoveMageCard(seat, move, index);
       }}
     />
@@ -78,15 +101,22 @@ export function MageCardsSheet({
       icon={<DestroyIcon />}
       className={DESTROY_BUTTON}
       onClick={() => {
-        if (from === 'discarded') setOpenKey(null);
+        leave(from);
         onDestroyMageCard(seat, from, index);
       }}
     />
   );
-  const destroyTop = () => {
-    setDestroyedTop(find(cards.deck[0] ?? '') ?? null);
-    onDestroyMageCard(seat, 'deck', 0);
-  };
+
+  const nextCards = cards.deck.slice(0, lookedAt).flatMap((cardId, index) => {
+    const card = find(cardId);
+    return card ? [{ card, index }] : [];
+  });
+  // Under the last card of the deck comes the discard pile, turned over.
+  const canLookFurther =
+    lookedAt < Math.min(MAX_LOOKED_AT, cards.deck.length + cards.discarded.length);
+  const deckPlace = (index: number) => (
+    <PilePlace place={index === 0 ? t.play.nextInPile : String(index + 1)} isEnd={index === 0} />
+  );
 
   const discarded = cards.discarded.flatMap((cardId, index) => {
     const card = find(cardId);
@@ -114,6 +144,7 @@ export function MageCardsSheet({
             {destroyButton('discarded', index, card)}
           </>
         }
+        effect={effectOf(card)}
         {...opening(`discarded ${String(index)}`)}
       />
     );
@@ -144,6 +175,7 @@ export function MageCardsSheet({
                       {destroyButton('hand', index, card)}
                     </>
                   }
+                  effect={effectOf(card)}
                   {...opening(`hand ${card.id}`)}
                 />
               ))}
@@ -155,23 +187,14 @@ export function MageCardsSheet({
             <PileTitle
               count={cards.deck.length}
               action={
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    disabled={!canDraw(cards)}
-                    onClick={() => onDrawMageCard(seat)}
-                    className={TEXT_BUTTON}
-                  >
-                    {t.play.drawCard}
-                  </button>
-                  <IconButton
-                    tooltip={t.play.destroyTopMageCard}
-                    icon={<DestroyIcon />}
-                    disabled={cards.deck.length === 0}
-                    className={DESTROY_BUTTON}
-                    onClick={destroyTop}
-                  />
-                </div>
+                <button
+                  type="button"
+                  disabled={!canDraw(cards)}
+                  onClick={() => draw(onDrawMageCard, lookedAt - 1)}
+                  className={TEXT_BUTTON}
+                >
+                  {t.play.drawCard}
+                </button>
               }
             >
               {t.play.deck}
@@ -179,10 +202,44 @@ export function MageCardsSheet({
             {cards.deck.length === 0 && (
               <p className="text-sm text-slate-400">{t.play.emptyMageDeck}</p>
             )}
-            <p role="status" className="text-sm text-rose-300">
-              {destroyedTop &&
-                format(t.play.destroyedMageCard, { card: localize(destroyedTop.name) })}
-            </p>
+            <ol>
+              {nextCards.map(({ card, index }) => (
+                <MageCardItem
+                  key={index}
+                  card={card}
+                  lead={deckPlace(index)}
+                  actions={
+                    <>
+                      {moveButton('discardFromDeck', index, card, <DiscardIcon />)}
+                      {destroyButton('deck', index, card)}
+                    </>
+                  }
+                  {...opening(`deck ${String(index)}`)}
+                />
+              ))}
+              {canLookFurther && (
+                <HiddenCardItem
+                  place={lookedAt === 0 ? t.play.nextInPile : String(lookedAt + 1)}
+                  isEnd={lookedAt === 0}
+                  actions={
+                    <IconButton
+                      tooltip={t.play.showCard}
+                      label={format(t.play.cardAction, {
+                        action: t.play.showCard,
+                        card: format(t.play.hiddenCardNumber, { n: lookedAt + 1 }),
+                      })}
+                      icon={<EyeIcon />}
+                      className="border-violet-600 text-violet-300"
+                      onClick={() => {
+                        onLookAtDeck(seat, lookedAt + 1);
+                        setOpenKey(`deck ${String(lookedAt)}`);
+                        setLookedAt(lookedAt + 1);
+                      }}
+                    />
+                  }
+                />
+              )}
+            </ol>
           </section>
           <section aria-label={t.play.discardPile} className={SECTION}>
             <PileTitle
@@ -222,7 +279,7 @@ export function MageCardsSheet({
       <button
         type="button"
         disabled={!canRefillHand(cards)}
-        onClick={() => onRefillHand(seat)}
+        onClick={() => draw(onRefillHand, 0)}
         className="mt-4 min-h-12 w-full rounded-xl bg-violet-600 px-4 font-bold text-white enabled:hover:bg-violet-500 disabled:bg-slate-800 disabled:text-slate-400"
       >
         {format(t.play.refillHand, { n: HAND_SIZE })}

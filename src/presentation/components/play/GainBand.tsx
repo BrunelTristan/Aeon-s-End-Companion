@@ -58,7 +58,7 @@ export function GainBand({ seat, gained, onClose, ...market }: GainBandProps) {
             onClick={close}
             className="ml-auto min-h-11 rounded-[10px] border border-violet-600 px-4 font-semibold text-violet-300 hover:bg-slate-800"
           >
-            {t.play.gainDone}
+            {t.play.done}
           </button>
         }
       />

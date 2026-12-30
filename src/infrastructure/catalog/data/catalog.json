@@ -753,6 +753,7 @@
       "expansionId": "aeons-end",
       "type": "gem",
       "cost": 3,
+      "revealsEveryDeck": true,
       "name": {
         "en": "Sifters Pearl",
         "fr": "Perle filtrante",
@@ -6017,6 +6018,7 @@
       "expansionId": "the-descent",
       "type": "spell",
       "cost": 5,
+      "revealsEveryDeck": true,
       "name": {
         "en": "Time Rift",
         "fr": "Faille Temporelle"

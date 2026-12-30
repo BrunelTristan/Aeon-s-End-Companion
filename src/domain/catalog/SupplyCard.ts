@@ -16,4 +16,6 @@ export interface SupplyCard {
   readonly text: LocalizedText;
   /** A spell prepped over two adjacent breaches at once. */
   readonly touchesTwoBreaches?: boolean | undefined;
+  /** Every player reveals the top card of their deck, then discards it or puts it back. */
+  readonly revealsEveryDeck?: boolean | undefined;
 }

@@ -110,10 +110,12 @@ export const pl: Messages = {
       mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
       gainCard:
         'Mag pozyskuje kartę z rynku, nawet w turze innego gracza. Trafia ona na jego stos kart odrzuconych; potem możesz ją przenieść na wierzch jego talii lub na rękę.',
-      discardMageCard: 'Odrzuca kartę z ręki.',
+      lookAtMageCard:
+        'Pokazuje następną kartę talii. Zostaje na wierzchu, chyba że ją odrzucisz lub zniszczysz.',
+      discardMageCard: 'Odrzuca kartę z ręki albo obejrzaną kartę z talii.',
       takeBack: 'Bierze odrzuconą kartę z powrotem na rękę.',
       destroyMageCard:
-        'Niszczy kartę z ręki lub ze stosu kart odrzuconych albo wierzchnią kartę talii: karta opuszcza grę.',
+        'Niszczy kartę z ręki lub ze stosu kart odrzuconych albo obejrzaną kartę z talii: karta opuszcza grę.',
       nemesisTokens:
         'Żetony Nemezis. Dotknij ich, aby pokazać − i +, dotknij ponownie, aby je ukryć.',
       nemesisCards:
@@ -335,10 +337,12 @@ export const pl: Messages = {
     moveMageCard: {
       discard: 'Odrzuć',
       takeBack: 'Weź z powrotem na rękę',
+      discardFromDeck: 'Odrzuć',
     },
     destroyMageCard: 'Zniszcz',
-    destroyTopMageCard: 'Zniszcz wierzchnią kartę',
-    destroyedMageCard: 'Zniszczono: {card}',
+    topCards: 'Wierzchnia karta każdej talii',
+    revealTopCards: 'Odkryj wierzchnią kartę każdej talii',
+    noTopCard: 'Brak kart do dobrania',
     gainCard: 'Pozyskaj kartę',
     gainCardFor: 'Pozyskaj kartę: {name}',
     gaining: 'Gracz {n} pozyskuje kartę',
@@ -355,7 +359,7 @@ export const pl: Messages = {
       deck: 'Wierzch talii',
       hand: 'Ręka',
     },
-    gainDone: 'Gotowe',
+    done: 'Gotowe',
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',
     openDiscardPile: 'Karty Nemezis, odrzucone: {n}',
@@ -445,6 +449,7 @@ export const pl: Messages = {
     moveMageCard: {
       discard: '{name} odrzuca: {card}',
       takeBack: '{name} bierze na rękę: {card}',
+      discardFromDeck: '{name} odrzuca z talii: {card}',
     },
     prepSpell: '{name} przygotowuje na Bramie {breach}: {card}',
     prepSpellOverTwo: '{name} przygotowuje na Bramach {breach} i {next}: {card}',
@@ -455,6 +460,7 @@ export const pl: Messages = {
       deck: '{name} pozyskuje na wierzch talii: {card}',
       hand: '{name} pozyskuje na rękę: {card}',
     },
+    lookAtDecks: 'Odwrócono stos kart odrzuconych ({names})',
     drawMageCard: '{name} dobiera kartę',
     refillHand: '{name} uzupełnia rękę',
     drawTurn: 'Dobrana tura ({card})',

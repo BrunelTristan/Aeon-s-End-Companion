@@ -1524,29 +1524,165 @@ describe('PlayScreen', () => {
       expect(cardsOf(0)).toMatchObject({ discarded: [], hand: { length: 7 } });
     });
 
-    it('destroys a card in hand, in the discard pile or on top of the deck', async () => {
+    /** Changes the cards of a mage. */
+    const setCards = (seat: number, change: Partial<MageCards>) =>
+      act(() => {
+        const changed = battle().mages.map((state, at) =>
+          at === seat ? { ...state, cards: { ...state.cards, ...change } } : state,
+        );
+        useGameStore.getState().setBattle({ ...battle(), mages: changed });
+      });
+
+    it('destroys a card in hand or in the discard pile', async () => {
       await startGame({ wide: true });
       await userEvent.click(deckButtons()[0]!);
-      const { hand, deck } = cardsOf(0);
+      const { hand } = cardsOf(0);
 
       await click('Discard: Spark');
       await click('Destroy: Crystal');
       expect(cardsOf(0)).toMatchObject({ hand: { length: hand.length - 2 }, discarded: ['Spark'] });
       await click('Destroy: Spark');
       expect(cardsOf(0).discarded).toEqual([]);
+    });
 
-      const destroyTop = sheet().getByRole('button', { name: 'Destroy the top card' });
-      expect(sheet().getByRole('status')).toBeEmptyDOMElement();
-      await userEvent.click(destroyTop);
-      expect(cardsOf(0).deck).toEqual(deck.slice(1));
-      expect(sheet().getByRole('status')).toHaveTextContent(/^Destroyed: (Crystal|Spark)$/);
-      for (let left = deck.length - 1; left > 0; left -= 1) await userEvent.click(destroyTop);
-      expect(cardsOf(0).deck).toEqual([]);
-      expect(destroyTop).toBeDisabled();
+    describe('looked at in the deck', () => {
+      const show = (n: number) => click(`Show this card: card ${String(n)}`);
+      const inDeck = (name: string) => section('Deck').getByRole('button', { name });
 
-      await userEvent.keyboard('{Escape}');
-      await click(/^Undo: .+ destroys (Crystal|Spark)$/);
-      expect(cardsOf(0).deck).toHaveLength(1);
+      it('shows the next card with its text, and leaves it on top', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: ['Spark', 'Crystal'] });
+        const before = battle();
+        await userEvent.click(deckButtons()[0]!);
+        expect(section('Deck').getByText('Hidden')).toBeInTheDocument();
+        await show(1);
+        expect(section('Deck').getByText(/Deal 1 damage/)).toBeInTheDocument();
+        expect(battle()).toEqual(before);
+        expect(screen.queryByRole('button', { name: /^Undo:/ })).toBeNull();
+
+        // Hidden again the next time.
+        await userEvent.keyboard('{Escape}');
+        await userEvent.click(deckButtons()[0]!);
+        expect(section('Deck').queryByText(/Deal 1 damage/)).toBeNull();
+      });
+
+      it('discards or destroys any of the cards shown, and undoes it', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: ['Spark', 'Crystal', 'Spark'] });
+        await userEvent.click(deckButtons()[0]!);
+        await show(1);
+        await show(2);
+        await userEvent.click(inDeck('Discard: Crystal'));
+        expect(cardsOf(0)).toMatchObject({ deck: ['Spark', 'Spark'], discarded: ['Crystal'] });
+        // The card that comes in its place is not shown.
+        expect(section('Deck').getAllByRole('button', { name: /^Discard/ })).toHaveLength(1);
+        await userEvent.click(inDeck('Destroy: Spark'));
+        expect(cardsOf(0)).toMatchObject({ deck: ['Spark'], discarded: ['Crystal'] });
+
+        await userEvent.keyboard('{Escape}');
+        await click(/^Undo: .+ destroys Spark$/);
+        await click(/^Undo: .+ discards Crystal from the deck$/);
+        expect(cardsOf(0).deck).toEqual(['Spark', 'Crystal', 'Spark']);
+      });
+
+      it('hides the next card again once the one shown is drawn', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: ['Spark', 'Crystal'] });
+        await userEvent.click(deckButtons()[0]!);
+        await show(1);
+        await click('Draw a card');
+        expect(section('Deck').queryByRole('button', { name: /^Discard/ })).toBeNull();
+        expect(section('Deck').getByText('Hidden')).toBeInTheDocument();
+      });
+
+      it('shows 4 cards at most, and turns the discard pile over when the deck is too small', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: ['Spark'], discarded: Array<string>(5).fill('Crystal') });
+        await userEvent.click(deckButtons()[0]!);
+        await show(1);
+        expect(cardsOf(0).discarded).toHaveLength(5);
+        await show(2);
+        expect(cardsOf(0)).toMatchObject({ deck: { length: 6 }, discarded: [] });
+        await show(3);
+        await show(4);
+        expect(sheet().queryByRole('button', { name: /^Show this card/ })).toBeNull();
+
+        await userEvent.keyboard('{Escape}');
+        await click(/^Undo: Discard pile turned over/);
+        expect(cardsOf(0)).toMatchObject({ deck: ['Spark'], discarded: { length: 5 } });
+      });
+
+      it('shows no card when there is none', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: [] });
+        await userEvent.click(deckButtons()[0]!);
+        expect(sheet().queryByRole('button', { name: /^Show this card/ })).toBeNull();
+      });
+    });
+
+    describe('revealed on top of every deck', () => {
+      const revealing = (id: string, type: 'gem' | 'spell') => ({
+        ...card(id, type, 3),
+        revealsEveryDeck: true,
+      });
+      const catalog = testCatalog({
+        cards: [...fullCardPool(), revealing('Pearl', 'gem'), revealing('Rift', 'spell')],
+      });
+      const REVEAL = 'Reveal the top card of each deck';
+      const lines = () => sheet().getAllByRole('listitem', { name: /./ });
+      const dialogTitled = (name: string | RegExp) => screen.findByRole('dialog', { name });
+
+      it('reveals one card per player from the card in hand, then goes back to it', async () => {
+        await startGame({ catalog });
+        setCards(0, { hand: ['Pearl'], deck: ['Spark', 'Crystal'] });
+        setCards(1, { deck: ['Crystal', 'Spark'] });
+        await openFirstMage();
+        await click('Pearl');
+        await click(REVEAL);
+        await dialogTitled('Top card of each deck');
+        expect(lines()).toHaveLength(2);
+        expect(lines()[0]).toHaveTextContent(/Spark/);
+
+        await click('Discard: Spark');
+        expect(lines()[0]).toHaveTextContent('Spark → discard pile');
+        expect(within(lines()[0] as HTMLElement).queryByRole('button')).toBeNull();
+        expect(cardsOf(0)).toMatchObject({ deck: ['Crystal'], discarded: ['Spark'] });
+        expect(cardsOf(1).deck).toEqual(['Crystal', 'Spark']);
+
+        await click('Done');
+        await dialogTitled(/^Cards of/);
+        expect(sheet().getByText('Pearl text')).toBeInTheDocument();
+      });
+
+      it('turns the discard pile over for an empty deck, and says when no card is left', async () => {
+        await startGame({ catalog, wide: true });
+        setCards(0, { hand: ['Pearl'], deck: [], discarded: ['Crystal', 'Spark'] });
+        setCards(1, { deck: [], discarded: [] });
+        await click('Pearl');
+        await click(REVEAL);
+        await dialogTitled('Top card of each deck');
+        expect(lines()[0]).toHaveTextContent(/Spark/);
+        expect(lines()[1]).toHaveTextContent('No card left to draw');
+        expect(cardsOf(0)).toMatchObject({ deck: ['Spark', 'Crystal'], discarded: [] });
+      });
+
+      it('reveals them from a prepped spell too, and goes back to the table', async () => {
+        await startGame({ catalog });
+        setCards(0, { prepped: [{ cardId: 'Rift', breaches: [0] }] });
+        await openFirstMage();
+        await click(/^Breach I: .+ holds Rift$/);
+        await click(REVEAL);
+        await dialogTitled('Top card of each deck');
+        await click('Done');
+        expect(screen.queryByRole('dialog')).toBeNull();
+      });
+
+      it('does not offer it for other cards', async () => {
+        await startGame({ catalog });
+        await openFirstMage();
+        await click('4 Crystal');
+        expect(sheet().queryByRole('button', { name: REVEAL })).toBeNull();
+      });
     });
 
     describe('prepped and cast', () => {

@@ -106,10 +106,13 @@ export const fr: Messages = {
       mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
       gainCard:
         "Fait gagner au mage une carte du marché, même pendant le tour d'un autre. Elle va dans sa défausse ; vous pouvez ensuite l'envoyer au-dessus de sa pioche ou dans sa main.",
-      discardMageCard: 'Défausse une carte de la main.',
+      lookAtMageCard:
+        'Montre la prochaine carte de la pioche. Elle reste au-dessus, sauf si vous la défaussez ou la détruisez.',
+      discardMageCard:
+        'Défausse une carte de la main, ou une carte de la pioche que vous avez regardée.',
       takeBack: 'Reprend en main une carte défaussée.',
       destroyMageCard:
-        'Détruit une carte de la main ou de la défausse, ou la carte du dessus de la pioche : elle quitte la partie.',
+        'Détruit une carte de la main ou de la défausse, ou une carte de la pioche que vous avez regardée : elle quitte la partie.',
       nemesisTokens:
         'Les jetons de la némésis. Touchez-les pour voir − et +, touchez encore pour les cacher.',
       nemesisCards:
@@ -331,10 +334,12 @@ export const fr: Messages = {
     moveMageCard: {
       discard: 'Défausser',
       takeBack: 'Reprendre en main',
+      discardFromDeck: 'Défausser',
     },
     destroyMageCard: 'Détruire',
-    destroyTopMageCard: 'Détruire la carte du dessus',
-    destroyedMageCard: 'Détruite : {card}',
+    topCards: 'Carte du dessus de chaque pioche',
+    revealTopCards: 'Révéler la première carte de chaque pioche',
+    noTopCard: 'Plus aucune carte à piocher',
     gainCard: 'Gagner une carte',
     gainCardFor: 'Gagner une carte pour {name}',
     gaining: 'Le joueur {n} gagne une carte',
@@ -351,7 +356,7 @@ export const fr: Messages = {
       deck: 'Sur la pioche',
       hand: 'Main',
     },
-    gainDone: 'Terminé',
+    done: 'Terminé',
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',
     openDiscardPile: 'Cartes de la némésis, {n} dans la défausse',
@@ -446,6 +451,7 @@ export const fr: Messages = {
     moveMageCard: {
       discard: '{name} défausse {card}',
       takeBack: '{name} reprend {card} en main',
+      discardFromDeck: '{name} défausse {card} de sa pioche',
     },
     prepSpell: '{name} prépare {card} sur la brèche {breach}',
     prepSpellOverTwo: '{name} prépare {card} sur les brèches {breach} et {next}',
@@ -456,6 +462,7 @@ export const fr: Messages = {
       deck: '{name} gagne {card}, au-dessus de sa pioche',
       hand: '{name} gagne {card} en main',
     },
+    lookAtDecks: 'Défausse retournée ({names})',
     drawMageCard: '{name} pioche une carte',
     refillHand: '{name} complète sa main',
     drawTurn: 'Tour tiré ({card})',

@@ -27,6 +27,7 @@ import {
   gainMageCard,
   moveMageCard,
   prepSpell,
+  readyNextCards,
   refillHand,
   startMageCards,
   type DestroyZone,
@@ -384,7 +385,7 @@ const withMageCards = (
   change: (cards: MageCards) => MageCards,
 ): Battle => withMage(battle, seat, (mage) => ({ ...mage, cards: change(mage.cards) }));
 
-/** Moves a card of a mage, given its place in the hand or the discard pile. */
+/** Moves a card of a mage, given its place in the pile it comes from. */
 export const moveBattleMageCard = (
   battle: Battle,
   seat: number,
@@ -434,6 +435,17 @@ export const gainMarketCard = (battle: Battle, { seat, index, cardId, place }: C
         gainMageCard(cards, cardId, place),
       )
     : battle;
+
+/** Gets the next cards of these mages ready to be looked at, which may turn a discard pile over. */
+export const readyBattleNextCards = (
+  battle: Battle,
+  seats: readonly number[],
+  count: number,
+): Battle =>
+  seats.reduce(
+    (ready, seat) => withMageCards(ready, seat, (cards) => readyNextCards(cards, count)),
+    battle,
+  );
 
 export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
   withMageCards(battle, seat, drawMageCard);

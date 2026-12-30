@@ -13,10 +13,12 @@ import {
 } from '@domain/turn-order/TurnOrder';
 import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachAction } from './Breach';
 import {
+  destroyMageCard,
   drawMageCard,
   moveMageCard,
   refillHand,
   startMageCards,
+  type DestroyZone,
   type MageCardMove,
   type MageCards,
 } from './MageCards';
@@ -373,6 +375,14 @@ export const moveBattleMageCard = (
   move: MageCardMove,
   index: number,
 ): Battle => withMageCards(battle, seat, (cards) => moveMageCard(cards, move, index));
+
+/** Destroys a card of a mage, given its place in the pile it comes from. */
+export const destroyBattleMageCard = (
+  battle: Battle,
+  seat: number,
+  from: DestroyZone,
+  index: number,
+): Battle => withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index));
 
 export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
   withMageCards(battle, seat, drawMageCard);

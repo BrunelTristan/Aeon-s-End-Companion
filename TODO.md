@@ -154,7 +154,8 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Starting hand and deck of every mage, with Crystal and Spark in every language
   - [ ] Number of copies of the side cards (facets, Rips, …)
   - [x] Hand, deck and discard pile of each mage in the app, which Settings can turn off
-  - [ ] Gain a card from the market, and destroy a card
+  - [x] Destroy a card in hand, in the discard pile or on top of the deck
+  - [ ] Gain a card from the market
   - [ ] Show the side cards in the app
 - [x] Undo history across all actions (the last 10)
 

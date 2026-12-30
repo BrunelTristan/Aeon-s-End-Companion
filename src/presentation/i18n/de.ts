@@ -57,7 +57,7 @@ export const de: Messages = {
       },
       mageCards: {
         title: 'Hand und Deck der Magier',
-        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen oder zu ziehen. Die App kennt gebundene Zauber und erworbene Karten noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
+        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen, zu zerstören oder zu ziehen. Die App kennt gebundene Zauber und erworbene Karten noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
       },
       market: {
         title: 'Markt',
@@ -105,6 +105,8 @@ export const de: Messages = {
       mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
       discardMageCard: 'Wirft eine Karte aus der Hand ab.',
       takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
+      destroyMageCard:
+        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder die oberste Karte des Decks: Sie ist aus dem Spiel.',
       nemesisTokens:
         'Die Marker des Erzfeindes. Tippe darauf, um − und + zu zeigen, und erneut, um sie auszublenden.',
       nemesisCards:
@@ -321,6 +323,9 @@ export const de: Messages = {
       discard: 'Abwerfen',
       takeBack: 'Zurück auf die Hand',
     },
+    destroyMageCard: 'Zerstören',
+    destroyTopMageCard: 'Oberste Karte zerstören',
+    destroyedMageCard: 'Zerstört: {card}',
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',
     openDiscardPile: 'Erzfeind-Karten, {n} abgeworfen',
@@ -412,6 +417,7 @@ export const de: Messages = {
       cast: '{name} wirkt {card}',
       takeBack: '{name} nimmt {card} zurück auf die Hand',
     },
+    destroyMageCard: '{name} zerstört {card}',
     drawMageCard: '{name} zieht eine Karte',
     refillHand: '{name} füllt die Hand auf',
     drawTurn: 'Gezogener Zug ({card})',

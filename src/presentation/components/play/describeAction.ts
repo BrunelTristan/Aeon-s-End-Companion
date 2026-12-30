@@ -99,6 +99,14 @@ export function describeAction(
         card: named(findPlayerCard(cardId ?? '')),
       });
     }
+    case 'destroyMageCard': {
+      const { seat, from, index } = action;
+      const cardId = before.mages[seat]?.cards[from][index];
+      return format(words.destroyMageCard, {
+        name: mage(seat),
+        card: named(findPlayerCard(cardId ?? '')),
+      });
+    }
     case 'drawMageCard':
       return format(words.drawMageCard, { name: mage(action.seat) });
     case 'refillHand':

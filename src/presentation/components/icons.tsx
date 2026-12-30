@@ -183,7 +183,7 @@ export const NemesisTokenIcon = ({ look }: { look: keyof typeof NEMESIS_TOKEN_SY
   </Icon>
 );
 
-/** Destroying a breach. A placeholder, and the only place that draws the symbol. */
+/** Destroying a breach or a card. A placeholder, and the only place that draws the symbol. */
 export const DestroyIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />

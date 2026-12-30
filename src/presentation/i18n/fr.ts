@@ -53,7 +53,7 @@ export const fr: Messages = {
       },
       mageCards: {
         title: 'Main et pioche des mages',
-        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser ou piocher. L'application ne connaît pas encore les sorts préparés ni les cartes acquises : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
+        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser, détruire ou piocher. L'application ne connaît pas encore les sorts préparés ni les cartes acquises : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
       },
       market: {
         title: 'Marché',
@@ -100,6 +100,8 @@ export const fr: Messages = {
       mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
       discardMageCard: 'Défausse une carte de la main.',
       takeBack: 'Reprend en main une carte défaussée.',
+      destroyMageCard:
+        'Détruit une carte de la main ou de la défausse, ou la carte du dessus de la pioche : elle quitte la partie.',
       nemesisTokens:
         'Les jetons de la némésis. Touchez-les pour voir − et +, touchez encore pour les cacher.',
       nemesisCards:
@@ -316,6 +318,9 @@ export const fr: Messages = {
       discard: 'Défausser',
       takeBack: 'Reprendre en main',
     },
+    destroyMageCard: 'Détruire',
+    destroyTopMageCard: 'Détruire la carte du dessus',
+    destroyedMageCard: 'Détruite : {card}',
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',
     openDiscardPile: 'Cartes de la némésis, {n} dans la défausse',
@@ -413,6 +418,7 @@ export const fr: Messages = {
       cast: '{name} lance {card}',
       takeBack: '{name} reprend {card} en main',
     },
+    destroyMageCard: '{name} détruit {card}',
     drawMageCard: '{name} pioche une carte',
     refillHand: '{name} complète sa main',
     drawTurn: 'Tour tiré ({card})',

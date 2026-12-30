@@ -10,6 +10,7 @@ import { ChangeNemesisCard } from '@application/battle/ChangeNemesisCard';
 import { ChangeNemesisTokens } from '@application/battle/ChangeNemesisTokens';
 import { DiscardNemesisCard } from '@application/battle/DiscardNemesisCard';
 import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard';
+import { DestroyMageCard } from '@application/battle/DestroyMageCard';
 import { DrawMageCard } from '@application/battle/DrawMageCard';
 import { LoseSideCardTokens } from '@application/battle/LoseSideCardTokens';
 import { MoveMageCard } from '@application/battle/MoveMageCard';
@@ -87,6 +88,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     activatePower: new ActivatePower(),
     changeBreach: new ChangeBreach(),
     moveMageCard: new MoveMageCard(),
+    destroyMageCard: new DestroyMageCard(),
     drawMageCard: new DrawMageCard(),
     refillHand: new RefillHand(),
     resolveNemesisCard: new ResolveNemesisCard(random),

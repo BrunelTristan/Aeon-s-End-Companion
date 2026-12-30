@@ -54,7 +54,7 @@ export const ja: Messages = {
       },
       mageCards: {
         title: '魔術師の手札とデッキ',
-        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札とドローができます。セット中の呪文と獲得したカードにはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
+        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札、破壊、ドローができます。セット中の呪文と獲得したカードにはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
       },
       market: {
         title: 'サプライ',
@@ -101,6 +101,8 @@ export const ja: Messages = {
       mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
       discardMageCard: '手札のカードを捨てます。',
       takeBack: '捨て札のカードを手札に戻します。',
+      destroyMageCard:
+        '手札か捨て山のカード、またはデッキの一番上のカードを破壊します。そのカードはゲームから取り除かれます。',
       nemesisTokens:
         'ネメシスのトークンです。タップすると−と＋が表示され、もう一度タップすると隠れます。',
       nemesisCards:
@@ -315,6 +317,9 @@ export const ja: Messages = {
       discard: '捨てる',
       takeBack: '手札に戻す',
     },
+    destroyMageCard: '破壊',
+    destroyTopMageCard: '一番上のカードを破壊',
+    destroyedMageCard: '破壊：{card}',
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',
     openDiscardPile: 'ネメシスカード、捨て札{n}枚',
@@ -412,6 +417,7 @@ export const ja: Messages = {
       cast: '{name}が{card}をキャスト',
       takeBack: '{name}が{card}を手札に戻す',
     },
+    destroyMageCard: '{name}が{card}を破壊',
     drawMageCard: '{name}がカードを引く',
     refillHand: '{name}が手札を補充',
     drawTurn: '引いたターン（{card}）',

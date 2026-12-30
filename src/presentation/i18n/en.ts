@@ -66,7 +66,7 @@ export const en = {
       },
       mageCards: {
         title: 'Hand and deck of the mages',
-        text: 'The hand of a mage is under their breaches: tap it to discard or draw. The app does not know the prepped spells nor the gained cards yet, so keep your real cards on the table. You can turn this off in Settings.',
+        text: 'The hand of a mage is under their breaches: tap it to discard, destroy or draw. The app does not know the prepped spells nor the gained cards yet, so keep your real cards on the table. You can turn this off in Settings.',
       },
       market: {
         title: 'Market',
@@ -112,6 +112,8 @@ export const en = {
       mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
       discardMageCard: 'Discards a card from the hand.',
       takeBack: 'Takes a discarded card back in hand.',
+      destroyMageCard:
+        'Destroys a card of the hand or the discard pile, or the top card of the deck: it leaves the game.',
       nemesisTokens: 'The tokens of the nemesis. Tap them to show − and +, tap again to hide them.',
       nemesisCards:
         'The number of discarded nemesis cards. Opens the nemesis deck, the cards in play and the discard pile.',
@@ -324,6 +326,9 @@ export const en = {
       discard: 'Discard',
       takeBack: 'Take back in hand',
     },
+    destroyMageCard: 'Destroy',
+    destroyTopMageCard: 'Destroy the top card',
+    destroyedMageCard: 'Destroyed: {card}',
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',
     openDiscardPile: 'Nemesis cards, {n} discarded',
@@ -416,6 +421,7 @@ export const en = {
       cast: '{name} casts {card}',
       takeBack: '{name} takes {card} back in hand',
     },
+    destroyMageCard: '{name} destroys {card}',
     drawMageCard: '{name} draws a card',
     refillHand: '{name} refills their hand',
     drawTurn: 'Turn drawn ({card})',

@@ -1521,6 +1521,31 @@ describe('PlayScreen', () => {
       expect(cardsOf(0)).toMatchObject({ discarded: [], hand: { length: 7 } });
     });
 
+    it('destroys a card in hand, in the discard pile or on top of the deck', async () => {
+      await startGame({ wide: true });
+      await userEvent.click(deckButtons()[0]!);
+      const { hand, deck } = cardsOf(0);
+
+      await click('Discard: Spark');
+      await click('Destroy: Crystal');
+      expect(cardsOf(0)).toMatchObject({ hand: { length: hand.length - 2 }, discarded: ['Spark'] });
+      await click('Destroy: Spark');
+      expect(cardsOf(0).discarded).toEqual([]);
+
+      const destroyTop = sheet().getByRole('button', { name: 'Destroy the top card' });
+      expect(sheet().getByRole('status')).toBeEmptyDOMElement();
+      await userEvent.click(destroyTop);
+      expect(cardsOf(0).deck).toEqual(deck.slice(1));
+      expect(sheet().getByRole('status')).toHaveTextContent(/^Destroyed: (Crystal|Spark)$/);
+      for (let left = deck.length - 1; left > 0; left -= 1) await userEvent.click(destroyTop);
+      expect(cardsOf(0).deck).toEqual([]);
+      expect(destroyTop).toBeDisabled();
+
+      await userEvent.keyboard('{Escape}');
+      await click(/^Undo: .+ destroys (Crystal|Spark)$/);
+      expect(cardsOf(0).deck).toHaveLength(1);
+    });
+
     it('does not offer to prep a spell, which the breaches cannot show yet', async () => {
       await startGame({ wide: true });
       await userEvent.click(deckButtons()[0]!);

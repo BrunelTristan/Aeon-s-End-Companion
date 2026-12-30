@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   canDraw,
   canRefillHand,
+  destroyMageCard,
   drawMageCard,
   moveMageCard,
   refillHand,
@@ -55,6 +56,24 @@ describe('MageCards', () => {
 
   it('changes nothing without a card at the given place', () => {
     expect(moveMageCard(cards, 'discard', 3)).toBe(cards);
+  });
+
+  it('destroys one card in hand, in the discard pile or on top of the deck', () => {
+    expect(destroyMageCard(cards, 'hand', 0)).toEqual({ ...cards, hand: ['Spark', 'Crystal'] });
+    expect(destroyMageCard(cards, 'discarded', 1)).toEqual({
+      ...cards,
+      discarded: ['Ruby', 'Flare'],
+    });
+    const deck = ['Jade', 'Ruby'];
+    expect(destroyMageCard({ ...cards, deck }, 'deck', 0)).toEqual({ ...cards, deck: ['Ruby'] });
+  });
+
+  it('destroys nothing without a card there, nor under the top of the deck', () => {
+    expect(destroyMageCard(cards, 'hand', 3)).toBe(cards);
+    const empty = { ...cards, deck: [] };
+    expect(destroyMageCard(empty, 'deck', 0)).toBe(empty);
+    const two = { ...cards, deck: ['Jade', 'Ruby'] };
+    expect(destroyMageCard(two, 'deck', 1)).toBe(two);
   });
 
   it('draws the next card, then the first card discarded once the deck is empty', () => {

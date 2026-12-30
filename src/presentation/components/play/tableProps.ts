@@ -1,6 +1,6 @@
 import type { Battle, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
@@ -45,6 +45,8 @@ export interface BreachActions {
 export interface MageCardActions {
   /** Moves a card, given its place where it comes from. */
   onMoveMageCard: (seat: number, move: MageCardMove, index: number) => void;
+  /** Removes a card from the game, given its place in the pile it comes from. */
+  onDestroyMageCard: (seat: number, from: DestroyZone, index: number) => void;
   onDrawMageCard: (seat: number) => void;
   /** Draws up to a full hand. */
   onRefillHand: (seat: number) => void;

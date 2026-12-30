@@ -32,6 +32,9 @@ const MOVES: Readonly<Record<MageCardMove, { readonly from: Zone; readonly to: Z
   takeBack: { from: 'discarded', to: 'hand' },
 };
 
+/** Where the players can destroy a card. In the deck, only the top card, whose place is 0. */
+export type DestroyZone = 'hand' | 'deck' | 'discarded';
+
 export const startMageCards = ({
   startingHand,
   startingDeck,
@@ -49,6 +52,9 @@ export const movedCard = (
   index: number,
 ): string | undefined => cards[MOVES[move].from][index];
 
+const without = (pile: readonly string[], index: number): readonly string[] =>
+  pile.filter((_, at) => at !== index);
+
 /** Changes nothing when there is no card at this place. */
 export function moveMageCard(cards: MageCards, move: MageCardMove, index: number): MageCards {
   const cardId = movedCard(cards, move, index);
@@ -56,9 +62,15 @@ export function moveMageCard(cards: MageCards, move: MageCardMove, index: number
   const { from, to } = MOVES[move];
   return {
     ...cards,
-    [from]: cards[from].filter((_, at) => at !== index),
+    [from]: without(cards[from], index),
     [to]: to === 'discarded' ? [cardId, ...cards[to]] : [...cards[to], cardId],
   };
+}
+
+/** The card is out of the game. Changes nothing when there is no such card to destroy. */
+export function destroyMageCard(cards: MageCards, from: DestroyZone, index: number): MageCards {
+  if (cards[from][index] === undefined || (from === 'deck' && index > 0)) return cards;
+  return { ...cards, [from]: without(cards[from], index) };
 }
 
 export const canDraw = ({ deck, discarded }: MageCards): boolean =>

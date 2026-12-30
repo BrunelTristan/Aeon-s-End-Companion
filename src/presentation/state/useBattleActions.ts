@@ -3,7 +3,7 @@ import type { Battle, LifeTarget } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
@@ -28,6 +28,7 @@ export function useBattleActions() {
     activatePower,
     changeBreach,
     moveMageCard,
+    destroyMageCard,
     drawMageCard,
     refillHand,
     resolveNemesisCard,
@@ -101,6 +102,10 @@ export function useBattleActions() {
         act({ kind: 'moveMageCard', seat, move, index }, (battle) =>
           moveMageCard.execute(battle, seat, move, index),
         ),
+      destroyMageCard: (seat: number, from: DestroyZone, index: number) =>
+        act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
+          destroyMageCard.execute(battle, seat, from, index),
+        ),
       drawMageCard: (seat: number) =>
         act({ kind: 'drawMageCard', seat }, (battle) => drawMageCard.execute(battle, seat)),
       refillHand: (seat: number) =>
@@ -143,6 +148,7 @@ export function useBattleActions() {
     activatePower,
     changeBreach,
     moveMageCard,
+    destroyMageCard,
     drawMageCard,
     refillHand,
     resolveNemesisCard,

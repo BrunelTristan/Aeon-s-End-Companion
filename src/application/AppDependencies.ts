@@ -5,6 +5,7 @@ import type { ChangeLife } from './battle/ChangeLife';
 import type { ChangeMarketPile } from './battle/ChangeMarketPile';
 import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
 import type { ChangeNemesisTokens } from './battle/ChangeNemesisTokens';
+import type { DestroyMageCard } from './battle/DestroyMageCard';
 import type { DrawMageCard } from './battle/DrawMageCard';
 import type { MoveMageCard } from './battle/MoveMageCard';
 import type { RefillHand } from './battle/RefillHand';
@@ -70,6 +71,7 @@ export interface AppDependencies {
   readonly activatePower: ActivatePower;
   readonly changeBreach: ChangeBreach;
   readonly moveMageCard: MoveMageCard;
+  readonly destroyMageCard: DestroyMageCard;
   readonly drawMageCard: DrawMageCard;
   readonly refillHand: RefillHand;
   readonly resolveNemesisCard: ResolveNemesisCard;

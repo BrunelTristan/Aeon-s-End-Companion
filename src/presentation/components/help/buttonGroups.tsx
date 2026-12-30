@@ -159,6 +159,11 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
     entries: [
       { text: 'discardMageCard', icon: <DiscardIcon />, look: BUTTON },
       { text: 'takeBack', icon: <HandIcon />, look: BUTTON },
+      {
+        text: 'destroyMageCard',
+        icon: <DestroyIcon />,
+        look: 'border border-rose-800 text-rose-300',
+      },
     ],
   },
   {

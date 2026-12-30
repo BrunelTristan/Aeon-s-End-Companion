@@ -140,6 +140,7 @@ export function PlayScreen() {
           seated={openMage}
           firstCardId={openCards?.cardId}
           onMoveMageCard={actions.moveMageCard}
+          onDestroyMageCard={actions.destroyMageCard}
           onDrawMageCard={actions.drawMageCard}
           onRefillHand={actions.refillHand}
           onClose={() => setOpenCards(null)}

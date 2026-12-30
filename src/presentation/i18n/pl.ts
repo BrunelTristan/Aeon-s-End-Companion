@@ -58,7 +58,7 @@ export const pl: Messages = {
       },
       mageCards: {
         title: 'Ręka i talia magów',
-        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić lub dobrać kartę. Aplikacja nie zna jeszcze przygotowanych Zaklęć ani pozyskanych kart, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
+        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić, zniszczyć lub dobrać kartę. Aplikacja nie zna jeszcze przygotowanych Zaklęć ani pozyskanych kart, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
       },
       market: {
         title: 'Rynek',
@@ -104,6 +104,8 @@ export const pl: Messages = {
       mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
       discardMageCard: 'Odrzuca kartę z ręki.',
       takeBack: 'Bierze odrzuconą kartę z powrotem na rękę.',
+      destroyMageCard:
+        'Niszczy kartę z ręki lub ze stosu kart odrzuconych albo wierzchnią kartę talii: karta opuszcza grę.',
       nemesisTokens:
         'Żetony Nemezis. Dotknij ich, aby pokazać − i +, dotknij ponownie, aby je ukryć.',
       nemesisCards:
@@ -320,6 +322,9 @@ export const pl: Messages = {
       discard: 'Odrzuć',
       takeBack: 'Weź z powrotem na rękę',
     },
+    destroyMageCard: 'Zniszcz',
+    destroyTopMageCard: 'Zniszcz wierzchnią kartę',
+    destroyedMageCard: 'Zniszczono: {card}',
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',
     openDiscardPile: 'Karty Nemezis, odrzucone: {n}',
@@ -412,6 +417,7 @@ export const pl: Messages = {
       cast: '{name} aktywuje: {card}',
       takeBack: '{name} bierze na rękę: {card}',
     },
+    destroyMageCard: '{name} niszczy: {card}',
     drawMageCard: '{name} dobiera kartę',
     refillHand: '{name} uzupełnia rękę',
     drawTurn: 'Dobrana tura ({card})',

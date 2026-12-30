@@ -186,6 +186,11 @@ describe('describeAction', () => {
     );
     const prepped = moveBattleMageCard(start, 1, 'prep', 4);
     expect(say({ ...discard, seat: 1, move: 'cast' }, same, prepped)).toBe('Xaxos casts the Spark');
+    const destroy = { kind: 'destroyMageCard', seat: 0, index: 0 } as const;
+    expect(say({ ...destroy, from: 'hand' }, same)).toBe('Brama destroys the Crystal');
+    expect(say({ ...destroy, from: 'deck' }, same)).toBe(
+      `Brama destroys the ${String(start.mages[0]?.cards.deck[0])}`,
+    );
     expect(say({ kind: 'drawMageCard', seat: 0 }, same)).toBe('Brama draws a card');
     expect(say({ kind: 'refillHand', seat: 1 }, same)).toBe('Xaxos refills their hand');
   });

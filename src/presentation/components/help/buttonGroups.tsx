@@ -13,7 +13,9 @@ import {
   ChevronDownIcon,
   DestroyIcon,
   DiceIcon,
+  DiscardIcon,
   EyeIcon,
+  HandIcon,
   LockIcon,
   MenuIcon,
   NemesisTokenIcon,
@@ -37,6 +39,8 @@ interface GuideEntry {
   icon: ReactNode;
   /** The frame around it, if the button has one. */
   look: string;
+  /** Only shown while the app holds the cards of the mages. */
+  needsMageCards?: boolean;
   /** The devices that show it; all of them by default. */
   on?: readonly Device[];
 }
@@ -45,6 +49,8 @@ interface ButtonGroup {
   group: keyof Messages['help']['groups'];
   /** Its buttons say what they do when held or pointed at. */
   hasTooltips?: boolean;
+  /** Only shown while the app holds the cards of the mages. */
+  needsMageCards?: boolean;
   entries: readonly GuideEntry[];
 }
 
@@ -132,6 +138,27 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         icon: <ChevronDownIcon className="size-5 -rotate-90" />,
         look: 'text-violet-300',
       },
+      {
+        text: 'handCard',
+        icon: <span className={`text-lg font-bold ${CARD_STYLES.gem.accent}`}>2</span>,
+        look: `border ${CARD_STYLES.gem.tile}`,
+        needsMageCards: true,
+      },
+      {
+        text: 'mageDeck',
+        icon: <CardsIcon className="size-5" />,
+        look: 'border border-slate-600 bg-slate-800 text-slate-100',
+        needsMageCards: true,
+      },
+    ],
+  },
+  {
+    group: 'mageCards',
+    needsMageCards: true,
+    hasTooltips: true,
+    entries: [
+      { text: 'discardMageCard', icon: <DiscardIcon />, look: BUTTON },
+      { text: 'takeBack', icon: <HandIcon />, look: BUTTON },
     ],
   },
   {

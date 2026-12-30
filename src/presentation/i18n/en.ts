@@ -62,7 +62,11 @@ export const en = {
       },
       mages: {
         title: 'Mages',
-        text: 'Keep the life, the charges and the breaches of each mage up to date in the app. Your hand, your deck and your spells stay on the table. The amounts on the breaches are their costs in aether.',
+        text: 'Keep the life, the charges and the breaches of each mage up to date in the app. The amounts on the breaches are their costs in aether.',
+      },
+      mageCards: {
+        title: 'Hand and deck of the mages',
+        text: 'The hand of a mage is under their breaches: tap it to discard or draw. The app does not know the prepped spells nor the gained cards yet, so keep your real cards on the table. You can turn this off in Settings.',
       },
       market: {
         title: 'Market',
@@ -80,6 +84,7 @@ export const en = {
     groups: {
       everywhere: 'Everywhere',
       mages: 'Mages',
+      mageCards: 'Cards of the mages',
       nemesis: 'Nemesis',
       piles: 'Turn order and nemesis cards',
       market: 'Market',
@@ -102,6 +107,11 @@ export const en = {
       destroyBreach: 'Destroys a breach.',
       power: 'Replaces + when the ability has all its charges: activates it and spends them.',
       ability: 'Tap the name of an ability to read it.',
+      handCard:
+        'A card in hand, with the number of copies. The most expensive cards come first. Tap it to open all the cards of the mage.',
+      mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
+      discardMageCard: 'Discards a card from the hand.',
+      takeBack: 'Takes a discarded card back in hand.',
       nemesisTokens: 'The tokens of the nemesis. Tap them to show − and +, tap again to hide them.',
       nemesisCards:
         'The number of discarded nemesis cards. Opens the nemesis deck, the cards in play and the discard pile.',
@@ -301,6 +311,19 @@ export const en = {
     openBreach: 'Open',
     thisBreach: 'breach {breach}',
     destroyBreach: 'Destroy breach {breach}',
+    hand: 'Hand',
+    deck: 'Deck',
+    mageCards: 'Cards of {name}',
+    openMageCards: 'Cards of {name}, {n} in the deck',
+    emptyHand: 'No card in hand',
+    emptyMageDeck: 'Empty: the next draw turns the discard pile over.',
+    noMageDiscard: 'No card discarded yet',
+    drawCard: 'Draw a card',
+    refillHand: 'End of turn: draw up to {n} cards',
+    moveMageCard: {
+      discard: 'Discard',
+      takeBack: 'Take back in hand',
+    },
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',
     openDiscardPile: 'Nemesis cards, {n} discarded',
@@ -387,6 +410,14 @@ export const en = {
       open: '{name} opens breach {breach}',
       destroy: 'Breach {breach} of {name} is destroyed',
     },
+    moveMageCard: {
+      discard: '{name} discards {card}',
+      prep: '{name} preps {card}',
+      cast: '{name} casts {card}',
+      takeBack: '{name} takes {card} back in hand',
+    },
+    drawMageCard: '{name} draws a card',
+    refillHand: '{name} refills their hand',
     drawTurn: 'Turn drawn ({card})',
     choosePlayer: 'Wild card: {name} plays',
     showTurnCard: 'Turn order card shown ({card})',
@@ -419,6 +450,10 @@ export const en = {
   },
   settings: {
     title: 'Settings',
+    atTheTable: 'At the table',
+    mageCards: 'Hand and deck of the mages',
+    mageCardsHint:
+      'Shows the hand, the deck and the discard pile of each mage. Turn it off to only use your real cards.',
     bannedCards: 'Banned cards',
     noBannedCards: 'No banned cards. You can ban a card from the market of a drawn game.',
     unban: 'Allow',

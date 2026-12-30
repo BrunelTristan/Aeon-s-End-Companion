@@ -11,6 +11,7 @@ import { BreachList, BreachRow } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
+import { HandTiles } from './HandTiles';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketBand';
 import { NemesisDeckBar } from './NemesisDeckBar';
@@ -45,6 +46,7 @@ export function WideTable({
   onDiscardTop,
   onReturnCard,
   onOpenPower,
+  onOpenMageCards,
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
@@ -204,6 +206,7 @@ export function WideTable({
                 ) : (
                   <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
                 )}
+                <HandTiles seated={seated} onOpen={(cardId) => onOpenMageCards(seat, cardId)} />
               </li>
             );
           })}

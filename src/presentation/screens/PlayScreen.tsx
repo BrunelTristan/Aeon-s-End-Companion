@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
+import { MageCardsSheet } from '@presentation/components/play/MageCardsSheet';
 import { MarketSheet } from '@presentation/components/play/MarketSheet';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
 import { describeAction } from '@presentation/components/play/describeAction';
-import { countedPiles, turnMessage } from '@presentation/components/play/tableProps';
+import { countedPiles, seatedMages, turnMessage } from '@presentation/components/play/tableProps';
 import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
+import { useFindPlayerCard } from '@presentation/components/play/useFindPlayerCard';
 import { WideTable } from '@presentation/components/play/WideTable';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -32,9 +34,11 @@ export function PlayScreen() {
   const [marketCard, setMarketCard] = useState<number | null>(null);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
+  const [openCards, setOpenCards] = useState<{ seat: number; cardId?: string } | null>(null);
   const sideCard = battle?.sideDeck?.current ?? null;
   const cards = useCardsInPlay(battle?.nemesisCards ?? null, sideCard);
   const findCard = useFindNemesisCard();
+  const findPlayerCard = useFindPlayerCard();
   const localize = useLocalize();
   const openCard = cards.find(({ card }) => card.id === openCardId);
   const openPower = openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
@@ -53,6 +57,7 @@ export function PlayScreen() {
   const resolving = sideCard
     ? findCard(sideCard.cardId)
     : cards.find(({ status }) => status === 'current')?.card;
+  const openMage = seatedMages(setup, battle).find(({ seat }) => seat === openCards?.seat);
   const Table = wide ? WideTable : PhoneTable;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -80,12 +85,15 @@ export function PlayScreen() {
         onDiscardTop={actions.discardTopCard}
         onReturnCard={actions.returnCard}
         onOpenPower={setOpenPowerSeat}
+        onOpenMageCards={(seat, cardId) => setOpenCards({ seat, ...(cardId && { cardId }) })}
         onChangeMarketPile={actions.changeMarketPile}
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
         onOpenMarketCard={setMarketCard}
         lastAction={
-          pastAction ? describeAction(pastAction, battle, { setup, t, localize, findCard }) : null
+          pastAction
+            ? describeAction(pastAction, battle, { setup, t, localize, findCard, findPlayerCard })
+            : null
         }
         onUndo={actions.undo}
       />
@@ -125,6 +133,16 @@ export function PlayScreen() {
             battle.nemesisCards?.turn ? undefined : () => actions.discardCard(openCard.index)
           }
           onClose={() => setOpenCardId(null)}
+        />
+      )}
+      {openMage && (
+        <MageCardsSheet
+          seated={openMage}
+          firstCardId={openCards?.cardId}
+          onMoveMageCard={actions.moveMageCard}
+          onDrawMageCard={actions.drawMageCard}
+          onRefillHand={actions.refillHand}
+          onClose={() => setOpenCards(null)}
         />
       )}
       {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}

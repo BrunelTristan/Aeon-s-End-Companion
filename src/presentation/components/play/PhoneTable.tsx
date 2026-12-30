@@ -170,6 +170,7 @@ export function PhoneTable({
   onDiscardTop,
   onReturnCard,
   onOpenPower,
+  onOpenMageCards,
   onOpenMarket,
   lastAction,
   onUndo,
@@ -250,6 +251,7 @@ export function PhoneTable({
                   onActivatePower={onActivatePower}
                   onChangeBreach={onChangeBreach}
                   onOpenPower={() => onOpenPower(seat)}
+                  onOpenCards={(cardId) => onOpenMageCards(seat, cardId)}
                 />
               );
             })}

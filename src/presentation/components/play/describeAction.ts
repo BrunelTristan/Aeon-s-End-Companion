@@ -1,7 +1,9 @@
 import type { Battle } from '@domain/battle/Battle';
 import { countOf, type BattleCounter } from '@domain/battle/BattleAction';
 import type { PastAction } from '@domain/battle/BattleHistory';
+import { movedCard } from '@domain/battle/MageCards';
 import { currentCard } from '@domain/battle/NemesisPlay';
+import type { PlayerCard } from '@domain/catalog/PlayerCard';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import type { LocalizedText } from '@domain/shared/Language';
@@ -16,6 +18,7 @@ interface Names {
   t: Messages;
   localize: (text: LocalizedText) => string;
   findCard: (cardId: string) => NemesisCard | undefined;
+  findPlayerCard: (cardId: string) => PlayerCard | undefined;
 }
 
 /**
@@ -27,7 +30,7 @@ interface Names {
 export function describeAction(
   { action, before }: PastAction,
   battle: Battle,
-  { setup, t, localize, findCard }: Names,
+  { setup, t, localize, findCard, findPlayerCard }: Names,
 ): string {
   const words = t.lastAction;
   const named = (content: { readonly name: LocalizedText } | undefined): string =>
@@ -87,6 +90,19 @@ export function describeAction(
         name: mage(action.seat),
         breach: breachNumeral(action.index),
       });
+    case 'moveMageCard': {
+      const { seat, move, index } = action;
+      const cards = before.mages[seat]?.cards;
+      const cardId = cards && movedCard(cards, move, index);
+      return format(words.moveMageCard[move], {
+        name: mage(seat),
+        card: named(findPlayerCard(cardId ?? '')),
+      });
+    }
+    case 'drawMageCard':
+      return format(words.drawMageCard, { name: mage(action.seat) });
+    case 'refillHand':
+      return format(words.refillHand, { name: mage(action.seat) });
     case 'drawTurn':
       return turnCard(words.drawTurn, currentTurn(battle.turnOrder));
     case 'choosePlayer':

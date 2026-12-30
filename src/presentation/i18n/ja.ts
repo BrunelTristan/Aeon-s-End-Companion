@@ -50,7 +50,11 @@ export const ja: Messages = {
       },
       mages: {
         title: '魔術師',
-        text: '各魔術師の体力、チャージ、破孔はアプリで管理します。手札、デッキ、呪文はテーブルに置いたままです。破孔に書かれた数字は、エーテルでのコストです。',
+        text: '各魔術師の体力、チャージ、破孔はアプリで管理します。破孔に書かれた数字は、エーテルでのコストです。',
+      },
+      mageCards: {
+        title: '魔術師の手札とデッキ',
+        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札とドローができます。セット中の呪文と獲得したカードにはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
       },
       market: {
         title: 'サプライ',
@@ -68,6 +72,7 @@ export const ja: Messages = {
     groups: {
       everywhere: '共通',
       mages: '魔術師',
+      mageCards: '魔術師のカード',
       nemesis: 'ネメシス',
       piles: 'ターン順カードとネメシスカード',
       market: 'サプライ',
@@ -91,6 +96,11 @@ export const ja: Messages = {
       power:
         '能力のチャージがすべてたまると、＋の代わりに表示されます。チャージを使って能力を起動します。',
       ability: '能力の名前をタップすると、効果を読めます。',
+      handCard:
+        '手札のカードと枚数です。コストの高い順に並びます。タップすると、その魔術師のすべてのカードを開きます。',
+      mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
+      discardMageCard: '手札のカードを捨てます。',
+      takeBack: '捨て札のカードを手札に戻します。',
       nemesisTokens:
         'ネメシスのトークンです。タップすると−と＋が表示され、もう一度タップすると隠れます。',
       nemesisCards:
@@ -292,6 +302,19 @@ export const ja: Messages = {
     openBreach: '開放',
     thisBreach: '破孔{breach}',
     destroyBreach: '破孔{breach}を破壊',
+    hand: '手札',
+    deck: 'デッキ',
+    mageCards: '{name}のカード',
+    openMageCards: '{name}のカード、デッキ{n}枚',
+    emptyHand: '手札はありません',
+    emptyMageDeck: '空です。次に引くとき、捨て山を裏返してデッキにします。',
+    noMageDiscard: '捨て札はまだありません',
+    drawCard: 'カードを引く',
+    refillHand: 'ターン終了：{n}枚まで引く',
+    moveMageCard: {
+      discard: '捨てる',
+      takeBack: '手札に戻す',
+    },
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',
     openDiscardPile: 'ネメシスカード、捨て札{n}枚',
@@ -383,6 +406,14 @@ export const ja: Messages = {
       open: '{name}が破孔{breach}を開放',
       destroy: '{name}の破孔{breach}が破壊',
     },
+    moveMageCard: {
+      discard: '{name}が{card}を捨てる',
+      prep: '{name}が{card}をセット',
+      cast: '{name}が{card}をキャスト',
+      takeBack: '{name}が{card}を手札に戻す',
+    },
+    drawMageCard: '{name}がカードを引く',
+    refillHand: '{name}が手札を補充',
     drawTurn: '引いたターン（{card}）',
     choosePlayer: 'ワイルドカード：{name}の手番',
     showTurnCard: '見たターン順カード（{card}）',
@@ -416,6 +447,10 @@ export const ja: Messages = {
   },
   settings: {
     title: '設定',
+    atTheTable: 'プレイ中',
+    mageCards: '魔術師の手札とデッキ',
+    mageCardsHint:
+      '各魔術師の手札、デッキ、捨て山を表示します。実際のカードだけを使う場合はオフにしてください。',
     bannedCards: '使用禁止カード',
     noBannedCards:
       '使用禁止カードはありません。抽選したゲームのサプライで、カードを使用禁止にできます。',

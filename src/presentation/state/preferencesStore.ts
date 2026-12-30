@@ -15,6 +15,9 @@ export function localeFor(browserLanguage: string): Locale {
 interface PreferencesState {
   locale: Locale;
   setLocale: (locale: Locale) => void;
+  /** Whether the app shows the hand, the deck and the discard pile of the mages. */
+  mageCards: boolean;
+  setMageCards: (mageCards: boolean) => void;
 }
 
 /** UI preferences, kept in this browser only. */
@@ -23,6 +26,8 @@ export const usePreferencesStore = create<PreferencesState>()(
     (set) => ({
       locale: localeFor(navigator.language),
       setLocale: (locale) => set({ locale }),
+      mageCards: true,
+      setMageCards: (mageCards) => set({ mageCards }),
     }),
     { name: 'aec-preferences', version: 1 },
   ),

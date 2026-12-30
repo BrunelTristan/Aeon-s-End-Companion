@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { besideCostNameSize, tileNameSize } from './tileNameSize';
+import { besideCostNameSize, handNameSize, tileNameSize } from './tileNameSize';
 
 describe('tileNameSize', () => {
   it('keeps the regular size for names made of short words', () => {
@@ -28,5 +28,13 @@ describe('besideCostNameSize', () => {
     ['Accelerating Field', 'text-[11px]'],
   ])('fits the longest word of %s beside the cost', (name, size) => {
     expect(besideCostNameSize(name).split(' ')[0]).toBe(size);
+  });
+});
+
+describe('handNameSize', () => {
+  it('only shrinks a name with a very long word', () => {
+    expect(handNameSize('Transmogrifier')).toContain('text-[10px]');
+    expect(handNameSize('Garnet Shard')).toBe('');
+    expect(handNameSize('Amethyst-Scherbe')).toBe('');
   });
 });

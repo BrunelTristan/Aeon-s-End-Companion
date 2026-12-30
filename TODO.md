@@ -143,7 +143,7 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Final charge symbol: the lightning bolt (`ChargeIcon`) is a placeholder
   - [x] Breaches: focus, open or destroy it, with the usual costs; a breach focused this turn glows
   - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
-  - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell
+  - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell. The rules are ready (`MageCards`), only the buttons are missing
   - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
   - [ ] What an opened breach adds to a spell (+1 damage, Raven's Knowledge, …), and its special name
   - [ ] Breaches gained during the game: Dezmodia's Sigil breaches, Rhys's Artificial breaches, the Phoenix breach
@@ -153,7 +153,9 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Translations: progress of each box in [docs/EXPANSION_SUPPORT.md](docs/EXPANSION_SUPPORT.md)
   - [x] Starting hand and deck of every mage, with Crystal and Spark in every language
   - [ ] Number of copies of the side cards (facets, Rips, …)
-  - [ ] Show them in the app
+  - [x] Hand, deck and discard pile of each mage in the app, which Settings can turn off
+  - [ ] Gain a card from the market, and destroy a card
+  - [ ] Show the side cards in the app
 - [x] Undo history across all actions (the last 10)
 
 ### Setup

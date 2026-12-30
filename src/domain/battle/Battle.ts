@@ -1,6 +1,7 @@
 import type { NemesisTokenLimits } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import { PILE_SIZES } from '@domain/market/pileSizes';
+import { playerCards, type PlayerCardSource } from '@domain/catalog/PlayerCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import type { RandomSource } from '@domain/shared/RandomSource';
@@ -11,6 +12,14 @@ import {
   type TurnOrder,
 } from '@domain/turn-order/TurnOrder';
 import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachAction } from './Breach';
+import {
+  drawMageCard,
+  moveMageCard,
+  refillHand,
+  startMageCards,
+  type MageCardMove,
+  type MageCards,
+} from './MageCards';
 import { moveDeckCard, putOnDeck, showDeckCard } from './NemesisDeckMoves';
 import {
   changeCounter,
@@ -45,6 +54,7 @@ export interface MageState {
   readonly maxCharges: number;
   /** Breaches I to IV; null for one that the mage does not have. */
   readonly breaches: readonly (Breach | null)[];
+  readonly cards: MageCards;
 }
 
 /** The cards left in a market pile. */
@@ -110,6 +120,7 @@ export const startBattle = (
     charges: 0,
     maxCharges: mage.charges,
     breaches: mage.breaches.map(startBreach),
+    cards: startMageCards(mage),
   })),
   market: setup.market.map(({ card }) => ({
     count: PILE_SIZES[card.type],
@@ -271,13 +282,23 @@ export const moveBattleCard = (battle: Battle, from: number, to: number): Battle
 export const putBattleCardOnDeck = (battle: Battle, index: number): Battle =>
   withCards(battle, (play) => putOnDeck(play, index));
 
-/** Whether the catalogue still has every nemesis card of the game. */
+/** Whether the catalogue still has every card of the game. */
 export const knowsBattleCards = (
-  { nemesisCards, sideDeck }: Battle,
-  known: readonly Pick<NemesisCard, 'id'>[],
-): boolean =>
-  (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
-  (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId)));
+  { nemesisCards, sideDeck, mages }: Battle,
+  catalog: PlayerCardSource & { readonly nemesisCards: readonly Pick<NemesisCard, 'id'>[] },
+): boolean => {
+  const known = catalog.nemesisCards;
+  const ofPlayers = new Set(playerCards(catalog).map(({ id }) => id));
+  return (
+    (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
+    (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId))) &&
+    mages.every(({ cards }) =>
+      [...cards.hand, ...cards.deck, ...cards.discarded, ...cards.prepped].every((cardId) =>
+        ofPlayers.has(cardId),
+      ),
+    )
+  );
+};
 
 const changed = (value: number, change: number, max: number, min = 0): number =>
   Math.min(max, Math.max(min, value + change));
@@ -338,6 +359,26 @@ export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
 /** Uses a mage's power, which spends all its charges. Changes nothing while charges are missing. */
 export const activatePower = (battle: Battle, seat: number): Battle =>
   withMage(battle, seat, (mage) => (isPowerReady(mage) ? { ...mage, charges: 0 } : mage));
+
+const withMageCards = (
+  battle: Battle,
+  seat: number,
+  change: (cards: MageCards) => MageCards,
+): Battle => withMage(battle, seat, (mage) => ({ ...mage, cards: change(mage.cards) }));
+
+/** Moves a card of a mage, given its place in the hand, the prepped spells or the discard pile. */
+export const moveBattleMageCard = (
+  battle: Battle,
+  seat: number,
+  move: MageCardMove,
+  index: number,
+): Battle => withMageCards(battle, seat, (cards) => moveMageCard(cards, move, index));
+
+export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
+  withMageCards(battle, seat, drawMageCard);
+
+export const refillBattleHand = (battle: Battle, seat: number): Battle =>
+  withMageCards(battle, seat, refillHand);
 
 /** Focuses, opens or destroys a breach of a mage. Breach I has the index 0. */
 export const changeMageBreach = (

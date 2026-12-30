@@ -39,7 +39,8 @@ describe('HelpScreen', () => {
     await openHelp('phone');
     PHONE_ONLY.forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
     expect(screen.getByText(buttons.breach)).toBeInTheDocument();
-    expect(screen.getByText(holdHint)).toBeInTheDocument();
+    // Once for each group with such buttons: the mages' cards and the nemesis' ones.
+    expect(screen.getAllByText(holdHint)).toHaveLength(2);
     expect(screen.queryByText(buttons.marketCard)).not.toBeInTheDocument();
   });
 
@@ -49,9 +50,20 @@ describe('HelpScreen', () => {
   ] as const)('leaves them out on a $device, in full', async ({ device, breach, hint }) => {
     await openHelp(device);
     PHONE_ONLY.forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
-    [breach, hint, buttons.marketCard, buttons.ban, undoText].forEach((text) =>
+    screen.getAllByText(hint).forEach((text) => expect(text).toBeVisible());
+    [breach, buttons.marketCard, buttons.ban, undoText].forEach((text) =>
       expect(screen.getByText(text)).toBeVisible(),
     );
+  });
+
+  it('leaves the cards of the mages out once they are turned off', async () => {
+    renderApp({ at: 'help', mageCards: false });
+    await screen.findByRole('heading', { name: 'Help' });
+    [buttons.handCard, buttons.mageDeck, buttons.takeBack, en.help.topics.mageCards.text].forEach(
+      (text) => expect(screen.queryByText(text)).not.toBeInTheDocument(),
+    );
+    expect(screen.getByText(buttons.power)).toBeInTheDocument();
+    expect(screen.getAllByText(holdHint)).toHaveLength(1);
   });
 
   it('uses every text about a button', () => {

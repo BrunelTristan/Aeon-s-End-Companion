@@ -1,5 +1,6 @@
 import type { Battle, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
+import type { MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
@@ -40,6 +41,15 @@ export interface BreachActions {
   onChangeBreach: (seat: number, index: number, action: BreachAction) => void;
 }
 
+/** What the players can do with the cards of a mage, given their seat. */
+export interface MageCardActions {
+  /** Moves a card, given its place where it comes from. */
+  onMoveMageCard: (seat: number, move: MageCardMove, index: number) => void;
+  onDrawMageCard: (seat: number) => void;
+  /** Draws up to a full hand. */
+  onRefillHand: (seat: number) => void;
+}
+
 /** What the players can do with a market pile, given its place in the market. */
 export interface MarketActions {
   onChangeMarketPile: (index: number, change: number) => void;
@@ -56,6 +66,8 @@ export interface TableProps
   onOpenPile: () => void;
   /** Shows the text of a mage's power, given their seat. */
   onOpenPower: (seat: number) => void;
+  /** Shows the cards of a mage, given their seat, with one of the hand in full. */
+  onOpenMageCards: (seat: number, cardId?: string) => void;
   /** Shows the market piles. Only needed where they are not already. */
   onOpenMarket: () => void;
   /** Place of the market pile whose card is shown in full beside it, on a wide screen. */

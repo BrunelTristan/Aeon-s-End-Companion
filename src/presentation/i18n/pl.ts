@@ -54,7 +54,11 @@ export const pl: Messages = {
       },
       mages: {
         title: 'Magowie',
-        text: 'Zapisuj w aplikacji życie, Ładunki i Bramy każdego maga. Ręka, talia i Zaklęcia pozostają na stole. Liczby na Bramach to ich koszty w eterze.',
+        text: 'Zapisuj w aplikacji życie, Ładunki i Bramy każdego maga. Liczby na Bramach to ich koszty w eterze.',
+      },
+      mageCards: {
+        title: 'Ręka i talia magów',
+        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić lub dobrać kartę. Aplikacja nie zna jeszcze przygotowanych Zaklęć ani pozyskanych kart, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
       },
       market: {
         title: 'Rynek',
@@ -72,6 +76,7 @@ export const pl: Messages = {
     groups: {
       everywhere: 'Wszędzie',
       mages: 'Magowie',
+      mageCards: 'Karty magów',
       nemesis: 'Nemezis',
       piles: 'Karty tury i karty Nemezis',
       market: 'Rynek',
@@ -94,6 +99,11 @@ export const pl: Messages = {
       destroyBreach: 'Niszczy Bramę.',
       power: 'Zastępuje +, gdy zdolność ma wszystkie Ładunki: używa jej i zużywa Ładunki.',
       ability: 'Dotknij nazwy zdolności, aby ją przeczytać.',
+      handCard:
+        'Karta na ręce z liczbą kopii. Najdroższe karty są pierwsze. Dotknij jej, aby otworzyć wszystkie karty maga.',
+      mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
+      discardMageCard: 'Odrzuca kartę z ręki.',
+      takeBack: 'Bierze odrzuconą kartę z powrotem na rękę.',
       nemesisTokens:
         'Żetony Nemezis. Dotknij ich, aby pokazać − i +, dotknij ponownie, aby je ukryć.',
       nemesisCards:
@@ -297,6 +307,19 @@ export const pl: Messages = {
     openBreach: 'Otwórz',
     thisBreach: 'Brama {breach}',
     destroyBreach: 'Zniszcz Bramę {breach}',
+    hand: 'Ręka',
+    deck: 'Talia',
+    mageCards: 'Karty: {name}',
+    openMageCards: 'Karty: {name}, w talii: {n}',
+    emptyHand: 'Brak kart na ręce',
+    emptyMageDeck: 'Pusta: następne dobranie odwróci stos kart odrzuconych.',
+    noMageDiscard: 'Brak odrzuconych kart',
+    drawCard: 'Dobierz kartę',
+    refillHand: 'Koniec tury: dobierz do {n} kart',
+    moveMageCard: {
+      discard: 'Odrzuć',
+      takeBack: 'Weź z powrotem na rękę',
+    },
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',
     openDiscardPile: 'Karty Nemezis, odrzucone: {n}',
@@ -383,6 +406,14 @@ export const pl: Messages = {
       open: '{name} otwiera Bramę {breach}',
       destroy: '{name}: Brama {breach} zniszczona',
     },
+    moveMageCard: {
+      discard: '{name} odrzuca: {card}',
+      prep: '{name} przygotowuje: {card}',
+      cast: '{name} aktywuje: {card}',
+      takeBack: '{name} bierze na rękę: {card}',
+    },
+    drawMageCard: '{name} dobiera kartę',
+    refillHand: '{name} uzupełnia rękę',
     drawTurn: 'Dobrana tura ({card})',
     choosePlayer: 'Karta Jokera: gra {name}',
     showTurnCard: 'Odkryta karta tury ({card})',
@@ -415,6 +446,10 @@ export const pl: Messages = {
   },
   settings: {
     title: 'Ustawienia',
+    atTheTable: 'Przy stole',
+    mageCards: 'Ręka i talia magów',
+    mageCardsHint:
+      'Pokazuje rękę, talię i stos kart odrzuconych każdego maga. Wyłącz, aby używać tylko prawdziwych kart.',
     bannedCards: 'Zablokowane karty',
     noBannedCards: 'Brak zablokowanych kart. Kartę możesz zablokować na rynku wylosowanej gry.',
     unban: 'Dopuść',

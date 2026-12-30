@@ -26,3 +26,7 @@ export function besideCostNameSize(name: string): string {
   if (longestWord >= 10) return 'text-xs wide:max-[1099px]:text-[13px]';
   return 'text-[13px]';
 }
+
+/** The same for the hand of a mage on a wide screen, whose tiles are the smallest. */
+export const handNameSize = (name: string): string =>
+  longestWordOf(name) >= 12 ? 'wide:text-[10px] wide:tracking-tighter' : '';

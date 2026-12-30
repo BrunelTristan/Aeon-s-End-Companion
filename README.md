@@ -19,16 +19,16 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 [What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Your language](#in-your-language) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
-<img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages and the market on one screen" />
+<img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages with their hands, and the market" />
 
 </div>
 
 ## From the shelf to the last breach
 
-|                                                             1. Pick your boxes                                                              |                                                             2. Draw the game                                                              |                                                                    3. Face the nemesis                                                                     |                                                                  4. Fight back                                                                  |
-| :-----------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/images/phone-collection.webp" width="170" alt="Phone settings screen: the language, then the boxes you own, wave by wave" /> | <img src="docs/images/phone-drawn-game.webp" width="170" alt="Phone screen of a drawn game: nemesis, four mages and nine market cards" /> | <img src="docs/images/phone-nemesis-turn.webp" width="170" alt="Phone screen of the nemesis turn, with one minion highlighted and a new card to reveal" /> | <img src="docs/images/phone-player-turn.webp" width="170" alt="Phone screen of a player's turn, with the life, charges and breaches of Mist" /> |
-|                                                  Once. The app remembers your collection.                                                   |                                            Nemesis, mages and market: random, or your choice.                                             |                                                    The app draws the cards and takes you through them.                                                     |                                                    Life, charges and breaches, one tap away.                                                    |
+|                                                                                 1. Pick your boxes                                                                                 |                                                             2. Draw the game                                                              |                                                                    3. Face the nemesis                                                                     |                                                                     4. Fight back                                                                     |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/images/phone-collection.webp" width="170" alt="Phone settings screen: the language, the option for the cards of the mages, then the boxes you own, wave by wave" /> | <img src="docs/images/phone-drawn-game.webp" width="170" alt="Phone screen of a drawn game: nemesis, four mages and nine market cards" /> | <img src="docs/images/phone-nemesis-turn.webp" width="170" alt="Phone screen of the nemesis turn, with one minion highlighted and a new card to reveal" /> | <img src="docs/images/phone-player-turn.webp" width="170" alt="Phone screen of a player's turn, with the life, charges, breaches and hand of Mist" /> |
+|                                                                      Once. The app remembers your collection.                                                                      |                                            Nemesis, mages and market: random, or your choice.                                             |                                                    The app draws the cards and takes you through them.                                                     |                                                   Life, charges, breaches and cards, one tap away.                                                    |
 
 ### Ready to play in a few taps
 
@@ -46,10 +46,11 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 - **Whose turn is it?** The turn order deck is drawn and reshuffled for you.
 - **Everything that changes is counted**: Gravehold, nemesis, minions, mages, charges, breaches and market piles.
+- **Your hand and your deck too.** Each mage starts with their own cards; discard and draw in the app, or turn this off in Settings.
 - **A wrong tap?** Undo the last 10 actions, one by one; the button tells you what each one was.
 - **Stop whenever you like.** The game is saved at every tap; continue it later on the same device.
 
-You keep the best part in your hands: your cards, your deck and your spells stay on the table.
+Keep your real cards on the table too: the app does not know your prepped spells nor the cards you gain yet.
 
 ## Every box, from wave 1 to wave 9
 

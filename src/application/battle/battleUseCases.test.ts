@@ -186,4 +186,20 @@ describe('battle use cases', () => {
       28,
     );
   });
+
+  it('moves, draws and refills the cards of one mage only', async () => {
+    const { dependencies, battle } = await startedGame();
+    const discarded = dependencies.moveMageCard.execute(battle, 0, 'discard', 0);
+    expect(discarded.mages[0]?.cards.hand).toHaveLength(4);
+    expect(discarded.mages[0]?.cards.discarded).toEqual(['Crystal']);
+    expect(discarded.mages[1]).toEqual(battle.mages[1]);
+
+    const prepped = dependencies.moveMageCard.execute(discarded, 0, 'prep', 3);
+    expect(prepped.mages[0]?.cards.prepped).toEqual(['Spark']);
+    expect(dependencies.drawMageCard.execute(prepped, 0).mages[0]?.cards.hand).toHaveLength(4);
+    const full = dependencies.refillHand.execute(prepped, 0);
+    expect(full.mages[0]?.cards.hand).toHaveLength(5);
+    expect(full.mages[0]?.cards.deck).toHaveLength(3);
+    expect(full.mages[1]).toEqual(battle.mages[1]);
+  });
 });

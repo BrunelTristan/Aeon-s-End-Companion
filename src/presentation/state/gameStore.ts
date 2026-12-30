@@ -68,7 +68,7 @@ export const useGameStore = create<GameState>()(
           try {
             const restored = restoreGameSetup(saved, catalog);
             // The cards are the same during the whole game, so this holds for its history too.
-            const playable = restored && battle && knowsBattleCards(battle, catalog.nemesisCards);
+            const playable = restored && battle && knowsBattleCards(battle, catalog);
             const kept = playable ? { battle, pastActions } : { battle: null, pastActions: [] };
             return { setup: restored, saved: null, ...kept };
           } catch {
@@ -83,7 +83,7 @@ export const useGameStore = create<GameState>()(
     {
       name: 'aec-game',
       // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
-      version: 16,
+      version: 17,
       storage: createJSONStorage(() => localStorage),
       partialize: ({ setup, saved, battle, pastActions }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,

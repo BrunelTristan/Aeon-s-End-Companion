@@ -1,6 +1,7 @@
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import type { Battle, LifeTarget } from './Battle';
 import type { BreachAction } from './Breach';
+import type { MageCardMove } from './MageCards';
 import type { CardCounter } from './NemesisPlay';
 
 /** A number that the players change one by one. Seats and places are indexes. */
@@ -23,6 +24,14 @@ export type BattleAction =
       readonly index: number;
       readonly action: BreachAction;
     }
+  | {
+      readonly kind: 'moveMageCard';
+      readonly seat: number;
+      readonly move: MageCardMove;
+      readonly index: number;
+    }
+  | { readonly kind: 'drawMageCard'; readonly seat: number }
+  | { readonly kind: 'refillHand'; readonly seat: number }
   | { readonly kind: 'drawTurn' }
   | { readonly kind: 'choosePlayer'; readonly seat: number }
   | { readonly kind: 'showTurnCards'; readonly which: number | 'all' }

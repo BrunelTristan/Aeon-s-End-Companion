@@ -223,6 +223,20 @@ export const CardsIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** Discarding a card of a mage. Not the symbol of a destroyed breach: a destroyed card is gone. */
+export const DiscardIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
+  </Icon>
+);
+
+/** Cards held in hand. */
+export const HandIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="m3.5 8.5 4.6-1.7 4.3 11.8-4.6 1.7zM10.5 5h5.2v11.5M17.8 7l3 1.1-3.6 10" />
+  </Icon>
+);
+
 export const EyeIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>
     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />

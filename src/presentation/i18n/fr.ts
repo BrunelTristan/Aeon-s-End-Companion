@@ -49,7 +49,11 @@ export const fr: Messages = {
       },
       mages: {
         title: 'Mages',
-        text: "Tenez à jour les points de vie, les charges et les brèches de chaque mage dans l'application. Votre main, votre paquet et vos sorts restent sur la table. Les nombres sur les brèches sont leurs coûts en éther.",
+        text: "Tenez à jour les points de vie, les charges et les brèches de chaque mage dans l'application. Les nombres sur les brèches sont leurs coûts en éther.",
+      },
+      mageCards: {
+        title: 'Main et pioche des mages',
+        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser ou piocher. L'application ne connaît pas encore les sorts préparés ni les cartes acquises : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
       },
       market: {
         title: 'Marché',
@@ -67,6 +71,7 @@ export const fr: Messages = {
     groups: {
       everywhere: 'Partout',
       mages: 'Mages',
+      mageCards: 'Cartes des mages',
       nemesis: 'Némésis',
       piles: 'Ordre du tour et cartes de la némésis',
       market: 'Marché',
@@ -90,6 +95,11 @@ export const fr: Messages = {
       power:
         'Remplace + quand la capacité a toutes ses charges : active la capacité et les dépense.',
       ability: "Touchez le nom d'une capacité pour la lire.",
+      handCard:
+        "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage.",
+      mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
+      discardMageCard: 'Défausse une carte de la main.',
+      takeBack: 'Reprend en main une carte défaussée.',
       nemesisTokens:
         'Les jetons de la némésis. Touchez-les pour voir − et +, touchez encore pour les cacher.',
       nemesisCards:
@@ -293,6 +303,19 @@ export const fr: Messages = {
     openBreach: 'Ouvrir',
     thisBreach: 'la brèche {breach}',
     destroyBreach: 'Détruire la brèche {breach}',
+    hand: 'Main',
+    deck: 'Pioche',
+    mageCards: 'Cartes de {name}',
+    openMageCards: 'Cartes de {name}, {n} dans la pioche',
+    emptyHand: 'Aucune carte en main',
+    emptyMageDeck: 'Vide : la prochaine pioche retourne la défausse.',
+    noMageDiscard: 'Aucune carte défaussée',
+    drawCard: 'Piocher une carte',
+    refillHand: "Fin du tour : piocher jusqu'à {n} cartes",
+    moveMageCard: {
+      discard: 'Défausser',
+      takeBack: 'Reprendre en main',
+    },
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',
     openDiscardPile: 'Cartes de la némésis, {n} dans la défausse',
@@ -384,6 +407,14 @@ export const fr: Messages = {
       open: '{name} ouvre la brèche {breach}',
       destroy: '{name} : brèche {breach} détruite',
     },
+    moveMageCard: {
+      discard: '{name} défausse {card}',
+      prep: '{name} prépare {card}',
+      cast: '{name} lance {card}',
+      takeBack: '{name} reprend {card} en main',
+    },
+    drawMageCard: '{name} pioche une carte',
+    refillHand: '{name} complète sa main',
     drawTurn: 'Tour tiré ({card})',
     choosePlayer: 'Carte joker : {name} joue',
     showTurnCard: "Carte de l'ordre du tour vue ({card})",
@@ -416,6 +447,10 @@ export const fr: Messages = {
   },
   settings: {
     title: 'Réglages',
+    atTheTable: 'À la table',
+    mageCards: 'Main et pioche des mages',
+    mageCardsHint:
+      'Affiche la main, la pioche et la défausse de chaque mage. Désactivez cette option pour utiliser seulement vos vraies cartes.',
     bannedCards: 'Cartes bannies',
     noBannedCards:
       "Aucune carte bannie. Vous pouvez bannir une carte depuis le marché d'une partie tirée.",

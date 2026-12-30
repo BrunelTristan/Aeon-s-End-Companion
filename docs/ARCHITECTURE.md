@@ -39,7 +39,8 @@ src/
                      effects do to the draw and discard piles
     battle/          Battle: life totals, charges; Breach: positions and costs; NemesisDeck;
                      NemesisPlay: cards in play and the steps of the nemesis turn;
-                     NemesisDeckMoves: what the players' cards do to the nemesis deck
+                     NemesisDeckMoves: what the players' cards do to the nemesis deck;
+                     MageCards: hand, deck, discard pile and prepped spells of a mage;
                      BattleHistory: the last states of the game, to undo the actions
                      (end of game: M6)
   application/

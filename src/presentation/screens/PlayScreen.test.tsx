@@ -18,9 +18,14 @@ import { setScreen, setWideScreen } from '../../test/wideScreen';
 const click = async (name: string | RegExp) =>
   userEvent.click(await screen.findByRole('button', { name }));
 
-const startGame = async ({ players = 2, wide = false, catalog = testCatalog() } = {}) => {
+const startGame = async ({
+  players = 2,
+  wide = false,
+  mageCards = true,
+  catalog = testCatalog(),
+} = {}) => {
   setWideScreen(wide);
-  const test = renderApp({ at: 'prepare', catalog });
+  const test = renderApp({ at: 'prepare', mageCards, catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
   await click('Draw the game');
@@ -1447,6 +1452,115 @@ describe('PlayScreen', () => {
       await press(/^Breach III:/);
       await press('Destroy breach III');
       expect(battle().mages[0]?.breaches[2]?.destroyed).toBe(true);
+    });
+  });
+
+  describe('cards of the mages', () => {
+    const cardsOf = (seat: number) => battle().mages[seat]!.cards;
+    const sheet = () => within(screen.getByRole('dialog'));
+    const section = (name: string) => within(sheet().getByRole('region', { name }));
+    const deckButtons = () => screen.getAllByRole('button', { name: /^Cards of .+ in the deck$/ });
+
+    /** Opens the first mage of the phone, whose hand is only shown then. */
+    const openFirstMage = async () => {
+      const [line] = mages().getAllByRole('button', { expanded: false });
+      await userEvent.click(line as HTMLElement);
+    };
+
+    it('shows the hand of the open mage by name on a phone, with the deck as an icon', async () => {
+      await startGame();
+      expect(screen.queryByRole('list', { name: 'Hand' })).toBeNull();
+      await openFirstMage();
+      const hand = within(screen.getByRole('list', { name: 'Hand' }));
+      expect(hand.getAllByRole('button').map(({ textContent }) => textContent.trim())).toEqual([
+        'Spark',
+        '4 Crystal',
+      ]);
+      expect(deckButtons()).toHaveLength(1);
+      expect(deckButtons()[0]).toHaveTextContent(/^$/);
+    });
+
+    it('shows the hand of every mage on a wide screen, with the size of their deck', async () => {
+      await startGame({ wide: true });
+      expect(screen.getAllByRole('list', { name: 'Hand' })).toHaveLength(2);
+      expect(deckButtons().map(({ textContent }) => textContent)).toEqual(['5', '5']);
+    });
+
+    it('opens the card that was tapped, with its text', async () => {
+      await startGame();
+      await openFirstMage();
+      await click('Spark');
+      expect(sheet().getByRole('button', { name: /^Spark/ })).toHaveAttribute(
+        'aria-expanded',
+        'true',
+      );
+      expect(sheet().getByText(/Deal 1 damage/)).toBeInTheDocument();
+      await userEvent.click(sheet().getByRole('button', { name: /^Crystal/ }));
+      expect(sheet().queryByText(/Deal 1 damage/)).toBeNull();
+      expect(sheet().getByText(/^Gain/)).toBeInTheDocument();
+    });
+
+    it('plays a turn: discards, then draws up to 5 cards', async () => {
+      await startGame({ wide: true });
+      await userEvent.click(deckButtons()[0]!);
+      const refill = sheet().getByRole('button', { name: 'End of turn: draw up to 5 cards' });
+      expect(refill).toBeDisabled();
+
+      await click('Discard: Spark');
+      for (let left = 4; left > 0; left -= 1) await click('Discard: Crystal');
+      expect(section('Hand').getByText('No card in hand')).toBeInTheDocument();
+      expect(section('Discard pile').getAllByRole('listitem')).toHaveLength(5);
+
+      await userEvent.click(refill);
+      expect(cardsOf(0)).toMatchObject({ deck: [], hand: { length: 5 } });
+      expect(section('Deck').getByText(/turns the discard pile over/)).toBeInTheDocument();
+
+      await click('Take back in hand: Spark');
+      expect(cardsOf(0).hand).toHaveLength(6);
+      await click('Draw a card');
+      expect(cardsOf(0)).toMatchObject({ discarded: [], hand: { length: 7 } });
+    });
+
+    it('does not offer to prep a spell, which the breaches cannot show yet', async () => {
+      await startGame({ wide: true });
+      await userEvent.click(deckButtons()[0]!);
+      expect(sheet().queryByRole('button', { name: /^Prep/ })).toBeNull();
+      expect(sheet().queryByText('Prepped spells')).toBeNull();
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('never shows them on %s once they are turned off', async (_, wide) => {
+      await startGame({ wide, mageCards: false });
+      if (!wide) await openFirstMage();
+      expect(screen.getAllByRole('list', { name: 'Breaches' }).length).toBeGreaterThan(0);
+      expect(screen.queryByRole('list', { name: 'Hand' })).toBeNull();
+      expect(screen.queryByRole('button', { name: /in the deck$/ })).toBeNull();
+    });
+
+    it('hides the discarded cards of the same type on a phone, until asked', async () => {
+      await startGame();
+      await openFirstMage();
+      await userEvent.click(deckButtons()[0]!);
+      for (let left = 4; left > 0; left -= 1) await click('Discard: Crystal');
+      const takeBack = () =>
+        section('Discard pile').getAllByRole('button', { name: 'Take back in hand: Crystal' });
+      expect(takeBack()).toHaveLength(1);
+      const [showAll] = section('Discard pile').getAllByRole('button', { name: /3/ });
+      await userEvent.click(showAll as HTMLElement);
+      expect(takeBack()).toHaveLength(4);
+    });
+
+    it('can be undone', async () => {
+      await startGame({ wide: true });
+      const start = battle();
+      await userEvent.click(deckButtons()[1]!);
+      await click('Discard: Spark');
+      await userEvent.keyboard('{Escape}');
+      expect(battle()).not.toEqual(start);
+      await click(/^Undo: .+ discards Spark$/);
+      expect(battle()).toEqual(start);
     });
   });
 

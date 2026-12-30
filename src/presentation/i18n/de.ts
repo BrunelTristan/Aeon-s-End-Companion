@@ -53,7 +53,11 @@ export const de: Messages = {
       },
       mages: {
         title: 'Magier',
-        text: 'Halte Leben, Energie und Risse jedes Magiers in der App aktuell. Deine Hand, dein Deck und deine Zauber bleiben auf dem Tisch. Die Zahlen auf den Rissen sind ihre Kosten in Aetherium.',
+        text: 'Halte Leben, Energie und Risse jedes Magiers in der App aktuell. Die Zahlen auf den Rissen sind ihre Kosten in Aetherium.',
+      },
+      mageCards: {
+        title: 'Hand und Deck der Magier',
+        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen oder zu ziehen. Die App kennt gebundene Zauber und erworbene Karten noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
       },
       market: {
         title: 'Markt',
@@ -71,6 +75,7 @@ export const de: Messages = {
     groups: {
       everywhere: 'Überall',
       mages: 'Magier',
+      mageCards: 'Karten der Magier',
       nemesis: 'Erzfeind',
       piles: 'Reihenfolge- und Erzfeind-Karten',
       market: 'Markt',
@@ -95,6 +100,11 @@ export const de: Messages = {
       power:
         'Ersetzt +, wenn die Fähigkeit ihre volle Energie hat: setzt sie ein und verbraucht die Energie.',
       ability: 'Tippe auf den Namen einer Fähigkeit, um sie zu lesen.',
+      handCard:
+        'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen.',
+      mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
+      discardMageCard: 'Wirft eine Karte aus der Hand ab.',
+      takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
       nemesisTokens:
         'Die Marker des Erzfeindes. Tippe darauf, um − und + zu zeigen, und erneut, um sie auszublenden.',
       nemesisCards:
@@ -298,6 +308,19 @@ export const de: Messages = {
     openBreach: 'Aktivieren',
     thisBreach: 'Riss {breach}',
     destroyBreach: 'Riss {breach} zerstören',
+    hand: 'Hand',
+    deck: 'Deck',
+    mageCards: 'Karten von {name}',
+    openMageCards: 'Karten von {name}, {n} im Deck',
+    emptyHand: 'Keine Karte auf der Hand',
+    emptyMageDeck: 'Leer: Beim nächsten Ziehen wird der Ablagestapel umgedreht.',
+    noMageDiscard: 'Noch keine Karte abgeworfen',
+    drawCard: 'Karte ziehen',
+    refillHand: 'Zugende: auf {n} Karten nachziehen',
+    moveMageCard: {
+      discard: 'Abwerfen',
+      takeBack: 'Zurück auf die Hand',
+    },
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',
     openDiscardPile: 'Erzfeind-Karten, {n} abgeworfen',
@@ -383,6 +406,14 @@ export const de: Messages = {
       open: '{name} aktiviert Riss {breach}',
       destroy: '{name}: Riss {breach} zerstört',
     },
+    moveMageCard: {
+      discard: '{name} wirft {card} ab',
+      prep: '{name} bindet {card}',
+      cast: '{name} wirkt {card}',
+      takeBack: '{name} nimmt {card} zurück auf die Hand',
+    },
+    drawMageCard: '{name} zieht eine Karte',
+    refillHand: '{name} füllt die Hand auf',
     drawTurn: 'Gezogener Zug ({card})',
     choosePlayer: 'Jokerkarte: {name} ist am Zug',
     showTurnCard: 'Reihenfolgekarte aufgedeckt ({card})',
@@ -415,6 +446,10 @@ export const de: Messages = {
   },
   settings: {
     title: 'Einstellungen',
+    atTheTable: 'Am Tisch',
+    mageCards: 'Hand und Deck der Magier',
+    mageCardsHint:
+      'Zeigt die Hand, das Deck und den Ablagestapel jedes Magiers. Schalte es aus, um nur deine echten Karten zu benutzen.',
     bannedCards: 'Gesperrte Karten',
     noBannedCards:
       'Keine gesperrten Karten. Du kannst eine Karte im Markt einer ausgelosten Partie sperren.',

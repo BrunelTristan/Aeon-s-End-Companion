@@ -8,6 +8,7 @@ import { BreachRow, CompactBreaches } from './Breaches';
 import { ChargeBox } from './ChargeBox';
 import { Charges } from './Charges';
 import { CounterBox } from './CounterBox';
+import { HandTiles } from './HandTiles';
 import { PlayerNumber } from './PlayerNumber';
 import { PowerButton } from './PowerButton';
 import type { BreachActions, PowerActions, SeatedMage } from './tableProps';
@@ -23,6 +24,8 @@ interface PhoneMageProps extends PowerActions, BreachActions {
   onChangeLife: (change: number) => void;
   /** Shows the text of the mage's power. */
   onOpenPower: () => void;
+  /** Shows the cards of the mage, with one of the hand in full. */
+  onOpenCards: (cardId?: string) => void;
 }
 
 /**
@@ -36,6 +39,7 @@ export function PhoneMage({
   onToggle,
   onChangeLife,
   onOpenPower,
+  onOpenCards,
   onChangeBreach,
   ...powerActions
 }: PhoneMageProps) {
@@ -120,6 +124,7 @@ export function PhoneMage({
             <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
           <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
+          <HandTiles seated={seated} onOpen={onOpenCards} />
         </>
       )}
     </li>

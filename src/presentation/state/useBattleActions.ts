@@ -3,6 +3,7 @@ import type { Battle, LifeTarget } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
+import type { MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
@@ -26,6 +27,9 @@ export function useBattleActions() {
     changeCharges,
     activatePower,
     changeBreach,
+    moveMageCard,
+    drawMageCard,
+    refillHand,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,
@@ -93,6 +97,14 @@ export function useBattleActions() {
         act({ kind: 'changeBreach', seat, index, action }, (battle) =>
           changeBreach.execute(battle, seat, index, action),
         ),
+      moveMageCard: (seat: number, move: MageCardMove, index: number) =>
+        act({ kind: 'moveMageCard', seat, move, index }, (battle) =>
+          moveMageCard.execute(battle, seat, move, index),
+        ),
+      drawMageCard: (seat: number) =>
+        act({ kind: 'drawMageCard', seat }, (battle) => drawMageCard.execute(battle, seat)),
+      refillHand: (seat: number) =>
+        act({ kind: 'refillHand', seat }, (battle) => refillHand.execute(battle, seat)),
       nextCard: () => act({ kind: 'nextCard' }, (battle) => resolveNemesisCard.execute(battle)),
       changeCard: (index: number, counter: CardCounter, change: number) =>
         count({ of: 'card', index, counter }, (battle) =>
@@ -130,6 +142,9 @@ export function useBattleActions() {
     changeCharges,
     activatePower,
     changeBreach,
+    moveMageCard,
+    drawMageCard,
+    refillHand,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,

@@ -1,5 +1,3 @@
-import type { CardInPlay } from '@domain/battle/NemesisPlay';
-
 /** A card to show, or how many cards are hidden at this place. */
 export type PileEntry<T> = { readonly card: T } | { readonly hidden: number };
 
@@ -8,11 +6,11 @@ export type PileEntry<T> = { readonly card: T } | { readonly hidden: number };
  *
  * @param cards the most recent card first
  */
-export function collapsePile<T extends { readonly type: CardInPlay['type'] }>(
+export function collapsePile<T extends { readonly type: string }>(
   cards: readonly T[],
 ): PileEntry<T>[] {
   const entries: PileEntry<T>[] = [];
-  const seen = new Set<CardInPlay['type']>();
+  const seen = new Set<string>();
   let hidden = 0;
   for (const card of cards) {
     if (seen.has(card.type)) {

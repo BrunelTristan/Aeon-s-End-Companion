@@ -219,7 +219,9 @@ describe('SideDeck', () => {
 
   it('knows whether the catalogue still has its side cards', () => {
     const battle = battleWith([CLEAVE], 1);
-    expect(knowsBattleCards(battle, [CLEAVE, ...SIDE_CARDS])).toBe(true);
-    expect(knowsBattleCards(battle, [CLEAVE])).toBe(false);
+    expect(knowsBattleCards(battle, testCatalog({ nemesisCards: [CLEAVE, ...SIDE_CARDS] }))).toBe(
+      true,
+    );
+    expect(knowsBattleCards(battle, testCatalog({ nemesisCards: [CLEAVE] }))).toBe(false);
   });
 });

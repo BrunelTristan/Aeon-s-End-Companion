@@ -7,14 +7,17 @@ import { navigate, type Route } from '@presentation/navigation/router';
 import { usePreferencesStore, type Locale } from '@presentation/state/preferencesStore';
 import { createTestDependencies } from './testDependencies';
 
-type Options = Parameters<typeof createTestDependencies>[0] & { locale?: Locale };
+type Options = Parameters<typeof createTestDependencies>[0] & {
+  locale?: Locale;
+  mageCards?: boolean;
+};
 
-/** Renders a component with real use cases over in-memory ports, in English unless told otherwise. */
+/** Renders a component with real use cases over in-memory ports, in English with every option on unless told otherwise. */
 export function renderWithDependencies(
   ui: ReactElement,
-  { locale = 'en', ...options }: Options = {},
+  { locale = 'en', mageCards = true, ...options }: Options = {},
 ) {
-  usePreferencesStore.setState({ locale });
+  usePreferencesStore.setState({ locale, mageCards });
   const test = createTestDependencies(options);
   render(<DependenciesProvider dependencies={test.dependencies}>{ui}</DependenciesProvider>);
   return test;

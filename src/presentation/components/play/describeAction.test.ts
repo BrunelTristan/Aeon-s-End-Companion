@@ -9,6 +9,7 @@ import {
   discardBattleCard,
   discardTopBattleCard,
   drawBattleTurn,
+  moveBattleMageCard,
   putBattleCardOnDeck,
   resolveBattleCard,
   returnBattleCard,
@@ -54,6 +55,7 @@ const say = (action: BattleAction, change: (battle: Battle) => Battle, before = 
     t: en,
     localize: (text) => text.en,
     findCard: (id) => cards.find((found) => found.id === id),
+    findPlayerCard: (id) => ({ ...card(id, 'gem', 0), name: { en: `the ${id}` } }),
   });
 /** For the actions whose words do not depend on what they change. */
 const same = (battle: Battle) => battle;
@@ -170,5 +172,21 @@ describe('describeAction', () => {
     expect(
       say({ kind: 'putOnDeck', index: 0 }, (battle) => putBattleCardOnDeck(battle, 0), later),
     ).toBe('Nemesis card put on top of the deck (Drone)');
+  });
+
+  it('says which card a mage played, and never which one they draw', () => {
+    const discard = { kind: 'moveMageCard', seat: 0, move: 'discard', index: 0 } as const;
+    expect(say(discard, same)).toBe('Brama discards the Crystal');
+    const discarded = moveBattleMageCard(start, 0, 'discard', 0);
+    expect(say({ ...discard, move: 'takeBack' }, same, discarded)).toBe(
+      'Brama takes the Crystal back in hand',
+    );
+    expect(say({ ...discard, seat: 1, move: 'prep', index: 4 }, same)).toBe(
+      'Xaxos preps the Spark',
+    );
+    const prepped = moveBattleMageCard(start, 1, 'prep', 4);
+    expect(say({ ...discard, seat: 1, move: 'cast' }, same, prepped)).toBe('Xaxos casts the Spark');
+    expect(say({ kind: 'drawMageCard', seat: 0 }, same)).toBe('Brama draws a card');
+    expect(say({ kind: 'refillHand', seat: 1 }, same)).toBe('Xaxos refills their hand');
   });
 });

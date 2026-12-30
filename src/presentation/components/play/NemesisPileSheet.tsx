@@ -13,7 +13,7 @@ interface NemesisPileSheetProps
   onClose: () => void;
 }
 
-/** Every nemesis card: the deck, the cards in play that can go back on it or be discarded, then the discard pile. */
+/** Every nemesis card: the deck, the cards in play, then the discard pile. */
 export function NemesisPileSheet({
   play,
   onShowCard,

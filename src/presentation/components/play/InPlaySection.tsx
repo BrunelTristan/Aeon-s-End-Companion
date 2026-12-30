@@ -18,7 +18,10 @@ interface InPlaySectionProps
   onToggle: (cardId: string) => void;
 }
 
-/** The nemesis cards in play that can go back on the deck or be discarded. Nothing when there is none. */
+/**
+ * Every nemesis card in play, with what the players' cards can do to it now. Nothing when there is
+ * none. The attack of an empty deck is no card.
+ */
 export function InPlaySection({
   play,
   openId,
@@ -28,9 +31,10 @@ export function InPlaySection({
 }: InPlaySectionProps) {
   const t = useMessages();
   const localize = useLocalize();
-  const cards = useCardsInPlay(play).filter(
-    ({ index }) => canPutOnDeck(play, index) || canDiscard(play, index),
-  );
+  const cards = useCardsInPlay(play).flatMap((seen) => {
+    const tier = printedCard(play, seen.card.id)?.tier;
+    return tier ? [{ ...seen, tier }] : [];
+  });
   if (cards.length === 0) return null;
 
   return (
@@ -40,44 +44,41 @@ export function InPlaySection({
     >
       <PileTitle count={cards.length}>{t.play.inPlay}</PileTitle>
       <ol>
-        {cards.map(({ index, card, state, justRevealed }) => {
-          const tier = printedCard(play, card.id)?.tier;
+        {cards.map(({ index, card, state, tier, justRevealed }) => {
           const name = localize(card.name);
           return (
-            tier && (
-              <PileCardItem
-                key={card.id}
-                card={card}
-                state={state}
-                tier={tier}
-                place=""
-                isEnd={false}
-                counted
-                justRevealed={justRevealed}
-                open={openId === card.id}
-                onToggle={() => onToggle(card.id)}
-                actions={
-                  <>
-                    {canPutOnDeck(play, index) && (
-                      <IconButton
-                        tooltip={t.play.putOnDeck}
-                        label={format(t.play.cardAction, { action: t.play.putOnDeck, card: name })}
-                        icon={<PileTopIcon />}
-                        onClick={() => onPutOnDeck(index)}
-                      />
-                    )}
-                    {canDiscard(play, index) && (
-                      <IconButton
-                        tooltip={t.play.discardCard}
-                        label={format(t.play.discardNamed, { name })}
-                        icon={<DestroyIcon />}
-                        onClick={() => onDiscardCard(index)}
-                      />
-                    )}
-                  </>
-                }
-              />
-            )
+            <PileCardItem
+              key={card.id}
+              card={card}
+              state={state}
+              tier={tier}
+              place=""
+              isEnd={false}
+              counted
+              justRevealed={justRevealed}
+              open={openId === card.id}
+              onToggle={() => onToggle(card.id)}
+              actions={
+                <>
+                  {canPutOnDeck(play, index) && (
+                    <IconButton
+                      tooltip={t.play.putOnDeck}
+                      label={format(t.play.cardAction, { action: t.play.putOnDeck, card: name })}
+                      icon={<PileTopIcon />}
+                      onClick={() => onPutOnDeck(index)}
+                    />
+                  )}
+                  {canDiscard(play, index) && (
+                    <IconButton
+                      tooltip={t.play.discardCard}
+                      label={format(t.play.discardNamed, { name })}
+                      icon={<DestroyIcon />}
+                      onClick={() => onDiscardCard(index)}
+                    />
+                  )}
+                </>
+              }
+            />
           );
         })}
       </ol>

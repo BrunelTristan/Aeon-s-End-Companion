@@ -1091,8 +1091,26 @@ describe('PlayScreen', () => {
           expect(inPlay()).toEqual(['haze']);
         });
 
-        it('has no minion to put on top or discard during the nemesis turn', async () => {
-          await withPile([MITE, VEX], [], wide);
+        it('shows the minions in play during the nemesis turn, without any action', async () => {
+          await withPile([MITE, VEX], [HAZE], wide);
+          await openPile();
+          await click('Put haze back into play');
+          await click('Close');
+          await click(/^Draw turn/);
+          await click(/^Reveal card/);
+          const dialog = await openPile();
+          const section = within(dialog.getByRole('region', { name: 'Nemesis cards in play' }));
+          expect(section.getAllByRole('listitem').map((line) => line.textContent)).toEqual([
+            expect.stringContaining('haze'),
+            expect.stringContaining('mite'),
+          ]);
+          expect(section.queryByRole('button', { name: /^(Put|Discard)/ })).not.toBeInTheDocument();
+          await userEvent.click(section.getByRole('button', { name: /haze/ }));
+          expect(section.getByText('Persistent:')).toBeInTheDocument();
+        });
+
+        it('has no card in play when the deck is empty', async () => {
+          await withPile([], [], wide);
           await click(/^Draw turn/);
           const dialog = await openPile();
           expect(

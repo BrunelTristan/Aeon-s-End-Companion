@@ -241,6 +241,16 @@ describe('parseCatalog', () => {
     );
   });
 
+  it('accepts the damage of special breaches, one number per breach', () => {
+    const withDamages = (...castDamages: unknown[]) => {
+      const file = validFile();
+      return { ...file, mages: file.mages.map((mage) => ({ ...mage, castDamages })) };
+    };
+    expect(parseCatalog(withDamages(0, 0, 0, 3)).mages[0]?.castDamages).toEqual([0, 0, 0, 3]);
+    expect(() => parseCatalog(withDamages(0, 0, 1))).toThrow(/castDamages/);
+    expect(() => parseCatalog(withDamages(0, 0, -1, 1))).toThrow(/castDamages/);
+  });
+
   it('accepts missing and special breaches, with one cost per position left', () => {
     const special = { position: 'left', openCosts: [3, 2] };
     expect(() => parseCatalog(withBreaches('none', 'none', 'none', special))).not.toThrow();

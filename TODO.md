@@ -143,9 +143,15 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Final charge symbol: the lightning bolt (`ChargeIcon`) is a placeholder
   - [x] Breaches: focus, open or destroy it, with the usual costs; a breach focused this turn glows
   - [ ] Final symbol to destroy a breach: the trash (`DestroyIcon`) is a placeholder
-  - [ ] Prep and cast spells: a breach holding a spell is full gold, with the name of the spell. The rules are ready (`MageCards`), only the buttons are missing
+  - [x] Prep and cast spells, for any mage at any time: tap a spell in hand, then a breach; a breach holding a spell is full gold, with its name
+    - [x] Several spells in the same breach (Kadir's Otherworldly Gate, Link)
+    - [x] A destroyed breach sends its spells to the discard pile
+    - [ ] Rules of prepping: for now every breach takes any spell, even closed or already holding one
+    - [ ] One spell over two breaches
   - [x] Special breaches and their costs (Lucien, Thraxir, Yan Magda, …) in the catalogue
-  - [ ] What an opened breach adds to a spell (+1 damage, Raven's Knowledge, …), and its special name
+  - [x] Damage that an opened breach adds to a spell, on the Cast button: +1 for III and IV, special mages in the catalogue (`castDamages`)
+    - [ ] Check Indira, Kiri, Remnant (The Outer Dark) and Gygar (Legacy of Gravehold), whose special breaches could not be read: +1 for III and IV for now
+  - [ ] The rest of what an opened breach adds (Raven's Knowledge, a charge, damage that varies, …), and its special name
   - [ ] Breaches gained during the game: Dezmodia's Sigil breaches, Rhys's Artificial breaches, the Phoenix breach
   - [ ] Breaches that cannot be destroyed (Kiri, Stake)
 - [ ] Unique cards of the mages
@@ -156,6 +162,7 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Hand, deck and discard pile of each mage in the app, which Settings can turn off
   - [x] Destroy a card in hand, in the discard pile or on top of the deck
   - [x] Gain a card from the market, for any mage at any time: in the discard pile, on top of the deck or in hand
+  - [ ] Look at the top card of the deck of a mage, then discard it or put it back (Sifter's Pearl)
   - [ ] Show the side cards in the app
 - [x] Undo history across all actions (the last 10)
 

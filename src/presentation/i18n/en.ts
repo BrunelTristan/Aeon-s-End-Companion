@@ -66,7 +66,7 @@ export const en = {
       },
       mageCards: {
         title: 'Hand and deck of the mages',
-        text: 'The hand of a mage is under their breaches: tap it to discard, destroy or draw. The market button beside it gives them a card of the market, whoever plays. The app does not know the prepped spells yet, so keep your real cards on the table. You can turn this off in Settings.',
+        text: 'The hand of a mage is under their breaches: tap a spell, then a breach, to prep it. Tap a breach that holds a spell to cast it. The button with the cards lets you discard, destroy and draw. The market button beside it gives them a card of the market, whoever plays. The app does not check which breaches can take a spell. You can turn this off in Settings.',
       },
       market: {
         title: 'Market',
@@ -104,11 +104,14 @@ export const en = {
         'A closed breach. Its buttons are beside it. If destroy is missing, click the breach.',
       focusedBreach: 'This breach was focused this turn: a spell can be prepped to it.',
       openBreach: 'An open breach.',
+      spellBreach:
+        'This breach holds a spell. Tap it to read the spell. Its Cast button discards the spell, and shows the damage that the open breach adds.',
       destroyBreach: 'Destroys a breach.',
       power: 'Replaces + when the ability has all its charges: activates it and spends them.',
       ability: 'Tap the name of an ability to read it.',
+      handSpell: 'A spell in hand. Tap it to read it, then tap a breach to prep it there.',
       handCard:
-        'A card in hand, with the number of copies. The most expensive cards come first. Tap it to open all the cards of the mage.',
+        'A card in hand, with the number of copies. The most expensive cards come first. Tap it to open all the cards of the mage, except for a spell.',
       mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
       gainCard:
         'Gives the mage a card of the market, even when somebody else plays. It goes to their discard pile; you can then send it to the top of their deck or to their hand.',
@@ -311,6 +314,8 @@ export const en = {
     breachFocused: 'Closed, focused this turn',
     breachDestroyed: 'Destroyed',
     breachStatus: 'Breach {breach}: {status}',
+    /** What an open or closed breach holds, by name. */
+    breachHolds: '{status}, holds {spells}',
     focusBreach: 'Focus',
     openBreach: 'Open',
     thisBreach: 'breach {breach}',
@@ -320,6 +325,10 @@ export const en = {
     mageCards: 'Cards of {name}',
     openMageCards: 'Cards of {name}, {n} in the deck',
     emptyHand: 'No card in hand',
+    prepHere: 'Prep here',
+    castSpell: 'Cast',
+    /** What an open breach adds to the spell. */
+    castDamage: { one: '+{n} damage', many: '+{n} damage' },
     emptyMageDeck: 'Empty: the next draw turns the discard pile over.',
     noMageDiscard: 'No card discarded yet',
     drawCard: 'Draw a card',
@@ -437,10 +446,10 @@ export const en = {
     },
     moveMageCard: {
       discard: '{name} discards {card}',
-      prep: '{name} preps {card}',
-      cast: '{name} casts {card}',
       takeBack: '{name} takes {card} back in hand',
     },
+    prepSpell: '{name} preps {card} to breach {breach}',
+    castSpell: '{name} casts {card}',
     destroyMageCard: '{name} destroys {card}',
     gainCard: {
       discarded: '{name} gains {card}',

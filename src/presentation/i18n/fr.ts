@@ -53,7 +53,7 @@ export const fr: Messages = {
       },
       mageCards: {
         title: 'Main et pioche des mages',
-        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser, détruire ou piocher. Le bouton du marché, à côté, lui fait gagner une carte du marché, quel que soit le joueur dont c'est le tour. L'application ne connaît pas encore les sorts préparés : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
+        text: "La main d'un mage est sous ses brèches : touchez un sort, puis une brèche, pour l'y préparer. Touchez une brèche qui porte un sort pour le lancer. Le bouton avec les cartes permet de défausser, détruire et piocher. Le bouton du marché, à côté, lui fait gagner une carte du marché, quel que soit le joueur dont c'est le tour. L'application ne vérifie pas quelles brèches peuvent recevoir un sort. Vous pouvez désactiver cette option dans les Réglages.",
       },
       market: {
         title: 'Marché',
@@ -91,12 +91,16 @@ export const fr: Messages = {
         'Une brèche fermée. Ses boutons sont à côté. Si détruire manque, cliquez sur la brèche.',
       focusedBreach: 'Cette brèche a été stabilisée ce tour-ci : un sort peut y être préparé.',
       openBreach: 'Une brèche ouverte.',
+      spellBreach:
+        "Cette brèche porte un sort. Touchez-la pour lire le sort. Son bouton « Lancer » défausse le sort et indique les dégâts qu'ajoute la brèche ouverte.",
       destroyBreach: 'Détruit une brèche.',
       power:
         'Remplace + quand la capacité a toutes ses charges : active la capacité et les dépense.',
       ability: "Touchez le nom d'une capacité pour la lire.",
+      handSpell:
+        "Un sort en main. Touchez-le pour le lire, puis touchez une brèche pour l'y préparer.",
       handCard:
-        "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage.",
+        "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage, sauf si c'est un sort.",
       mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
       gainCard:
         "Fait gagner au mage une carte du marché, même pendant le tour d'un autre. Elle va dans sa défausse ; vous pouvez ensuite l'envoyer au-dessus de sa pioche ou dans sa main.",
@@ -303,6 +307,7 @@ export const fr: Messages = {
     breachFocused: 'Fermée, stabilisée ce tour-ci',
     breachDestroyed: 'Détruite',
     breachStatus: 'Brèche {breach} : {status}',
+    breachHolds: '{status}, avec {spells}',
     focusBreach: 'Stabiliser',
     openBreach: 'Ouvrir',
     thisBreach: 'la brèche {breach}',
@@ -312,6 +317,9 @@ export const fr: Messages = {
     mageCards: 'Cartes de {name}',
     openMageCards: 'Cartes de {name}, {n} dans la pioche',
     emptyHand: 'Aucune carte en main',
+    prepHere: 'Préparer ici',
+    castSpell: 'Lancer',
+    castDamage: { one: '+{n} dégât', many: '+{n} dégâts' },
     emptyMageDeck: 'Vide : la prochaine pioche retourne la défausse.',
     noMageDiscard: 'Aucune carte défaussée',
     drawCard: 'Piocher une carte',
@@ -433,10 +441,10 @@ export const fr: Messages = {
     },
     moveMageCard: {
       discard: '{name} défausse {card}',
-      prep: '{name} prépare {card}',
-      cast: '{name} lance {card}',
       takeBack: '{name} reprend {card} en main',
     },
+    prepSpell: '{name} prépare {card} sur la brèche {breach}',
+    castSpell: '{name} lance {card}',
     destroyMageCard: '{name} détruit {card}',
     gainCard: {
       discarded: '{name} gagne {card}',

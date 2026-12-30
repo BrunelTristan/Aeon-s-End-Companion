@@ -19,16 +19,29 @@ function breachStatus(breach: Breach, t: Messages): string {
 interface BreachRingProps {
   breach: Breach;
   index: number;
+  /** The names of the spells it holds. */
+  spells?: readonly string[];
+  /** The spell picked in the hand can go there. */
+  target?: boolean;
   /** Small and without its number, for a mage who is reduced to one line. */
   compact?: boolean;
 }
 
 /**
  * An open breach is a gold ring; a closed one is grey, with a gold quarter showing its position. A
- * closed breach focused this turn glows: a spell can be prepped to it.
+ * closed breach focused this turn glows: a spell can be prepped to it. With a spell, an open breach
+ * is full gold, and a closed one has a gold centre.
  */
-export function BreachRing({ breach, index, compact = false }: BreachRingProps) {
+export function BreachRing({
+  breach,
+  index,
+  spells = [],
+  target = false,
+  compact = false,
+}: BreachRingProps) {
   const t = useMessages();
+  const holds = spells.length > 0;
+  const status = breachStatus(breach, t);
   const glow = compact
     ? 'bg-amber-300/45 shadow-[0_0_7px_2px] shadow-amber-300/60'
     : 'bg-amber-300/30 shadow-[0_0_12px_2px] shadow-amber-300/50';
@@ -36,8 +49,13 @@ export function BreachRing({ breach, index, compact = false }: BreachRingProps) 
   const color = breach.opened ? 'border-amber-300' : 'border-slate-300 border-t-amber-300';
   return (
     <span
-      className={`relative flex shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${compact ? 'size-5.5' : 'size-11.5 min-[1100px]:wide:size-10.5'} ${breach.destroyed ? 'text-slate-400' : 'text-slate-50'} ${isFocusedThisTurn(breach) ? glow : ''}`}
+      className={`relative flex shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${compact ? 'size-5.5' : 'size-11.5 min-[1100px]:wide:size-10.5'} ${breach.destroyed ? 'text-slate-400' : holds ? 'text-amber-950' : 'text-slate-50'} ${target ? 'ring-3 ring-violet-400 ring-offset-2 ring-offset-slate-900' : ''} ${isFocusedThisTurn(breach) ? glow : ''}`}
     >
+      {holds && (
+        <span
+          className={`absolute rounded-full bg-amber-300 ${breach.opened ? 'inset-0' : compact ? 'inset-1.25' : 'inset-2'}`}
+        />
+      )}
       <span
         className={`absolute inset-0 rounded-full ${
           breach.destroyed
@@ -53,7 +71,9 @@ export function BreachRing({ breach, index, compact = false }: BreachRingProps) 
       <span className="sr-only">
         {format(t.play.breachStatus, {
           breach: breachNumeral(index),
-          status: breachStatus(breach, t),
+          status: holds
+            ? format(t.play.breachHolds, { status, spells: spells.join(', ') })
+            : status,
         })}
       </span>
     </span>

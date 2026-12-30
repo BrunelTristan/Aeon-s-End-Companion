@@ -101,6 +101,8 @@ export function PlayScreen() {
         onChangeCharges={actions.changeCharges}
         onActivatePower={actions.activatePower}
         onChangeBreach={actions.changeBreach}
+        onPrepSpell={actions.prepSpell}
+        onCastSpell={actions.castSpell}
         onChangeCard={actions.changeCard}
         onDiscardCard={actions.discardCard}
         onOpenCard={setOpenCardId}

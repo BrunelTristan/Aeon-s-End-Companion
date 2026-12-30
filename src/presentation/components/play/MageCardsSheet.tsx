@@ -29,7 +29,7 @@ const DESTROY_BUTTON = 'border-rose-800 text-rose-300 enabled:hover:bg-rose-950'
 const TEXT_BUTTON =
   'min-h-11 rounded-[10px] border border-violet-600 px-3 text-[13px] font-semibold text-violet-300 enabled:hover:bg-slate-800 disabled:border-slate-700 disabled:text-slate-500';
 
-/** The hand, the deck and the discard pile of a mage. Prepped spells will come with the breaches. */
+/** The hand, the deck and the discard pile of a mage. The breaches show the prepped spells. */
 export function MageCardsSheet({
   seated: { seat, mage, state },
   firstCardId,

@@ -4,16 +4,16 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { ChevronDownIcon, HeartIcon } from '../icons';
-import { BreachRow, CompactBreaches } from './Breaches';
+import { CompactBreaches } from './Breaches';
+import { BreachesAndHand } from './BreachesAndHand';
 import { ChargeBox } from './ChargeBox';
 import { Charges } from './Charges';
 import { CounterBox } from './CounterBox';
-import { HandTiles } from './HandTiles';
 import { PlayerNumber } from './PlayerNumber';
 import { PowerButton } from './PowerButton';
-import type { BreachActions, PowerActions, SeatedMage } from './tableProps';
+import type { BreachActions, PowerActions, SeatedMage, SpellActions } from './tableProps';
 
-interface PhoneMageProps extends PowerActions, BreachActions {
+interface PhoneMageProps extends PowerActions, BreachActions, SpellActions {
   seated: SeatedMage;
   /** It is this mage's turn: highlighted, even when another mage is open. */
   playing: boolean;
@@ -46,6 +46,8 @@ export function PhoneMage({
   gaining,
   onToggleGaining,
   onChangeBreach,
+  onPrepSpell,
+  onCastSpell,
   ...powerActions
 }: PhoneMageProps) {
   const { seat, mage, state } = seated;
@@ -113,7 +115,7 @@ export function PhoneMage({
           />
         ) : (
           <>
-            <CompactBreaches breaches={state.breaches} />
+            <CompactBreaches state={state} />
             <strong className="flex w-11.5 shrink-0 items-center justify-end gap-1 text-[23px] leading-none font-bold">
               <HeartIcon />
               <span aria-hidden="true">{state.life}</span>
@@ -128,10 +130,13 @@ export function PhoneMage({
             <PowerButton mage={mage} onOpen={onOpenPower} className="flex-1 text-sm" />
             <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
-          <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
-          <HandTiles
+          <BreachesAndHand
             seated={seated}
-            onOpen={onOpenCards}
+            breaches="row"
+            onChangeBreach={onChangeBreach}
+            onPrepSpell={onPrepSpell}
+            onCastSpell={onCastSpell}
+            onOpenCards={onOpenCards}
             gaining={gaining}
             onToggleGaining={onToggleGaining}
           />

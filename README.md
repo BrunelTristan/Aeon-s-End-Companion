@@ -46,11 +46,9 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 - **Whose turn is it?** The turn order deck is drawn and reshuffled for you.
 - **Everything that changes is counted**: Gravehold, nemesis, minions, mages, charges, breaches and market piles.
-- **Your hand and your deck too.** Each mage starts with their own cards; discard, destroy and draw in the app, or turn this off in Settings.
+- **Your hand and your deck too.** Each mage starts with their own cards; prep, cast, discard, destroy, gain and draw in the app, or turn this off in Settings.
 - **A wrong tap?** Undo the last 10 actions, one by one; the button tells you what each one was.
 - **Stop whenever you like.** The game is saved at every tap; continue it later on the same device.
-
-Keep your real cards on the table too: the app does not know your prepped spells nor the cards you gain yet.
 
 ## Every box, from wave 1 to wave 9
 

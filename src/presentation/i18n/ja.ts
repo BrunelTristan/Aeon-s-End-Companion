@@ -54,7 +54,7 @@ export const ja: Messages = {
       },
       mageCards: {
         title: '魔術師の手札とデッキ',
-        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札、破壊、ドローができます。横のサプライボタンで、誰のターンでもその魔術師がサプライのカードを獲得できます。セット中の呪文にはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
+        text: '手札は魔術師の破孔の下にあります。呪文をタップしてから破孔をタップすると、そこにセットできます。呪文のある破孔をタップすると、キャストできます。カードのボタンから、捨て札、破壊、ドローができます。横のサプライボタンで、誰のターンでもその魔術師がサプライのカードを獲得できます。どの破孔に呪文をセットできるかは、アプリでは確認しません。設定でオフにできます。',
       },
       market: {
         title: 'サプライ',
@@ -92,12 +92,16 @@ export const ja: Messages = {
         '閉鎖状態の破孔です。ボタンは横にあります。「破壊」がないときは、破孔をクリックしてください。',
       focusedBreach: 'このターンに強化した破孔です。呪文を準備できます。',
       openBreach: '開放状態の破孔です。',
+      spellBreach:
+        '呪文がセットされた破孔です。タップすると呪文を読めます。「キャスト」ボタンで呪文を捨て札にします。開放状態の破孔が追加するダメージも表示されます。',
       destroyBreach: '破孔を破壊します。',
       power:
         '能力のチャージがすべてたまると、＋の代わりに表示されます。チャージを使って能力を起動します。',
       ability: '能力の名前をタップすると、効果を読めます。',
+      handSpell:
+        '手札の呪文です。タップすると読めます。続けて破孔をタップすると、そこにセットします。',
       handCard:
-        '手札のカードと枚数です。コストの高い順に並びます。タップすると、その魔術師のすべてのカードを開きます。',
+        '手札のカードと枚数です。コストの高い順に並びます。呪文以外をタップすると、その魔術師のすべてのカードを開きます。',
       mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
       gainCard:
         'ほかの人のターンでも、魔術師がサプライのカードを獲得します。カードは捨て山に置かれ、その後デッキの一番上か手札に移せます。',
@@ -302,6 +306,7 @@ export const ja: Messages = {
     breachFocused: '閉鎖状態、このターンに強化済み',
     breachDestroyed: '破壊',
     breachStatus: '破孔{breach}：{status}',
+    breachHolds: '{status}、{spells}をセット中',
     focusBreach: '強化',
     openBreach: '開放',
     thisBreach: '破孔{breach}',
@@ -311,6 +316,9 @@ export const ja: Messages = {
     mageCards: '{name}のカード',
     openMageCards: '{name}のカード、デッキ{n}枚',
     emptyHand: '手札はありません',
+    prepHere: 'ここにセット',
+    castSpell: 'キャスト',
+    castDamage: { one: '+{n}ダメージ', many: '+{n}ダメージ' },
     emptyMageDeck: '空です。次に引くとき、捨て山を裏返してデッキにします。',
     noMageDiscard: '捨て札はまだありません',
     drawCard: 'カードを引く',
@@ -432,10 +440,10 @@ export const ja: Messages = {
     },
     moveMageCard: {
       discard: '{name}が{card}を捨てる',
-      prep: '{name}が{card}をセット',
-      cast: '{name}が{card}をキャスト',
       takeBack: '{name}が{card}を手札に戻す',
     },
+    prepSpell: '{name}が{card}を破孔{breach}にセット',
+    castSpell: '{name}が{card}をキャスト',
     destroyMageCard: '{name}が{card}を破壊',
     gainCard: {
       discarded: '{name}が{card}を獲得',

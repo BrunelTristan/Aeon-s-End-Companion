@@ -82,6 +82,8 @@ const firstBreachSchema = startingBreachSchema.refine(
   { message: 'A closed breach I needs its costs' },
 );
 
+const castDamage = z.int().min(0);
+
 /** Every mage starts with 5 cards in hand and 5 in the deck. */
 const startingCards = z.array(id).length(5);
 
@@ -98,6 +100,7 @@ const mageSchema = z.strictObject({
     .refine((breaches) => breaches.some((breach) => breach !== 'none'), {
       message: 'Every mage has a breach',
     }),
+  castDamages: z.tuple([castDamage, castDamage, castDamage, castDamage]).optional(),
   startingHand: startingCards,
   startingDeck: startingCards,
 });

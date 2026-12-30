@@ -1489,15 +1489,15 @@ describe('PlayScreen', () => {
     it('opens the card that was tapped, with its text', async () => {
       await startGame();
       await openFirstMage();
-      await click('Spark');
-      expect(sheet().getByRole('button', { name: /^Spark/ })).toHaveAttribute(
+      await click('4 Crystal');
+      expect(sheet().getByRole('button', { name: /^Crystal/ })).toHaveAttribute(
         'aria-expanded',
         'true',
       );
-      expect(sheet().getByText(/Deal 1 damage/)).toBeInTheDocument();
-      await userEvent.click(sheet().getByRole('button', { name: /^Crystal/ }));
-      expect(sheet().queryByText(/Deal 1 damage/)).toBeNull();
       expect(sheet().getByText(/^Gain/)).toBeInTheDocument();
+      await userEvent.click(sheet().getByRole('button', { name: /^Spark/ }));
+      expect(sheet().queryByText(/^Gain/)).toBeNull();
+      expect(sheet().getByText(/Deal 1 damage/)).toBeInTheDocument();
     });
 
     it('plays a turn: discards, then draws up to 5 cards', async () => {
@@ -1546,11 +1546,125 @@ describe('PlayScreen', () => {
       expect(cardsOf(0).deck).toHaveLength(1);
     });
 
-    it('does not offer to prep a spell, which the breaches cannot show yet', async () => {
-      await startGame({ wide: true });
-      await userEvent.click(deckButtons()[0]!);
-      expect(sheet().queryByRole('button', { name: /^Prep/ })).toBeNull();
-      expect(sheet().queryByText('Prepped spells')).toBeNull();
+    describe('prepped and cast', () => {
+      /** Gives spells to the first mage, whose breach III is open. */
+      const withSpells = (hand: string[], prepped: string[][]) =>
+        act(() => {
+          const [first, ...others] = battle().mages;
+          if (!first) throw new Error('No mage');
+          const breaches = first.breaches.map((breach, index) =>
+            breach && index === 2 ? { ...breach, opened: true } : breach,
+          );
+          const cards = { ...first.cards, hand, prepped };
+          useGameStore
+            .getState()
+            .setBattle({ ...battle(), mages: [{ ...first, breaches, cards }, ...others] });
+        });
+      const firstBreaches = () =>
+        within(mages().getAllByRole('list', { name: 'Breaches' })[0] as HTMLElement);
+      const press = (name: RegExp | string) =>
+        userEvent.click(firstBreaches().getByRole('button', { name }));
+
+      it('preps the spell picked in the hand with two taps, even to a closed breach', async () => {
+        await startGame();
+        await openFirstMage();
+        await click('Spark');
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.getByText(/Deal 1 damage/)).toBeInTheDocument();
+        expect(firstBreaches().getAllByText('Prep here')).toHaveLength(4);
+
+        await press(/^Breach IV: Closed/);
+        expect(cardsOf(0).prepped).toEqual([[], [], [], ['Spark']]);
+        expect(cardsOf(0).hand).not.toContain('Spark');
+        expect(screen.queryByText('Prep here')).toBeNull();
+        expect(screen.queryByText(/Deal 1 damage/)).toBeNull();
+        expect(
+          firstBreaches().getByRole('button', { name: 'Breach IV: Closed, holds Spark' }),
+        ).toHaveFocus();
+      });
+
+      it('stops prepping with another tap on the spell, or with the close button', async () => {
+        await startGame();
+        await openFirstMage();
+        const before = battle();
+        await click('Spark');
+        await click('Spark');
+        expect(screen.queryByText('Prep here')).toBeNull();
+        await click('Spark');
+        await click('Close');
+        expect(screen.queryByText('Prep here')).toBeNull();
+        expect(battle()).toBe(before);
+      });
+
+      it('adds a spell to a breach that holds one, but not to a destroyed breach', async () => {
+        await startGame();
+        await openFirstMage();
+        withSpells(['Spark'], [['Spark'], [], [], []]);
+        await press(/^Breach II: Closed/);
+        await press('Destroy breach II');
+        await click('Spark');
+        expect(firstBreaches().getAllByText('Prep here')).toHaveLength(3);
+        await press(/^Breach I: Open, holds Spark/);
+        expect(cardsOf(0).prepped).toEqual([['Spark', 'Spark'], [], [], []]);
+      });
+
+      it('casts a spell from its breach, with the damage that an open breach adds', async () => {
+        await startGame();
+        await openFirstMage();
+        withSpells([], [['Spark'], [], ['Spark'], ['Spark']]);
+        await press(/^Breach I: Open/);
+        expect(firstBreaches().getByText(/Deal 1 damage/)).toBeInTheDocument();
+        expect(firstBreaches().getByRole('button', { name: 'Cast Spark' })).toBeInTheDocument();
+        await press(/^Breach I: Open/);
+        await press(/^Breach IV: Closed/);
+        expect(firstBreaches().getByRole('button', { name: 'Cast Spark' })).toBeInTheDocument();
+        await press(/^Breach IV: Closed/);
+        await press(/^Breach III: Open/);
+        await press('Cast Spark +1 damage');
+        expect(cardsOf(0)).toMatchObject({
+          prepped: [['Spark'], [], [], ['Spark']],
+          discarded: ['Spark'],
+        });
+        expect(firstBreaches().getByRole('button', { name: 'Breach III: Open' })).toHaveFocus();
+        await click(/^Undo: .+ casts Spark$/);
+        expect(cardsOf(0).prepped[2]).toEqual(['Spark']);
+      });
+
+      it.each([
+        { players: 2, size: 'computer' },
+        { players: 4, size: 'computer' },
+        { players: 4, size: 'large' },
+      ] as const)('works beside each breach ($players players, $size)', async (options) => {
+        await startGame({ players: options.players });
+        act(() => setScreen(options.size));
+        withSpells(['Spark'], [['Spark', 'Spark'], [], [], ['Spark']]);
+        const [first] = screen.getAllByRole('list', { name: 'Hand' });
+        await userEvent.click(within(first as HTMLElement).getByRole('button', { name: 'Spark' }));
+        await press('Prep here breach III');
+        expect(cardsOf(0).prepped[2]).toEqual(['Spark']);
+
+        await press('Cast Spark +1 damage');
+        expect(cardsOf(0).prepped[2]).toEqual([]);
+        expect(firstBreaches().getAllByRole('button', { name: 'Cast Spark' })).toHaveLength(3);
+
+        // The text and the costs of a closed breach are behind a click on it.
+        expect(firstBreaches().queryByText(/Deal 1 damage/)).toBeNull();
+        await press(/^Breach IV: Closed, holds Spark/);
+        expect(firstBreaches().getByText(/Deal 1 damage/)).toBeInTheDocument();
+        await press(/^Open breach IV/);
+        expect(firstBreaches().getByText('Breach IV: Open, holds Spark')).toBeInTheDocument();
+        await press(/^Breach IV: Open/);
+        await press('Destroy breach IV');
+        expect(cardsOf(0)).toMatchObject({ prepped: [['Spark', 'Spark'], [], [], []] });
+        expect(cardsOf(0).discarded).toEqual(['Spark', 'Spark']);
+      });
+
+      it('leaves the breaches empty once the cards are turned off', async () => {
+        await startGame({ mageCards: false });
+        await openFirstMage();
+        withSpells([], [['Spark'], [], [], []]);
+        expect(screen.queryByText(/holds/)).toBeNull();
+      });
     });
 
     it.each([

@@ -63,9 +63,13 @@ const RING = 'overflow-visible!';
 const PHONE: readonly Device[] = ['phone'];
 const WIDE: readonly Device[] = ['tablet', 'computer'];
 
-const example = (index: number, change: (breach: Breach) => Breach = (breach) => breach) => {
+const example = (
+  index: number,
+  change: (breach: Breach) => Breach = (breach) => breach,
+  spells: readonly string[] = [],
+) => {
   const breach = startBreach('right', index);
-  return breach && <BreachRing breach={change(breach)} index={index} />;
+  return breach && <BreachRing breach={change(breach)} index={index} spells={spells} />;
 };
 
 const pile = (
@@ -125,6 +129,12 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         look: RING,
       },
       {
+        text: 'spellBreach',
+        icon: example(1, (breach) => changeBreach(breach, 'open'), ['']),
+        look: RING,
+        needsMageCards: true,
+      },
+      {
         text: 'destroyBreach',
         icon: <DestroyIcon />,
         look: 'border border-rose-800 text-rose-300',
@@ -138,6 +148,12 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'ability',
         icon: <ChevronDownIcon className="size-5 -rotate-90" />,
         look: 'text-violet-300',
+      },
+      {
+        text: 'handSpell',
+        icon: <span className={`text-lg font-bold ${CARD_STYLES.spell.accent}`}>2</span>,
+        look: `border ${CARD_STYLES.spell.tile}`,
+        needsMageCards: true,
       },
       {
         text: 'handCard',

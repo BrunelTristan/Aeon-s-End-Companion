@@ -7,11 +7,10 @@ import { AppMenu } from '../AppMenu';
 import { HeartIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { GUTTER } from '../Screen';
-import { BreachList, BreachRow } from './Breaches';
+import { BreachesAndHand } from './BreachesAndHand';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
-import { HandTiles } from './HandTiles';
 import { GainBand } from './GainBand';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketBand';
@@ -41,6 +40,8 @@ export function WideTable({
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
+  onPrepSpell,
+  onCastSpell,
   onChangeCard,
   onDiscardCard,
   onOpenPile,
@@ -207,14 +208,13 @@ export function WideTable({
                 <h3 className="flex-1 min-[1100px]:flex-none">
                   <PowerButton mage={mage} onOpen={() => onOpenPower(seat)} className="w-full" />
                 </h3>
-                {computer ? (
-                  <BreachList seated={seated} onChangeBreach={onChangeBreach} complete={complete} />
-                ) : (
-                  <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
-                )}
-                <HandTiles
+                <BreachesAndHand
                   seated={seated}
-                  onOpen={(cardId) => onOpenMageCards(seat, cardId)}
+                  breaches={computer ? (complete ? 'completeList' : 'list') : 'row'}
+                  onChangeBreach={onChangeBreach}
+                  onPrepSpell={onPrepSpell}
+                  onCastSpell={onCastSpell}
+                  onOpenCards={(cardId) => onOpenMageCards(seat, cardId)}
                   gaining={seat === gaining?.seat}
                   onToggleGaining={() => onToggleGaining(seat)}
                 />

@@ -10,6 +10,7 @@ import {
   discardTopBattleCard,
   drawBattleTurn,
   moveBattleMageCard,
+  prepBattleSpell,
   putBattleCardOnDeck,
   resolveBattleCard,
   returnBattleCard,
@@ -181,11 +182,13 @@ describe('describeAction', () => {
     expect(say({ ...discard, move: 'takeBack' }, same, discarded)).toBe(
       'Brama takes the Crystal back in hand',
     );
-    expect(say({ ...discard, seat: 1, move: 'prep', index: 4 }, same)).toBe(
-      'Xaxos preps the Spark',
+    expect(say({ kind: 'prepSpell', seat: 1, index: 4, breach: 2 }, same)).toBe(
+      'Xaxos preps the Spark to breach III',
     );
-    const prepped = moveBattleMageCard(start, 1, 'prep', 4);
-    expect(say({ ...discard, seat: 1, move: 'cast' }, same, prepped)).toBe('Xaxos casts the Spark');
+    const prepped = prepBattleSpell(start, 1, 4, 2);
+    expect(say({ kind: 'castSpell', seat: 1, breach: 2, index: 0 }, same, prepped)).toBe(
+      'Xaxos casts the Spark',
+    );
     const destroy = { kind: 'destroyMageCard', seat: 0, index: 0 } as const;
     expect(say({ ...destroy, from: 'hand' }, same)).toBe('Brama destroys the Crystal');
     expect(say({ ...destroy, from: 'deck' }, same)).toBe(

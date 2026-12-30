@@ -24,7 +24,7 @@ export function AetherCost({ cost }: { cost: number }) {
   );
 }
 
-/** What a breach shows while it holds no spell: open, destroyed, or what it costs to open. */
+/** What a breach shows instead of its spells: open, destroyed, or what it costs to open. */
 export function BreachLabel({ breach }: Pick<BreachActionsProps, 'breach'>) {
   const t = useMessages();
   const costs = breachCosts(breach);

@@ -28,6 +28,11 @@ export interface Mage {
   readonly charges: number;
   /** Breaches I to IV when the game starts. */
   readonly breaches: readonly [StartingBreach, StartingBreach, StartingBreach, StartingBreach];
+  /**
+   * The damage that breaches I to IV add to a spell once opened, when it is not the usual one: 1 for
+   * III and IV. What a special breach does besides damage is not known here.
+   */
+  readonly castDamages?: readonly [number, number, number, number] | undefined;
   /** Ids of the five cards in hand when the game starts: starter cards and unique cards. */
   readonly startingHand: readonly string[];
   /** Ids of the five cards in the deck when the game starts. */

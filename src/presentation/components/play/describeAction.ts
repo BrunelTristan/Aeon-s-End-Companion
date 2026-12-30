@@ -99,6 +99,23 @@ export function describeAction(
         card: named(findPlayerCard(cardId ?? '')),
       });
     }
+    case 'prepSpell': {
+      const { seat, index, breach } = action;
+      const cardId = before.mages[seat]?.cards.hand[index];
+      return format(words.prepSpell, {
+        name: mage(seat),
+        card: named(findPlayerCard(cardId ?? '')),
+        breach: breachNumeral(breach),
+      });
+    }
+    case 'castSpell': {
+      const { seat, breach, index } = action;
+      const cardId = before.mages[seat]?.cards.prepped[breach]?.[index];
+      return format(words.castSpell, {
+        name: mage(seat),
+        card: named(findPlayerCard(cardId ?? '')),
+      });
+    }
     case 'destroyMageCard': {
       const { seat, from, index } = action;
       const cardId = before.mages[seat]?.cards[from][index];

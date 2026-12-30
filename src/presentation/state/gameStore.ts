@@ -83,7 +83,7 @@ export const useGameStore = create<GameState>()(
     {
       name: 'aec-game',
       // Raise it when the shape of what is kept changes: a game kept by another version is forgotten.
-      version: 17,
+      version: 18,
       storage: createJSONStorage(() => localStorage),
       partialize: ({ setup, saved, battle, pastActions }): Persisted => ({
         saved: setup ? saveGameSetup(setup) : saved,

@@ -15,19 +15,26 @@ interface HandTilesProps {
   seated: SeatedMage;
   /** Shows all the cards of the mage, with this one in full if there is one. */
   onOpen: (cardId?: string) => void;
+  /** The spell to prep. */
+  pickedId: string | undefined;
+  /** A tap on a spell, to prep it. */
+  onPick: (cardId: string) => void;
   /** This mage gains cards of the market. */
   gaining: boolean;
   onToggleGaining: () => void;
 }
 
 /**
- * The hand of a mage by name, then their deck and the button to gain a card. One line to swipe on a phone; on a wide screen as
+ * The hand of a mage by name, then their deck and the button to gain a card. A tap on a spell picks it, to
+ * prep it; on another card, it opens the cards of the mage. One line to swipe on a phone; on a wide screen as
  * many lines as needed, where both buttons keep the last places of the first one. Nothing when the
  * players turned the cards of the mages off.
  */
 export function HandTiles({
   seated: { mage, state },
   onOpen,
+  pickedId,
+  onPick,
   gaining,
   onToggleGaining,
 }: HandTilesProps) {
@@ -51,13 +58,16 @@ export function HandTiles({
         {groupHand(hand, find).map(({ card, count }) => {
           const style = CARD_STYLES[card.type];
           const cardName = localize(card.name);
+          const isSpell = card.type === 'spell';
+          const picked = card.id === pickedId;
           return (
             <li key={card.id} className="flex shrink-0 wide:min-w-0">
               <button
                 type="button"
-                aria-haspopup="dialog"
-                onClick={() => onOpen(card.id)}
-                className={`${tile} w-min min-w-18.5 gap-1 px-1 text-slate-50 wide:w-full wide:min-w-0 wide:px-0.5 ${style.tile}`}
+                aria-haspopup={isSpell ? undefined : 'dialog'}
+                aria-pressed={isSpell ? picked : undefined}
+                onClick={() => (isSpell ? onPick : onOpen)(card.id)}
+                className={`${tile} w-min min-w-18.5 gap-1 px-1 text-slate-50 wide:w-full wide:min-w-0 wide:px-0.5 ${picked ? 'border-violet-400 bg-violet-900 ring-1 ring-violet-400 ring-inset' : style.tile}`}
               >
                 {count > 1 && (
                   <span className={`text-base leading-none ${style.accent}`}>{count}</span>

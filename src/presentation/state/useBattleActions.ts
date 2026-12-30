@@ -28,6 +28,8 @@ export function useBattleActions() {
     activatePower,
     changeBreach,
     moveMageCard,
+    prepSpell,
+    castSpell,
     destroyMageCard,
     gainCard,
     moveGainedCard,
@@ -104,6 +106,14 @@ export function useBattleActions() {
         act({ kind: 'moveMageCard', seat, move, index }, (battle) =>
           moveMageCard.execute(battle, seat, move, index),
         ),
+      prepSpell: (seat: number, index: number, breach: number) =>
+        act({ kind: 'prepSpell', seat, index, breach }, (battle) =>
+          prepSpell.execute(battle, seat, index, breach),
+        ),
+      castSpell: (seat: number, breach: number, index: number) =>
+        act({ kind: 'castSpell', seat, breach, index }, (battle) =>
+          castSpell.execute(battle, seat, breach, index),
+        ),
       destroyMageCard: (seat: number, from: DestroyZone, index: number) =>
         act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
           destroyMageCard.execute(battle, seat, from, index),
@@ -162,6 +172,8 @@ export function useBattleActions() {
     activatePower,
     changeBreach,
     moveMageCard,
+    prepSpell,
+    castSpell,
     destroyMageCard,
     gainCard,
     moveGainedCard,

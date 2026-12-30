@@ -26,7 +26,7 @@ describe('gameStore after a reload', () => {
 
   it('gives back the game with its nemesis cards', async () => {
     const game = startedGame();
-    await reload(game, 17);
+    await reload(game, 18);
     useGameStore.getState().restore(catalog);
     expect(useGameStore.getState().battle).toEqual(game.battle);
   });
@@ -34,13 +34,13 @@ describe('gameStore after a reload', () => {
   it('can still undo the actions made before the reload', async () => {
     const game = startedGame();
     const pastActions = [{ action: { kind: 'drawTurn' }, before: game.battle }];
-    await reload({ ...game, pastActions }, 17);
+    await reload({ ...game, pastActions }, 18);
     useGameStore.getState().restore(catalog);
     expect(useGameStore.getState().pastActions).toEqual(pastActions);
   });
 
   it('gives back a game kept before the app could undo', async () => {
-    await reload(startedGame(), 17);
+    await reload(startedGame(), 18);
     useGameStore.getState().restore(catalog);
     expect(useGameStore.getState().battle).not.toBeNull();
     expect(useGameStore.getState().pastActions).toEqual([]);
@@ -50,14 +50,14 @@ describe('gameStore after a reload', () => {
     await reload(startedGame(), 16);
     expect(useGameStore.getState()).toMatchObject(INITIAL_GAME);
     const kept: unknown = JSON.parse(localStorage.getItem('aec-game') ?? '');
-    expect(kept).toEqual({ state: { saved: null, battle: null, pastActions: [] }, version: 17 });
+    expect(kept).toEqual({ state: { saved: null, battle: null, pastActions: [] }, version: 18 });
   });
 
   it('forgets a game whose nemesis cards left the catalogue, but keeps the drawn game', async () => {
     const game = startedGame();
     await reload(
       { ...game, pastActions: [{ action: { kind: 'drawTurn' }, before: game.battle }] },
-      17,
+      18,
     );
     useGameStore.getState().restore(testCatalog({ nemesisCards: [] }));
     expect(useGameStore.getState().battle).toBeNull();
@@ -69,7 +69,7 @@ describe('gameStore after a reload', () => {
 describe('gameStore when the cards of the players change', () => {
   it('forgets a game with a card that left the catalogue', async () => {
     useGameStore.setState(INITIAL_GAME);
-    await reload(startedGame(), 17);
+    await reload(startedGame(), 18);
     useGameStore.getState().restore(testCatalog({ starterCards: [] }));
     expect(useGameStore.getState().battle).toBeNull();
     expect(useGameStore.getState().setup).not.toBeNull();

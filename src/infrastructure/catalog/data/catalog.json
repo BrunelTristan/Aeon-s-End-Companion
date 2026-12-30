@@ -7521,6 +7521,7 @@
       },
       "charges": 4,
       "breaches": ["open", "left", "right", "right"],
+      "castDamages": [0, 0, 1, 2],
       "startingHand": ["Crystal", "Crystal", "Crystal", "SparklingMeteorite", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
@@ -7620,6 +7621,7 @@
       },
       "charges": 4,
       "breaches": ["open", "down", "right", "down"],
+      "castDamages": [0, 0, 1, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "GiftOfSpirit"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -7782,6 +7784,7 @@
       },
       "charges": 4,
       "breaches": ["open", "right", "down", "right"],
+      "castDamages": [0, 0, 0, 1],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"]
     },
@@ -8050,6 +8053,7 @@
         "right",
         "right"
       ],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "NamelessSiphon", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -8074,6 +8078,7 @@
       },
       "charges": 4,
       "breaches": ["none", "none", "none", "down"],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "SwirlingDarkness"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -8124,6 +8129,7 @@
       },
       "charges": 4,
       "breaches": ["open", "down", "down", "down"],
+      "castDamages": [0, 0, 1, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "ShowerOfCoals"],
       "startingDeck": ["Spark", "Spark", "Crystal", "Crystal", "Crystal"]
     },
@@ -8187,6 +8193,7 @@
           "openCosts": [5]
         }
       ],
+      "castDamages": [0, 0, 0, 3],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Spark", "SunShard"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -8211,6 +8218,7 @@
       },
       "charges": 5,
       "breaches": ["open", "left", "down", "down"],
+      "castDamages": [0, 0, 0, 1],
       "startingHand": ["Crystal", "Crystal", "Crystal", "FossilizedRose", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },
@@ -8487,6 +8495,7 @@
       },
       "charges": 4,
       "breaches": ["open", "right", "down", "right"],
+      "castDamages": [0, 0, 0, 1],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "MazrasStudies"]
     },
@@ -8625,6 +8634,7 @@
       },
       "charges": 5,
       "breaches": ["open", "down", "right", "right"],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "WardingStone", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -8705,6 +8715,7 @@
           "openCosts": [4, 3, 2]
         }
       ],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "EldritchEye", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -9097,6 +9108,7 @@
       },
       "charges": 5,
       "breaches": ["open", "up", "left", "down"],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "RavensEye", "Spark", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "SeekersLight", "Spark"]
     },
@@ -9120,6 +9132,7 @@
       },
       "charges": 4,
       "breaches": ["open", "down", "down", "right"],
+      "castDamages": [0, 0, 1, 0],
       "startingHand": ["Crystal", "Crystal", "Crystal", "Infuser", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Crystal", "Spark"]
     },
@@ -9281,6 +9294,7 @@
       },
       "charges": 4,
       "breaches": ["none", "none", "none", "up"],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Sagestone", "Crystal", "Crystal", "Crystal", "PiercingLight"],
       "startingDeck": ["Sagestone", "Crystal", "Crystal", "Crystal", "PiercingLight"]
     },
@@ -9350,6 +9364,7 @@
       },
       "charges": 4,
       "breaches": ["open", "right", "down", "left"],
+      "castDamages": [0, 0, 0, 0],
       "startingHand": ["Crystal", "Crystal", "VioletShard", "Spark", "Spark"],
       "startingDeck": ["Crystal", "Crystal", "Crystal", "Spark", "Spark"]
     },

@@ -1,4 +1,5 @@
 import type { ActivatePower } from './battle/ActivatePower';
+import type { CastSpell } from './battle/CastSpell';
 import type { ChangeBreach } from './battle/ChangeBreach';
 import type { ChangeCharges } from './battle/ChangeCharges';
 import type { ChangeLife } from './battle/ChangeLife';
@@ -10,6 +11,7 @@ import type { DrawMageCard } from './battle/DrawMageCard';
 import type { GainCard } from './battle/GainCard';
 import type { MoveGainedCard } from './battle/MoveGainedCard';
 import type { MoveMageCard } from './battle/MoveMageCard';
+import type { PrepSpell } from './battle/PrepSpell';
 import type { RefillHand } from './battle/RefillHand';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
 import type { DiscardTopNemesisCard } from './battle/DiscardTopNemesisCard';
@@ -73,6 +75,8 @@ export interface AppDependencies {
   readonly activatePower: ActivatePower;
   readonly changeBreach: ChangeBreach;
   readonly moveMageCard: MoveMageCard;
+  readonly prepSpell: PrepSpell;
+  readonly castSpell: CastSpell;
   readonly destroyMageCard: DestroyMageCard;
   readonly gainCard: GainCard;
   readonly moveGainedCard: MoveGainedCard;

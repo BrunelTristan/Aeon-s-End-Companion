@@ -31,6 +31,18 @@ export type BattleAction =
       readonly index: number;
     }
   | {
+      readonly kind: 'prepSpell';
+      readonly seat: number;
+      readonly index: number;
+      readonly breach: number;
+    }
+  | {
+      readonly kind: 'castSpell';
+      readonly seat: number;
+      readonly breach: number;
+      readonly index: number;
+    }
+  | {
       readonly kind: 'destroyMageCard';
       readonly seat: number;
       readonly from: DestroyZone;

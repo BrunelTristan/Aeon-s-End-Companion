@@ -180,6 +180,16 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
+  it('knows the opened breaches that do not add the usual damage', async () => {
+    const { mages } = await catalogPromise;
+    const damagesOf = (mageId: string) => mages.find(({ id }) => id === mageId)?.castDamages;
+    expect(damagesOf('Lucien')).toEqual([0, 0, 0, 3]);
+    expect(damagesOf('Sahala')).toEqual([0, 0, 1, 2]);
+    expect(mages.filter((mage) => mage.expansionId === 'aeons-end' && mage.castDamages)).toEqual(
+      [],
+    );
+  });
+
   it('has mages with several unique cards', async () => {
     const { mageCards } = await catalogPromise;
     const cardsOf = (mageId: string) =>

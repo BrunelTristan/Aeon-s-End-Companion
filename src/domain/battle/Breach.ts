@@ -1,4 +1,4 @@
-import { BREACH_POSITIONS, type StartingBreach } from '@domain/catalog/Mage';
+import { BREACH_POSITIONS, type Mage, type StartingBreach } from '@domain/catalog/Mage';
 
 export interface Breach {
   readonly opened: boolean;
@@ -29,6 +29,9 @@ const STANDARD_OPEN_COSTS: readonly (readonly number[])[] = [
   [13, 10, 7, 4],
 ];
 
+/** The damage that opened breaches I to IV usually add to a spell. */
+const USUAL_CAST_DAMAGES = [0, 0, 1, 1] as const;
+
 /**
  * A breach when the game starts, or null when the mage does not have it.
  *
@@ -51,6 +54,17 @@ export function startBreach(start: StartingBreach, index: number): Breach | null
 }
 
 const isClosed = ({ opened, destroyed }: Breach): boolean => !opened && !destroyed;
+
+/**
+ * The damage that the breach adds to a spell cast from it, once opened.
+ *
+ * @param index 0 for breach I
+ */
+export const castDamage = (
+  { castDamages = USUAL_CAST_DAMAGES }: Pick<Mage, 'castDamages'>,
+  { opened, destroyed }: Breach,
+  index: number,
+): number => (opened && !destroyed ? (castDamages[index] ?? 0) : 0);
 
 /** Focusing it costs as much as opening it, and opens it. */
 export const isInLastPosition = ({ quarterTurns }: Breach): boolean =>

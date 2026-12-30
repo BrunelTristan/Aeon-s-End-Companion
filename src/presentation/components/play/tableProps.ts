@@ -41,6 +41,14 @@ export interface BreachActions {
   onChangeBreach: (seat: number, index: number, action: BreachAction) => void;
 }
 
+/** What the players can do with the spells of a mage, given their seat. Breach I has the index 0. */
+export interface SpellActions {
+  /** Preps a spell, given its place in the hand. */
+  onPrepSpell: (seat: number, index: number, breach: number) => void;
+  /** Casts a spell, given its place in its breach. */
+  onCastSpell: (seat: number, breach: number, index: number) => void;
+}
+
 /** What the players can do with the cards of a mage, given their seat. */
 export interface MageCardActions {
   /** Moves a card, given its place where it comes from. */
@@ -67,7 +75,14 @@ export interface GainActions {
 
 /** What both versions of the table (phone and wide screen) need. */
 export interface TableProps
-  extends CardActions, PileActions, PowerActions, BreachActions, MarketActions, GainActions {
+  extends
+    CardActions,
+    PileActions,
+    PowerActions,
+    BreachActions,
+    SpellActions,
+    MarketActions,
+    GainActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */

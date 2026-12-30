@@ -165,6 +165,8 @@ export function PhoneTable({
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
+  onPrepSpell,
+  onCastSpell,
   onOpenCard,
   onOpenPile,
   onDiscardTop,
@@ -252,6 +254,8 @@ export function PhoneTable({
                   onChangeCharges={onChangeCharges}
                   onActivatePower={onActivatePower}
                   onChangeBreach={onChangeBreach}
+                  onPrepSpell={onPrepSpell}
+                  onCastSpell={onCastSpell}
                   onOpenPower={() => onOpenPower(seat)}
                   onOpenCards={(cardId) => onOpenMageCards(seat, cardId)}
                   gaining={seat === gaining?.seat}

@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
+  castSpell,
   canDraw,
   canRefillHand,
   destroyMageCard,
+  discardPrepped,
   gainMageCard,
   drawMageCard,
   moveMageCard,
+  prepSpell,
   refillHand,
   startMageCards,
   type MageCards,
@@ -15,18 +18,19 @@ const cards: MageCards = {
   hand: ['Crystal', 'Spark', 'Crystal'],
   deck: ['Jade'],
   discarded: ['Ruby', 'Opal', 'Flare'],
-  prepped: ['Ignite', 'Spark'],
+  prepped: [['Ignite'], [], ['Spark'], []],
 };
 
 describe('MageCards', () => {
   it('starts with the cards of the board, in its order', () => {
     const startingHand = ['Shard', 'Crystal', 'Crystal', 'Spark', 'Spark'];
     const startingDeck = ['Spark', 'Crystal', 'Crystal', 'Crystal', 'Crystal'];
-    expect(startMageCards({ startingHand, startingDeck })).toEqual({
+    const breaches = ['open', 'none', 'left', 'down'] as const;
+    expect(startMageCards({ startingHand, startingDeck, breaches })).toEqual({
       hand: startingHand,
       deck: startingDeck,
       discarded: [],
-      prepped: [],
+      prepped: [[], [], [], []],
     });
   });
 
@@ -39,14 +43,31 @@ describe('MageCards', () => {
   });
 
   it('keeps a prepped spell out of the discard pile until it is cast', () => {
-    const prepped = moveMageCard(cards, 'prep', 1);
+    const prepped = prepSpell(cards, 1, 0);
     expect(prepped.hand).toEqual(['Crystal', 'Crystal']);
-    expect(prepped.prepped).toEqual(['Ignite', 'Spark', 'Spark']);
+    expect(prepped.prepped).toEqual([['Ignite', 'Spark'], [], ['Spark'], []]);
     expect(prepped.discarded).toEqual(cards.discarded);
 
-    const cast = moveMageCard(prepped, 'cast', 0);
-    expect(cast.prepped).toEqual(['Spark', 'Spark']);
-    expect(cast.discarded[0]).toBe('Ignite');
+    const cast = castSpell(prepped, 0, 0);
+    expect(cast.prepped).toEqual([['Spark'], [], ['Spark'], []]);
+    expect(cast.discarded).toEqual(['Ignite', ...cards.discarded]);
+  });
+
+  it('discards every spell of one breach at once', () => {
+    const two = prepSpell(cards, 1, 0);
+    expect(discardPrepped(two, 0)).toEqual({
+      ...two,
+      prepped: [[], [], ['Spark'], []],
+      discarded: ['Spark', 'Ignite', ...cards.discarded],
+    });
+    expect(discardPrepped(cards, 1)).toBe(cards);
+  });
+
+  it('preps and casts nothing without such a card or breach', () => {
+    expect(prepSpell(cards, 3, 0)).toBe(cards);
+    expect(prepSpell(cards, 0, 4)).toBe(cards);
+    expect(castSpell(cards, 1, 0)).toBe(cards);
+    expect(castSpell(cards, 4, 0)).toBe(cards);
   });
 
   it('takes a discarded card back in hand', () => {

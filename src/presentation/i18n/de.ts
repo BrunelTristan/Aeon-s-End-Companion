@@ -57,7 +57,7 @@ export const de: Messages = {
       },
       mageCards: {
         title: 'Hand und Deck der Magier',
-        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen, zu zerstören oder zu ziehen. Mit der Markt-Schaltfläche daneben erwirbt er eine Karte vom Markt, egal wer am Zug ist. Die App kennt gebundene Zauber noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
+        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe auf einen Zauber und dann auf einen Riss, um ihn dort zu binden. Tippe auf einen Riss mit einem Zauber, um ihn zu wirken. Mit der Karten-Schaltfläche kannst du Karten abwerfen, zerstören und ziehen. Mit der Markt-Schaltfläche daneben erwirbt er eine Karte vom Markt, egal wer am Zug ist. Die App prüft nicht, welche Risse einen Zauber aufnehmen können. In den Einstellungen kannst du das ausschalten.',
       },
       market: {
         title: 'Markt',
@@ -96,12 +96,16 @@ export const de: Messages = {
       focusedBreach:
         'Dieser Riss wurde in diesem Zug gebündelt: Ein Zauber kann an ihn gebunden werden.',
       openBreach: 'Ein aktiver Riss.',
+      spellBreach:
+        'An diesen Riss ist ein Zauber gebunden. Tippe darauf, um ihn zu lesen. „Wirken“ wirft den Zauber ab und zeigt den Schaden, den der aktive Riss hinzufügt.',
       destroyBreach: 'Zerstört einen Riss.',
       power:
         'Ersetzt +, wenn die Fähigkeit ihre volle Energie hat: setzt sie ein und verbraucht die Energie.',
       ability: 'Tippe auf den Namen einer Fähigkeit, um sie zu lesen.',
+      handSpell:
+        'Ein Zauber auf der Hand. Tippe darauf, um ihn zu lesen, und dann auf einen Riss, um ihn dort zu binden.',
       handCard:
-        'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen.',
+        'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen, außer bei einem Zauber.',
       mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
       gainCard:
         'Der Magier erwirbt eine Karte vom Markt, auch wenn jemand anderes am Zug ist. Sie kommt auf seinen Ablagestapel; danach kannst du sie oben auf sein Deck oder auf seine Hand schicken.',
@@ -308,6 +312,7 @@ export const de: Messages = {
     breachFocused: 'Dunkel, in diesem Zug gebündelt',
     breachDestroyed: 'Zerstört',
     breachStatus: 'Riss {breach}: {status}',
+    breachHolds: '{status}, mit {spells}',
     focusBreach: 'Bündeln',
     openBreach: 'Aktivieren',
     thisBreach: 'Riss {breach}',
@@ -317,6 +322,9 @@ export const de: Messages = {
     mageCards: 'Karten von {name}',
     openMageCards: 'Karten von {name}, {n} im Deck',
     emptyHand: 'Keine Karte auf der Hand',
+    prepHere: 'Hier binden',
+    castSpell: 'Wirken',
+    castDamage: { one: '+{n} Schaden', many: '+{n} Schaden' },
     emptyMageDeck: 'Leer: Beim nächsten Ziehen wird der Ablagestapel umgedreht.',
     noMageDiscard: 'Noch keine Karte abgeworfen',
     drawCard: 'Karte ziehen',
@@ -432,10 +440,10 @@ export const de: Messages = {
     },
     moveMageCard: {
       discard: '{name} wirft {card} ab',
-      prep: '{name} bindet {card}',
-      cast: '{name} wirkt {card}',
       takeBack: '{name} nimmt {card} zurück auf die Hand',
     },
+    prepSpell: '{name} bindet {card} an Riss {breach}',
+    castSpell: '{name} wirkt {card}',
     destroyMageCard: '{name} zerstört {card}',
     gainCard: {
       discarded: '{name} erwirbt {card}',

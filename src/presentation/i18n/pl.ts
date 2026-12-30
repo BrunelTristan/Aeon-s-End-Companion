@@ -58,7 +58,7 @@ export const pl: Messages = {
       },
       mageCards: {
         title: 'Ręka i talia magów',
-        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić, zniszczyć lub dobrać kartę. Przycisk rynku obok pozwala mu pozyskać kartę z rynku, niezależnie od tego, czyja jest tura. Aplikacja nie zna jeszcze przygotowanych Zaklęć, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
+        text: 'Ręka maga jest pod jego Bramami: dotknij Zaklęcia, a potem Bramy, aby je na niej przygotować. Dotknij Bramy z Zaklęciem, aby je aktywować. Przycisk z kartami pozwala odrzucać, niszczyć i dobierać karty. Przycisk rynku obok pozwala mu pozyskać kartę z rynku, niezależnie od tego, czyja jest tura. Aplikacja nie sprawdza, które Bramy mogą przyjąć Zaklęcie. Możesz to wyłączyć w Ustawieniach.',
       },
       market: {
         title: 'Rynek',
@@ -96,11 +96,15 @@ export const pl: Messages = {
         'Zamknięta Brama. Jej przyciski są obok. Jeśli brakuje niszczenia, kliknij Bramę.',
       focusedBreach: 'Ta Brama została wzmocniona w tej turze: można przygotować na niej Zaklęcie.',
       openBreach: 'Otwarta Brama.',
+      spellBreach:
+        'Na tej Bramie jest Zaklęcie. Dotknij jej, aby je przeczytać. Przycisk „Aktywuj” odrzuca Zaklęcie i pokazuje obrażenia, które dodaje otwarta Brama.',
       destroyBreach: 'Niszczy Bramę.',
       power: 'Zastępuje +, gdy zdolność ma wszystkie Ładunki: używa jej i zużywa Ładunki.',
       ability: 'Dotknij nazwy zdolności, aby ją przeczytać.',
+      handSpell:
+        'Zaklęcie na ręce. Dotknij go, aby je przeczytać, a potem dotknij Bramy, aby je na niej przygotować.',
       handCard:
-        'Karta na ręce z liczbą kopii. Najdroższe karty są pierwsze. Dotknij jej, aby otworzyć wszystkie karty maga.',
+        'Karta na ręce z liczbą kopii. Najdroższe karty są pierwsze. Dotknij jej, aby otworzyć wszystkie karty maga, chyba że to Zaklęcie.',
       mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
       gainCard:
         'Mag pozyskuje kartę z rynku, nawet w turze innego gracza. Trafia ona na jego stos kart odrzuconych; potem możesz ją przenieść na wierzch jego talii lub na rękę.',
@@ -307,6 +311,7 @@ export const pl: Messages = {
     breachFocused: 'Zamknięta, wzmocniona w tej turze',
     breachDestroyed: 'Zniszczona',
     breachStatus: 'Brama {breach}: {status}',
+    breachHolds: '{status}, z: {spells}',
     focusBreach: 'Wzmocnij',
     openBreach: 'Otwórz',
     thisBreach: 'Brama {breach}',
@@ -316,6 +321,9 @@ export const pl: Messages = {
     mageCards: 'Karty: {name}',
     openMageCards: 'Karty: {name}, w talii: {n}',
     emptyHand: 'Brak kart na ręce',
+    prepHere: 'Przygotuj tutaj',
+    castSpell: 'Aktywuj',
+    castDamage: { one: '+{n} obrażenie', many: '+{n} obrażenia' },
     emptyMageDeck: 'Pusta: następne dobranie odwróci stos kart odrzuconych.',
     noMageDiscard: 'Brak odrzuconych kart',
     drawCard: 'Dobierz kartę',
@@ -432,10 +440,10 @@ export const pl: Messages = {
     },
     moveMageCard: {
       discard: '{name} odrzuca: {card}',
-      prep: '{name} przygotowuje: {card}',
-      cast: '{name} aktywuje: {card}',
       takeBack: '{name} bierze na rękę: {card}',
     },
+    prepSpell: '{name} przygotowuje na Bramie {breach}: {card}',
+    castSpell: '{name} aktywuje: {card}',
     destroyMageCard: '{name} niszczy: {card}',
     gainCard: {
       discarded: '{name} pozyskuje: {card}',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   breachCosts,
+  castDamage,
   changeBreach,
   endBreachTurn,
   isFocusedThisTurn,
@@ -52,6 +53,16 @@ describe('Breach', () => {
     expect(last).toMatchObject({ quarterTurns: 3, opened: false });
     expect(isInLastPosition(last)).toBe(true);
     expect(after(last, 'focus').opened).toBe(true);
+  });
+
+  it('adds 1 damage to a spell from breach III or IV, only while it is open', () => {
+    const open = [0, 1, 2, 3].map((index) => after(started('right', index), 'open'));
+    expect(open.map((breach, index) => castDamage({}, breach, index))).toEqual([0, 0, 1, 1]);
+    expect(castDamage({}, started('right', 2), 2)).toBe(0);
+    expect(castDamage({}, after(started('right', 2), 'open', 'destroy'), 2)).toBe(0);
+    expect(
+      open.map((breach, index) => castDamage({ castDamages: [0, 0, 0, 3] }, breach, index)),
+    ).toEqual([0, 0, 0, 3]);
   });
 
   it('opens from any position', () => {

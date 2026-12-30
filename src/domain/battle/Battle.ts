@@ -13,10 +13,13 @@ import {
 } from '@domain/turn-order/TurnOrder';
 import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachAction } from './Breach';
 import {
+  castSpell,
   destroyMageCard,
+  discardPrepped,
   drawMageCard,
   gainMageCard,
   moveMageCard,
+  prepSpell,
   refillHand,
   startMageCards,
   type DestroyZone,
@@ -297,7 +300,7 @@ export const knowsBattleCards = (
     (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
     (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId))) &&
     mages.every(({ cards }) =>
-      [...cards.hand, ...cards.deck, ...cards.discarded, ...cards.prepped].every((cardId) =>
+      [...cards.hand, ...cards.deck, ...cards.discarded, ...cards.prepped.flat()].every((cardId) =>
         ofPlayers.has(cardId),
       ),
     )
@@ -370,13 +373,36 @@ const withMageCards = (
   change: (cards: MageCards) => MageCards,
 ): Battle => withMage(battle, seat, (mage) => ({ ...mage, cards: change(mage.cards) }));
 
-/** Moves a card of a mage, given its place in the hand, the prepped spells or the discard pile. */
+/** Moves a card of a mage, given its place in the hand or the discard pile. */
 export const moveBattleMageCard = (
   battle: Battle,
   seat: number,
   move: MageCardMove,
   index: number,
 ): Battle => withMageCards(battle, seat, (cards) => moveMageCard(cards, move, index));
+
+/** Whether a breach of a mage can hold spells: the mage has it, and it is not destroyed. */
+const holdsSpells = (battle: Battle, seat: number, breach: number): boolean =>
+  battle.mages[seat]?.breaches[breach]?.destroyed === false;
+
+/** Preps a card in hand to a breach of the same mage, closed or not. Breach I has the index 0. */
+export const prepBattleSpell = (
+  battle: Battle,
+  seat: number,
+  index: number,
+  breach: number,
+): Battle =>
+  holdsSpells(battle, seat, breach)
+    ? withMageCards(battle, seat, (cards) => prepSpell(cards, index, breach))
+    : battle;
+
+/** Casts a spell of a mage, given its breach and its place in it. */
+export const castBattleSpell = (
+  battle: Battle,
+  seat: number,
+  breach: number,
+  index: number,
+): Battle => withMageCards(battle, seat, (cards) => castSpell(cards, breach, index));
 
 /** Destroys a card of a mage, given its place in the pile it comes from. */
 export const destroyBattleMageCard = (
@@ -409,7 +435,7 @@ export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
 export const refillBattleHand = (battle: Battle, seat: number): Battle =>
   withMageCards(battle, seat, refillHand);
 
-/** Focuses, opens or destroys a breach of a mage. Breach I has the index 0. */
+/** Focuses, opens or destroys a breach of a mage, which discards its spells. Breach I has the index 0. */
 export const changeMageBreach = (
   battle: Battle,
   seat: number,
@@ -421,4 +447,5 @@ export const changeMageBreach = (
     breaches: mage.breaches.map((breach, at) =>
       breach && at === index ? changeBreach(breach, action) : breach,
     ),
+    cards: action === 'destroy' ? discardPrepped(mage.cards, index) : mage.cards,
   }));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import { Collection } from '@domain/collection/Collection';
+import type { Battle } from '@domain/battle/Battle';
 import { createNemesisPlay, startNemesisTurn } from '@domain/battle/NemesisPlay';
 import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
@@ -217,12 +218,36 @@ describe('battle use cases', () => {
     expect(destroyed.mages[0]?.cards).toEqual({ ...discarded.mages[0]?.cards, discarded: [] });
     expect(destroyed.mages[1]).toEqual(battle.mages[1]);
 
-    const prepped = dependencies.moveMageCard.execute(discarded, 0, 'prep', 3);
-    expect(prepped.mages[0]?.cards.prepped).toEqual(['Spark']);
+    const prepped = dependencies.prepSpell.execute(discarded, 0, 3, 1);
+    expect(prepped.mages[0]?.cards.prepped).toEqual([[], ['Spark'], [], []]);
+    expect(prepped.mages[1]).toEqual(battle.mages[1]);
     expect(dependencies.drawMageCard.execute(prepped, 0).mages[0]?.cards.hand).toHaveLength(4);
     const full = dependencies.refillHand.execute(prepped, 0);
     expect(full.mages[0]?.cards.hand).toHaveLength(5);
     expect(full.mages[0]?.cards.deck).toHaveLength(3);
     expect(full.mages[1]).toEqual(battle.mages[1]);
+  });
+
+  it('preps several spells to any breach, closed or not, and casts them one by one', async () => {
+    const { dependencies, battle } = await startedGame();
+    const { prepSpell, castSpell, changeBreach } = dependencies;
+    const cardsOf = (after: Battle) => after.mages[0]?.cards;
+    const once = prepSpell.execute(battle, 0, 4, 3);
+    const twice = prepSpell.execute(once, 0, 0, 3);
+    expect(cardsOf(twice)?.prepped).toEqual([[], [], [], ['Spark', 'Crystal']]);
+
+    const cast = castSpell.execute(twice, 0, 3, 1);
+    expect(cardsOf(cast)).toMatchObject({
+      prepped: [[], [], [], ['Spark']],
+      discarded: ['Crystal'],
+    });
+
+    const destroyed = changeBreach.execute(twice, 0, 3, 'destroy');
+    expect(cardsOf(destroyed)).toMatchObject({
+      prepped: [[], [], [], []],
+      discarded: ['Crystal', 'Spark'],
+    });
+    expect(prepSpell.execute(destroyed, 0, 0, 3)).toBe(destroyed);
+    expect(cardsOf(changeBreach.execute(twice, 0, 3, 'open'))).toEqual(cardsOf(twice));
   });
 });

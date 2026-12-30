@@ -2,6 +2,7 @@ import type { RandomSource } from '@domain/shared/RandomSource';
 import type { AppDependencies } from '@application/AppDependencies';
 import { ActivatePower } from '@application/battle/ActivatePower';
 import { BuildNemesisDecks } from '@application/battle/BuildNemesisDecks';
+import { CastSpell } from '@application/battle/CastSpell';
 import { ChangeBreach } from '@application/battle/ChangeBreach';
 import { ChangeCharges } from '@application/battle/ChangeCharges';
 import { ChangeLife } from '@application/battle/ChangeLife';
@@ -16,6 +17,7 @@ import { GainCard } from '@application/battle/GainCard';
 import { LoseSideCardTokens } from '@application/battle/LoseSideCardTokens';
 import { MoveGainedCard } from '@application/battle/MoveGainedCard';
 import { MoveMageCard } from '@application/battle/MoveMageCard';
+import { PrepSpell } from '@application/battle/PrepSpell';
 import { MoveNemesisCard } from '@application/battle/MoveNemesisCard';
 import { PutNemesisCardOnDeck } from '@application/battle/PutNemesisCardOnDeck';
 import { RefillHand } from '@application/battle/RefillHand';
@@ -90,6 +92,8 @@ export function createUseCases(ports: Ports): AppDependencies {
     activatePower: new ActivatePower(),
     changeBreach: new ChangeBreach(),
     moveMageCard: new MoveMageCard(),
+    prepSpell: new PrepSpell(),
+    castSpell: new CastSpell(),
     destroyMageCard: new DestroyMageCard(),
     gainCard: new GainCard(),
     moveGainedCard: new MoveGainedCard(),

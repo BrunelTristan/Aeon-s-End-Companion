@@ -26,6 +26,9 @@ interface PhoneMageProps extends PowerActions, BreachActions {
   onOpenPower: () => void;
   /** Shows the cards of the mage, with one of the hand in full. */
   onOpenCards: (cardId?: string) => void;
+  /** This mage gains cards of the market. */
+  gaining: boolean;
+  onToggleGaining: () => void;
 }
 
 /**
@@ -40,6 +43,8 @@ export function PhoneMage({
   onChangeLife,
   onOpenPower,
   onOpenCards,
+  gaining,
+  onToggleGaining,
   onChangeBreach,
   ...powerActions
 }: PhoneMageProps) {
@@ -124,7 +129,12 @@ export function PhoneMage({
             <ChargeBox seated={seated} {...powerActions} className="h-12 w-42 shrink-0" />
           </div>
           <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
-          <HandTiles seated={seated} onOpen={onOpenCards} />
+          <HandTiles
+            seated={seated}
+            onOpen={onOpenCards}
+            gaining={gaining}
+            onToggleGaining={onToggleGaining}
+          />
         </>
       )}
     </li>

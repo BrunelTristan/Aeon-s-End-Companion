@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import type { PastAction } from '@domain/battle/BattleHistory';
+import { GainSheet } from '@presentation/components/play/GainSheet';
 import { MageCardsSheet } from '@presentation/components/play/MageCardsSheet';
 import { MarketSheet } from '@presentation/components/play/MarketSheet';
 import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet';
@@ -35,6 +37,10 @@ export function PlayScreen() {
   const [openCardId, setOpenCardId] = useState<string | null>(null);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const [openCards, setOpenCards] = useState<{ seat: number; cardId?: string } | null>(null);
+  /** The mage who gains cards of the market, and the last action before that. */
+  const [gainer, setGainer] = useState<{ seat: number; since: PastAction | undefined } | null>(
+    null,
+  );
   const sideCard = battle?.sideDeck?.current ?? null;
   const cards = useCardsInPlay(battle?.nemesisCards ?? null, sideCard);
   const findCard = useFindNemesisCard();
@@ -58,6 +64,20 @@ export function PlayScreen() {
     ? findCard(sideCard.cardId)
     : cards.find(({ status }) => status === 'current')?.card;
   const openMage = seatedMages(setup, battle).find(({ seat }) => seat === openCards?.seat);
+  const lastGain =
+    pastAction !== gainer?.since && pastAction?.action.kind === 'gainCard'
+      ? pastAction.action
+      : null;
+  const gaining = gainer && {
+    seat: gainer.seat,
+    gained: lastGain?.seat === gainer.seat ? lastGain : null,
+  };
+  const gainActions = {
+    onGain: (index: number) => {
+      if (gainer) actions.gainCard(gainer.seat, index);
+    },
+    onMoveGained: actions.moveGainedCard,
+  };
   const Table = wide ? WideTable : PhoneTable;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -69,7 +89,10 @@ export function PlayScreen() {
         setup={setup}
         battle={battle}
         onOpenTurnOrder={() => setTurnOrderOpen(true)}
-        onDrawTurn={actions.drawTurn}
+        onDrawTurn={() => {
+          setGainer(null);
+          actions.drawTurn();
+        }}
         onChoosePlayer={actions.choosePlayer}
         onNextCard={actions.nextCard}
         onChangeLife={actions.changeLife}
@@ -86,6 +109,12 @@ export function PlayScreen() {
         onReturnCard={actions.returnCard}
         onOpenPower={setOpenPowerSeat}
         onOpenMageCards={(seat, cardId) => setOpenCards({ seat, ...(cardId && { cardId }) })}
+        gaining={gaining}
+        onToggleGaining={(seat) => {
+          setMarketCard(null);
+          setGainer(seat === gainer?.seat ? null : { seat, since: pastAction });
+        }}
+        {...gainActions}
         onChangeMarketPile={actions.changeMarketPile}
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
@@ -123,6 +152,14 @@ export function PlayScreen() {
           piles={countedPiles(setup, battle)}
           onChangeMarketPile={actions.changeMarketPile}
           onClose={() => setMarketOpen(false)}
+        />
+      )}
+      {gaining && !wide && (
+        <GainSheet
+          {...gaining}
+          {...gainActions}
+          piles={countedPiles(setup, battle)}
+          onClose={() => setGainer(null)}
         />
       )}
       {openCard && (

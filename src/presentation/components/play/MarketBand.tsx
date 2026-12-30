@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { MarketTile } from './MarketTile';
+import { PileCounter } from './PileCounter';
 import type { CountedPile, MarketActions } from './tableProps';
 import { useDismiss } from '../useDismiss';
 
@@ -29,8 +30,9 @@ export function MarketBand({ piles, openIndex, onOpen, onChangeMarketPile }: Mar
           bandIndex={index}
           open={index === openIndex}
           onToggle={() => onOpen(index === openIndex ? null : index)}
-          onChange={(change) => onChangeMarketPile(index, change)}
-        />
+        >
+          <PileCounter pile={pile} onChange={(change) => onChangeMarketPile(index, change)} />
+        </MarketTile>
       ))}
     </ul>
   );

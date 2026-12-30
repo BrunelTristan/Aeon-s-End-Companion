@@ -1,11 +1,10 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from '../cardStyles';
 import { besideCostNameSize } from '../tileNameSize';
 import { OpenMarketCard } from './OpenMarketCard';
-import { SplitCounter } from './SplitCounter';
 import type { CountedPile } from './tableProps';
 
 interface MarketTileProps {
@@ -13,15 +12,16 @@ interface MarketTileProps {
   /** The card is shown in full. */
   open: boolean;
   onToggle: () => void;
-  onChange: (change: number) => void;
+  /** What the players can do with the pile, on its last line. */
+  children: ReactNode;
   /** Place of the pile in the market band, where the card opens above its tile. */
   bandIndex?: number;
 }
 
-/** A market pile: a tap on the name opens or closes the card, the counter below takes or gives back cards. */
-export function MarketTile({ pile, open, onToggle, onChange, bandIndex }: MarketTileProps) {
+/** A market pile: a tap on the name opens or closes the card, its counter or its button is below. */
+export function MarketTile({ pile, open, onToggle, children, bandIndex }: MarketTileProps) {
   const t = useMessages();
-  const { card, count, max } = pile;
+  const { card, count } = pile;
   const name = useLocalize()(card.name);
   const style = CARD_STYLES[card.type];
   const nameButton = useRef<HTMLButtonElement>(null);
@@ -60,15 +60,7 @@ export function MarketTile({ pile, open, onToggle, onChange, bandIndex }: Market
       <div
         className={`relative flex h-11 shrink-0 items-center justify-center overflow-hidden rounded-b-[11px] border-t ${style.divider}`}
       >
-        <SplitCounter
-          name={name}
-          counter="pileCards"
-          value={count}
-          max={max}
-          showMax
-          onChange={onChange}
-          className="text-[22px]"
-        />
+        {children}
       </div>
     </li>
   );

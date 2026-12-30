@@ -3,7 +3,7 @@ import type { Battle, LifeTarget } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { DestroyZone, MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, GainPlace, MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
@@ -29,6 +29,8 @@ export function useBattleActions() {
     changeBreach,
     moveMageCard,
     destroyMageCard,
+    gainCard,
+    moveGainedCard,
     drawMageCard,
     refillHand,
     resolveNemesisCard,
@@ -106,6 +108,18 @@ export function useBattleActions() {
         act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
           destroyMageCard.execute(battle, seat, from, index),
         ),
+      /** Gives a card of the market to a mage, given the place of its pile. It goes to their discard pile. */
+      gainCard: (seat: number, index: number): void => {
+        const cardId = store().setup?.market[index]?.card.id;
+        if (cardId === undefined) return;
+        const gain = { seat, index, cardId, place: 'discarded' } as const;
+        act({ kind: 'gainCard', ...gain }, (battle) => gainCard.execute(battle, gain));
+      },
+      /** Sends the card that was just gained to another place. */
+      moveGainedCard: (place: GainPlace): void => {
+        const moved = moveGainedCard.execute(store().pastActions, place);
+        if (moved) store().setBattle(moved.battle, moved.history);
+      },
       drawMageCard: (seat: number) =>
         act({ kind: 'drawMageCard', seat }, (battle) => drawMageCard.execute(battle, seat)),
       refillHand: (seat: number) =>
@@ -149,6 +163,8 @@ export function useBattleActions() {
     changeBreach,
     moveMageCard,
     destroyMageCard,
+    gainCard,
+    moveGainedCard,
     drawMageCard,
     refillHand,
     resolveNemesisCard,

@@ -58,11 +58,11 @@ export const pl: Messages = {
       },
       mageCards: {
         title: 'Ręka i talia magów',
-        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić, zniszczyć lub dobrać kartę. Aplikacja nie zna jeszcze przygotowanych Zaklęć ani pozyskanych kart, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
+        text: 'Ręka maga jest pod jego Bramami: dotknij jej, aby odrzucić, zniszczyć lub dobrać kartę. Przycisk rynku obok pozwala mu pozyskać kartę z rynku, niezależnie od tego, czyja jest tura. Aplikacja nie zna jeszcze przygotowanych Zaklęć, więc zachowaj prawdziwe karty na stole. Możesz to wyłączyć w Ustawieniach.',
       },
       market: {
         title: 'Rynek',
-        text: 'Każdy stos pokazuje, ile kart w nim zostało. Odejmij jedną za każdym razem, gdy gracz pozyskuje kartę.',
+        text: 'Każdy stos pokazuje, ile kart w nim zostało. Użyj „−”, gdy karta go opuszcza, na przykład gdy zniszczy ją Nemezis, a „+”, aby odłożyć kartę z powrotem.',
       },
       saved: {
         title: 'Wyjście z gry',
@@ -102,6 +102,8 @@ export const pl: Messages = {
       handCard:
         'Karta na ręce z liczbą kopii. Najdroższe karty są pierwsze. Dotknij jej, aby otworzyć wszystkie karty maga.',
       mageDeck: 'Otwiera rękę, talię i stos kart odrzuconych maga.',
+      gainCard:
+        'Mag pozyskuje kartę z rynku, nawet w turze innego gracza. Trafia ona na jego stos kart odrzuconych; potem możesz ją przenieść na wierzch jego talii lub na rękę.',
       discardMageCard: 'Odrzuca kartę z ręki.',
       takeBack: 'Bierze odrzuconą kartę z powrotem na rękę.',
       destroyMageCard:
@@ -325,6 +327,23 @@ export const pl: Messages = {
     destroyMageCard: 'Zniszcz',
     destroyTopMageCard: 'Zniszcz wierzchnią kartę',
     destroyedMageCard: 'Zniszczono: {card}',
+    gainCard: 'Pozyskaj kartę',
+    gainCardFor: 'Pozyskaj kartę: {name}',
+    gaining: 'Gracz {n} pozyskuje kartę',
+    gain: 'Pozyskaj',
+    gainNamed: 'Pozyskaj: {name}',
+    gainHint: 'Dotknij stosu: karta trafi na stos kart odrzuconych.',
+    gained: {
+      discarded: '{card} → stos kart odrzuconych',
+      deck: '{card} → wierzch talii',
+      hand: '{card} → ręka',
+    },
+    gainPlace: {
+      discarded: 'Odrzucone',
+      deck: 'Wierzch talii',
+      hand: 'Ręka',
+    },
+    gainDone: 'Gotowe',
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',
     openDiscardPile: 'Karty Nemezis, odrzucone: {n}',
@@ -418,6 +437,11 @@ export const pl: Messages = {
       takeBack: '{name} bierze na rękę: {card}',
     },
     destroyMageCard: '{name} niszczy: {card}',
+    gainCard: {
+      discarded: '{name} pozyskuje: {card}',
+      deck: '{name} pozyskuje na wierzch talii: {card}',
+      hand: '{name} pozyskuje na rękę: {card}',
+    },
     drawMageCard: '{name} dobiera kartę',
     refillHand: '{name} uzupełnia rękę',
     drawTurn: 'Dobrana tura ({card})',

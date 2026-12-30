@@ -35,6 +35,10 @@ const MOVES: Readonly<Record<MageCardMove, { readonly from: Zone; readonly to: Z
 /** Where the players can destroy a card. In the deck, only the top card, whose place is 0. */
 export type DestroyZone = 'hand' | 'deck' | 'discarded';
 
+/** Where a gained card can go. Nearly always the discard pile, unless a card says otherwise. */
+export const GAIN_PLACES = ['discarded', 'deck', 'hand'] as const;
+export type GainPlace = (typeof GAIN_PLACES)[number];
+
 export const startMageCards = ({
   startingHand,
   startingDeck,
@@ -72,6 +76,12 @@ export function destroyMageCard(cards: MageCards, from: DestroyZone, index: numb
   if (cards[from][index] === undefined || (from === 'deck' && index > 0)) return cards;
   return { ...cards, [from]: without(cards[from], index) };
 }
+
+/** Adds a new card: on top of the discard pile or of the deck, or in hand. */
+export const gainMageCard = (cards: MageCards, cardId: string, place: GainPlace): MageCards => ({
+  ...cards,
+  [place]: place === 'hand' ? [...cards.hand, cardId] : [cardId, ...cards[place]],
+});
 
 export const canDraw = ({ deck, discarded }: MageCards): boolean =>
   deck.length + discarded.length > 0;

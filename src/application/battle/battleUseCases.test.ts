@@ -187,6 +187,25 @@ describe('battle use cases', () => {
     );
   });
 
+  it('gives a card of the market to one mage, until its pile is empty', async () => {
+    const { dependencies, battle } = await startedGame();
+    const gain = { seat: 1, index: 0, cardId: 'Jade', place: 'discarded' } as const;
+    const gained = dependencies.gainCard.execute(battle, gain);
+    expect(gained.market[0]?.count).toBe((battle.market[0]?.count ?? 0) - 1);
+    expect(gained.market.slice(1)).toEqual(battle.market.slice(1));
+    expect(gained.mages[1]?.cards.discarded).toEqual(['Jade']);
+    expect(gained.mages[0]).toEqual(battle.mages[0]);
+
+    const history = [{ action: { kind: 'gainCard', ...gain }, before: battle }] as const;
+    const moved = dependencies.moveGainedCard.execute(history, 'deck');
+    expect(moved?.battle.mages[1]?.cards.deck[0]).toBe('Jade');
+    expect(moved?.battle.mages[1]?.cards.discarded).toEqual([]);
+    expect(moved?.battle.market).toEqual(gained.market);
+
+    const empty = dependencies.changeMarketPile.execute(battle, 0, -7);
+    expect(dependencies.gainCard.execute(empty, gain)).toBe(empty);
+  });
+
   it('moves, destroys, draws and refills the cards of one mage only', async () => {
     const { dependencies, battle } = await startedGame();
     const discarded = dependencies.moveMageCard.execute(battle, 0, 'discard', 0);

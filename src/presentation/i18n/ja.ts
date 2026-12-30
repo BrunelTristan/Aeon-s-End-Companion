@@ -54,11 +54,11 @@ export const ja: Messages = {
       },
       mageCards: {
         title: '魔術師の手札とデッキ',
-        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札、破壊、ドローができます。セット中の呪文と獲得したカードにはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
+        text: '手札は魔術師の破孔の下にあります。タップすると、捨て札、破壊、ドローができます。横のサプライボタンで、誰のターンでもその魔術師がサプライのカードを獲得できます。セット中の呪文にはまだ対応していないため、実際のカードもテーブルに残してください。設定でオフにできます。',
       },
       market: {
         title: 'サプライ',
-        text: '各山には残り枚数が表示されます。プレイヤーがカードを獲得するたびに、1枚減らしてください。',
+        text: '各山には残り枚数が表示されます。ネメシスに破壊されたときなど、カードが山から離れたら「−」、山に戻すときは「+」を使ってください。',
       },
       saved: {
         title: 'ゲームを離れる',
@@ -99,6 +99,8 @@ export const ja: Messages = {
       handCard:
         '手札のカードと枚数です。コストの高い順に並びます。タップすると、その魔術師のすべてのカードを開きます。',
       mageDeck: '魔術師の手札、デッキ、捨て山を開きます。',
+      gainCard:
+        'ほかの人のターンでも、魔術師がサプライのカードを獲得します。カードは捨て山に置かれ、その後デッキの一番上か手札に移せます。',
       discardMageCard: '手札のカードを捨てます。',
       takeBack: '捨て札のカードを手札に戻します。',
       destroyMageCard:
@@ -320,6 +322,23 @@ export const ja: Messages = {
     destroyMageCard: '破壊',
     destroyTopMageCard: '一番上のカードを破壊',
     destroyedMageCard: '破壊：{card}',
+    gainCard: 'カードを獲得',
+    gainCardFor: '{name}がカードを獲得',
+    gaining: 'プレイヤー{n}がカードを獲得',
+    gain: '獲得',
+    gainNamed: '{name}を獲得',
+    gainHint: '山をタップすると、カードは捨て山に置かれます。',
+    gained: {
+      discarded: '{card} → 捨て山',
+      deck: '{card} → デッキの一番上',
+      hand: '{card} → 手札',
+    },
+    gainPlace: {
+      discarded: '捨て山',
+      deck: 'デッキの上',
+      hand: '手札',
+    },
+    gainDone: '完了',
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',
     openDiscardPile: 'ネメシスカード、捨て札{n}枚',
@@ -418,6 +437,11 @@ export const ja: Messages = {
       takeBack: '{name}が{card}を手札に戻す',
     },
     destroyMageCard: '{name}が{card}を破壊',
+    gainCard: {
+      discarded: '{name}が{card}を獲得',
+      deck: '{name}が{card}を獲得（デッキの一番上）',
+      hand: '{name}が{card}を獲得（手札）',
+    },
     drawMageCard: '{name}がカードを引く',
     refillHand: '{name}が手札を補充',
     drawTurn: '引いたターン（{card}）',

@@ -191,6 +191,10 @@ describe('describeAction', () => {
     expect(say({ ...destroy, from: 'deck' }, same)).toBe(
       `Brama destroys the ${String(start.mages[0]?.cards.deck[0])}`,
     );
+    const gain = { kind: 'gainCard', seat: 0, index: 0, cardId: 'Jade' } as const;
+    expect(say({ ...gain, place: 'discarded' }, same)).toBe('Brama gains the Jade');
+    expect(say({ ...gain, place: 'deck' }, same)).toBe('Brama gains the Jade, on top of the deck');
+    expect(say({ ...gain, place: 'hand' }, same)).toBe('Brama gains the Jade in hand');
     expect(say({ kind: 'drawMageCard', seat: 0 }, same)).toBe('Brama draws a card');
     expect(say({ kind: 'refillHand', seat: 1 }, same)).toBe('Xaxos refills their hand');
   });

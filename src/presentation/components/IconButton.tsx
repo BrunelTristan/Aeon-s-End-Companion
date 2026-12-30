@@ -10,6 +10,8 @@ interface IconButtonProps {
   icon: ReactNode;
   onClick: () => void;
   disabled?: boolean;
+  /** For a button that stays on until it is used again. */
+  pressed?: boolean;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export function IconButton({
   icon,
   onClick,
   disabled = false,
+  pressed,
   className = 'border-slate-600 text-slate-200',
 }: IconButtonProps) {
   const { held, handlers } = useHold(onClick);
@@ -28,6 +31,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       disabled={disabled}
+      aria-pressed={pressed}
       {...handlers}
       className={`group relative flex size-11 shrink-0 items-center justify-center rounded-[10px] border select-none [-webkit-touch-callout:none] enabled:hover:bg-slate-800 disabled:cursor-default disabled:border-slate-800 disabled:text-slate-600 ${className}`}
     >

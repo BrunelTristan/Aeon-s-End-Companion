@@ -1562,6 +1562,95 @@ describe('PlayScreen', () => {
       expect(screen.getAllByRole('list', { name: 'Breaches' }).length).toBeGreaterThan(0);
       expect(screen.queryByRole('list', { name: 'Hand' })).toBeNull();
       expect(screen.queryByRole('button', { name: /in the deck$/ })).toBeNull();
+      expect(screen.queryByRole('button', { name: /^Gain a card for/ })).toBeNull();
+    });
+
+    describe('gained from the market', () => {
+      const marketCard = (index: number) => {
+        const card = useGameStore.getState().setup?.market[index]?.card;
+        if (!card) throw new Error('No such pile');
+        return { id: card.id, name: card.name.en, text: card.text.en };
+      };
+      const gainButtons = () => screen.getAllByRole('button', { name: /^Gain a card for/ });
+      const gain = (index: number) => click(new RegExp(`^Gain ${marketCard(index).name}, `));
+      const inHand = (seat: number, name: string) =>
+        within(screen.getAllByRole('list', { name: 'Hand' })[seat]!).queryByRole('button', {
+          name,
+        });
+
+      it('goes to the discard pile on a phone, and shows its text', async () => {
+        await startGame();
+        await openFirstMage();
+        await userEvent.click(gainButtons()[0]!);
+        expect(sheet().getByRole('heading', { name: 'Player 1 gains a card' })).toBeInTheDocument();
+        const { id, name, text } = marketCard(0);
+        expect(sheet().queryByText(text)).toBeNull();
+
+        await gain(0);
+        expect(cardsOf(0).discarded).toEqual([id]);
+        expect(battle().market[0]?.count).toBe(6);
+        expect(sheet().getByText(`${name} → discard pile`)).toBeInTheDocument();
+        expect(sheet().getByRole('heading', { name })).toBeInTheDocument();
+        expect(sheet().getByText(text)).toBeInTheDocument();
+      });
+
+      it('appears in the hand of an ally on a wide screen, and is undone at once', async () => {
+        await startGame({ wide: true });
+        const start = battle();
+        const { id, name } = marketCard(1);
+        await userEvent.click(gainButtons()[1]!);
+        expect(gainButtons()[1]).toHaveAttribute('aria-pressed', 'true');
+        await gain(1);
+        expect(inHand(1, name)).toBeNull();
+        await click(`Hand: ${name}`);
+        expect(inHand(1, name)).toBeInTheDocument();
+        expect(inHand(0, name)).toBeNull();
+        expect(cardsOf(1).discarded).toEqual([]);
+
+        await click(`Top of deck: ${name}`);
+        expect(cardsOf(1).deck[0]).toBe(id);
+        expect(inHand(1, name)).toBeNull();
+
+        await click(
+          `Undo: ${useGameStore.getState().setup!.mages[1]!.name.en} gains ${name}, on top of the deck`,
+        );
+        expect(battle()).toEqual(start);
+        expect(screen.queryByRole('button', { name: `Hand: ${name}` })).toBeNull();
+      });
+
+      it('gives several cards in a row, until the next turn', async () => {
+        await startGame({ wide: true });
+        await userEvent.click(gainButtons()[0]!);
+        await gain(0);
+        await gain(2);
+        expect(cardsOf(0).discarded).toEqual([marketCard(2).id, marketCard(0).id]);
+        await click(/^Draw turn/);
+        expect(screen.queryByRole('region', { name: /gains a card$/ })).toBeNull();
+        expect(
+          screen.getByRole('button', { name: `Remove 1 card from ${marketCard(0).name}` }),
+        ).toBeInTheDocument();
+      });
+
+      it('does not offer to move a card gained before', async () => {
+        await startGame({ wide: true });
+        await userEvent.click(gainButtons()[0]!);
+        await gain(0);
+        await click('Done');
+        expect(gainButtons()[0]).toHaveFocus();
+        await userEvent.click(gainButtons()[0]!);
+        expect(screen.queryByRole('button', { name: `Hand: ${marketCard(0).name}` })).toBeNull();
+        expect(screen.getByText(/^Tap a pile:/)).toBeInTheDocument();
+      });
+
+      it('does nothing with an empty pile', async () => {
+        await startGame({ wide: true });
+        const market = battle().market.map((pile, at) => (at === 0 ? { ...pile, count: 0 } : pile));
+        act(() => useGameStore.getState().setBattle({ ...battle(), market }));
+        await userEvent.click(gainButtons()[0]!);
+        await gain(0);
+        expect(cardsOf(0).discarded).toEqual([]);
+        expect(screen.getByText(/^Tap a pile:/)).toBeInTheDocument();
+      });
     });
 
     it('hides the discarded cards of the same type on a phone, until asked', async () => {

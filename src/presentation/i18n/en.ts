@@ -66,11 +66,11 @@ export const en = {
       },
       mageCards: {
         title: 'Hand and deck of the mages',
-        text: 'The hand of a mage is under their breaches: tap it to discard, destroy or draw. The app does not know the prepped spells nor the gained cards yet, so keep your real cards on the table. You can turn this off in Settings.',
+        text: 'The hand of a mage is under their breaches: tap it to discard, destroy or draw. The market button beside it gives them a card of the market, whoever plays. The app does not know the prepped spells yet, so keep your real cards on the table. You can turn this off in Settings.',
       },
       market: {
         title: 'Market',
-        text: 'Each pile shows the cards left in it. Remove one each time a player gains a card.',
+        text: 'Each pile shows the cards left in it. Use “−” when a card leaves it, as when the nemesis destroys it, and “+” to put one back.',
       },
       saved: {
         title: 'Leaving a game',
@@ -110,6 +110,8 @@ export const en = {
       handCard:
         'A card in hand, with the number of copies. The most expensive cards come first. Tap it to open all the cards of the mage.',
       mageDeck: 'Opens the hand, the deck and the discard pile of the mage.',
+      gainCard:
+        'Gives the mage a card of the market, even when somebody else plays. It goes to their discard pile; you can then send it to the top of their deck or to their hand.',
       discardMageCard: 'Discards a card from the hand.',
       takeBack: 'Takes a discarded card back in hand.',
       destroyMageCard:
@@ -329,6 +331,24 @@ export const en = {
     destroyMageCard: 'Destroy',
     destroyTopMageCard: 'Destroy the top card',
     destroyedMageCard: 'Destroyed: {card}',
+    gainCard: 'Gain a card',
+    gainCardFor: 'Gain a card for {name}',
+    gaining: 'Player {n} gains a card',
+    gain: 'Gain',
+    gainNamed: 'Gain {name}',
+    gainHint: 'Tap a pile: the card goes to the discard pile.',
+    /** Where the card just gained went. */
+    gained: {
+      discarded: '{card} → discard pile',
+      deck: '{card} → top of the deck',
+      hand: '{card} → hand',
+    },
+    gainPlace: {
+      discarded: 'Discard pile',
+      deck: 'Top of deck',
+      hand: 'Hand',
+    },
+    gainDone: 'Done',
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',
     openDiscardPile: 'Nemesis cards, {n} discarded',
@@ -422,6 +442,11 @@ export const en = {
       takeBack: '{name} takes {card} back in hand',
     },
     destroyMageCard: '{name} destroys {card}',
+    gainCard: {
+      discarded: '{name} gains {card}',
+      deck: '{name} gains {card}, on top of the deck',
+      hand: '{name} gains {card} in hand',
+    },
     drawMageCard: '{name} draws a card',
     refillHand: '{name} refills their hand',
     drawTurn: 'Turn drawn ({card})',

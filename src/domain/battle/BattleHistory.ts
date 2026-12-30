@@ -1,5 +1,6 @@
-import type { Battle } from './Battle';
+import { gainMarketCard, type Battle } from './Battle';
 import type { BattleAction } from './BattleAction';
+import type { GainPlace } from './MageCards';
 
 /** How many actions the players can undo in a row. The only place that sets it. */
 export const UNDO_LIMIT = 10;
@@ -13,8 +14,8 @@ export interface PastAction {
 /** The last actions, the oldest first. */
 export type BattleHistory = readonly PastAction[];
 
-/** A game that went back one action, with the actions that can still be undone. */
-export interface UndoneBattle {
+/** A game with the actions that can still be undone. */
+export interface BattleWithHistory {
   readonly battle: Battle;
   readonly history: BattleHistory;
 }
@@ -45,7 +46,23 @@ export function rememberAction(
 }
 
 /** Goes back to the game before the last action, or null when there is nothing to undo. */
-export function undoLastAction(history: BattleHistory): UndoneBattle | null {
+export function undoLastAction(history: BattleHistory): BattleWithHistory | null {
   const last = history.at(-1);
   return last ? { battle: last.before, history: history.slice(0, -1) } : null;
+}
+
+/**
+ * Sends the card that was just gained to another place. It stays one action, which is undone at once.
+ *
+ * @returns null when the last action did not gain a card
+ */
+export function moveGainedCard(history: BattleHistory, place: GainPlace): BattleWithHistory | null {
+  const last = history.at(-1);
+  if (last?.action.kind !== 'gainCard') return null;
+  const action = { ...last.action, place };
+  const battle = gainMarketCard(last.before, action);
+  return {
+    battle,
+    history: rememberAction(history.slice(0, -1), { action, before: last.before }, battle),
+  };
 }

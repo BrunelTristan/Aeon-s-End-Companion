@@ -15,10 +15,12 @@ import { changeBreach, endBreachTurn, startBreach, type Breach, type BreachActio
 import {
   destroyMageCard,
   drawMageCard,
+  gainMageCard,
   moveMageCard,
   refillHand,
   startMageCards,
   type DestroyZone,
+  type GainPlace,
   type MageCardMove,
   type MageCards,
 } from './MageCards';
@@ -383,6 +385,23 @@ export const destroyBattleMageCard = (
   from: DestroyZone,
   index: number,
 ): Battle => withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index));
+
+/** A card of the market that a mage gains. */
+export interface CardGain {
+  readonly seat: number;
+  /** Place of its pile in the market. */
+  readonly index: number;
+  readonly cardId: string;
+  readonly place: GainPlace;
+}
+
+/** Moves a card from its market pile to the cards of a mage. Changes nothing when the pile is empty. */
+export const gainMarketCard = (battle: Battle, { seat, index, cardId, place }: CardGain): Battle =>
+  battle.market[index]?.count && battle.mages[seat]
+    ? withMageCards(changeMarketPile(battle, index, -1), seat, (cards) =>
+        gainMageCard(cards, cardId, place),
+      )
+    : battle;
 
 export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
   withMageCards(battle, seat, drawMageCard);

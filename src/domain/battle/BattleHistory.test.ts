@@ -2,9 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import { constantRandom, testCatalog } from '../../test/catalogFixtures';
-import { changeCharges, changeLife, startBattle, type Battle, type LifeTarget } from './Battle';
+import {
+  changeCharges,
+  changeLife,
+  gainMarketCard,
+  startBattle,
+  type Battle,
+  type CardGain,
+  type LifeTarget,
+} from './Battle';
 import type { BattleAction } from './BattleAction';
-import { rememberAction, UNDO_LIMIT, undoLastAction, type BattleHistory } from './BattleHistory';
+import {
+  moveGainedCard,
+  rememberAction,
+  UNDO_LIMIT,
+  undoLastAction,
+  type BattleHistory,
+} from './BattleHistory';
 
 const random = constantRandom(0.5);
 
@@ -31,6 +45,11 @@ const charge = (seat: number, change: number): Step => [
   (battle) => changeCharges(battle, seat, change),
 ];
 
+const gain = (place: CardGain['place']): Step => {
+  const card = { seat: 0, index: 0, cardId: 'Jade', place };
+  return [{ kind: 'gainCard', ...card }, (battle) => gainMarketCard(battle, card)];
+};
+
 const play = (...steps: Step[]): Game =>
   steps.reduce<Game>(
     ({ battle, history }, [action, change]) => {
@@ -51,6 +70,20 @@ describe('BattleHistory', () => {
     expect(once?.battle).toEqual(play(gravehold(-1)).battle);
     const twice = undoLastAction(once?.history ?? []);
     expect(twice).toEqual({ battle: started(), history: [] });
+  });
+
+  it('sends the card just gained elsewhere, as if it had gone there at once', () => {
+    const { history } = play(gravehold(-1), gain('discarded'));
+    const inHand = moveGainedCard(history, 'hand');
+    expect(inHand).toEqual(play(gravehold(-1), gain('hand')));
+    expect(moveGainedCard(inHand?.history ?? [], 'deck')).toEqual(
+      play(gravehold(-1), gain('deck')),
+    );
+  });
+
+  it('moves no gained card after another action', () => {
+    expect(moveGainedCard([], 'hand')).toBeNull();
+    expect(moveGainedCard(play(gain('discarded'), mage(0, -1)).history, 'hand')).toBeNull();
   });
 
   it('only keeps the last actions', () => {

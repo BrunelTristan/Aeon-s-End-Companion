@@ -5,6 +5,7 @@ import { CARD_STYLES } from '../cardStyles';
 import { CardText } from '../CardText';
 import { Sheet } from '../Sheet';
 import { MarketTile } from './MarketTile';
+import { PileCounter } from './PileCounter';
 import type { CountedPile, MarketActions } from './tableProps';
 
 interface MarketSheetProps extends MarketActions {
@@ -28,8 +29,9 @@ export function MarketSheet({ piles, onChangeMarketPile, onClose }: MarketSheetP
             pile={pile}
             open={index === openIndex}
             onToggle={() => setOpenIndex(index === openIndex ? null : index)}
-            onChange={(change) => onChangeMarketPile(index, change)}
-          />
+          >
+            <PileCounter pile={pile} onChange={(change) => onChangeMarketPile(index, change)} />
+          </MarketTile>
         ))}
       </ul>
       {/* Keeps room for a usual text, so that the piles seldom move under the finger. */}

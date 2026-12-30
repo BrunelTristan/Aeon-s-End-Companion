@@ -155,7 +155,7 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Number of copies of the side cards (facets, Rips, …)
   - [x] Hand, deck and discard pile of each mage in the app, which Settings can turn off
   - [x] Destroy a card in hand, in the discard pile or on top of the deck
-  - [ ] Gain a card from the market
+  - [x] Gain a card from the market, for any mage at any time: in the discard pile, on top of the deck or in hand
   - [ ] Show the side cards in the app
 - [x] Undo history across all actions (the last 10)
 

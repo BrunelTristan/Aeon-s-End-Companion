@@ -1,5 +1,5 @@
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
-import type { Battle, LifeTarget } from './Battle';
+import type { Battle, CardGain, LifeTarget } from './Battle';
 import type { BreachAction } from './Breach';
 import type { DestroyZone, MageCardMove } from './MageCards';
 import type { CardCounter } from './NemesisPlay';
@@ -36,6 +36,7 @@ export type BattleAction =
       readonly from: DestroyZone;
       readonly index: number;
     }
+  | ({ readonly kind: 'gainCard' } & CardGain)
   | { readonly kind: 'drawMageCard'; readonly seat: number }
   | { readonly kind: 'refillHand'; readonly seat: number }
   | { readonly kind: 'drawTurn' }

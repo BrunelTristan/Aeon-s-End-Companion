@@ -12,6 +12,7 @@ import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
 import { HandTiles } from './HandTiles';
+import { GainBand } from './GainBand';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketBand';
 import { NemesisDeckBar } from './NemesisDeckBar';
@@ -47,6 +48,10 @@ export function WideTable({
   onReturnCard,
   onOpenPower,
   onOpenMageCards,
+  gaining,
+  onToggleGaining,
+  onGain,
+  onMoveGained,
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
@@ -63,6 +68,7 @@ export function WideTable({
   const nemesisName = name(setup.nemesis.name);
   const token = useNemesisToken(setup.nemesis, battle);
   const sideDeck = useShownSideDeck(setup.nemesis, battle);
+  const piles = countedPiles(setup, battle);
 
   return (
     <div className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto py-3 ${GUTTER}`}>
@@ -206,18 +212,34 @@ export function WideTable({
                 ) : (
                   <BreachRow seated={seated} onChangeBreach={onChangeBreach} />
                 )}
-                <HandTiles seated={seated} onOpen={(cardId) => onOpenMageCards(seat, cardId)} />
+                <HandTiles
+                  seated={seated}
+                  onOpen={(cardId) => onOpenMageCards(seat, cardId)}
+                  gaining={seat === gaining?.seat}
+                  onToggleGaining={() => onToggleGaining(seat)}
+                />
               </li>
             );
           })}
         </ul>
 
-        <MarketBand
-          piles={countedPiles(setup, battle)}
-          openIndex={openMarketCard}
-          onOpen={onOpenMarketCard}
-          onChangeMarketPile={onChangeMarketPile}
-        />
+        {gaining ? (
+          <GainBand
+            seat={gaining.seat}
+            gained={gaining.gained}
+            piles={piles}
+            onGain={onGain}
+            onMoveGained={onMoveGained}
+            onClose={() => onToggleGaining(gaining.seat)}
+          />
+        ) : (
+          <MarketBand
+            piles={piles}
+            openIndex={openMarketCard}
+            onOpen={onOpenMarketCard}
+            onChangeMarketPile={onChangeMarketPile}
+          />
+        )}
       </main>
     </div>
   );

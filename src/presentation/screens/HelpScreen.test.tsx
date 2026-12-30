@@ -59,9 +59,13 @@ describe('HelpScreen', () => {
   it('leaves the cards of the mages out once they are turned off', async () => {
     renderApp({ at: 'help', mageCards: false });
     await screen.findByRole('heading', { name: 'Help' });
-    [buttons.handCard, buttons.mageDeck, buttons.takeBack, en.help.topics.mageCards.text].forEach(
-      (text) => expect(screen.queryByText(text)).not.toBeInTheDocument(),
-    );
+    [
+      buttons.handCard,
+      buttons.mageDeck,
+      buttons.gainCard,
+      buttons.takeBack,
+      en.help.topics.mageCards.text,
+    ].forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
     expect(screen.getByText(buttons.power)).toBeInTheDocument();
     expect(screen.getAllByText(holdHint)).toHaveLength(1);
   });

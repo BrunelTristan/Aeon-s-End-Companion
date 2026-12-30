@@ -1,6 +1,6 @@
-import type { Battle, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
+import type { Battle, CardGain, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { DestroyZone, MageCardMove } from '@domain/battle/MageCards';
+import type { DestroyZone, GainPlace, MageCardMove } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
@@ -57,9 +57,17 @@ export interface MarketActions {
   onChangeMarketPile: (index: number, change: number) => void;
 }
 
+/** What the players can do with the market while a mage gains cards. */
+export interface GainActions {
+  /** Gives the mage a card, given the place of its pile in the market. */
+  onGain: (index: number) => void;
+  /** Sends the card just gained to another place. */
+  onMoveGained: (place: GainPlace) => void;
+}
+
 /** What both versions of the table (phone and wide screen) need. */
 export interface TableProps
-  extends CardActions, PileActions, PowerActions, BreachActions, MarketActions {
+  extends CardActions, PileActions, PowerActions, BreachActions, MarketActions, GainActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */
@@ -70,6 +78,10 @@ export interface TableProps
   onOpenPower: (seat: number) => void;
   /** Shows the cards of a mage, given their seat, with one of the hand in full. */
   onOpenMageCards: (seat: number, cardId?: string) => void;
+  /** The mage at this seat gains cards of the market, or no longer does. */
+  onToggleGaining: (seat: number) => void;
+  /** The mage who gains cards, with the last card they gained since then. */
+  gaining: { readonly seat: number; readonly gained: CardGain | null } | null;
   /** Shows the market piles. Only needed where they are not already. */
   onOpenMarket: () => void;
   /** Place of the market pile whose card is shown in full beside it, on a wide screen. */

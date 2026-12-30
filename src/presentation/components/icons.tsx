@@ -223,6 +223,13 @@ export const CardsIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** A market stall: a mage gains a card of the market. */
+export const MarketIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M5 11v9h14v-9M3 9.5 5 4h14l2 5.5M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-4.5h4V20" />
+  </Icon>
+);
+
 /** Discarding a card of a mage. Not the symbol of a destroyed breach: a destroyed card is gone. */
 export const DiscardIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>

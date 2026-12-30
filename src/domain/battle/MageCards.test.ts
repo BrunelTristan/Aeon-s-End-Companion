@@ -3,6 +3,7 @@ import {
   canDraw,
   canRefillHand,
   destroyMageCard,
+  gainMageCard,
   drawMageCard,
   moveMageCard,
   refillHand,
@@ -74,6 +75,16 @@ describe('MageCards', () => {
     expect(destroyMageCard(empty, 'deck', 0)).toBe(empty);
     const two = { ...cards, deck: ['Jade', 'Ruby'] };
     expect(destroyMageCard(two, 'deck', 1)).toBe(two);
+  });
+
+  it('gains a card on top of the discard pile or of the deck, or in hand', () => {
+    const { hand, deck, discarded } = cards;
+    expect(gainMageCard(cards, 'Jade', 'discarded')).toEqual({
+      ...cards,
+      discarded: ['Jade', ...discarded],
+    });
+    expect(gainMageCard(cards, 'Jade', 'deck')).toEqual({ ...cards, deck: ['Jade', ...deck] });
+    expect(gainMageCard(cards, 'Jade', 'hand')).toEqual({ ...cards, hand: [...hand, 'Jade'] });
   });
 
   it('draws the next card, then the first card discarded once the deck is empty', () => {

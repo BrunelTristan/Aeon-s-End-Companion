@@ -4,7 +4,8 @@ import { usePreferencesStore } from '@presentation/state/preferencesStore';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 import { CARD_STYLES } from '../cardStyles';
-import { CardsIcon } from '../icons';
+import { IconButton } from '../IconButton';
+import { CardsIcon, MarketIcon } from '../icons';
 import { handNameSize } from '../tileNameSize';
 import { groupHand } from './groupHand';
 import type { SeatedMage } from './tableProps';
@@ -14,14 +15,22 @@ interface HandTilesProps {
   seated: SeatedMage;
   /** Shows all the cards of the mage, with this one in full if there is one. */
   onOpen: (cardId?: string) => void;
+  /** This mage gains cards of the market. */
+  gaining: boolean;
+  onToggleGaining: () => void;
 }
 
 /**
- * The hand of a mage by name, then their deck. One line to swipe on a phone; on a wide screen as
- * many lines as needed, where the deck keeps the last place of the first one. Nothing when the
+ * The hand of a mage by name, then their deck and the button to gain a card. One line to swipe on a phone; on a wide screen as
+ * many lines as needed, where both buttons keep the last places of the first one. Nothing when the
  * players turned the cards of the mages off.
  */
-export function HandTiles({ seated: { mage, state }, onOpen }: HandTilesProps) {
+export function HandTiles({
+  seated: { mage, state },
+  onOpen,
+  gaining,
+  onToggleGaining,
+}: HandTilesProps) {
   const t = useMessages();
   const localize = useLocalize();
   const find = useFindPlayerCard();
@@ -73,11 +82,19 @@ export function HandTiles({ seated: { mage, state }, onOpen }: HandTilesProps) {
         aria-haspopup="dialog"
         aria-label={format(t.play.openMageCards, { name: localize(mage.name), n: deck.length })}
         onClick={() => onOpen()}
-        className={`${tile} w-11 shrink-0 gap-1.5 border-slate-600 bg-slate-800 text-slate-100 hover:bg-slate-700 wide:col-start-[-2] wide:row-start-1 wide:w-full`}
+        className={`${tile} w-11 shrink-0 gap-1.5 border-slate-600 bg-slate-800 text-slate-100 hover:bg-slate-700 wide:col-start-[-3] wide:row-start-1 wide:w-full`}
       >
         <CardsIcon className="size-5" />
         {wide && <span className="text-[17px]">{deck.length}</span>}
       </button>
+      <IconButton
+        tooltip={t.play.gainCard}
+        label={format(t.play.gainCardFor, { name: localize(mage.name) })}
+        icon={<MarketIcon />}
+        pressed={gaining}
+        onClick={onToggleGaining}
+        className={`border-violet-400 bg-violet-900 text-violet-50 enabled:hover:bg-violet-800 wide:col-start-[-2] wide:row-start-1 wide:w-full ${gaining ? 'ring-2 ring-violet-300' : ''}`}
+      />
     </div>
   );
 }

@@ -107,6 +107,11 @@ export function describeAction(
         card: named(findPlayerCard(cardId ?? '')),
       });
     }
+    case 'gainCard':
+      return format(words.gainCard[action.place], {
+        name: mage(action.seat),
+        card: named(findPlayerCard(action.cardId)),
+      });
     case 'drawMageCard':
       return format(words.drawMageCard, { name: mage(action.seat) });
     case 'refillHand':

@@ -7,6 +7,8 @@ import type { ChangeNemesisCard } from './battle/ChangeNemesisCard';
 import type { ChangeNemesisTokens } from './battle/ChangeNemesisTokens';
 import type { DestroyMageCard } from './battle/DestroyMageCard';
 import type { DrawMageCard } from './battle/DrawMageCard';
+import type { GainCard } from './battle/GainCard';
+import type { MoveGainedCard } from './battle/MoveGainedCard';
 import type { MoveMageCard } from './battle/MoveMageCard';
 import type { RefillHand } from './battle/RefillHand';
 import type { DiscardNemesisCard } from './battle/DiscardNemesisCard';
@@ -72,6 +74,8 @@ export interface AppDependencies {
   readonly changeBreach: ChangeBreach;
   readonly moveMageCard: MoveMageCard;
   readonly destroyMageCard: DestroyMageCard;
+  readonly gainCard: GainCard;
+  readonly moveGainedCard: MoveGainedCard;
   readonly drawMageCard: DrawMageCard;
   readonly refillHand: RefillHand;
   readonly resolveNemesisCard: ResolveNemesisCard;

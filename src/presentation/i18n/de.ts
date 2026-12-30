@@ -57,11 +57,11 @@ export const de: Messages = {
       },
       mageCards: {
         title: 'Hand und Deck der Magier',
-        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen, zu zerstören oder zu ziehen. Die App kennt gebundene Zauber und erworbene Karten noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
+        text: 'Die Hand eines Magiers ist unter seinen Rissen: Tippe darauf, um Karten abzuwerfen, zu zerstören oder zu ziehen. Mit der Markt-Schaltfläche daneben erwirbt er eine Karte vom Markt, egal wer am Zug ist. Die App kennt gebundene Zauber noch nicht, behalte deshalb deine echten Karten auf dem Tisch. In den Einstellungen kannst du das ausschalten.',
       },
       market: {
         title: 'Markt',
-        text: 'Jeder Stapel zeigt, wie viele Karten noch darin sind. Entferne jedes Mal eine, wenn ein Spieler eine Karte erhält.',
+        text: 'Jeder Stapel zeigt, wie viele Karten noch darin sind. Nutze „−“, wenn eine Karte ihn verlässt, etwa weil der Erzfeind sie zerstört, und „+“, um eine zurückzulegen.',
       },
       saved: {
         title: 'Eine Partie verlassen',
@@ -103,6 +103,8 @@ export const de: Messages = {
       handCard:
         'Eine Handkarte mit der Anzahl der Exemplare. Die teuersten Karten stehen vorn. Tippe darauf, um alle Karten des Magiers zu öffnen.',
       mageDeck: 'Öffnet die Hand, das Deck und den Ablagestapel des Magiers.',
+      gainCard:
+        'Der Magier erwirbt eine Karte vom Markt, auch wenn jemand anderes am Zug ist. Sie kommt auf seinen Ablagestapel; danach kannst du sie oben auf sein Deck oder auf seine Hand schicken.',
       discardMageCard: 'Wirft eine Karte aus der Hand ab.',
       takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
       destroyMageCard:
@@ -326,6 +328,23 @@ export const de: Messages = {
     destroyMageCard: 'Zerstören',
     destroyTopMageCard: 'Oberste Karte zerstören',
     destroyedMageCard: 'Zerstört: {card}',
+    gainCard: 'Karte erwerben',
+    gainCardFor: 'Karte für {name} erwerben',
+    gaining: 'Spieler {n} erwirbt eine Karte',
+    gain: 'Erwerben',
+    gainNamed: 'Erwerben: {name}',
+    gainHint: 'Tippe auf einen Stapel: Die Karte kommt auf den Ablagestapel.',
+    gained: {
+      discarded: '{card} → Ablagestapel',
+      deck: '{card} → oben auf das Deck',
+      hand: '{card} → Hand',
+    },
+    gainPlace: {
+      discarded: 'Ablagestapel',
+      deck: 'Auf das Deck',
+      hand: 'Hand',
+    },
+    gainDone: 'Fertig',
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',
     openDiscardPile: 'Erzfeind-Karten, {n} abgeworfen',
@@ -418,6 +437,11 @@ export const de: Messages = {
       takeBack: '{name} nimmt {card} zurück auf die Hand',
     },
     destroyMageCard: '{name} zerstört {card}',
+    gainCard: {
+      discarded: '{name} erwirbt {card}',
+      deck: '{name} erwirbt {card}, oben auf das Deck',
+      hand: '{name} erwirbt {card} auf die Hand',
+    },
     drawMageCard: '{name} zieht eine Karte',
     refillHand: '{name} füllt die Hand auf',
     drawTurn: 'Gezogener Zug ({card})',

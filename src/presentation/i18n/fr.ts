@@ -53,11 +53,11 @@ export const fr: Messages = {
       },
       mageCards: {
         title: 'Main et pioche des mages',
-        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser, détruire ou piocher. L'application ne connaît pas encore les sorts préparés ni les cartes acquises : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
+        text: "La main d'un mage est sous ses brèches : touchez-la pour défausser, détruire ou piocher. Le bouton du marché, à côté, lui fait gagner une carte du marché, quel que soit le joueur dont c'est le tour. L'application ne connaît pas encore les sorts préparés : gardez vos vraies cartes sur la table. Vous pouvez désactiver cette option dans les Réglages.",
       },
       market: {
         title: 'Marché',
-        text: "Chaque pile indique les cartes qu'il lui reste. Retirez-en une chaque fois qu'un joueur gagne une carte.",
+        text: "Chaque pile indique les cartes qu'il lui reste. Utilisez « − » quand une carte la quitte, par exemple si la némésis la détruit, et « + » pour en remettre une.",
       },
       saved: {
         title: 'Quitter une partie',
@@ -98,6 +98,8 @@ export const fr: Messages = {
       handCard:
         "Une carte en main, avec le nombre d'exemplaires. Les plus chères sont en premier. Touchez-la pour ouvrir toutes les cartes du mage.",
       mageDeck: 'Ouvre la main, la pioche et la défausse du mage.',
+      gainCard:
+        "Fait gagner au mage une carte du marché, même pendant le tour d'un autre. Elle va dans sa défausse ; vous pouvez ensuite l'envoyer au-dessus de sa pioche ou dans sa main.",
       discardMageCard: 'Défausse une carte de la main.',
       takeBack: 'Reprend en main une carte défaussée.',
       destroyMageCard:
@@ -321,6 +323,23 @@ export const fr: Messages = {
     destroyMageCard: 'Détruire',
     destroyTopMageCard: 'Détruire la carte du dessus',
     destroyedMageCard: 'Détruite : {card}',
+    gainCard: 'Gagner une carte',
+    gainCardFor: 'Gagner une carte pour {name}',
+    gaining: 'Le joueur {n} gagne une carte',
+    gain: 'Gagner',
+    gainNamed: 'Gagner {name}',
+    gainHint: 'Touchez une pile : la carte va dans la défausse.',
+    gained: {
+      discarded: '{card} → défausse',
+      deck: '{card} → dessus de la pioche',
+      hand: '{card} → main',
+    },
+    gainPlace: {
+      discarded: 'Défausse',
+      deck: 'Sur la pioche',
+      hand: 'Main',
+    },
+    gainDone: 'Terminé',
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',
     openDiscardPile: 'Cartes de la némésis, {n} dans la défausse',
@@ -419,6 +438,11 @@ export const fr: Messages = {
       takeBack: '{name} reprend {card} en main',
     },
     destroyMageCard: '{name} détruit {card}',
+    gainCard: {
+      discarded: '{name} gagne {card}',
+      deck: '{name} gagne {card}, au-dessus de sa pioche',
+      hand: '{name} gagne {card} en main',
+    },
     drawMageCard: '{name} pioche une carte',
     refillHand: '{name} complète sa main',
     drawTurn: 'Tour tiré ({card})',

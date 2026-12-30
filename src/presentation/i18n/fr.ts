@@ -73,6 +73,7 @@ export const fr: Messages = {
       mages: 'Mages',
       mageCards: 'Cartes des mages',
       nemesis: 'Némésis',
+      sidePile: 'Corruptions de Masque Tordu',
       piles: 'Ordre du tour et cartes de la némésis',
       market: 'Marché',
       prepare: 'Partie tirée',
@@ -112,9 +113,18 @@ export const fr: Messages = {
         'Défausse une carte de la main, ou une carte de la pioche que vous avez regardée.',
       takeBack: 'Reprend en main une carte défaussée.',
       destroyMageCard:
-        'Détruit une carte de la main ou de la défausse, ou une carte de la pioche que vous avez regardée : elle quitte la partie.',
+        'Détruit une carte de la main ou de la défausse, ou une carte de la pioche que vous avez regardée : elle quitte la partie. Une corruption va plutôt en dessous de sa pile.',
       nemesisTokens:
         'Les jetons de la némésis. Touchez-les pour voir − et +, touchez encore pour les cacher.',
+      sidePile:
+        'Les corruptions restantes dans la pile de Masque Tordu. Ouvre une fenêtre qui les donne aux mages.',
+      emptySidePile:
+        "S'affiche quand il n'y a plus de corruption : Gravehold subit ces dégâts au lieu d'une corruption à gagner.",
+      sideCardOnDeck:
+        'Place une corruption au-dessus de la pioche du mage. Personne ne peut la regarder.',
+      sideCardShuffled:
+        'Pour Déchaîné : place une corruption au-dessus de la pioche, puis mélange la défausse dans la pioche.',
+      sideCardInHand: 'Place une corruption dans la main du mage.',
       nemesisCards:
         'Le nombre de cartes de la némésis défaussées. Ouvre le paquet némésis, les cartes en jeu et la défausse.',
       shield: "Les boucliers d'une carte de la némésis.",
@@ -154,6 +164,7 @@ export const fr: Messages = {
     gem: 'Gemme',
     relic: 'Relique',
     spell: 'Sort',
+    corruption: 'Corruption',
   },
   nemesisCardType: {
     attack: 'Attaque',
@@ -162,6 +173,19 @@ export const fr: Messages = {
   },
   sideDeck: {
     strike: { card: 'Frappe', position: 'Frappe {n} sur {total}', next: 'Frappe suivante' },
+  },
+  sidePile: {
+    corruption: {
+      name: 'Corruptions',
+      count: 'Corruptions restantes : {n}',
+      empty: 'Plus aucune corruption',
+      suffer: 'Plus aucune corruption : Gravehold subit {n} dégâts',
+      insteadOf: 'au lieu de chaque corruption à gagner',
+      gained: {
+        deck: '{name} gagne une corruption, au-dessus de sa pioche',
+        shuffled: '{name} gagne une corruption, mélangée dans sa pioche',
+      },
+    },
   },
   cardTypeNoun: {
     gem: 'gemme',
@@ -356,6 +380,13 @@ export const fr: Messages = {
       deck: 'Sur la pioche',
       hand: 'Main',
     },
+    sideGainPlace: {
+      deck: 'Au-dessus de la pioche',
+      shuffled: 'Mélanger dans la pioche',
+      hand: 'Main',
+    },
+    sideGainShuffledHint: 'Déchaîné : au-dessus de la pioche, puis la défausse y est mélangée',
+    graveholdSuffers: 'Gravehold subit {n} dégâts',
     done: 'Terminé',
     nemesisCard: 'Carte de la némésis',
     nemesisCards: 'Cartes de la némésis',

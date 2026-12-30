@@ -78,6 +78,7 @@ export const pl: Messages = {
       mages: 'Magowie',
       mageCards: 'Karty magów',
       nemesis: 'Nemezis',
+      sidePile: 'Zepsucia Maski Kłamstw',
       piles: 'Karty tury i karty Nemezis',
       market: 'Rynek',
       prepare: 'Wylosowana gra',
@@ -115,9 +116,17 @@ export const pl: Messages = {
       discardMageCard: 'Odrzuca kartę z ręki albo obejrzaną kartę z talii.',
       takeBack: 'Bierze odrzuconą kartę z powrotem na rękę.',
       destroyMageCard:
-        'Niszczy kartę z ręki lub ze stosu kart odrzuconych albo obejrzaną kartę z talii: karta opuszcza grę.',
+        'Niszczy kartę z ręki lub ze stosu kart odrzuconych albo obejrzaną kartę z talii: karta opuszcza grę. Zepsucie trafia zamiast tego na spód swojego stosu.',
       nemesisTokens:
         'Żetony Nemezis. Dotknij ich, aby pokazać − i +, dotknij ponownie, aby je ukryć.',
+      sidePile:
+        'Karty Zepsucia pozostałe w stosie Maski Kłamstw. Otwiera okno, w którym dajesz je magom.',
+      emptySidePile:
+        'Widoczne, gdy nie ma już kart Zepsucia: Gravehold otrzymuje te obrażenia zamiast pozyskania Zepsucia.',
+      sideCardOnDeck: 'Kładzie Zepsucie na wierzch talii maga. Nikt nie może go podejrzeć.',
+      sideCardShuffled:
+        'Dla Wyzwolenia: kładzie Zepsucie na wierzch talii, a potem wtasowuje do niej stos kart odrzuconych.',
+      sideCardInHand: 'Daje magowi Zepsucie na rękę.',
       nemesisCards:
         'Liczba odrzuconych kart Nemezis. Otwiera talię Nemezis, karty w grze i stos kart odrzuconych.',
       shield: 'Tarcze karty Nemezis.',
@@ -157,6 +166,7 @@ export const pl: Messages = {
     gem: 'Klejnot',
     relic: 'Artefakt',
     spell: 'Zaklęcie',
+    corruption: 'Zepsucie',
   },
   nemesisCardType: {
     attack: 'Atak',
@@ -165,6 +175,19 @@ export const pl: Messages = {
   },
   sideDeck: {
     strike: { card: 'Cios', position: 'Cios {n} z {total}', next: 'Następny Cios' },
+  },
+  sidePile: {
+    corruption: {
+      name: 'Zepsucia',
+      count: 'Pozostałe Zepsucia: {n}',
+      empty: 'Brak kart Zepsucia',
+      suffer: 'Brak kart Zepsucia: Gravehold otrzymuje obrażenia: {n}',
+      insteadOf: 'zamiast każdego Zepsucia do pozyskania',
+      gained: {
+        deck: '{name} pozyskuje Zepsucie na wierzch talii',
+        shuffled: '{name} pozyskuje Zepsucie wtasowane do talii',
+      },
+    },
   },
   cardTypeNoun: {
     gem: 'Klejnot',
@@ -359,6 +382,14 @@ export const pl: Messages = {
       deck: 'Wierzch talii',
       hand: 'Ręka',
     },
+    sideGainPlace: {
+      deck: 'Wierzch talii',
+      shuffled: 'Wtasuj do talii',
+      hand: 'Ręka',
+    },
+    sideGainShuffledHint:
+      'Wyzwolenie: na wierzch talii, potem wtasowany jest stos kart odrzuconych',
+    graveholdSuffers: 'Gravehold otrzymuje obrażenia: {n}',
     done: 'Gotowe',
     nemesisCard: 'Karta Nemezis',
     nemesisCards: 'Karty Nemezis',

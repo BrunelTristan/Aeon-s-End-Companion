@@ -339,6 +339,24 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(decks).toHaveLength(6);
   });
 
+  it('has the corruptions of both Crooked Masks, and the rule to gain them', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    const corruptions = nemesisCards.filter(({ type }) => type === 'corruption');
+    for (const { id, sidePile } of nemeses) {
+      expect(
+        corruptions.some(({ nemesisId }) => nemesisId === id),
+        id,
+      ).toBe(sidePile !== undefined);
+    }
+    for (const mask of ['CrookedMask', 'CrookedMask-BTB']) {
+      expect(nemeses.find(({ id }) => id === mask)?.sidePile, mask).toEqual({
+        type: 'corruption',
+        emptyDamage: 2,
+      });
+      expect(corruptions.filter(({ nemesisId }) => nemesisId === mask)).toHaveLength(11);
+    }
+  });
+
   it('has the basic nemesis cards of every box', async () => {
     const { nemesisCards } = await catalogPromise;
     const counts: Record<string, number[]> = {};

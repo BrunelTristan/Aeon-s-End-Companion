@@ -38,6 +38,21 @@ export interface SideDeckRule {
   readonly tokensLost: number;
 }
 
+/** The types of side cards that the players gain, from a pile of their own. */
+export const SIDE_PILE_TYPES = ['corruption'] as const;
+export type SidePileType = (typeof SIDE_PILE_TYPES)[number];
+
+/**
+ * How the players gain the side cards of a nemesis. Example: Crooked Mask gives corruptions, which go
+ * in the decks of the mages, then to the bottom of the pile once destroyed.
+ */
+export interface SidePileRule {
+  /** The type of the side cards that make up the pile. */
+  readonly type: SidePileType;
+  /** What Gravehold suffers instead of each card to gain, once the pile is empty. */
+  readonly emptyDamage: number;
+}
+
 /** A nemesis. Difficulty goes from 1 (easiest) to 10, as printed on the nemesis board. */
 export interface Nemesis {
   readonly id: string;
@@ -50,4 +65,6 @@ export interface Nemesis {
   readonly token?: NemesisToken | undefined;
   /** Missing for a nemesis that draws no side card during its turn. */
   readonly sideDeck?: SideDeckRule | undefined;
+  /** Missing for a nemesis that gives no side card to the players. */
+  readonly sidePile?: SidePileRule | undefined;
 }

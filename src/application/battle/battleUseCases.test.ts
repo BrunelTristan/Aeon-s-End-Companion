@@ -181,6 +181,21 @@ describe('battle use cases', () => {
     expect(dependencies.loseSideCardTokens.execute(struck).nemesisTokens).toBe(1);
   });
 
+  it('starts with the side pile of the nemesis, even without its deck, then gives its cards', async () => {
+    const sideCard = (id: string, nemesisId: string) =>
+      nemesisCard(id, { type: 'corruption', tier: 0, nemesisId });
+    const { dependencies, battle } = await startedGame(
+      [sideCard('contagion', 'rageborne'), sideCard('other', 'crooked-mask')],
+      { ...nemesis('rageborne', 3), sidePile: { type: 'corruption', emptyDamage: 2 } },
+    );
+    expect(battle.nemesisCards).toBeNull();
+    expect(battle.sidePile?.cards).toEqual(['contagion']);
+
+    const given = dependencies.gainSideCard.execute(battle, { seat: 1, place: 'shuffled' });
+    expect(given.mages[1]?.cards.deck).toContain('contagion');
+    expect(dependencies.sufferEmptySidePile.execute(given).graveholdLife).toBe(28);
+  });
+
   it('changes a life total', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.changeLife.execute(battle, { kind: 'gravehold' }, -2).graveholdLife).toBe(

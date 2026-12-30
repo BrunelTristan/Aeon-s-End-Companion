@@ -29,6 +29,7 @@ import {
   prepSpell,
   readyNextCards,
   refillHand,
+  shuffleDiscardedIn,
   startMageCards,
   type DestroyZone,
   type GainPlace,
@@ -59,6 +60,7 @@ import {
   type SideDrawCause,
   type SideDeck,
 } from './SideDeck';
+import { createSidePile, returnToSidePile, type SidePile } from './SidePile';
 
 export const GRAVEHOLD_LIFE = 30;
 export const MAGE_LIFE = 10;
@@ -96,6 +98,8 @@ export interface Battle {
   readonly nemesisCards: NemesisPlay | null;
   /** Null for a nemesis without a side deck, or when the players use their own cards. */
   readonly sideDeck: SideDeck | null;
+  /** Null for a nemesis that gives no side card to the players. */
+  readonly sidePile: SidePile | null;
   readonly mages: readonly MageState[];
   readonly market: readonly PileCount[];
   readonly turnOrder: TurnOrder;
@@ -117,7 +121,7 @@ const startingTokens = ({ nemesis: { token }, choices }: GameSetup): number | nu
  * The first moment of a game: full life, no charge, full market piles and a shuffled turn order deck.
  *
  * @param nemesisDeck next card first; null when the players use their own
- * @param sideCards the side deck of the nemesis, if it has one
+ * @param sideCards what makes up the side deck and the side pile of the nemesis, if it has them
  */
 export const startBattle = (
   setup: GameSetup,
@@ -131,6 +135,8 @@ export const startBattle = (
   nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
   nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
   sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
+  // Also with their own nemesis deck: these cards go in the decks of the mages.
+  sidePile: createSidePile(setup.nemesis.sidePile, sideCards, random),
   mages: setup.mages.map((mage) => ({
     life: MAGE_LIFE,
     charges: 0,
@@ -307,14 +313,15 @@ export const putBattleCardOnDeck = (battle: Battle, index: number): Battle =>
 
 /** Whether the catalogue still has every card of the game. */
 export const knowsBattleCards = (
-  { nemesisCards, sideDeck, mages }: Battle,
-  catalog: PlayerCardSource & { readonly nemesisCards: readonly Pick<NemesisCard, 'id'>[] },
+  { nemesisCards, sideDeck, sidePile, mages }: Battle,
+  catalog: PlayerCardSource,
 ): boolean => {
   const known = catalog.nemesisCards;
   const ofPlayers = new Set(playerCards(catalog).map(({ id }) => id));
   return (
     (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
     (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId))) &&
+    (!sidePile || sidePile.allCards.every((cardId) => ofPlayers.has(cardId))) &&
     mages.every(({ cards }) =>
       [
         ...cards.hand,
@@ -418,13 +425,58 @@ export const prepBattleSpell = (
 export const castBattleSpell = (battle: Battle, seat: number, index: number): Battle =>
   withMageCards(battle, seat, (cards) => castSpell(cards, index));
 
-/** Destroys a card of a mage, given its place in the pile it comes from. */
-export const destroyBattleMageCard = (
+/**
+ * Destroys a card of a mage, given its place in the pile it comes from. A side card goes to the
+ * bottom of the side pile.
+ */
+export function destroyBattleMageCard(
   battle: Battle,
   seat: number,
   from: DestroyZone,
   index: number,
-): Battle => withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index));
+): Battle {
+  const cardId = battle.mages[seat]?.cards[from][index];
+  if (cardId === undefined) return battle;
+  const { sidePile } = battle;
+  return {
+    ...withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index)),
+    sidePile: sidePile && returnToSidePile(sidePile, cardId),
+  };
+}
+
+/**
+ * Where a side card that a mage gains can go: on top of the deck, in hand, or `shuffled`: on top of
+ * the deck, then the discard pile is shuffled into it.
+ */
+export const SIDE_GAIN_PLACES = ['deck', 'shuffled', 'hand'] as const;
+export type SideGainPlace = (typeof SIDE_GAIN_PLACES)[number];
+
+export interface SideCardGain {
+  readonly seat: number;
+  readonly place: SideGainPlace;
+}
+
+/** Gives the next card of the side pile to a mage. Changes nothing when the pile is empty. */
+export function gainSideCard(
+  battle: Battle,
+  { seat, place }: SideCardGain,
+  random: RandomSource,
+): Battle {
+  const { sidePile } = battle;
+  const [cardId, ...cards] = sidePile?.cards ?? [];
+  if (!sidePile || cardId === undefined || !battle.mages[seat]) return battle;
+  return withMageCards({ ...battle, sidePile: { ...sidePile, cards } }, seat, (mageCards) =>
+    place === 'shuffled'
+      ? shuffleDiscardedIn(gainMageCard(mageCards, cardId, 'deck'), random)
+      : gainMageCard(mageCards, cardId, place),
+  );
+}
+
+/** Gravehold suffers damage instead of a side card to gain. Changes nothing while a card is left. */
+export const sufferEmptySidePile = (battle: Battle): Battle =>
+  battle.sidePile?.cards.length === 0
+    ? changeLife(battle, { kind: 'gravehold' }, -battle.sidePile.rule.emptyDamage)
+    : battle;
 
 /** A card of the market that a mage gains. */
 export interface CardGain {

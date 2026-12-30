@@ -14,6 +14,7 @@ import { DiscardTopNemesisCard } from '@application/battle/DiscardTopNemesisCard
 import { DestroyMageCard } from '@application/battle/DestroyMageCard';
 import { DrawMageCard } from '@application/battle/DrawMageCard';
 import { GainCard } from '@application/battle/GainCard';
+import { GainSideCard } from '@application/battle/GainSideCard';
 import { LookAtDecks } from '@application/battle/LookAtDecks';
 import { LoseSideCardTokens } from '@application/battle/LoseSideCardTokens';
 import { MoveGainedCard } from '@application/battle/MoveGainedCard';
@@ -26,6 +27,7 @@ import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
 import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
+import { SufferEmptySidePile } from '@application/battle/SufferEmptySidePile';
 import { UndoAction } from '@application/battle/UndoAction';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
@@ -98,6 +100,8 @@ export function createUseCases(ports: Ports): AppDependencies {
     destroyMageCard: new DestroyMageCard(),
     gainCard: new GainCard(),
     moveGainedCard: new MoveGainedCard(),
+    gainSideCard: new GainSideCard(random),
+    sufferEmptySidePile: new SufferEmptySidePile(),
     lookAtDecks: new LookAtDecks(),
     drawMageCard: new DrawMageCard(),
     refillHand: new RefillHand(),

@@ -130,12 +130,13 @@ Everything is built and must work in **English** first. The **French translation
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
 - [ ] Nemesis-specific mechanics and tokens
   - [x] Token counter of the nemesis: none, generic, or with its own name (Fury, husks, rubble); starting numbers in the catalogue
-  - [ ] Final symbols of the nemesis tokens (`NemesisTokenIcon`) are placeholders
+  - [ ] Final symbols of the nemesis tokens / special icons (`NemesisTokenIcon`) are placeholders
   - [ ] Starting tokens to check on the nemesis boards: The Wailing, The Infecter, The Wrath, Twice-Dead Prophet, The Timeless, Bishop of Scrolls and Mist Revealed (0 for now)
   - [x] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks
   - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
   - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury
-  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes), Crooked Mask's corruption deck
+  - [x] Side cards that the players gain (`SidePile.ts`), used by Crooked Mask's corruptions: given to any mage from the tile beside the nemesis, on top of the deck, shuffled in or in hand
+  - [ ] Aeon's End box: husks with 2 life each (Foul Multitudes)
   - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)
 - [ ] Mage board

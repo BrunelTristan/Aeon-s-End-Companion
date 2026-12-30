@@ -134,6 +134,21 @@ export function describeAction(
         name: mage(action.seat),
         card: named(findPlayerCard(action.cardId)),
       });
+    case 'gainSideCard': {
+      const { seat, place } = action;
+      const [cardId = ''] = before.sidePile?.cards ?? [];
+      // The players may only look at the card in their hand.
+      if (place === 'hand') {
+        return format(words.gainCard.hand, {
+          name: mage(seat),
+          card: named(findPlayerCard(cardId)),
+        });
+      }
+      const { rule } = before.sidePile ?? {};
+      return rule ? format(t.sidePile[rule.type].gained[place], { name: mage(seat) }) : '';
+    }
+    case 'sufferEmptySidePile':
+      return format(t.play.graveholdSuffers, { n: before.sidePile?.rule.emptyDamage ?? 0 });
     case 'lookAtDecks': {
       const turnedOver = battle.mages.flatMap(({ cards }, seat) => {
         const changed = cards.discarded.length !== before.mages[seat]?.cards.discarded.length;

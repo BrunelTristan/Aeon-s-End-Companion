@@ -1,4 +1,6 @@
 import type { Mage } from '@domain/catalog/Mage';
+import type { RandomSource } from '@domain/shared/RandomSource';
+import { shuffle } from '@domain/shared/shuffle';
 
 /** The players draw until they have this many cards at the end of their turn. */
 export const HAND_SIZE = 5;
@@ -14,7 +16,7 @@ export interface PreppedSpell {
 
 /**
  * The cards of a mage, by id. The same id is there several times when the mage has several copies.
- * They are never shuffled: the players know and choose their order.
+ * The players know and choose their order: nothing shuffles them, unless a card says so.
  */
 export interface MageCards {
   readonly hand: readonly string[];
@@ -129,6 +131,13 @@ export function destroyMageCard(cards: MageCards, from: DestroyZone, index: numb
 export const gainMageCard = (cards: MageCards, cardId: string, place: GainPlace): MageCards => ({
   ...cards,
   [place]: place === 'hand' ? [...cards.hand, cardId] : [cardId, ...cards[place]],
+});
+
+/** Shuffles the discard pile into the deck. */
+export const shuffleDiscardedIn = (cards: MageCards, random: RandomSource): MageCards => ({
+  ...cards,
+  deck: shuffle([...cards.deck, ...cards.discarded], random),
+  discarded: [],
 });
 
 export const canDraw = ({ deck, discarded }: MageCards): boolean =>

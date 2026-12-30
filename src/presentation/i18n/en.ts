@@ -86,6 +86,7 @@ export const en = {
       mages: 'Mages',
       mageCards: 'Cards of the mages',
       nemesis: 'Nemesis',
+      sidePile: 'Corruptions of Crooked Mask',
       piles: 'Turn order and nemesis cards',
       market: 'Market',
       prepare: 'Drawn game',
@@ -122,8 +123,16 @@ export const en = {
       discardMageCard: 'Discards a card of the hand, or a card of the deck that you looked at.',
       takeBack: 'Takes a discarded card back in hand.',
       destroyMageCard:
-        'Destroys a card of the hand or the discard pile, or a card of the deck that you looked at: it leaves the game.',
+        'Destroys a card of the hand or the discard pile, or a card of the deck that you looked at: it leaves the game. A corruption goes to the bottom of its pile instead.',
       nemesisTokens: 'The tokens of the nemesis. Tap them to show − and +, tap again to hide them.',
+      sidePile:
+        'The corruptions left in the pile of Crooked Mask. Opens a window that gives them to the mages.',
+      emptySidePile:
+        'Shown when no corruption is left: Gravehold suffers this damage instead of a corruption to gain.',
+      sideCardOnDeck: 'Puts a corruption on top of the deck of the mage. Nobody may look at it.',
+      sideCardShuffled:
+        'For Unleash: puts a corruption on top of the deck, then shuffles the discard pile into the deck.',
+      sideCardInHand: 'Puts a corruption in the hand of the mage.',
       nemesisCards:
         'The number of discarded nemesis cards. Opens the nemesis deck, the cards in play and the discard pile.',
       shield: 'The shields of a nemesis card.',
@@ -161,6 +170,7 @@ export const en = {
     gem: 'Gem',
     relic: 'Relic',
     spell: 'Spell',
+    corruption: 'Corruption',
   },
   nemesisCardType: {
     attack: 'Attack',
@@ -169,6 +179,21 @@ export const en = {
   },
   sideDeck: {
     strike: { card: 'Strike', position: 'Strike {n} of {total}', next: 'Next strike' },
+  },
+  /** The side cards that the players gain. */
+  sidePile: {
+    corruption: {
+      name: 'Corruptions',
+      count: 'Corruptions: {n} left',
+      empty: 'No corruption left',
+      /** What the pile does once it is empty. */
+      suffer: 'No corruption left: Gravehold suffers {n} damage',
+      insteadOf: 'instead of each corruption to gain',
+      gained: {
+        deck: '{name} gains a corruption, on top of the deck',
+        shuffled: '{name} gains a corruption, shuffled into the deck',
+      },
+    },
   },
   cardTypeNoun: {
     gem: 'gem',
@@ -367,6 +392,14 @@ export const en = {
       deck: 'Top of deck',
       hand: 'Hand',
     },
+    /** Where a side card of the nemesis goes. */
+    sideGainPlace: {
+      deck: 'Top of the deck',
+      shuffled: 'Shuffle into the deck',
+      hand: 'Hand',
+    },
+    sideGainShuffledHint: 'Unleash: on top of the deck, then the discard pile is shuffled in',
+    graveholdSuffers: 'Gravehold suffers {n} damage',
     done: 'Done',
     nemesisCard: 'Nemesis card',
     nemesisCards: 'Nemesis cards',

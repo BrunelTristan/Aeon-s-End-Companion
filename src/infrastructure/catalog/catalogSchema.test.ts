@@ -328,6 +328,14 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withNemesis({ sideDeck }))).toThrow(/side deck collects tokens/);
   });
 
+  it('requires what an empty side pile costs, but no token', () => {
+    const sidePile = { type: 'corruption', emptyDamage: 2 };
+    expect(() => parseCatalog(withNemesis({ sidePile }))).not.toThrow();
+    expect(() => parseCatalog(withNemesis({ sidePile: { type: 'corruption' } }))).toThrow(
+      /emptyDamage/,
+    );
+  });
+
   it('rejects unknown fields and a wrong expansion kind', () => {
     const extraField = { ...validFile(), promos: [] };
     expect(() => parseCatalog(extraField)).toThrow(/Invalid card catalogue/);

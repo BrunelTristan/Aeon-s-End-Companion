@@ -39,8 +39,8 @@ describe('HelpScreen', () => {
     await openHelp('phone');
     PHONE_ONLY.forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
     expect(screen.getByText(buttons.breach)).toBeInTheDocument();
-    // Once for each group with such buttons: the mages' cards and the nemesis' ones.
-    expect(screen.getAllByText(holdHint)).toHaveLength(2);
+    // Once for each group with such buttons: the mages' cards, the corruptions and the nemesis' cards.
+    expect(screen.getAllByText(holdHint)).toHaveLength(3);
     expect(screen.queryByText(buttons.marketCard)).not.toBeInTheDocument();
   });
 

@@ -77,6 +77,7 @@ export const de: Messages = {
       mages: 'Magier',
       mageCards: 'Karten der Magier',
       nemesis: 'Erzfeind',
+      sidePile: 'Verderbnis-Karten des Königs der Masken',
       piles: 'Reihenfolge- und Erzfeind-Karten',
       market: 'Markt',
       prepare: 'Ausgeloste Partie',
@@ -117,9 +118,18 @@ export const de: Messages = {
         'Wirft eine Karte aus der Hand ab oder eine Karte des Decks, die du angesehen hast.',
       takeBack: 'Nimmt eine abgeworfene Karte zurück auf die Hand.',
       destroyMageCard:
-        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder eine Karte des Decks, die du angesehen hast: Sie ist aus dem Spiel.',
+        'Zerstört eine Karte aus der Hand oder dem Ablagestapel oder eine Karte des Decks, die du angesehen hast: Sie ist aus dem Spiel. Eine Verderbnis kommt stattdessen unter ihren Stapel.',
       nemesisTokens:
         'Die Marker des Erzfeindes. Tippe darauf, um − und + zu zeigen, und erneut, um sie auszublenden.',
+      sidePile:
+        'Die übrigen Verderbnis-Karten im Stapel des Königs der Masken. Öffnet ein Fenster, um sie den Magiern zu geben.',
+      emptySidePile:
+        'Erscheint, wenn keine Verderbnis mehr übrig ist: Die Feste erleidet diesen Schaden anstelle einer Verderbnis.',
+      sideCardOnDeck:
+        'Legt eine Verderbnis oben auf das Deck des Magiers. Niemand darf sie ansehen.',
+      sideCardShuffled:
+        'Für SPEZIAL: Legt eine Verderbnis oben auf das Deck und mischt dann den Ablagestapel in das Deck.',
+      sideCardInHand: 'Gibt dem Magier eine Verderbnis auf die Hand.',
       nemesisCards:
         'Die Anzahl der abgeworfenen Erzfeind-Karten. Öffnet den Erzfeind-Stapel, die Karten im Spiel und den Ablagestapel.',
       shield: 'Die Schilde einer Erzfeind-Karte.',
@@ -159,6 +169,7 @@ export const de: Messages = {
     gem: 'Kristall',
     relic: 'Artefakt',
     spell: 'Zauber',
+    corruption: 'Verderbnis',
   },
   nemesisCardType: {
     attack: 'Angriff',
@@ -167,6 +178,19 @@ export const de: Messages = {
   },
   sideDeck: {
     strike: { card: 'Schlag', position: 'Schlag {n} von {total}', next: 'Nächster Schlag' },
+  },
+  sidePile: {
+    corruption: {
+      name: 'Verderbnis',
+      count: 'Verderbnis: noch {n}',
+      empty: 'Keine Verderbnis mehr',
+      suffer: 'Keine Verderbnis mehr: Die Feste erleidet {n} Schaden',
+      insteadOf: 'anstelle jeder Verderbnis, die ihr erhaltet',
+      gained: {
+        deck: '{name} erhält eine Verderbnis, oben auf das Deck',
+        shuffled: '{name} erhält eine Verderbnis, in das Deck gemischt',
+      },
+    },
   },
   cardTypeNoun: {
     gem: 'Kristall',
@@ -361,6 +385,13 @@ export const de: Messages = {
       deck: 'Auf das Deck',
       hand: 'Hand',
     },
+    sideGainPlace: {
+      deck: 'Oben auf das Deck',
+      shuffled: 'In das Deck mischen',
+      hand: 'Hand',
+    },
+    sideGainShuffledHint: 'SPEZIAL: oben auf das Deck, dann wird der Ablagestapel hineingemischt',
+    graveholdSuffers: 'Die Feste erleidet {n} Schaden',
     done: 'Fertig',
     nemesisCard: 'Erzfeind-Karte',
     nemesisCards: 'Erzfeind-Karten',

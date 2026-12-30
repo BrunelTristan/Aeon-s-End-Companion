@@ -2,7 +2,7 @@ import { z } from '@infrastructure/shared/zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { BREACH_POSITIONS } from '@domain/catalog/Mage';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
-import { NEMESIS_TOKEN_SYMBOLS, SIDE_DECK_TYPES } from '@domain/catalog/Nemesis';
+import { NEMESIS_TOKEN_SYMBOLS, SIDE_DECK_TYPES, SIDE_PILE_TYPES } from '@domain/catalog/Nemesis';
 import {
   DECK_BOTTOM_RULES,
   NEMESIS_CARD_TYPES,
@@ -178,6 +178,9 @@ const nemesisSchema = z
         from: z.int().positive(),
         tokensLost: z.int().positive(),
       })
+      .optional(),
+    sidePile: z
+      .strictObject({ type: z.enum(SIDE_PILE_TYPES), emptyDamage: z.int().positive() })
       .optional(),
   })
   .refine(({ token, sideDeck }) => !sideDeck || token, {

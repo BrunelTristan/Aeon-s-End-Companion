@@ -12768,7 +12768,11 @@
         "ja": "歪んだ仮面"
       },
       "difficulty": 5,
-      "health": 70
+      "health": 70,
+      "sidePile": {
+        "type": "corruption",
+        "emptyDamage": 2
+      }
     },
     {
       "id": "PrinceOfGluttons",
@@ -13523,7 +13527,11 @@
         "ja": "歪んだ仮面"
       },
       "difficulty": 5,
-      "health": 65
+      "health": 65,
+      "sidePile": {
+        "type": "corruption",
+        "emptyDamage": 2
+      }
     },
     {
       "id": "TheTimeless",

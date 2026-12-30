@@ -31,13 +31,14 @@ export interface SideDeck {
 }
 
 /** The side deck of a nemesis; null when it draws no side card, or when there is none. */
-export const createSideDeck = (
+export function createSideDeck(
   rule: SideDeckRule | undefined,
-  cards: readonly NemesisCard[],
-): SideDeck | null =>
-  rule && cards.length > 0
-    ? { rule, cards: cards.map(({ id }) => id), current: null, lastDrawn: false }
-    : null;
+  sideCards: readonly NemesisCard[],
+): SideDeck | null {
+  if (!rule) return null;
+  const cards = sideCards.filter(({ type }) => type === rule.type).map(({ id }) => id);
+  return cards.length > 0 ? { rule, cards, current: null, lastDrawn: false } : null;
+}
 
 /** Draws a side card at random. */
 export function drawSideCard(

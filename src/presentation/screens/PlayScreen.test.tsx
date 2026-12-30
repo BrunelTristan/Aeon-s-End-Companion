@@ -690,6 +690,104 @@ describe('PlayScreen', () => {
     });
   });
 
+  describe('side pile', () => {
+    const corruption = (id: string) =>
+      nemesisCard(id, { type: 'corruption', tier: 0, nemesisId: 'mask' });
+    const startWithPile = (
+      options: { wide?: boolean; mageCards?: boolean; left?: string[] } = {},
+    ) => {
+      const { left = ['contagion', 'nothingness', 'grim-sight'], ...others } = options;
+      return startGame({
+        ...others,
+        catalog: testCatalog({
+          nemeses: [
+            { ...testNemesis('mask', 5), sidePile: { type: 'corruption', emptyDamage: 2 } },
+          ],
+          nemesisCards: [...basicNemesisCards(), ...left.map(corruption)],
+        }),
+      });
+    };
+    const mageName = (seat: number) => useGameStore.getState().setup?.mages[seat]?.name.en ?? '';
+    const cardsOf = (seat: number) => battle().mages[seat]?.cards;
+    const nextId = () => battle().sidePile?.cards[0] ?? '';
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('gives corruptions on top of the decks without naming them, on %s', async (_, wide) => {
+      await startWithPile({ wide });
+      await click('Corruptions: 3 left');
+      const sheet = within(screen.getByRole('dialog', { name: 'Corruptions: 3 left' }));
+      const [first, second] = battle().sidePile?.cards ?? [];
+      await click(`Top of the deck: ${mageName(1)}`);
+      await click(`Top of the deck: ${mageName(1)}`);
+      expect(cardsOf(1)?.deck.slice(0, 2)).toEqual([second, first]);
+      expect(
+        sheet.getByText(`${mageName(1)} gains a corruption, on top of the deck`),
+      ).toBeInTheDocument();
+      expect(sheet.queryByText(new RegExp(first ?? ''))).not.toBeInTheDocument();
+      await click('Done');
+      expect(screen.getByRole('button', { name: 'Corruptions: 1 left' })).toBeInTheDocument();
+    });
+
+    it('shuffles the discard pile in for an Unleash, which can be undone', async () => {
+      await startWithPile();
+      const before = cardsOf(0);
+      const id = nextId();
+      await click('Corruptions: 3 left');
+      await click(`Shuffle into the deck: ${mageName(0)}`);
+      expect(cardsOf(0)?.deck.toSorted()).toEqual([...(before?.deck ?? []), id].toSorted());
+      expect(cardsOf(0)?.discarded).toEqual([]);
+      await click('Done');
+      await click(`Undo: ${mageName(0)} gains a corruption, shuffled into the deck`);
+      expect(cardsOf(0)).toEqual(before);
+      expect(battle().sidePile?.cards).toHaveLength(3);
+    });
+
+    it('shows a corruption in hand, which goes back under the pile once destroyed', async () => {
+      await startWithPile({ wide: true });
+      const id = nextId();
+      await click('Corruptions: 3 left');
+      await click(`Hand: ${mageName(0)}`);
+      await click('Done');
+      await click(id);
+      const sheet = screen.getByRole('dialog', { name: `Cards of ${mageName(0)}` });
+      expect(within(sheet).getByText('Corruption')).toBeInTheDocument();
+      await click(`Destroy: ${id}`);
+      expect(battle().sidePile?.cards.at(-1)).toBe(id);
+      expect(battle().sidePile?.cards).toHaveLength(3);
+    });
+
+    it('damages Gravehold once it is empty, from the window then from the tile', async () => {
+      await startWithPile({ left: ['contagion'] });
+      await click('Corruptions: 1 left');
+      await click(`Hand: ${mageName(0)}`);
+      const sheet = within(screen.getByRole('dialog', { name: 'No corruption left' }));
+      expect(sheet.queryByRole('button', { name: /^Hand/ })).not.toBeInTheDocument();
+      await click(/^Gravehold suffers 2 damage/);
+      expect(battle().graveholdLife).toBe(28);
+      await click('Done');
+
+      await click('No corruption left: Gravehold suffers 2 damage');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(battle().graveholdLife).toBe(26);
+      await click('Undo: Gravehold suffers 2 damage');
+      expect(battle().graveholdLife).toBe(28);
+    });
+
+    it('is not shown once the cards of the mages are turned off', async () => {
+      await startWithPile({ mageCards: false });
+      expect(battle().sidePile).not.toBeNull();
+      expect(screen.queryByRole('button', { name: /corruption/i })).not.toBeInTheDocument();
+    });
+
+    it('is missing for a nemesis without corruptions', async () => {
+      await startGame();
+      expect(battle().sidePile).toBeNull();
+      expect(screen.queryByRole('button', { name: /corruption/i })).not.toBeInTheDocument();
+    });
+  });
+
   describe('charges', () => {
     /** A game where the first mage plays, with some charges. */
     const withCharges = async (charges: number, wide = false) => {

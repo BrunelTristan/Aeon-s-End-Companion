@@ -183,6 +183,13 @@ export const NemesisTokenIcon = ({ look }: { look: keyof typeof NEMESIS_TOKEN_SY
   </Icon>
 );
 
+/** The side cards that a nemesis gives to the players: a mask. A placeholder, like the tokens. */
+export const SidePileIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M4 5c5-2 11-2 16 0 0 8-3 14-8 16C7 19 4 13 4 5zM7.5 10l3 1M16.5 10l-3 1M9.5 15.5c1.5-1 3.5-1 5 0" />
+  </Icon>
+);
+
 /** Destroying a breach or a card. A placeholder, and the only place that draws the symbol. */
 export const DestroyIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>

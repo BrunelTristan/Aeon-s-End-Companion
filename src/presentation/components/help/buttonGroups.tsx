@@ -25,11 +25,13 @@ import {
   PileTopIcon,
   ShieldIcon,
   ShuffleIcon,
+  SidePileIcon,
   UndoIcon,
 } from '../icons';
 import { BreachRing } from '../play/BreachRing';
 import { NEMESIS_TOKEN_LOOKS } from '../play/nemesisTokenLooks';
 import { PlayerNumber } from '../play/PlayerNumber';
+import { SIDE_PILE_LOOK, SUFFER_LOOK } from '../play/sidePileLooks';
 
 export type Device = 'phone' | 'tablet' | 'computer';
 
@@ -215,6 +217,22 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         on: PHONE,
       },
       {
+        text: 'sidePile',
+        icon: (
+          <span className="flex items-center gap-0.5 text-lg font-bold">
+            <SidePileIcon className="size-4.5 text-teal-300" />8
+          </span>
+        ),
+        look: `border text-white ${SIDE_PILE_LOOK}`,
+        needsMageCards: true,
+      },
+      {
+        text: 'emptySidePile',
+        icon: <span className="text-lg font-bold">−2</span>,
+        look: `border ${SUFFER_LOOK}`,
+        needsMageCards: true,
+      },
+      {
         text: 'nemesisCards',
         icon: (
           <span className="flex items-center gap-0.5 font-bold">
@@ -225,6 +243,28 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
       },
       { text: 'shield', icon: <ShieldIcon />, look: PLAIN },
       { text: 'resolved', icon: <CheckIcon strokeWidth="3.5" />, look: 'text-green-300' },
+    ],
+  },
+  {
+    group: 'sidePile',
+    needsMageCards: true,
+    hasTooltips: true,
+    entries: [
+      {
+        text: 'sideCardOnDeck',
+        icon: <PileTopIcon />,
+        look: `border text-teal-200 ${SIDE_PILE_LOOK}`,
+      },
+      {
+        text: 'sideCardShuffled',
+        icon: <ShuffleIcon />,
+        look: `border text-teal-200 ${SIDE_PILE_LOOK}`,
+      },
+      {
+        text: 'sideCardInHand',
+        icon: <HandIcon />,
+        look: `border text-teal-200 ${SIDE_PILE_LOOK}`,
+      },
     ],
   },
   {

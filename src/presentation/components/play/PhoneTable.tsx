@@ -12,12 +12,14 @@ import { NemesisTokenBox } from './NemesisTokenBox';
 import { NemesisTokenButton } from './NemesisTokenButton';
 import { PhoneMage } from './PhoneMage';
 import { PhoneNemesisCards } from './PhoneNemesisCards';
+import { SidePileButton } from './SidePileButton';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { UndoButton } from './UndoButton';
 import { useNemesisToken } from './useNemesisToken';
 import { useShownSideDeck } from './useShownSideDeck';
+import { useShownSidePile } from './useShownSidePile';
 
 interface NemesisPanelProps extends Pick<
   TableProps,
@@ -26,6 +28,8 @@ interface NemesisPanelProps extends Pick<
   | 'onChangeLife'
   | 'onChangeNemesisTokens'
   | 'onLoseSideCardTokens'
+  | 'onOpenSidePile'
+  | 'onSufferEmptySidePile'
   | 'onChangeCard'
   | 'onOpenCard'
   | 'onOpenPile'
@@ -47,6 +51,8 @@ function NemesisPanel({
   onChangeLife,
   onChangeNemesisTokens,
   onLoseSideCardTokens,
+  onOpenSidePile,
+  onSufferEmptySidePile,
   onChangeCard,
   onOpenCard,
   onOpenPile,
@@ -56,6 +62,7 @@ function NemesisPanel({
   const { nemesisLife: life, nemesisCards, turnOrder } = battle;
   const token = useNemesisToken(nemesis, battle);
   const sideDeck = useShownSideDeck(nemesis, battle);
+  const sidePile = useShownSidePile(battle);
   const [changingTokens, setChangingTokens] = useState(false);
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
@@ -74,7 +81,7 @@ function NemesisPanel({
             </p>
           )}
           <h2
-            className={`leading-tight font-bold text-rose-100 ${open && !token ? 'text-2xl' : 'text-[17px]'}`}
+            className={`leading-tight font-bold text-rose-100 ${open && !token && !sidePile ? 'text-2xl' : 'text-[17px]'}`}
           >
             {playing && reduced ? (
               <button
@@ -96,6 +103,14 @@ function NemesisPanel({
             token={token}
             open={changingTokens}
             onToggle={() => setChangingTokens(!changingTokens)}
+          />
+        )}
+        {sidePile && (
+          <SidePileButton
+            pile={sidePile}
+            onOpenSidePile={onOpenSidePile}
+            onSufferEmptySidePile={onSufferEmptySidePile}
+            className="h-13 min-w-13.5"
           />
         )}
         {life === null ? (
@@ -161,6 +176,8 @@ export function PhoneTable({
   onChangeLife,
   onChangeNemesisTokens,
   onLoseSideCardTokens,
+  onOpenSidePile,
+  onSufferEmptySidePile,
   onChangeCard,
   onChangeCharges,
   onActivatePower,
@@ -224,6 +241,8 @@ export function PhoneTable({
             onChangeLife={onChangeLife}
             onChangeNemesisTokens={onChangeNemesisTokens}
             onLoseSideCardTokens={onLoseSideCardTokens}
+            onOpenSidePile={onOpenSidePile}
+            onSufferEmptySidePile={onSufferEmptySidePile}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
             onOpenPile={onOpenPile}

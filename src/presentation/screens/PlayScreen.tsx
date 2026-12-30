@@ -7,6 +7,7 @@ import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
+import { SidePileSheet } from '@presentation/components/play/SidePileSheet';
 import { describeAction } from '@presentation/components/play/describeAction';
 import { countedPiles, seatedMages, turnMessage } from '@presentation/components/play/tableProps';
 import { TopCardsSheet } from '@presentation/components/play/TopCardsSheet';
@@ -33,6 +34,7 @@ export function PlayScreen() {
   const pastAction = useGameStore((state) => state.pastActions.at(-1));
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
+  const [sidePileOpen, setSidePileOpen] = useState(false);
   const [marketOpen, setMarketOpen] = useState(false);
   const [marketCard, setMarketCard] = useState<number | null>(null);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
@@ -82,6 +84,9 @@ export function PlayScreen() {
     },
     onMoveGained: actions.moveGainedCard,
   };
+  const lastAction = pastAction
+    ? describeAction(pastAction, battle, { setup, t, localize, findCard, findPlayerCard })
+    : null;
   const revealDecks = () => {
     actions.lookAtDecks(
       mages.map(({ seat }) => seat),
@@ -109,6 +114,8 @@ export function PlayScreen() {
         onChangeLife={actions.changeLife}
         onChangeNemesisTokens={actions.changeNemesisTokens}
         onLoseSideCardTokens={actions.loseSideCardTokens}
+        onOpenSidePile={() => setSidePileOpen(true)}
+        onSufferEmptySidePile={actions.sufferEmptySidePile}
         onChangeCharges={actions.changeCharges}
         onActivatePower={actions.activatePower}
         onChangeBreach={actions.changeBreach}
@@ -133,11 +140,7 @@ export function PlayScreen() {
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
         onOpenMarketCard={setMarketCard}
-        lastAction={
-          pastAction
-            ? describeAction(pastAction, battle, { setup, t, localize, findCard, findPlayerCard })
-            : null
-        }
+        lastAction={lastAction}
         onUndo={actions.undo}
       />
       {turnOrderOpen && (
@@ -160,6 +163,16 @@ export function PlayScreen() {
           onPutOnDeck={actions.putOnDeck}
           onDiscardCard={actions.discardCard}
           onClose={() => setPileOpen(false)}
+        />
+      )}
+      {sidePileOpen && battle.sidePile && (
+        <SidePileSheet
+          pile={battle.sidePile}
+          mages={mages}
+          lastAction={lastAction}
+          onGain={actions.gainSideCard}
+          onSufferEmpty={actions.sufferEmptySidePile}
+          onClose={() => setSidePileOpen(false)}
         />
       )}
       {inMarketSheet && (

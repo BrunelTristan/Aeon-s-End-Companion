@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Battle, LifeTarget } from '@domain/battle/Battle';
+import type { Battle, LifeTarget, SideGainPlace } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
@@ -33,6 +33,8 @@ export function useBattleActions() {
     destroyMageCard,
     gainCard,
     moveGainedCard,
+    gainSideCard,
+    sufferEmptySidePile,
     lookAtDecks,
     drawMageCard,
     refillHand,
@@ -129,6 +131,13 @@ export function useBattleActions() {
         const moved = moveGainedCard.execute(store().pastActions, place);
         if (moved) store().setBattle(moved.battle, moved.history);
       },
+      /** Gives the next card of the side pile to a mage. */
+      gainSideCard: (seat: number, place: SideGainPlace) =>
+        act({ kind: 'gainSideCard', seat, place }, (battle) =>
+          gainSideCard.execute(battle, { seat, place }),
+        ),
+      sufferEmptySidePile: () =>
+        act({ kind: 'sufferEmptySidePile' }, (battle) => sufferEmptySidePile.execute(battle)),
       /** Gets the next cards of these mages ready to be shown. */
       lookAtDecks: (seats: readonly number[], count: number) =>
         act({ kind: 'lookAtDecks' }, (battle) => lookAtDecks.execute(battle, seats, count)),
@@ -179,6 +188,8 @@ export function useBattleActions() {
     destroyMageCard,
     gainCard,
     moveGainedCard,
+    gainSideCard,
+    sufferEmptySidePile,
     lookAtDecks,
     drawMageCard,
     refillHand,

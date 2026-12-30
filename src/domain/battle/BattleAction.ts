@@ -1,5 +1,5 @@
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
-import type { Battle, CardGain, LifeTarget } from './Battle';
+import type { Battle, CardGain, LifeTarget, SideCardGain } from './Battle';
 import type { BreachAction } from './Breach';
 import type { DestroyZone, MageCardMove, PreppedSpell } from './MageCards';
 import type { CardCounter } from './NemesisPlay';
@@ -44,6 +44,8 @@ export type BattleAction =
       readonly index: number;
     }
   | ({ readonly kind: 'gainCard' } & CardGain)
+  | ({ readonly kind: 'gainSideCard' } & SideCardGain)
+  | { readonly kind: 'sufferEmptySidePile' }
   /** Looking at cards only counts as an action when it turns a discard pile over. */
   | { readonly kind: 'lookAtDecks' }
   | { readonly kind: 'drawMageCard'; readonly seat: number }

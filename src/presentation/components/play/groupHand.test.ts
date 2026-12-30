@@ -11,6 +11,7 @@ const known: readonly PlayerCard[] = [
   card('Dynamo', 'relic', 4),
   card('Blaze', 'spell', 4),
   card('Radiance', 'spell', 8),
+  { ...card('Contagion', 'gem', 0), type: 'corruption' },
 ];
 const group = (...hand: string[]) =>
   groupHand(hand, (id) => known.find((found) => found.id === id)).map(
@@ -27,6 +28,10 @@ describe('groupHand', () => {
       ['Spark', 1, 2],
       ['Crystal', 1, 0],
     ]);
+  });
+
+  it('puts what the nemesis gave before everything else', () => {
+    expect(group('Radiance', 'Contagion').map(([id]) => id)).toEqual(['Contagion', 'Radiance']);
   });
 
   it('puts the special card of a mage before those that everyone has', () => {

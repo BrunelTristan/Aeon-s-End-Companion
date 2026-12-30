@@ -1,9 +1,9 @@
-import type { CardType } from '@domain/catalog/SupplyCard';
+import type { PlayerCardType } from '@domain/catalog/PlayerCard';
 
-/** Colour coding of the game: purple gems, blue relics, yellow spells. Full class names, for Tailwind. */
+/** Colour coding of the game: purple gems, blue relics, yellow spells, and teal for what the nemesis gives. Full class names, for Tailwind. */
 export const CARD_STYLES: Readonly<
   Record<
-    CardType,
+    PlayerCardType,
     {
       tile: string;
       /** The tile of the open card: brighter, like the current card of the nemesis. */
@@ -47,5 +47,15 @@ export const CARD_STYLES: Readonly<
     divider: 'border-amber-800',
     border: 'border-amber-400',
     open: 'bg-amber-950/70',
+  },
+  corruption: {
+    tile: 'border-teal-600 bg-teal-950/70',
+    current: 'border-teal-400 bg-teal-950/70 ring-1 ring-teal-400',
+    accent: 'text-teal-300',
+    badge: 'bg-teal-300 text-slate-950',
+    panel: 'border-teal-700 bg-teal-950/50 text-teal-50',
+    divider: 'border-teal-700',
+    border: 'border-teal-400',
+    open: 'bg-teal-950/70',
   },
 };

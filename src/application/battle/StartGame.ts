@@ -25,13 +25,14 @@ export class StartGame {
       this.catalog.read(),
     ]);
     const [deck, ...others] = built.ok ? built.value : [];
+    const { id, sideDeck, sidePile } = setup.nemesis;
     return startBattle(
       setup,
       this.random,
       deck && others.length === 0 ? deck.cards : null,
       nemesisCards.filter(
         ({ nemesisId, type }) =>
-          nemesisId === setup.nemesis.id && type === setup.nemesis.sideDeck?.type,
+          nemesisId === id && (type === sideDeck?.type || type === sidePile?.type),
       ),
     );
   }

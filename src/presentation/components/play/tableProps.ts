@@ -8,6 +8,7 @@ import type { GameSetup } from '@domain/setup/GameSetup';
 import { currentTurn, playingSeat, type TurnOrder } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import type { Messages } from '@presentation/i18n/en';
+import type { SidePileActions } from './SidePileButton';
 
 /** What the players can do with a nemesis card in play, given its place in play. */
 export interface CardActions {
@@ -86,7 +87,8 @@ export interface TableProps
     BreachActions,
     SpellActions,
     MarketActions,
-    GainActions {
+    GainActions,
+    SidePileActions {
   setup: GameSetup;
   battle: Battle;
   /** Shows a nemesis card in full, given its id. Only needed where it is not already. */

@@ -18,12 +18,14 @@ import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
 import { PowerButton } from './PowerButton';
+import { SidePileButton } from './SidePileButton';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
 import { TurnOrderZone } from './TurnOrderZone';
 import { UndoButton } from './UndoButton';
 import { useNemesisToken } from './useNemesisToken';
 import { useShownSideDeck } from './useShownSideDeck';
+import { useShownSidePile } from './useShownSidePile';
 import { WideNemesisCards } from './WideNemesisCards';
 
 /** The table on a tablet or computer, in bands: Gravehold and turns, nemesis, mages, then market. After a wild card, a tap on a mage gives them the turn. */
@@ -37,6 +39,8 @@ export function WideTable({
   onChangeLife,
   onChangeNemesisTokens,
   onLoseSideCardTokens,
+  onOpenSidePile,
+  onSufferEmptySidePile,
   onChangeCharges,
   onActivatePower,
   onChangeBreach,
@@ -70,6 +74,8 @@ export function WideTable({
   const nemesisName = name(setup.nemesis.name);
   const token = useNemesisToken(setup.nemesis, battle);
   const sideDeck = useShownSideDeck(setup.nemesis, battle);
+  const sidePile = useShownSidePile(battle);
+  const besideLife = token !== null || sidePile !== null;
   const piles = countedPiles(setup, battle);
 
   return (
@@ -99,11 +105,11 @@ export function WideTable({
           aria-label={t.prepare.nemesis}
           className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
-          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens need more room. */}
+          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens or side cards need more room. */}
           <div
-            className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${token ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
+            className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${besideLife ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
           >
-            <div className={`flex items-center ${token ? 'gap-5' : 'gap-7'}`}>
+            <div className={`flex items-center ${besideLife ? 'gap-5' : 'gap-7'}`}>
               <div>
                 <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
                 <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
@@ -115,6 +121,22 @@ export function WideTable({
                     onChange={onChangeNemesisTokens}
                     className="h-15 w-37.5 shrink-0 min-[1100px]:w-42.5"
                     numberSize="text-4xl"
+                  />
+                </div>
+              )}
+              {sidePile && (
+                <div className="flex shrink-0 items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="text-sm leading-tight font-semibold text-rose-200"
+                  >
+                    {t.sidePile[sidePile.rule.type].name}
+                  </span>
+                  <SidePileButton
+                    pile={sidePile}
+                    onOpenSidePile={onOpenSidePile}
+                    onSufferEmptySidePile={onSufferEmptySidePile}
+                    className="h-15 min-w-22"
                   />
                 </div>
               )}
@@ -132,7 +154,7 @@ export function WideTable({
               )}
             </div>
             <div
-              className={`ml-auto min-w-0 flex-1 basis-full text-right text-sm text-rose-200 ${token ? 'min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'min-[1100px]:max-w-118 min-[1100px]:basis-0'}`}
+              className={`ml-auto min-w-0 flex-1 basis-full text-right text-sm text-rose-200 ${besideLife ? 'min-[1280px]:max-w-118 min-[1280px]:basis-0' : 'min-[1100px]:max-w-118 min-[1100px]:basis-0'}`}
             >
               {nemesisCards ? (
                 <div className="flex items-center gap-4">

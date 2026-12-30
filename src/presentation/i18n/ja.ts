@@ -74,6 +74,7 @@ export const ja: Messages = {
       mages: '魔術師',
       mageCards: '魔術師のカード',
       nemesis: 'ネメシス',
+      sidePile: '歪んだ仮面の堕落カード',
       piles: 'ターン順カードとネメシスカード',
       market: 'サプライ',
       prepare: '抽選したゲーム',
@@ -111,9 +112,17 @@ export const ja: Messages = {
       discardMageCard: '手札のカード、または見たデッキのカードを捨てます。',
       takeBack: '捨て札のカードを手札に戻します。',
       destroyMageCard:
-        '手札か捨て山のカード、または見たデッキのカードを破壊します。そのカードはゲームから取り除かれます。',
+        '手札か捨て山のカード、または見たデッキのカードを破壊します。そのカードはゲームから取り除かれます。堕落カードの場合は、代わりに堕落カードの山の一番下に置きます。',
       nemesisTokens:
         'ネメシスのトークンです。タップすると−と＋が表示され、もう一度タップすると隠れます。',
+      sidePile:
+        '歪んだ仮面の山に残っている堕落カードの枚数です。魔術師に渡すウィンドウを開きます。',
+      emptySidePile:
+        '堕落カードがなくなると表示されます。堕落カードを引く代わりに、グレイヴホールドがこのダメージを受けます。',
+      sideCardOnDeck: '堕落カードを魔術師のデッキの一番上に置きます。誰も見ることはできません。',
+      sideCardShuffled:
+        '暴走用：堕落カードをデッキの一番上に置き、捨て山を加えてシャッフルします。',
+      sideCardInHand: '堕落カードを魔術師の手札に加えます。',
       nemesisCards:
         '捨て札になったネメシスカードの枚数です。ネメシスデッキ、場のカード、捨て山を開きます。',
       shield: 'ネメシスカードのシールドです。',
@@ -152,6 +161,7 @@ export const ja: Messages = {
     gem: '宝石',
     relic: '遺物',
     spell: '呪文',
+    corruption: '堕落',
   },
   nemesisCardType: {
     attack: 'アタック',
@@ -160,6 +170,19 @@ export const ja: Messages = {
   },
   sideDeck: {
     strike: { card: 'ストライク', position: 'ストライク {n}/{total}', next: '次のストライク' },
+  },
+  sidePile: {
+    corruption: {
+      name: '堕落カード',
+      count: '堕落カード：残り{n}枚',
+      empty: '堕落カードなし',
+      suffer: '堕落カードなし：グレイヴホールドは{n}ダメージを受ける',
+      insteadOf: '引くはずの堕落カード1枚ごとに',
+      gained: {
+        deck: '{name}が堕落カードを獲得（デッキの一番上）',
+        shuffled: '{name}が堕落カードを獲得（デッキに加えてシャッフル）',
+      },
+    },
   },
   cardTypeNoun: {
     gem: '宝石',
@@ -353,6 +376,13 @@ export const ja: Messages = {
       deck: 'デッキの上',
       hand: '手札',
     },
+    sideGainPlace: {
+      deck: 'デッキの一番上',
+      shuffled: 'デッキに加えてシャッフル',
+      hand: '手札',
+    },
+    sideGainShuffledHint: '暴走：デッキの一番上に置き、捨て山を加えてシャッフル',
+    graveholdSuffers: 'グレイヴホールドは{n}ダメージを受ける',
     done: '完了',
     nemesisCard: 'ネメシスカード',
     nemesisCards: 'ネメシスカード',

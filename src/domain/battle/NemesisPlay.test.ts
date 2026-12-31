@@ -20,6 +20,7 @@ import {
   resolveNextCard,
   returnToPlay,
   startNemesisTurn,
+  tokenLife,
   type NemesisPlay,
 } from './NemesisPlay';
 
@@ -43,6 +44,16 @@ function afterTurns(cards: Parameters<typeof createNemesisPlay>[0], turns: numbe
 }
 
 describe('NemesisPlay', () => {
+  it('gives life to the tokens of the nemesis only while the card that says so is in play', () => {
+    const multitudes = nemesisCard('multitudes', { type: 'power', power: 1, tokenLife: 2 });
+    const deck = [minion('haze', 5), multitudes, attack('skewer')];
+    expect(tokenLife(afterTurns(deck, 1))).toBeNull();
+    const play = afterTurns(deck, 2);
+    expect(ids(play)).toEqual(['haze', 'multitudes']);
+    expect(tokenLife(play)).toBe(2);
+    expect(tokenLife(discardFromPlay(play, 1))).toBeNull();
+  });
+
   it('reveals the new card at once when no card is in play', () => {
     const play = startNemesisTurn(createNemesisPlay([minion('haze', 5), attack('skewer')]));
     expect(ids(play)).toEqual(['haze']);

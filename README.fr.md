@@ -99,7 +99,7 @@ Votre collection et votre partie restent sur votre appareil. Vous préférez l'h
 
 ## La suite
 
-L'application est jeune et continue de grandir. Pour l'instant, certaines mécaniques propres à une némésis ou à un mage (corruptions, bogues avec leurs propres points de vie, prophéties…) nécessitent encore le matériel de votre boîte. Prochaines étapes : ces mécaniques, un écran de fin de partie et davantage de cartes traduites.
+L'application est jeune et continue de grandir. Pour l'instant, certaines mécaniques propres à une némésis ou à un mage (prophéties, cartes d'ordre du tour spéciales…) nécessitent encore le matériel de votre boîte. Prochaines étapes : ces mécaniques, un écran de fin de partie et davantage de cartes traduites.
 
 Consultez la [liste des tâches](TODO.md) pour les projets et la [prise en charge de chaque boîte](docs/EXPANSION_SUPPORT.md) pour les détails (en anglais).
 

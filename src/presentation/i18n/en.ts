@@ -435,6 +435,7 @@ export const en = {
     removeToken: 'Remove 1 power token from {name}',
     nemesisTokens: 'Nemesis tokens',
     nemesisTokenCount: '{name}: {n}',
+    nemesisTokenCountLife: '{name}: {n}, {life} life each',
     addNemesisToken: '{name}: add 1',
     removeNemesisToken: '{name}: remove 1',
     sideCardFrom: '{n} {token} or more',

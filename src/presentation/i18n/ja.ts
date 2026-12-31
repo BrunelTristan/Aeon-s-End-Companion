@@ -413,6 +413,7 @@ export const ja: Messages = {
     removeToken: '{name}のパワートークンを1個減らす',
     nemesisTokens: 'ネメシストークン',
     nemesisTokenCount: '{name}：{n}',
+    nemesisTokenCountLife: '{name}：{n}、体力は各{life}',
     addNemesisToken: '{name}：1増やす',
     removeNemesisToken: '{name}：1減らす',
     sideCardFrom: '{token}{n}以上',

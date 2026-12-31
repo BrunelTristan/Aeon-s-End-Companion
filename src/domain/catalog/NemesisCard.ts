@@ -62,6 +62,8 @@ export interface NemesisCard {
   readonly toDeckBottom?: DeckBottomRule | undefined;
   /** How many side cards its text makes the nemesis draw, as with "Rageborne Strikes twice". */
   readonly sideDraws?: number | undefined;
+  /** The life its text gives to each token of the nemesis while it is in play. */
+  readonly tokenLife?: number | undefined;
   readonly name: LocalizedText;
   /** Empty in English for the few minions printed without any rule. */
   readonly text: LocalizedText;

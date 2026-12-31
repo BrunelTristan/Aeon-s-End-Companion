@@ -417,6 +417,7 @@ export const de: Messages = {
     removeToken: '{name}: 1 Zeitmarker entfernen',
     nemesisTokens: 'Erzfeind-Marker',
     nemesisTokenCount: '{name}: {n}',
+    nemesisTokenCountLife: '{name}: {n}, je {life} Leben',
     addNemesisToken: '{name}: 1 hinzufügen',
     removeNemesisToken: '{name}: 1 entfernen',
     sideCardFrom: '{token}: {n} oder mehr',

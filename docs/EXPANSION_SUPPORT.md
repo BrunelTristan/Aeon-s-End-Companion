@@ -15,7 +15,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 | Wave | Box                    | Mage: manual | Mage: automatic | Nemesis: manual | Nemesis: automatic |
 | ---- | ---------------------- | ------------ | --------------- | --------------- | ------------------ |
-| 1    | Aeon's End             | ✅           | ❌              | ❌              | ❌                 |
+| 1    | Aeon's End             | ✅           | ❌              | ✅              | ❌                 |
 | 1    | The Depths             | ❌           | ❌              | ❌              | ❌                 |
 | 1    | The Nameless           | ❌           | ❌              | ❌              | ❌                 |
 | 2    | War Eternal            | ❌           | ❌              | ❌              | ❌                 |
@@ -83,7 +83,7 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 - **Mages of the Aeon's End box, manual**: nothing. The players add up their aether themselves, and Adelheim's charges are spent apart from the card that Aethereal Ward discards.
 - **Breaches**: every mage starts with the breaches of their board, special costs included. The Cast button shows the damage that the opened breaches of the spell add. Three things are not in the app yet: what special breaches add besides a fixed damage (a charge, Raven's Knowledge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
 - **Nemesis cards, manual**:
-  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck and Crooked Mask's corruptions (both versions) are in the app, but not the other side decks yet. For the Aeon's End box, it lacks the husks with 2 life (Foul Multitudes). The players use the physical ones.
+  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck and Crooked Mask's corruptions (both versions) are in the app, but not the other side decks yet. The players use the physical ones. While Foul Multitudes is in play, the number of husks shows that each has 2 life; the players remember which one is damaged until the end of the turn.
   - Corruptions go on top of the deck, are shuffled in with the discard pile (Unleash) or go in hand, and return to the bottom of their pile once destroyed. When the pile is empty, Gravehold suffers 2 damage instead. The players resolve them at the right moment themselves: the app only puts them first in the hand. The increased difficulty is not in the app.
   - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.
   - The turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet; the Aeon's End box has none. The players can reorder the turn order deck, and discard or put back its cards.

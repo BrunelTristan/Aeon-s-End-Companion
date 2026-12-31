@@ -200,6 +200,7 @@ const nemesisCardSchema = z
     pileEffect: z.enum(PILE_EFFECTS).optional(),
     toDeckBottom: z.enum(DECK_BOTTOM_RULES).optional(),
     sideDraws: z.int().positive().optional(),
+    tokenLife: z.int().positive().optional(),
     name: localizedText,
     text: localizedOptionalText,
     health: z.int().positive().optional(),

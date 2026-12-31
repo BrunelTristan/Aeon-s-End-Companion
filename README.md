@@ -99,7 +99,7 @@ Your collection and your game stay on your device. Prefer to run it on your own 
 
 ## What's next
 
-The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (corruptions, husks with their own life, prophecies…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen and more translated cards.
+The app is young and keeps growing. For now, some mechanics specific to a nemesis or a mage (prophecies, special turn order cards…) still need the pieces from your box. Next in line: those mechanics, an end-of-game screen and more translated cards.
 
 See the [backlog](TODO.md) for the plans and the [support of each box](docs/EXPANSION_SUPPORT.md) for the details.
 

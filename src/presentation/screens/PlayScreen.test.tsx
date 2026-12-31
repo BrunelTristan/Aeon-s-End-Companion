@@ -532,6 +532,40 @@ describe('PlayScreen', () => {
       expect(add).toHaveAttribute('aria-disabled', 'true');
     });
 
+    it.each([false, true])(
+      'shows their life while a card gives them some, without a button for it (wide screen: %s)',
+      async (wide) => {
+        const multitudes = nemesisCard('multitudes', { type: 'power', power: 3, tokenLife: 2 });
+        const catalog = withToken({ name: { en: 'Husks' }, symbol: 'husk', start: 7 });
+        await startGame({
+          catalog: { ...catalog, nemesisCards: [...catalog.nemesisCards, multitudes] },
+          wide,
+        });
+        const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
+        if (!wide) await click('Husks: 7');
+        const buttons = nemesis.getAllByRole('button').length;
+        expect(nemesis.getByText('Husks: 7')).toBeInTheDocument();
+
+        const setInPlay = (inPlay: boolean) => {
+          const play = createNemesisPlay([multitudes]);
+          const nemesisCards = inPlay ? { ...play, deck: [], inPlay: play.deck } : play;
+          act(() => useGameStore.getState().setBattle({ ...battle(), nemesisCards }));
+        };
+        setInPlay(true);
+        expect(nemesis.getByText('Husks: 7, 2 life each')).toBeInTheDocument();
+        const names = nemesis.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+        expect(names.filter((name) => name?.startsWith('Husks'))).toEqual([
+          ...(wide ? [] : ['Husks: 7, 2 life each']),
+          'Husks: remove 1',
+          'Husks: add 1',
+        ]);
+
+        setInPlay(false);
+        expect(nemesis.getByText('Husks: 7')).toBeInTheDocument();
+        expect(nemesis.getAllByRole('button')).toHaveLength(buttons);
+      },
+    );
+
     it('calls the generic ones nemesis tokens', async () => {
       await startGame({ catalog: withToken({ start: 0 }) });
       expect(screen.getByRole('button', { name: 'Nemesis tokens: 0' })).toBeInTheDocument();

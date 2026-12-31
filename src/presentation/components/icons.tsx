@@ -209,9 +209,16 @@ export const HomeIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
-/** A player's life. Sized by the text around it. */
-export const HeartIcon = () => (
-  <Icon width="0.5em" height="0.5em" fill="currentColor" stroke="none" className="text-red-500">
+/** Life. Sized by the text around it. */
+export const HeartIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon
+    width="0.5em"
+    height="0.5em"
+    fill="currentColor"
+    stroke="none"
+    className="text-red-500"
+    {...props}
+  >
     <path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z" />
   </Icon>
 );

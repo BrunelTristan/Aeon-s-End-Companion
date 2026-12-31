@@ -99,7 +99,7 @@ Twoja kolekcja i twoja gra pozostają na twoim urządzeniu. Wolisz uruchomić ap
 
 ## Co dalej
 
-Aplikacja jest młoda i wciąż się rozwija. Na razie niektóre mechaniki konkretnej Nemezis lub konkretnego maga (Zepsucia, Skorupy z własnym życiem, proroctwa…) nadal wymagają elementów z pudełka. W następnej kolejności: te mechaniki, ekran końca gry i więcej przetłumaczonych kart.
+Aplikacja jest młoda i wciąż się rozwija. Na razie niektóre mechaniki konkretnej Nemezis lub konkretnego maga (proroctwa, specjalne karty kolejności tur…) nadal wymagają elementów z pudełka. W następnej kolejności: te mechaniki, ekran końca gry i więcej przetłumaczonych kart.
 
 Plany znajdziesz na [liście zadań](TODO.md), a szczegóły w opisie [obsługi każdego pudełka](docs/EXPANSION_SUPPORT.md) (po angielsku).
 

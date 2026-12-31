@@ -14086,6 +14086,7 @@
       "nemesisId": "CarapaceQueen",
       "type": "power",
       "tier": 2,
+      "tokenLife": 2,
       "name": {
         "en": "Foul Multitudes",
         "fr": "Multitudes Immondes",

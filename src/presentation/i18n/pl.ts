@@ -419,6 +419,7 @@ export const pl: Messages = {
     removeToken: '{name}: odejmij 1 żeton Mocy',
     nemesisTokens: 'Żetony Nemezis',
     nemesisTokenCount: '{name}: {n}',
+    nemesisTokenCountLife: '{name}: {n}, życie każdego żetonu: {life}',
     addNemesisToken: '{name}: dodaj 1',
     removeNemesisToken: '{name}: odejmij 1',
     sideCardFrom: '{token}: {n} lub więcej',

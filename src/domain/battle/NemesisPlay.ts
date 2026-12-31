@@ -23,6 +23,8 @@ export interface DeckCard extends CardInPlay {
   readonly toDeckBottom?: DeckBottomRule;
   /** How many side cards it makes the nemesis draw. */
   readonly sideDraws?: number;
+  /** The life of each token of the nemesis while it is in play. */
+  readonly tokenLife?: number;
 }
 
 /** A card of the nemesis deck. The players know the cards they have seen, as the deck is never shuffled. */
@@ -96,6 +98,7 @@ const toDeck = ({
   power,
   toDeckBottom,
   sideDraws,
+  tokenLife,
 }: NemesisCard): DeckCard => {
   if (tier === 0 || (type !== 'attack' && type !== 'minion' && type !== 'power')) {
     throw new RangeError(`"${id}" does not go in a nemesis deck`);
@@ -109,6 +112,7 @@ const toDeck = ({
     tokens: type === 'power' ? (power ?? 0) : null,
     ...(toDeckBottom && { toDeckBottom }),
     ...(sideDraws && { sideDraws }),
+    ...(tokenLife && { tokenLife }),
   };
 };
 
@@ -118,6 +122,12 @@ const plainCard = ({ seen: _, ...card }: HiddenCard): DeckCard => card;
 /** The card of the game as printed. The empty deck's attack is no card. */
 export const printedCard = ({ cards }: NemesisPlay, cardId: string): DeckCard | undefined =>
   cards.find((card) => card.cardId === cardId);
+
+/** The life that a card in play gives to each token of the nemesis; null when none does. */
+export const tokenLife = (play: NemesisPlay): number | null =>
+  play.inPlay
+    .map(({ cardId }) => printedCard(play, cardId)?.tokenLife)
+    .find((life) => life !== undefined) ?? null;
 
 /** Takes the next card out of the deck. */
 const drawTop = ({ deck: [top, ...deck], ...play }: NemesisPlay): NemesisPlay => ({

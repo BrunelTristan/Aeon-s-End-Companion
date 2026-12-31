@@ -1,5 +1,6 @@
 import { NemesisTokenIcon } from '../icons';
 import { CounterBox } from './CounterBox';
+import { TokenLifeBadge } from './TokenLifeBadge';
 import type { ShownNemesisToken } from './useNemesisToken';
 
 interface NemesisTokenBoxProps {
@@ -13,7 +14,7 @@ interface NemesisTokenBoxProps {
 
 /** The tokens of the nemesis: their name, then a box to change them like a life total. */
 export function NemesisTokenBox({
-  token: { name, look, count, limits },
+  token: { name, look, count, limits, life, label },
   onChange,
   ...size
 }: NemesisTokenBoxProps) {
@@ -32,6 +33,15 @@ export function NemesisTokenBox({
         max={limits.max}
         onChange={onChange}
         icon={<NemesisTokenIcon look={look} />}
+        badge={
+          life !== null && (
+            <TokenLifeBadge
+              life={life}
+              className="-top-2 left-full -ml-1 wide:-top-2.5 wide:-ml-2"
+            />
+          )
+        }
+        label={label}
       />
     </>
   );

@@ -337,6 +337,16 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(nemesisCards.filter(({ toDeckBottom }) => toDeckBottom)).toHaveLength(4);
   });
 
+  it('knows the life that a card gives to the tokens of its nemesis', async () => {
+    const { nemesisCards } = await catalogPromise;
+    for (const { id, text, tokenLife } of nemesisCards) {
+      const life = /^Husks have (\d+) life\./m.exec(text.en)?.[1];
+      expect(tokenLife, id).toBe(life && Number(life));
+    }
+    const giving = nemesisCards.filter(({ tokenLife }) => tokenLife);
+    expect(giving.map(({ id }) => id)).toEqual(['FoulMultitudes']);
+  });
+
   it('counts the side cards that a card makes its nemesis draw', async () => {
     const { nemeses, nemesisCards } = await catalogPromise;
     const drawsOf = (text: string) =>

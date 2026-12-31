@@ -21,6 +21,10 @@ interface SplitCounterProps {
   className: string;
   /** Shown before the number. */
   icon?: ReactNode;
+  /** A note placed on the number. */
+  badge?: ReactNode;
+  /** What a screen reader says, instead of the number with its unit. */
+  label?: string;
 }
 
 /**
@@ -38,6 +42,8 @@ export function SplitCounter({
   onChange,
   className,
   icon,
+  badge,
+  label,
 }: SplitCounterProps) {
   const t = useMessages();
   const labels = {
@@ -84,7 +90,10 @@ export function SplitCounter({
           {value ?? '?'}
           {showMax && <span className="text-[13px] font-semibold text-slate-300">/{max}</span>}
         </span>
-        <span className="sr-only">{format(labels.unit, { name, n: value ?? '?', max })}</span>
+        <span className="sr-only">
+          {label ?? format(labels.unit, { name, n: value ?? '?', max })}
+        </span>
+        {badge}
       </strong>
     </>
   );

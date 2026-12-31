@@ -99,7 +99,7 @@ Deine Sammlung und deine Partie bleiben auf deinem Gerät. Du möchtest sie lieb
 
 ## Wie es weitergeht
 
-Die App ist jung und wächst weiter. Einige Mechaniken eines bestimmten Erzfeindes oder Magiers (Verderbnis, Hüllen mit eigenem Leben, Prophezeiungen …) brauchen im Moment noch das Material aus deiner Box. Als Nächstes kommen diese Mechaniken, ein Bildschirm für das Spielende und weitere übersetzte Karten.
+Die App ist jung und wächst weiter. Einige Mechaniken eines bestimmten Erzfeindes oder Magiers (Prophezeiungen, besondere Reihenfolgekarten …) brauchen im Moment noch das Material aus deiner Box. Als Nächstes kommen diese Mechaniken, ein Bildschirm für das Spielende und weitere übersetzte Karten.
 
 Die Pläne stehen in der [Aufgabenliste](TODO.md), die Einzelheiten in der [Unterstützung jeder Box](docs/EXPANSION_SUPPORT.md) (beide auf Englisch).
 

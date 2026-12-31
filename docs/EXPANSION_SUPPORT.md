@@ -16,8 +16,8 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 | Wave | Box                    | Mage: manual | Mage: automatic | Nemesis: manual | Nemesis: automatic |
 | ---- | ---------------------- | ------------ | --------------- | --------------- | ------------------ |
 | 1    | Aeon's End             | ✅           | ❌              | ✅              | ❌                 |
-| 1    | The Depths             | ❌           | ❌              | ❌              | ❌                 |
-| 1    | The Nameless           | ❌           | ❌              | ❌              | ❌                 |
+| 1    | The Depths             | ✅           | ❌              | ❌              | ❌                 |
+| 1    | The Nameless           | ✅           | ❌              | ❌              | ❌                 |
 | 2    | War Eternal            | ❌           | ❌              | ❌              | ❌                 |
 | 2    | The Void               | ❌           | ❌              | ❌              | ❌                 |
 | 2    | The Outer Dark         | ❌           | ❌              | ❌              | ❌                 |
@@ -25,7 +25,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 | 3    | Buried Secrets         | –            | –               | ❌              | ❌                 |
 | 4    | The New Age            | ❌           | ❌              | ❌              | ❌                 |
 | 4    | The Ancients           | ❌           | ❌              | ❌              | ❌                 |
-| 4    | Shattered Dreams       | ❌           | ❌              | ❌              | ❌                 |
+| 4    | Shattered Dreams       | ✅           | ❌              | ❌              | ❌                 |
 | 4    | Into the Wild          | ❌           | ❌              | ❌              | ❌                 |
 | 5    | Outcasts               | ❌           | ❌              | ❌              | ❌                 |
 | 5    | Return to Gravehold    | ❌           | ❌              | ❌              | ❌                 |
@@ -80,7 +80,7 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 ## What is missing
 
 - **Mage cards**: the catalogue has them all in English. The app holds the hand, deck and discard pile of each mage, starting cards included. The players can draw, prep, cast, discard, take back, destroy and gain cards. They can also look at up to 4 cards of a deck, then discard, destroy or leave each of them; Sifters Pearl and Time Rift show the top card of every deck at once. The cards left in the deck cannot change order yet (Thought Totem). A spell that touches two breaches is prepped over both. Any breach takes any spell: the app does not check the rules of prepping yet. It does not have the side cards yet.
-- **Mages of the Aeon's End box, manual**: nothing. The players add up their aether themselves, and Adelheim's charges are spent apart from the card that Aethereal Ward discards.
+- **Mages of the ticked boxes (Aeon's End, The Depths, The Nameless, Shattered Dreams), manual**: nothing. The players add up their aether themselves, and Adelheim's charges are spent apart from the card that Aethereal Ward discards. When Nook's Mystic Orb returns a spell to the supply, they destroy it, then add a card to its pile.
 - **Breaches**: every mage starts with the breaches of their board, special costs included. The Cast button shows the damage that the opened breaches of the spell add. Three things are not in the app yet: what special breaches add besides a fixed damage (a charge, Raven's Knowledge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
 - **Nemesis cards, manual**:
   - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck and Crooked Mask's corruptions (both versions) are in the app, but not the other side decks yet. The players use the physical ones. While Foul Multitudes is in play, the number of husks shows that each has 2 life; the players remember which one is damaged until the end of the turn.

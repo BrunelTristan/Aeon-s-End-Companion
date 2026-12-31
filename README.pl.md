@@ -7,7 +7,7 @@
 **Mniej przygotowań, mniej liczenia, więcej czasu na obronę Gravehold.**
 
 Darmowa aplikacja pomocnicza do kooperacyjnej gry w budowanie talii _Aeon's End_.<br />
-Losuje grę, a potem prowadzi kolejność tur i Nemezis, podczas gdy wy gracie.
+Wylosuje grę, poprowadzi kolejność tur i Nemezis albo zajmie się całym stołem: wybór należy do ciebie.
 
 ### [▶ Wypróbuj teraz](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
@@ -17,11 +17,26 @@ Losuje grę, a potem prowadzi kolejność tur i Nemezis, podczas gdy wy gracie.
 <a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>&nbsp;
 <a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>
 
-[Co potrafi](#od-półki-do-ostatniej-bramy) · [Twoje pudełka](#wszystkie-pudełka-od-fali-1-do-fali-9) · [Twój język](#w-twoim-języku) · [Otwórz aplikację](#otwórz-aplikację) · [Co dalej](#co-dalej)
+[Graj po swojemu](#tyle-ile-chcesz) · [Co potrafi](#od-półki-do-ostatniej-bramy) · [Twoje pudełka](#wszystkie-pudełka-od-fali-1-do-fali-9) · [Twój język](#w-twoim-języku) · [Otwórz aplikację](#otwórz-aplikację) · [Co dalej](#co-dalej)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="Gra czteroosobowa na komputerze, Nemezis to Gnieworodny: kolejność tur, karty Nemezis w grze, czworo magów z kartami na ręce i rynek" />
 
 </div>
+
+## Tyle, ile chcesz
+
+Korzystaj tylko z tego, co ci pomaga, od szybkiego losowania po całą grę na ekranie:
+
+| Chcesz…                      | Aplikacja zajmuje się                                                                              | Na stole zostają                             |
+| :--------------------------- | :------------------------------------------------------------------------------------------------- | :------------------------------------------- |
+| **🎲 Tylko przygotować grę** | Wyborem Nemezis, magów i rynku: losowo, według oficjalnego układu rynku albo według twojej decyzji | Wszystkie elementy: zamknij aplikację i graj |
+| **🔄 Mieć kolejność tur**    | Tym, czyja jest tura, razem z tasowaniem                                                           | Talia Nemezis, rynek i wasze karty           |
+| **👹 Mieć też Nemezis**      | Jej talią, kartami w grze, życiem i żetonami                                                       | Rynek i wasze karty                          |
+| **📱 Mieć całą grę**         | Tym wszystkim, a także stosami rynku oraz ręką, talią i stosem kart odrzuconych każdego maga       | Nic lub prawie nic                           |
+
+Nie trzeba wybierać trybu: używaj tego, czego potrzebujesz, a resztę pomiń. Jeśli gracie prawdziwymi kartami, wyłącz rękę i talię magów w Ustawieniach. Jeśli używacie własnej talii Nemezis, po prostu przejdź dalej przez karty, które aplikacja pokazuje w jej turze.
+
+**Poza domem, bez swoich pudełek?** Karty rynku, początkowe karty magów i karty Nemezis są w aplikacji, z pełnym tekstem. Wystarczy znać zasady oraz działanie Wyzwolenia u wybranej Nemezis: jest ono wydrukowane na jej planszy, a w aplikacji jeszcze go nie ma. Niektóre Nemezis i niektórzy magowie [nadal wymagają też elementów ze swojego pudełka](#co-dalej).
 
 ## Od półki do ostatniej Bramy
 
@@ -46,7 +61,7 @@ Losuje grę, a potem prowadzi kolejność tur i Nemezis, podczas gdy wy gracie.
 
 - **Czyja tura?** Karty tury są dobierane i tasowane za was.
 - **Wszystko, co się zmienia, jest liczone**: Gravehold, Nemezis, Poplecznicy, magowie, Ładunki, Bramy i stosy rynku.
-- **Twoja ręka i talia też.** Każdy mag zaczyna z własnymi kartami; przygotowuj, aktywuj, odrzucaj, niszcz, pozyskuj i dobieraj karty w aplikacji albo wyłącz tę opcję w Ustawieniach.
+- **Twoja ręka i talia też.** Każdy mag zaczyna z własnymi kartami; przygotowuj, aktywuj, odrzucaj, niszcz, pozyskuj i dobieraj karty w aplikacji.
 - **Pomyłka?** Cofnij do 10 ostatnich działań, jedno po drugim; przycisk mówi, czego dotyczyło każde z nich.
 - **Przerwij, kiedy chcesz.** Gra zapisuje się przy każdym dotknięciu; wróć do niej później na tym samym urządzeniu.
 

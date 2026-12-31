@@ -7,7 +7,7 @@
 **Moins de mise en place, moins de calculs, plus de temps pour défendre Gravehold.**
 
 Une application gratuite pour accompagner le jeu de deck-building coopératif _Aeon's End_.<br />
-Elle tire votre partie, puis gère l'ordre du tour et la némésis pendant que vous jouez.
+Elle tire votre partie, gère l'ordre du tour et la némésis, ou prend en charge toute la table : à vous de choisir.
 
 ### [▶ Essayer maintenant](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
@@ -17,11 +17,26 @@ Elle tire votre partie, puis gère l'ordre du tour et la némésis pendant que v
 <a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>&nbsp;
 <a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>
 
-[Ce qu'elle fait](#de-létagère-à-la-dernière-brèche) · [Vos boîtes](#toutes-les-boîtes-de-la-vague-1-à-la-vague-9) · [Votre langue](#dans-votre-langue) · [Obtenir l'application](#obtenir-lapplication) · [La suite](#la-suite)
+[Votre façon de jouer](#un-peu-beaucoup-ou-toute-la-partie) · [Ce qu'elle fait](#de-létagère-à-la-dernière-brèche) · [Vos boîtes](#toutes-les-boîtes-de-la-vague-1-à-la-vague-9) · [Votre langue](#dans-votre-langue) · [Obtenir l'application](#obtenir-lapplication) · [La suite](#la-suite)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="Une partie à quatre joueurs contre Rage Incarnée sur ordinateur : l'ordre du tour, les cartes de la némésis en jeu, les quatre mages avec leur main, et le marché" />
 
 </div>
+
+## Un peu, beaucoup, ou toute la partie
+
+N'utilisez que ce qui vous aide, du simple tirage à la partie complète sur écran :
+
+| Vous voulez…                  | L'application s'occupe de                                                                           | Vous gardez sur la table                        |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
+| **🎲 Juste la mise en place** | La némésis, les mages et le marché : au hasard, selon une mise en place officielle ou à votre choix | Toute la partie : fermez l'application et jouez |
+| **🔄 L'ordre du tour**        | À qui le tour, mélanges compris                                                                     | Le paquet némésis, le marché et vos cartes      |
+| **👹 La némésis en plus**     | Son paquet, ses cartes en jeu, ses points de vie et ses jetons                                      | Le marché et vos cartes                         |
+| **📱 Toute la partie**        | Tout cela, plus les piles du marché et la main, la pioche et la défausse de chaque mage             | Rien, ou presque                                |
+
+Il n'y a pas de mode à choisir : utilisez ce dont vous avez besoin et ignorez le reste. Pour jouer avec vos vraies cartes, désactivez la main et la pioche des mages dans les Réglages. Pour jouer avec votre propre paquet némésis, passez simplement les cartes que l'application montre pendant son tour.
+
+**Loin de chez vous, sans vos boîtes ?** Les cartes du marché, les cartes de départ des mages et les cartes némésis sont toutes dans l'application, avec leur texte complet. Il vous suffit de connaître les règles, et l'effet de « Déchaîné » pour votre némésis : il est imprimé sur son plateau, et pas encore dans l'application. Certaines némésis et certains mages [nécessitent aussi du matériel de leur boîte](#la-suite).
 
 ## De l'étagère à la dernière brèche
 
@@ -46,7 +61,7 @@ Elle tire votre partie, puis gère l'ordre du tour et la némésis pendant que v
 
 - **À qui le tour ?** Les cartes d'ordre du tour sont tirées et remélangées pour vous.
 - **Tout ce qui change est compté** : Gravehold, némésis, serviteurs, mages, charges, brèches et piles du marché.
-- **Votre main et votre pioche aussi.** Chaque mage commence avec ses propres cartes ; préparez, lancez, défaussez, détruisez, gagnez et piochez dans l'application, ou désactivez cette option dans les Réglages.
+- **Votre main et votre pioche aussi.** Chaque mage commence avec ses propres cartes ; préparez, lancez, défaussez, détruisez, gagnez et piochez dans l'application.
 - **Une erreur ?** Annulez les 10 dernières actions, une par une ; le bouton vous rappelle ce qu'était chacune.
 - **Arrêtez-vous quand vous voulez.** La partie est enregistrée à chaque action ; reprenez-la plus tard sur le même appareil.
 

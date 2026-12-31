@@ -7,7 +7,7 @@
 **Less setup, less bookkeeping, more time defending Gravehold.**
 
 A free companion app for the cooperative deck-building game _Aeon's End_.<br />
-It draws your game, then runs the turn order and the nemesis while you play.
+Let it draw your game, run the turn order and the nemesis, or hold the whole table: you choose.
 
 ### [▶ Try it now](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
@@ -17,11 +17,26 @@ It draws your game, then runs the turn order and the nemesis while you play.
 <a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>&nbsp;
 <a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>
 
-[What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Your language](#in-your-language) · [Get the app](#get-the-app) · [What's next](#whats-next)
+[Your way to play](#as-much-or-as-little-as-you-like) · [What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Your language](#in-your-language) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="A four-player game against Rageborne on a computer: turn order, nemesis cards in play, the four mages with their hands, and the market" />
 
 </div>
+
+## As much or as little as you like
+
+Use only the parts that help you, from a quick draw to a whole game on screen:
+
+| You want…              | The app takes care of                                                               | You keep on the table                       |
+| :--------------------- | :---------------------------------------------------------------------------------- | :------------------------------------------ |
+| **🎲 Just the setup**  | Nemesis, mages and market: random, official setup or your choice                    | The whole game: close the app and play      |
+| **🔄 The turn order**  | Whose turn it is, reshuffles included                                               | The nemesis deck, the market and your cards |
+| **👹 The nemesis too** | Its deck, its cards in play, its life and its tokens                                | The market and your cards                   |
+| **📱 The whole game**  | All of that, plus the market piles and the hand, deck and discard pile of each mage | Nothing, or almost                          |
+
+There is no mode to choose: use what you need and ignore the rest. To play with your real cards, turn off the hands and decks of the mages in Settings. To play with your own nemesis deck, tap through the cards the app shows on its turn.
+
+**Away from home, without your boxes?** The market cards, the starting cards of the mages and the nemesis cards are all in the app, with their full text. You only need to know the rules, and what Unleash does for your nemesis: it is printed on its board, and not in the app yet. Some nemeses and mages also [still need pieces from their box](#whats-next).
 
 ## From the shelf to the last breach
 
@@ -46,7 +61,7 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 - **Whose turn is it?** The turn order deck is drawn and reshuffled for you.
 - **Everything that changes is counted**: Gravehold, nemesis, minions, mages, charges, breaches and market piles.
-- **Your hand and your deck too.** Each mage starts with their own cards; prep, cast, discard, destroy, gain and draw in the app, or turn this off in Settings.
+- **Your hand and your deck too.** Each mage starts with their own cards; prep, cast, discard, destroy, gain and draw in the app.
 - **A wrong tap?** Undo the last 10 actions, one by one; the button tells you what each one was.
 - **Stop whenever you like.** The game is saved at every tap; continue it later on the same device.
 

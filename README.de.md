@@ -7,7 +7,7 @@
 **Weniger Aufbau, weniger Verwaltung, mehr Zeit, um die Feste zu verteidigen.**
 
 Eine kostenlose Begleit-App für das kooperative Deckbauspiel _Aeon's End_.<br />
-Sie lost deine Partie aus und führt dann durch die Reihenfolge und die Züge des Erzfeindes, während ihr spielt.
+Sie lost deine Partie aus, verwaltet die Reihenfolge und den Erzfeind oder übernimmt den ganzen Tisch: Du entscheidest.
 
 ### [▶ Jetzt ausprobieren](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
@@ -17,11 +17,26 @@ Sie lost deine Partie aus und führt dann durch die Reihenfolge und die Züge de
 <a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>&nbsp;
 <a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>
 
-[Was sie kann](#vom-regal-bis-zum-letzten-riss) · [Deine Boxen](#alle-boxen-von-welle-1-bis-welle-9) · [Deine Sprache](#in-deiner-sprache) · [Zur App](#zur-app) · [Wie es weitergeht](#wie-es-weitergeht)
+[So spielst du](#so-viel-oder-so-wenig-du-willst) · [Was sie kann](#vom-regal-bis-zum-letzten-riss) · [Deine Boxen](#alle-boxen-von-welle-1-bis-welle-9) · [Deine Sprache](#in-deiner-sprache) · [Zur App](#zur-app) · [Wie es weitergeht](#wie-es-weitergeht)
 
 <img src="docs/images/computer-nemesis-turn.webp" width="900" alt="Eine Partie zu viert gegen Hassgeburt am Computer: Reihenfolge, Erzfeind-Karten im Spiel, die vier Magier mit ihrer Hand und der Markt" />
 
 </div>
+
+## So viel oder so wenig du willst
+
+Nutze nur, was dir hilft, vom schnellen Auslosen bis zur ganzen Partie auf dem Bildschirm:
+
+| Du möchtest …            | Die App übernimmt                                                                        | Auf dem Tisch bleibt                           |
+| :----------------------- | :--------------------------------------------------------------------------------------- | :--------------------------------------------- |
+| **🎲 Nur den Aufbau**    | Erzfeind, Magier und Markt: zufällig, nach offiziellem Marktaufbau oder nach deiner Wahl | Die ganze Partie: App schließen und spielen    |
+| **🔄 Die Reihenfolge**   | Wer am Zug ist, Mischen inbegriffen                                                      | Der Erzfeind-Stapel, der Markt und eure Karten |
+| **👹 Auch den Erzfeind** | Seinen Stapel, seine Karten im Spiel, sein Leben und seine Marker                        | Der Markt und eure Karten                      |
+| **📱 Die ganze Partie**  | All das, dazu die Marktstapel sowie Hand, Deck und Ablagestapel jedes Magiers            | Nichts, oder fast nichts                       |
+
+Du musst keinen Modus wählen: Nutze, was du brauchst, und ignoriere den Rest. Wenn ihr mit euren echten Karten spielt, schalte Hand und Deck der Magier in den Einstellungen aus. Wenn ihr euren eigenen Erzfeind-Stapel benutzt, tippe die Karten, die die App in seinem Zug zeigt, einfach weiter.
+
+**Unterwegs und ohne deine Boxen?** Die Marktkarten, die Startkarten der Magier und die Erzfeind-Karten sind alle in der App, mit vollständigem Text. Du musst nur die Regeln kennen und wissen, was SPEZIAL bei deinem Erzfeind bewirkt: Das steht auf seiner Tafel und noch nicht in der App. Einige Erzfeinde und Magier [brauchen außerdem noch Material aus ihrer Box](#wie-es-weitergeht).
 
 ## Vom Regal bis zum letzten Riss
 
@@ -46,7 +61,7 @@ Sie lost deine Partie aus und führt dann durch die Reihenfolge und die Züge de
 
 - **Wer ist am Zug?** Die Reihenfolgekarten werden für euch gezogen und neu gemischt.
 - **Alles, was sich ändert, wird mitgezählt**: Feste, Erzfeind, Monster, Magier, Energie, Risse und Marktstapel.
-- **Auch deine Hand und dein Deck.** Jeder Magier beginnt mit seinen eigenen Karten; binde, wirke, wirf ab, zerstöre, erwirb und ziehe Karten in der App, oder schalte das in den Einstellungen aus.
+- **Auch deine Hand und dein Deck.** Jeder Magier beginnt mit seinen eigenen Karten; binde, wirke, wirf ab, zerstöre, erwirb und ziehe Karten in der App.
 - **Vertippt?** Mache die letzten 10 Aktionen einzeln rückgängig; die Schaltfläche sagt dir, welche es jeweils war.
 - **Hört auf, wann ihr wollt.** Die Partie wird bei jedem Tippen gespeichert; setzt sie später auf demselben Gerät fort.
 

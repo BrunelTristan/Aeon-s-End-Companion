@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { findPreset } from '@domain/market/marketPresets';
+import { findPreset, MARKET_PRESETS } from '@domain/market/marketPresets';
+import { de } from './de';
 import { en } from './en';
 import { fr } from './fr';
+import { ja } from './ja';
+import { pl } from './pl';
 import {
   costRuleLabel,
   difficultyLabel,
   failureMessage,
+  officialSetupLabel,
   presetLabel,
   presetSummary,
 } from './labels';
@@ -21,8 +25,24 @@ describe('labels', () => {
 
   it('names presets', () => {
     expect(presetLabel(findPreset('random'), en)).toBe('Random');
-    expect(presetLabel(findPreset('setup-3'), en)).toBe('Market Setup 3');
+    expect(presetLabel(findPreset('setup-3'), en)).toBe('Master of Magic');
+    expect(presetLabel(findPreset('setup-2'), fr)).toBe('Porte-monnaie percé');
+    expect(presetLabel(findPreset('premium'), en)).toBe('Premium');
     expect(presetSummary(findPreset('setup-5'), en)).toBe('Gems: 4 · Relics: 1 · Spells: 4');
+  });
+
+  it.each(Object.entries({ en, fr, de, pl, ja }))(
+    'gives each preset its own name in %s',
+    (_, t) => {
+      const names = MARKET_PRESETS.map((preset) => presetLabel(preset, t));
+      expect(new Set(names).size).toBe(MARKET_PRESETS.length);
+    },
+  );
+
+  it('gives the number of an official Market Setup, and nothing for the others', () => {
+    expect(officialSetupLabel(findPreset('setup-3'), en)).toBe('Market Setup 3');
+    expect(officialSetupLabel(findPreset('random'), en)).toBeNull();
+    expect(officialSetupLabel(findPreset('versatile'), en)).toBeNull();
   });
 
   it('names difficulty filters', () => {

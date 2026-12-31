@@ -234,7 +234,17 @@ export const en = {
     filter: 'Difficulty: {range}',
   },
   presets: {
-    random: 'Random',
+    names: {
+      random: 'Random',
+      'setup-1': 'Balanced',
+      'setup-2': 'Leaky Purse',
+      'setup-3': 'Master of Magic',
+      'setup-4': 'Adaptable',
+      'setup-5': 'Precision',
+      'setup-6': 'Contrasts',
+      versatile: 'Versatile',
+      premium: 'Premium',
+    },
     setup: 'Market Setup {n}',
     summary: 'Gems: {gems} · Relics: {relics} · Spells: {spells}',
   },

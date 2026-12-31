@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { findPreset, MARKET_PRESETS, RANDOM_PRESET_ID } from './marketPresets';
 
 describe('MARKET_PRESETS', () => {
-  it('has the random market and the official Market Setups 1 to 6', () => {
+  it('has the random market, the official Market Setups 1 to 6 and two more templates', () => {
     expect(MARKET_PRESETS.map(({ id }) => id)).toEqual([
       'random',
       'setup-1',
@@ -11,7 +11,28 @@ describe('MARKET_PRESETS', () => {
       'setup-4',
       'setup-5',
       'setup-6',
+      'versatile',
+      'premium',
     ]);
+  });
+
+  it('keeps the number of the official Market Setup cards only', () => {
+    expect(MARKET_PRESETS.map(({ officialNumber }) => officialNumber)).toEqual([
+      undefined,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      undefined,
+      undefined,
+    ]);
+  });
+
+  it('never offers the same market twice', () => {
+    const markets = MARKET_PRESETS.map(({ slots }) => JSON.stringify(slots));
+    expect(new Set(markets).size).toBe(MARKET_PRESETS.length);
   });
 
   it('always has nine piles', () => {

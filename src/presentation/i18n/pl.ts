@@ -223,7 +223,17 @@ export const pl: Messages = {
     filter: 'Poziom trudności: {range}',
   },
   presets: {
-    random: 'Losowo',
+    names: {
+      random: 'Losowo',
+      'setup-1': 'Zrównoważony',
+      'setup-2': 'Dziurawa sakiewka',
+      'setup-3': 'Mistrz magii',
+      'setup-4': 'Elastyczny',
+      'setup-5': 'Precyzja',
+      'setup-6': 'Kontrastowy',
+      versatile: 'Wszechstronny',
+      premium: 'Premium',
+    },
     setup: 'Układ rynku {n}',
     summary: 'Klejnoty: {gems} · Artefakty: {relics} · Zaklęcia: {spells}',
   },

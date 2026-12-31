@@ -218,7 +218,17 @@ export const fr: Messages = {
     filter: 'Difficulté : {range}',
   },
   presets: {
-    random: 'Au hasard',
+    names: {
+      random: 'Au hasard',
+      'setup-1': 'Équilibré',
+      'setup-2': 'Porte-monnaie percé',
+      'setup-3': 'Maître de la magie',
+      'setup-4': 'Adaptable',
+      'setup-5': 'Précision',
+      'setup-6': 'Contrasté',
+      versatile: 'Polyvalent',
+      premium: 'Premium',
+    },
     setup: 'Mise en place {n}',
     summary: 'Gemmes : {gems} · Reliques : {relics} · Sorts : {spells}',
   },

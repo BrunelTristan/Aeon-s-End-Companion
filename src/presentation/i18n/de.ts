@@ -222,7 +222,17 @@ export const de: Messages = {
     filter: 'Schwierigkeit: {range}',
   },
   presets: {
-    random: 'Zufällig',
+    names: {
+      random: 'Zufällig',
+      'setup-1': 'Ausgewogen',
+      'setup-2': 'Löchriger Geldbeutel',
+      'setup-3': 'Meister der Magie',
+      'setup-4': 'Anpassungsfähig',
+      'setup-5': 'Präzision',
+      'setup-6': 'Kontrastreich',
+      versatile: 'Vielseitig',
+      premium: 'Premium',
+    },
     setup: 'Marktaufbau {n}',
     summary: 'Kristalle: {gems} · Artefakte: {relics} · Zauber: {spells}',
   },

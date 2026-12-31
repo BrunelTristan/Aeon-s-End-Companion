@@ -219,7 +219,17 @@ export const ja: Messages = {
     filter: '難易度：{range}',
   },
   presets: {
-    random: 'ランダム',
+    names: {
+      random: 'ランダム',
+      'setup-1': 'バランス',
+      'setup-2': '穴あき財布',
+      'setup-3': '魔法の達人',
+      'setup-4': '臨機応変',
+      'setup-5': '精密',
+      'setup-6': 'コントラスト',
+      versatile: '万能',
+      premium: 'プレミアム',
+    },
     setup: 'サプライ構成 {n}',
     summary: '宝石：{gems} · 遺物：{relics} · 呪文：{spells}',
   },

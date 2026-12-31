@@ -1,5 +1,6 @@
 import type { CardType } from '@domain/catalog/SupplyCard';
 import type { CostRule, MarketPreset } from '@domain/market/MarketPreset';
+import type { BuiltInPreset } from '@domain/market/marketPresets';
 import type { SetupFailure } from '@domain/setup/GameSetup';
 import { findDifficultyFilter } from '@domain/setup/difficulty';
 import type { Messages } from './en';
@@ -17,9 +18,15 @@ export function costRuleLabel(rule: CostRule, t: Messages): string {
   }
 }
 
-export function presetLabel(preset: MarketPreset, t: Messages): string {
-  const number = /^setup-(\d+)$/.exec(preset.id)?.[1];
-  return number ? format(t.presets.setup, { n: number }) : t.presets.random;
+export function presetLabel(preset: BuiltInPreset, t: Messages): string {
+  return t.presets.names[preset.id];
+}
+
+/** The official Market Setup card a preset comes from, or null when it is not an official one. */
+export function officialSetupLabel(preset: BuiltInPreset, t: Messages): string | null {
+  return preset.officialNumber === undefined
+    ? null
+    : format(t.presets.setup, { n: preset.officialNumber });
 }
 
 export function presetSummary(preset: MarketPreset, t: Messages): string {

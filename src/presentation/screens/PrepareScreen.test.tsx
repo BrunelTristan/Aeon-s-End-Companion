@@ -88,7 +88,7 @@ describe('PrepareScreen', () => {
     await openPrepare();
     await userEvent.click(screen.getByRole('button', { name: 'Market: Random' }));
     await userEvent.click(screen.getByRole('button', { name: /Market Setup 2/ }));
-    expect(screen.getByRole('button', { name: 'Market: Market Setup 2' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Market: Leaky Purse' })).toBeInTheDocument();
     expect(screen.getByText('Cost < 3')).toBeInTheDocument();
     expect(screen.getAllByText('Cost < 6')).toHaveLength(3);
   });

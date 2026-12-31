@@ -171,7 +171,7 @@ Everything is built and must work in **English** first. The **French translation
 ### Setup
 
 - [ ] Custom market templates: type and cost range per slot, saved on the device (_Market Pre setup_, advanced; idea from F)
-- [ ] F's named market templates (Équilibré, Porte-monnaie percé, …)
+- [x] F's named market templates: their names on the official setups 1–6 (Équilibré, Porte-monnaie percé, …), which keep their official rules, plus Polyvalent and Premium; the "Sans limite" template is our random market
 - [ ] Tutorials market template
 - [ ] Expedition / campaign mode (idea from F and O)
 - [ ] Share a setup by URL or QR code, using a seeded `RandomSource`

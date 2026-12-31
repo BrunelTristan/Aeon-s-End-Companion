@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildNemesisDecks } from '@domain/battle/NemesisDeck';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { Collection } from '@domain/collection/Collection';
-import { ownedBasicNemesisCards } from '@domain/collection/OwnedContent';
+import { ownedBasicNemesisCards, ownedContent } from '@domain/collection/OwnedContent';
+import { READY_MADE_MARKETS, readyMadePiles } from '@domain/market/readyMadeMarkets';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
 import { LANGUAGES, localize, type Language } from '@domain/shared/Language';
 import { JsonCatalogRepository } from './JsonCatalogRepository';
@@ -42,6 +43,29 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect((await gem())?.name).toEqual({ en: 'Diamond Cluster' });
     await repository.readIn('de');
     expect((await gem())?.name).toEqual({ en: 'Diamond Cluster', de: 'Rohdiamant' });
+  });
+
+  it.each(READY_MADE_MARKETS.map((market) => [market.id, market] as const))(
+    'has all that the ready-made market %s needs in its box alone',
+    async (_, market) => {
+      const owned = ownedContent(await catalogPromise, Collection.of([market.expansionId]));
+      const cards = readyMadePiles(market, owned.cards)?.map(({ card }) => card);
+      expect(cards?.map(({ type }) => type)).toEqual([
+        ...Array<string>(3).fill('gem'),
+        ...Array<string>(2).fill('relic'),
+        ...Array<string>(4).fill('spell'),
+      ]);
+      const { nemesisId, mageIds = [] } = market;
+      if (nemesisId) expect(owned.nemeses.map(({ id }) => id)).toContain(nemesisId);
+      expect(owned.mages.map(({ id }) => id)).toEqual(expect.arrayContaining([...mageIds]));
+    },
+  );
+
+  it('has every ready-made market when all the boxes are owned', async () => {
+    const catalog = await catalogPromise;
+    const everyBox = Collection.of(catalog.expansions.map(({ id }) => id));
+    const { cards } = ownedContent(catalog, everyBox);
+    expect(READY_MADE_MARKETS.filter((market) => !readyMadePiles(market, cards))).toEqual([]);
   });
 
   it('has the 27 boxes of waves 1 to 9, 8 of them standalone', async () => {

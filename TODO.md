@@ -167,12 +167,15 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Change the order of the cards looked at (Thought Totem), or prep one of them (Eternity Charm, Starfall)
   - [ ] Show the side cards in the app
 - [x] Undo history across all actions (the last 10)
+- [ ] Tutorial for using the app in the game, step by step. toggle option : automaticcaly shown when user play a tutorial market setup
 
 ### Setup
 
 - [ ] Custom market templates: type and cost range per slot, saved on the device (_Market Pre setup_, advanced; idea from F)
 - [x] F's named market templates: their names on the official setups 1–6 (Équilibré, Porte-monnaie percé, …), which keep their official rules, plus Polyvalent and Premium; the "Sans limite" template is our random market
-- [ ] Tutorials market template
+- [x] Ready-made markets of the standalone boxes: the tutorials (first games), with their nemesis and, for 4 players, their mages, and the other suggested supplies (Deck Destruction, …)
+  - [ ] Legacy of Gravehold: its two first markets need cards missing from the catalogue (Fractured Lightning, Rainbow Surge, Irradiated Jewel, Leviathan Shell, Shifter's Cloak, maybe more)
+  - [ ] Check the tutorials against the first game sheets of the boxes: they come from the wikis
 - [ ] Expedition / campaign mode (idea from F and O)
 - [ ] Share a setup by URL or QR code, using a seeded `RandomSource`
 - [ ] Collection profiles, one per player's collection

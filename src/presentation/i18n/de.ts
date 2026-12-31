@@ -235,6 +235,14 @@ export const de: Messages = {
     },
     setup: 'Marktaufbau {n}',
     summary: 'Kristalle: {gems} · Artefakte: {relics} · Zauber: {spells}',
+    tabs: { drawn: 'Ausgelost', readyMade: 'Vorgegeben' },
+    ofBox: '{box}: {name}',
+    readyMade: {
+      tutorial: 'Tutorial',
+      'deck-destruction': 'Deckzerstörung',
+      'free-charges': 'Kostenlose Energie!',
+      'reuse-spells': 'Zauber wiederverwenden!',
+    },
   },
   game: {
     title: 'Deine Partie',

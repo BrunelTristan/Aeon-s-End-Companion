@@ -1,5 +1,6 @@
 import type { OwnedContent } from '@domain/collection/OwnedContent';
 import { findPreset, RANDOM_PRESET_ID } from '@domain/market/marketPresets';
+import { findReadyMadeMarket, readyMadePiles } from '@domain/market/readyMadeMarkets';
 import { findDifficultyFilter, type DifficultyFilterId } from './difficulty';
 
 export const MAX_PLAYERS = 4;
@@ -13,6 +14,7 @@ export type PlayerCount = (typeof PLAYER_COUNTS)[number];
  */
 export interface SetupChoices {
   readonly playerCount: PlayerCount;
+  /** A market preset or a ready-made market. */
   readonly presetId: string;
   readonly nemesisId: string | null;
   readonly difficulty: DifficultyFilterId;
@@ -32,10 +34,21 @@ export const withPlayerCount = (choices: SetupChoices, playerCount: PlayerCount)
   playerCount,
 });
 
-export const withPreset = (choices: SetupChoices, presetId: string): SetupChoices => ({
-  ...choices,
-  presetId: findPreset(presetId).id,
-});
+/**
+ * A ready-made market brings the nemesis of its box, when it suggests one. Its mages are a team of
+ * four: they only come with four players.
+ */
+export function withPreset(choices: SetupChoices, presetId: string): SetupChoices {
+  const readyMade = findReadyMadeMarket(presetId);
+  if (!readyMade) return { ...choices, presetId: findPreset(presetId).id };
+  const { id, nemesisId = choices.nemesisId, mageIds } = readyMade;
+  return {
+    ...choices,
+    presetId: id,
+    nemesisId,
+    mageIds: mageIds && choices.playerCount === mageIds.length ? mageIds : choices.mageIds,
+  };
+}
 
 export const withNemesis = (choices: SetupChoices, nemesisId: string | null): SetupChoices => ({
   ...choices,
@@ -68,17 +81,22 @@ const isPlayerCount = (value: number): value is PlayerCount =>
 
 /**
  * Repairs saved choices against the current collection: a nemesis or mage that is no longer owned,
- * an unknown preset or difficulty, or a duplicated mage goes back to its default.
+ * an unknown preset or difficulty, a ready-made market with a card that is no longer owned, or a
+ * duplicated mage goes back to its default.
  */
 export function sanitizeChoices(choices: SetupChoices, owned: OwnedContent): SetupChoices {
   const nemesisIds = new Set(owned.nemeses.map(({ id }) => id));
   const mageIds = new Set(owned.mages.map(({ id }) => id));
   const seen = new Set<string>();
+  const readyMade = findReadyMadeMarket(choices.presetId);
   return {
     playerCount: isPlayerCount(choices.playerCount)
       ? choices.playerCount
       : DEFAULT_SETUP_CHOICES.playerCount,
-    presetId: findPreset(choices.presetId).id,
+    presetId:
+      readyMade && readyMadePiles(readyMade, owned.cards)
+        ? readyMade.id
+        : findPreset(choices.presetId).id,
     nemesisId:
       choices.nemesisId !== null && nemesisIds.has(choices.nemesisId) ? choices.nemesisId : null,
     difficulty: findDifficultyFilter(choices.difficulty).id,

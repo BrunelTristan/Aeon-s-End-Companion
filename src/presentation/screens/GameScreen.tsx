@@ -164,10 +164,12 @@ export function GameScreen() {
       {opened?.kind === 'card' && openedPile && (
         <CardSheet
           pile={openedPile}
-          busy={busy}
-          alert={<FailureAlert failure={failure} />}
-          onRedraw={() => void actions.redrawPile(opened.index)}
-          onBan={() => void actions.banCard(opened.index)}
+          actions={{
+            busy,
+            alert: <FailureAlert failure={failure} />,
+            onRedraw: () => void actions.redrawPile(opened.index),
+            onBan: () => void actions.banCard(opened.index),
+          }}
           onClose={close}
         />
       )}

@@ -3,10 +3,9 @@ import type { CollectionRepository } from '@application/collection/CollectionRep
 import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
 import { Collection } from '@domain/collection/Collection';
 import { ownedContent } from '@domain/collection/OwnedContent';
-import { withoutBanned } from '@domain/market/bannedCards';
 import type { DrawPool } from '@domain/setup/GameSetup';
 
-/** Gathers what a draw may use: the owned content, without banned cards. Shared by the setup use cases. */
+/** Gathers what a draw needs: the owned content and the banned cards. Shared by the setup use cases. */
 export class DrawPoolReader {
   private readonly catalog: CatalogReader;
   private readonly collections: CollectionRepository;
@@ -23,12 +22,11 @@ export class DrawPoolReader {
   }
 
   async read(): Promise<DrawPool> {
-    const [catalog, collection, banned] = await Promise.all([
+    const [catalog, collection, bannedIds] = await Promise.all([
       this.catalog.read(),
       this.collections.load(),
       this.banned.load(),
     ]);
-    const owned = ownedContent(catalog, collection ?? Collection.empty());
-    return { ...owned, cards: withoutBanned(owned.cards, banned) };
+    return { ...ownedContent(catalog, collection ?? Collection.empty()), bannedIds };
   }
 }

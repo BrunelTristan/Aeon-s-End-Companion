@@ -232,6 +232,14 @@ export const ja: Messages = {
     },
     setup: 'サプライ構成 {n}',
     summary: '宝石：{gems} · 遺物：{relics} · 呪文：{spells}',
+    tabs: { drawn: '抽選', readyMade: '固定' },
+    ofBox: '{box}：{name}',
+    readyMade: {
+      tutorial: 'チュートリアル',
+      'deck-destruction': 'デッキ圧縮',
+      'free-charges': 'チャージ無料！',
+      'reuse-spells': '呪文の再利用！',
+    },
   },
   game: {
     title: '抽選結果',

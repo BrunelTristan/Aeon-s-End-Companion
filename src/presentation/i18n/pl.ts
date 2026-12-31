@@ -236,6 +236,14 @@ export const pl: Messages = {
     },
     setup: 'Układ rynku {n}',
     summary: 'Klejnoty: {gems} · Artefakty: {relics} · Zaklęcia: {spells}',
+    tabs: { drawn: 'Losowane', readyMade: 'Gotowe' },
+    ofBox: '{box}: {name}',
+    readyMade: {
+      tutorial: 'Samouczek',
+      'deck-destruction': 'Wyniszczenie Talii',
+      'free-charges': 'Ognia!',
+      'reuse-spells': 'Ponowne użycie Zaklęć!',
+    },
   },
   game: {
     title: 'Twoja gra',

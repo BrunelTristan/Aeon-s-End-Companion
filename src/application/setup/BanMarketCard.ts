@@ -1,5 +1,10 @@
 import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
-import { redrawMarketPile, type GameSetup, type SetupFailure } from '@domain/setup/GameSetup';
+import {
+  drawableCards,
+  redrawMarketPile,
+  type GameSetup,
+  type SetupFailure,
+} from '@domain/setup/GameSetup';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import type { Result } from '@domain/shared/Result';
 import type { DrawPoolReader } from './DrawPoolReader';
@@ -22,7 +27,7 @@ export class BanMarketCard {
   async execute(setup: GameSetup, index: number): Promise<Result<GameSetup, SetupFailure>> {
     const pile = setup.market[index];
     if (!pile) throw new RangeError(`No market pile at index ${index}`);
-    const { cards } = await this.pool.read();
+    const cards = drawableCards(await this.pool.read());
     const result = redrawMarketPile(
       setup,
       index,

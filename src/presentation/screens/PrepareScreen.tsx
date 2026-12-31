@@ -16,6 +16,7 @@ import { MagePicker } from '@presentation/components/MagePicker';
 import { MarketSlotGrid } from '@presentation/components/MarketGrid';
 import { NemesisPicker } from '@presentation/components/NemesisPicker';
 import { PresetPicker } from '@presentation/components/PresetPicker';
+import { ReadyMadeMarketCards } from '@presentation/components/ReadyMadeMarketCards';
 import { Screen, Section } from '@presentation/components/Screen';
 import { Segmented } from '@presentation/components/Segmented';
 import { AppMenu } from '@presentation/components/AppMenu';
@@ -27,6 +28,7 @@ import { useGameActions } from '@presentation/state/useGameActions';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useOwnedContent } from '@presentation/state/useOwnedContent';
+import { useReadyMadeMarkets } from '@presentation/state/useReadyMadeMarkets';
 
 type Picker = { kind: 'nemesis' } | { kind: 'mage'; seat: number } | { kind: 'preset' };
 
@@ -39,6 +41,7 @@ export function PrepareScreen() {
   const name = useLocalize();
   const boxName = useExpansionName();
   const owned = useOwnedContent();
+  const readyMadeMarkets = useReadyMadeMarkets();
   const actions = useGameActions();
   const choices = useGameStore((state) => state.choices);
   const failure = useGameStore((state) => state.failure);
@@ -57,7 +60,11 @@ export function PrepareScreen() {
     );
   }
 
+  const readyMade = readyMadeMarkets.find(({ market }) => market.id === choices.presetId);
   const preset = findPreset(choices.presetId);
+  const marketLabel = format(t.prepare.marketPreset, {
+    name: readyMade?.label ?? presetLabel(preset, t),
+  });
   const nemesis = owned.nemeses.find(({ id }) => id === choices.nemesisId);
   const mageChoices = activeMageChoices(choices);
   const close = () => setPicker(null);
@@ -144,15 +151,21 @@ export function PrepareScreen() {
           aside={
             <button
               type="button"
+              aria-label={marketLabel}
               onClick={() => setPicker({ kind: 'preset' })}
-              className="flex min-h-11 items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3 text-sm text-slate-200"
+              className="flex min-h-11 items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-3 text-left text-sm text-slate-200"
             >
-              {format(t.prepare.marketPreset, { name: presetLabel(preset, t) })}
-              <ChevronDownIcon width={16} height={16} />
+              {/* The name of a ready-made market can already have a colon, after its box. */}
+              {readyMade?.label ?? marketLabel}
+              <ChevronDownIcon width={16} height={16} className="shrink-0" />
             </button>
           }
         >
-          <MarketSlotGrid slots={preset.slots} />
+          {readyMade ? (
+            <ReadyMadeMarketCards piles={readyMade.piles} />
+          ) : (
+            <MarketSlotGrid slots={preset.slots} />
+          )}
         </Section>
       </div>
 
@@ -186,7 +199,8 @@ export function PrepareScreen() {
       )}
       {picker?.kind === 'preset' && (
         <PresetPicker
-          presetId={preset.id}
+          presetId={readyMade?.market.id ?? preset.id}
+          readyMade={readyMadeMarkets}
           onPick={(id) => {
             actions.updateChoices((current) => withPreset(current, id));
             close();

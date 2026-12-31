@@ -1,4 +1,9 @@
-import { redrawMarketPile, type GameSetup, type SetupFailure } from '@domain/setup/GameSetup';
+import {
+  drawableCards,
+  redrawMarketPile,
+  type GameSetup,
+  type SetupFailure,
+} from '@domain/setup/GameSetup';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import type { Result } from '@domain/shared/Result';
 import type { DrawPoolReader } from './DrawPoolReader';
@@ -14,7 +19,7 @@ export class RedrawMarketPile {
   }
 
   async execute(setup: GameSetup, index: number): Promise<Result<GameSetup, SetupFailure>> {
-    const { cards } = await this.pool.read();
+    const cards = drawableCards(await this.pool.read());
     return redrawMarketPile(setup, index, cards, this.random);
   }
 }

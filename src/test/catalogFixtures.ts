@@ -4,6 +4,7 @@ import type { Mage } from '@domain/catalog/Mage';
 import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { CardType, SupplyCard } from '@domain/catalog/SupplyCard';
+import { findReadyMadeMarket } from '@domain/market/readyMadeMarkets';
 import type { RandomSource } from '@domain/shared/RandomSource';
 
 /** Small, hand-written catalogue data for tests. */
@@ -93,6 +94,15 @@ export function fullCardPool(): SupplyCard[] {
   }
   return cards;
 }
+
+/** The nine cards of a ready-made market, in its box. */
+export const readyMadeCards = (marketId: string): SupplyCard[] => {
+  const market = findReadyMadeMarket(marketId);
+  if (!market) throw new Error(`No ready-made market ${marketId}`);
+  return market.cardIds.map((id, index) =>
+    card(id, index < 3 ? 'gem' : index < 5 ? 'relic' : 'spell', 3, market.expansionId),
+  );
+};
 
 export const testCatalog = (overrides: Partial<Catalog> = {}): Catalog => ({
   expansions: EXPANSIONS,

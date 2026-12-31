@@ -104,9 +104,11 @@ export function GameTable({
             <li key={index}>
               <MarketCard
                 card={card}
-                busy={busy}
-                onRedraw={() => onRedrawPile(index)}
-                onBan={() => onBan(index)}
+                actions={{
+                  busy,
+                  onRedraw: () => onRedrawPile(index),
+                  onBan: () => onBan(index),
+                }}
               />
             </li>
           ))}

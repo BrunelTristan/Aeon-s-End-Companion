@@ -231,6 +231,14 @@ export const fr: Messages = {
     },
     setup: 'Mise en place {n}',
     summary: 'Gemmes : {gems} · Reliques : {relics} · Sorts : {spells}',
+    tabs: { drawn: 'Tirés au sort', readyMade: 'Tout prêts' },
+    ofBox: '{box} : {name}',
+    readyMade: {
+      tutorial: 'Tutoriel',
+      'deck-destruction': 'Destruction de deck',
+      'free-charges': 'Charges gratuites !',
+      'reuse-spells': 'Réutilisez vos sorts !',
+    },
   },
   game: {
     title: 'Votre partie',

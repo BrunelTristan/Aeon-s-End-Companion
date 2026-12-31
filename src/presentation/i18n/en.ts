@@ -247,6 +247,15 @@ export const en = {
     },
     setup: 'Market Setup {n}',
     summary: 'Gems: {gems} · Relics: {relics} · Spells: {spells}',
+    tabs: { drawn: 'Drawn', readyMade: 'Ready-made' },
+    /** {box} is only there when several owned boxes have ready-made markets. */
+    ofBox: '{box}: {name}',
+    readyMade: {
+      tutorial: 'Tutorial',
+      'deck-destruction': 'Deck Destruction',
+      'free-charges': 'Free Charges!',
+      'reuse-spells': 'Reuse Spells!',
+    },
   },
   game: {
     title: 'Your game',

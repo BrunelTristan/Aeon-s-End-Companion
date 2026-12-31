@@ -39,6 +39,15 @@ describe('labels', () => {
     },
   );
 
+  it.each(Object.entries({ en, fr, de, pl, ja }))(
+    'gives each ready-made market its own name in %s',
+    (_, t) => {
+      const names = Object.values(t.presets.readyMade);
+      expect(new Set(names).size).toBe(names.length);
+      expect(t.presets.ofBox).toMatch(/^\{box\}.*[:：].*\{name\}$/);
+    },
+  );
+
   it('gives the number of an official Market Setup, and nothing for the others', () => {
     expect(officialSetupLabel(findPreset('setup-3'), en)).toBe('Market Setup 3');
     expect(officialSetupLabel(findPreset('random'), en)).toBeNull();

@@ -2,8 +2,16 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Collection } from '@domain/collection/Collection';
-import { card, testCatalog } from '../../test/catalogFixtures';
+import {
+  card,
+  fullCardPool,
+  mage,
+  nemesis,
+  readyMadeCards,
+  testCatalog,
+} from '../../test/catalogFixtures';
 import { renderApp } from '../../test/renderApp';
+import { setWideScreen } from '../../test/wideScreen';
 
 const openPrepare = async () => {
   const test = renderApp({ at: 'prepare' });
@@ -91,6 +99,93 @@ describe('PrepareScreen', () => {
     expect(screen.getByRole('button', { name: 'Market: Leaky Purse' })).toBeInTheDocument();
     expect(screen.getByText('Cost < 3')).toBeInTheDocument();
     expect(screen.getAllByText('Cost < 6')).toHaveLength(3);
+  });
+
+  describe('ready-made markets', () => {
+    const catalog = testCatalog({
+      cards: [
+        ...fullCardPool(),
+        ...readyMadeCards('aeons-end:tutorial'),
+        ...readyMadeCards('war-eternal:tutorial'),
+      ],
+      mages: ['Adelheim', 'Brama', 'Jian', 'Mist', 'Kadir'].map((id) => mage(id)),
+      nemeses: [nemesis('Rageborne', 1), nemesis('UmbraTitan', 3, 'war-eternal')],
+    });
+
+    const openMarkets = async (boxes: string[]) => {
+      const test = renderApp({ at: 'prepare', catalog, collection: Collection.of(boxes) });
+      await userEvent.click(await screen.findByRole('button', { name: 'Market: Random' }));
+      return test;
+    };
+    const pickReadyMade = async (name: RegExp) => {
+      await userEvent.click(screen.getByRole('button', { name: 'Ready-made' }));
+      await userEvent.click(screen.getByRole('button', { name }));
+    };
+
+    it('are not offered without their cards', async () => {
+      await openPrepare();
+      await userEvent.click(screen.getByRole('button', { name: 'Market: Random' }));
+      expect(screen.queryByRole('button', { name: 'Ready-made' })).not.toBeInTheDocument();
+    });
+
+    it('have a short name with one box, and show their cards and their nemesis', async () => {
+      const { ports } = await openMarkets(['aeons-end']);
+      await pickReadyMade(/^Tutorial Jade, VriswoodAmber/);
+
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Market: Tutorial' })).toHaveTextContent(
+        /^Tutorial$/,
+      );
+      expect(screen.getByRole('button', { name: /Rageborne/ })).toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: /Random mage/ })).toHaveLength(2);
+      expect(ports.setupChoices.choices?.presetId).toBe('aeons-end:tutorial');
+
+      await userEvent.click(screen.getByRole('button', { name: /^FocusingOrb/ }));
+      const sheet = screen.getByRole('dialog', { name: /FocusingOrb/ });
+      expect(within(sheet).getByText('FocusingOrb text')).toBeInTheDocument();
+      expect(within(sheet).queryByRole('button', { name: 'Draw another' })).toBeNull();
+    });
+
+    it('start with the name of their box with several boxes', async () => {
+      await openMarkets(['aeons-end', 'war-eternal']);
+      await pickReadyMade(/^war-eternal: Tutorial/);
+      const market = screen.getByRole('button', { name: 'Market: war-eternal: Tutorial' });
+      expect(market).toHaveTextContent(/^war-eternal: Tutorial$/);
+      expect(screen.getByRole('button', { name: /UmbraTitan/ })).toBeInTheDocument();
+
+      await userEvent.click(market);
+      expect(screen.getByRole('button', { name: 'Ready-made' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    });
+
+    it('bring their four mages to four players', async () => {
+      renderApp({ at: 'prepare', catalog });
+      await userEvent.click(await screen.findByRole('button', { name: '4' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Market: Random' }));
+      await pickReadyMade(/^Tutorial/);
+      expect(screen.getByRole('button', { name: 'Player 1 Adelheim' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Player 4 Mist' })).toBeInTheDocument();
+    });
+
+    it('are laid out by the draw', async () => {
+      await openMarkets(['aeons-end']);
+      await pickReadyMade(/^Tutorial/);
+      await userEvent.click(screen.getByRole('button', { name: 'Draw the game' }));
+      expect(await screen.findByRole('heading', { name: 'Your game' })).toBeInTheDocument();
+      for (const { id } of readyMadeCards('aeons-end:tutorial')) {
+        expect(screen.getByRole('button', { name: new RegExp(`^${id}`) })).toBeInTheDocument();
+      }
+    });
+
+    it('show whole cards on a wide screen', async () => {
+      setWideScreen(true);
+      await openMarkets(['aeons-end']);
+      await pickReadyMade(/^Tutorial/);
+      expect(screen.getByText('Jade text')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Jade/ })).not.toBeInTheDocument();
+    });
   });
 
   it('explains why a market cannot be drawn', async () => {

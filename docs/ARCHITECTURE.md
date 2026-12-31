@@ -33,7 +33,8 @@ src/
     shared/          RandomSource port, shuffle, Result, Language
     catalog/         Expansion, SupplyCard, Mage, MageCard, Nemesis, NemesisCard
     collection/      Collection, owned content
-    market/          MarketPreset, named presets, MarketSolver, banned cards
+    market/          MarketPreset, named presets, ready-made markets, MarketSolver,
+                     banned cards
     setup/           SetupChoices, difficulty filters, GameSetup (nemesis and mage draws)
     turn-order/      TurnOrder: deck by player count, draw, new round; TurnOrderPiles: what card
                      effects do to the draw and discard piles

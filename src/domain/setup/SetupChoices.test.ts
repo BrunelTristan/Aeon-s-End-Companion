@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mage, nemesis } from '../../test/catalogFixtures';
+import { mage, nemesis, readyMadeCards } from '../../test/catalogFixtures';
 import {
   activeMageChoices,
   DEFAULT_SETUP_CHOICES,
@@ -47,6 +47,29 @@ describe('SetupChoices', () => {
     expect(withPreset(DEFAULT_SETUP_CHOICES, 'unknown').presetId).toBe('random');
   });
 
+  describe('with a ready-made market', () => {
+    const chosen = withMage(withNemesis(DEFAULT_SETUP_CHOICES, 'CrookedMask'), 0, 'Kadir');
+
+    it('takes the nemesis of the tutorial, and its mages with four players only', () => {
+      expect(withPreset(chosen, 'aeons-end:tutorial')).toEqual({
+        ...chosen,
+        presetId: 'aeons-end:tutorial',
+        nemesisId: 'Rageborne',
+      });
+      expect(withPreset(withPlayerCount(chosen, 4), 'aeons-end:tutorial')).toMatchObject({
+        nemesisId: 'Rageborne',
+        mageIds: ['Adelheim', 'Brama', 'Jian', 'Mist'],
+      });
+    });
+
+    it('keeps the nemesis and the mages when the market suggests nobody', () => {
+      const four = withPlayerCount(chosen, 4);
+      for (const presetId of ['legacy:tutorial', 'aeons-end:deck-destruction']) {
+        expect(withPreset(four, presetId)).toEqual({ ...four, presetId });
+      }
+    });
+  });
+
   describe('sanitizeChoices', () => {
     const owned = {
       cards: [],
@@ -63,6 +86,13 @@ describe('SetupChoices', () => {
         mageIds: ['brama', null, 'jian', null],
       };
       expect(sanitizeChoices(choices, owned)).toEqual(choices);
+    });
+
+    it('keeps a ready-made market as long as all of its cards are owned', () => {
+      const choices = { ...DEFAULT_SETUP_CHOICES, presetId: 'legacy:tutorial' };
+      const cards = readyMadeCards('legacy:tutorial');
+      expect(sanitizeChoices(choices, { ...owned, cards }).presetId).toBe('legacy:tutorial');
+      expect(sanitizeChoices(choices, { ...owned, cards: cards.slice(1) }).presetId).toBe('random');
     });
 
     it('drops what the collection no longer owns, duplicates and unknown values', () => {

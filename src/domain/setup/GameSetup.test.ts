@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { constantRandom, fullCardPool, mage, nemesis } from '../../test/catalogFixtures';
+import {
+  constantRandom,
+  fullCardPool,
+  mage,
+  nemesis,
+  readyMadeCards,
+} from '../../test/catalogFixtures';
 import {
   drawGameSetup,
   drawMages,
@@ -137,6 +143,18 @@ describe('drawGameSetup', () => {
       ok: false,
       error: { reason: 'empty-collection' },
     });
+  });
+
+  it('lays out a ready-made market as it is, banned cards included', () => {
+    const cards = readyMadeCards('legacy:tutorial');
+    const owned = {
+      ...pool,
+      cards: [...fullCardPool(), ...cards],
+      bannedIds: new Set(['GravityNode']),
+    };
+    const choices = { ...DEFAULT_SETUP_CHOICES, presetId: 'legacy:tutorial' };
+    const result = drawGameSetup(owned, choices, constantRandom(0.5));
+    expect(result.ok && result.value.market.map(({ card }) => card)).toEqual(cards);
   });
 
   it('passes on a market failure', () => {

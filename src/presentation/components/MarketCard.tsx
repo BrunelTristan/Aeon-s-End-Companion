@@ -7,22 +7,25 @@ import { CARD_STYLES } from './cardStyles';
 import { CardText } from './CardText';
 import { BanIcon, DiceIcon } from './icons';
 
-interface MarketCardProps {
-  card: SupplyCard;
+interface PileActions {
   busy: boolean;
   onRedraw: () => void;
   onBan: () => void;
 }
 
-/** A whole market card with the actions on its pile, for a wide screen: nothing to open. */
-export function MarketCard({ card, busy, onRedraw, onBan }: MarketCardProps) {
+interface MarketCardProps {
+  card: SupplyCard;
+  /** What can be done with its pile; before the draw, the card is only there to be read. */
+  actions?: PileActions;
+}
+
+/** A whole market card, for a wide screen: nothing to open. */
+export function MarketCard({ card, actions }: MarketCardProps) {
   const t = useMessages();
   const name = useLocalize();
   const boxName = useExpansionName();
   const style = CARD_STYLES[card.type];
   const cardName = name(card.name);
-  const actionButton =
-    'flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-60';
   return (
     <article className={`flex h-full flex-col gap-2 rounded-xl border p-3 ${style.tile}`}>
       <div className="flex items-start gap-3">
@@ -47,29 +50,38 @@ export function MarketCard({ card, busy, onRedraw, onBan }: MarketCardProps) {
         <div className="min-w-0 flex-1 text-slate-50">
           <CardText text={name(card.text)} />
         </div>
-        <div className="flex justify-end gap-2 self-end">
-          <button
-            type="button"
-            aria-label={format(t.game.banNamed, { name: cardName })}
-            title={t.game.banHint}
-            disabled={busy}
-            onClick={onBan}
-            className={actionButton}
-          >
-            <BanIcon />
-          </button>
-          <button
-            type="button"
-            aria-label={format(t.game.redrawNamed, { name: cardName })}
-            title={t.game.redrawCard}
-            disabled={busy}
-            onClick={onRedraw}
-            className={actionButton}
-          >
-            <DiceIcon />
-          </button>
-        </div>
+        {actions && <PileButtons cardName={cardName} {...actions} />}
       </div>
     </article>
+  );
+}
+
+function PileButtons({ cardName, busy, onRedraw, onBan }: PileActions & { cardName: string }) {
+  const t = useMessages();
+  const actionButton =
+    'flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-60';
+  return (
+    <div className="flex justify-end gap-2 self-end">
+      <button
+        type="button"
+        aria-label={format(t.game.banNamed, { name: cardName })}
+        title={t.game.banHint}
+        disabled={busy}
+        onClick={onBan}
+        className={actionButton}
+      >
+        <BanIcon />
+      </button>
+      <button
+        type="button"
+        aria-label={format(t.game.redrawNamed, { name: cardName })}
+        title={t.game.redrawCard}
+        disabled={busy}
+        onClick={onRedraw}
+        className={actionButton}
+      >
+        <DiceIcon />
+      </button>
+    </div>
   );
 }

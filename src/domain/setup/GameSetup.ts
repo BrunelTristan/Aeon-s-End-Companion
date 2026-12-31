@@ -2,6 +2,7 @@ import type { Mage } from '@domain/catalog/Mage';
 import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { OwnedContent } from '@domain/collection/OwnedContent';
+import { withoutBanned } from '@domain/market/bannedCards';
 import { findPreset } from '@domain/market/marketPresets';
 import {
   drawMarket,
@@ -9,6 +10,7 @@ import {
   type Market,
   type MarketFailure,
 } from '@domain/market/MarketSolver';
+import { findReadyMadeMarket, readyMadePiles } from '@domain/market/readyMadeMarkets';
 import { pickOne } from '@domain/shared/pickOne';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import { failure, success, type Result } from '@domain/shared/Result';
@@ -35,8 +37,14 @@ export type SetupFailure =
   | { readonly reason: 'not-enough-mages'; readonly needed: number; readonly available: number }
   | { readonly reason: 'no-other-mage' };
 
-/** The content a draw may use: what the collection owns, without banned cards. */
-export type DrawPool = OwnedContent;
+/** The content of the owned boxes, and the cards that must not be drawn. */
+export interface DrawPool extends OwnedContent {
+  readonly bannedIds?: ReadonlySet<string>;
+}
+
+/** The market cards that a draw may use. */
+export const drawableCards = ({ cards, bannedIds = new Set() }: DrawPool): SupplyCard[] =>
+  withoutBanned(cards, bannedIds);
 
 function randomNemesisPool(pool: DrawPool, choices: SetupChoices) {
   const filter = findDifficultyFilter(choices.difficulty);
@@ -83,13 +91,24 @@ export function drawMages(
   return success(seats.map((mage) => mage ?? (drawn[next++] as Mage)));
 }
 
+/** A ready-made market is chosen, not drawn: it keeps its banned cards. */
+function layOutMarket(
+  pool: DrawPool,
+  { presetId }: SetupChoices,
+  random: RandomSource,
+): Result<Market, MarketFailure> {
+  const readyMade = findReadyMadeMarket(presetId);
+  const piles = readyMade && readyMadePiles(readyMade, pool.cards);
+  return piles ? success(piles) : drawMarket(findPreset(presetId), drawableCards(pool), random);
+}
+
 export function drawGameSetup(
   pool: DrawPool,
   choices: SetupChoices,
   random: RandomSource,
 ): Result<GameSetup, SetupFailure> {
   if (pool.cards.length === 0) return failure({ reason: 'empty-collection' });
-  const market = drawMarket(findPreset(choices.presetId), pool.cards, random);
+  const market = layOutMarket(pool, choices, random);
   if (!market.ok) return failure({ reason: 'market', market: market.error });
   const nemesis = drawNemesis(pool, choices, random);
   if (!nemesis.ok) return nemesis;

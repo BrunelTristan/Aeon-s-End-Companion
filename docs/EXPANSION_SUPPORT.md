@@ -45,7 +45,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 ## Translation
 
-Every card of that kind is in the catalogue with a text in that language. English is the reference, so it has no column. The market cards are not in this table: French, German (waves 1 to 4), Polish (waves 1 to 5) and Japanese (the names of waves 1 to 3 and The New Age, and the texts of wave 1, The Outer Dark, Buried Secrets and The New Age) are in the app. For a new language, add its two columns on the right, and its flag and line in the [README](../README.md#in-your-language), which sums up the coverage.
+Every card of that kind is in the catalogue with a text in that language. English is the reference, so it has no column. The market cards are not in this table: French, German (waves 1 to 4), Polish (waves 1 to 5) and Japanese (the names of waves 1 to 3 and The New Age, and the texts of wave 1, The Outer Dark, Buried Secrets and The New Age) are in the app. For a new language, add its two columns on the right, and its flag and line in the [README](../README.md#in-your-language), which sums up the coverage, and in each translation of the README.
 
 | Wave | Box                    | French Mage | French Nemesis | German Mage | German Nemesis | Polish Mage | Polish Nemesis | Japanese Mage | Japanese Nemesis |
 | ---- | ---------------------- | ----------- | -------------- | ----------- | -------------- | ----------- | -------------- | ------------- | ---------------- |

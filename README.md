@@ -11,11 +11,11 @@ It draws your game, then runs the turn order and the nemesis while you play.
 
 ### [▶ Try it now](https://bruneltristan.github.io/Aeon-s-End-Companion/)
 
-<img src="src/presentation/flags/en.svg" width="30" alt="English" />&nbsp;
-<img src="src/presentation/flags/fr.svg" width="30" alt="Français" />&nbsp;
-<img src="src/presentation/flags/de.svg" width="30" alt="Deutsch" />&nbsp;
-<img src="src/presentation/flags/pl.svg" width="30" alt="Polski" />&nbsp;
-<img src="src/presentation/flags/ja.svg" width="30" alt="日本語" />
+<a href="README.md"><img src="src/presentation/flags/en.svg" width="30" alt="English" /></a>&nbsp;
+<a href="README.fr.md"><img src="src/presentation/flags/fr.svg" width="30" alt="Français" /></a>&nbsp;
+<a href="README.de.md"><img src="src/presentation/flags/de.svg" width="30" alt="Deutsch" /></a>&nbsp;
+<a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>&nbsp;
+<a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>
 
 [What it does](#from-the-shelf-to-the-last-breach) · [Your boxes](#every-box-from-wave-1-to-wave-9) · [Your language](#in-your-language) · [Get the app](#get-the-app) · [What's next](#whats-next)
 
@@ -62,13 +62,13 @@ It is made for the device you have at the table: one-handed on a **phone**, the 
 
 The app itself is fully translated into five languages. The cards are translated in part, and more are on the way:
 
-|                                                               | Language     | App | Market cards | Mages  | Nemesis cards |
-| :-----------------------------------------------------------: | :----------- | :-: | :----------: | :----: | :-----------: |
-| <img src="src/presentation/flags/en.svg" width="30" alt="" /> | **English**  | ✅  |      ✅      |   ✅   |      ✅       |
-| <img src="src/presentation/flags/fr.svg" width="30" alt="" /> | **Français** | ✅  |      ✅      |   ✅   |    🟡 17%     |
-| <img src="src/presentation/flags/de.svg" width="30" alt="" /> | **Deutsch**  | ✅  |    🟡 49%    | 🟡 36% |    🟡 14%     |
-| <img src="src/presentation/flags/pl.svg" width="30" alt="" /> | **Polski**   | ✅  |    🟡 61%    | 🟡 48% |    🟡 17%     |
-| <img src="src/presentation/flags/ja.svg" width="30" alt="" /> | **日本語**   | ✅  |    🟡 25%    | 🟡 22% |    🟡 25%     |
+|                                                                                                  | Language     | App | Market cards | Mages  | Nemesis cards |
+| :----------------------------------------------------------------------------------------------: | :----------- | :-: | :----------: | :----: | :-----------: |
+|   <a href="README.md"><img src="src/presentation/flags/en.svg" width="30" alt="English" /></a>   | **English**  | ✅  |      ✅      |   ✅   |      ✅       |
+| <a href="README.fr.md"><img src="src/presentation/flags/fr.svg" width="30" alt="Français" /></a> | **Français** | ✅  |      ✅      |   ✅   |    🟡 17%     |
+| <a href="README.de.md"><img src="src/presentation/flags/de.svg" width="30" alt="Deutsch" /></a>  | **Deutsch**  | ✅  |    🟡 49%    | 🟡 36% |    🟡 14%     |
+|  <a href="README.pl.md"><img src="src/presentation/flags/pl.svg" width="30" alt="Polski" /></a>  | **Polski**   | ✅  |    🟡 61%    | 🟡 48% |    🟡 17%     |
+|  <a href="README.ja.md"><img src="src/presentation/flags/ja.svg" width="30" alt="日本語" /></a>  | **日本語**   | ✅  |    🟡 25%    | 🟡 22% |    🟡 25%     |
 
 A card without a translation is shown in English, so every box can be played in every language. The older boxes are the best covered: waves 1 to 4 in German, waves 1 to 5 in Polish, and wave 1, _The Outer Dark_, _Buried Secrets_ and _The New Age_ in Japanese. See the [languages of each box](docs/EXPANSION_SUPPORT.md#translation).
 

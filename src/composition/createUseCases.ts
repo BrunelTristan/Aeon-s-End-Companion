@@ -28,6 +28,10 @@ import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
 import { SufferEmptySidePile } from '@application/battle/SufferEmptySidePile';
+import { PutOnExtraPile } from '@application/battle/PutOnExtraPile';
+import { MoveExtraPileCard } from '@application/battle/MoveExtraPileCard';
+import { RemoveExtraPileCard } from '@application/battle/RemoveExtraPileCard';
+import { SufferEmptyMarketPile } from '@application/battle/SufferEmptyMarketPile';
 import { UndoAction } from '@application/battle/UndoAction';
 import type { CatalogReader } from '@application/catalog/CatalogReader';
 import { GetCatalog } from '@application/catalog/GetCatalog';
@@ -102,6 +106,10 @@ export function createUseCases(ports: Ports): AppDependencies {
     moveGainedCard: new MoveGainedCard(),
     gainSideCard: new GainSideCard(random),
     sufferEmptySidePile: new SufferEmptySidePile(),
+    putOnExtraPile: new PutOnExtraPile(),
+    moveExtraPileCard: new MoveExtraPileCard(),
+    removeExtraPileCard: new RemoveExtraPileCard(),
+    sufferEmptyMarketPile: new SufferEmptyMarketPile(),
     lookAtDecks: new LookAtDecks(),
     drawMageCard: new DrawMageCard(),
     refillHand: new RefillHand(),

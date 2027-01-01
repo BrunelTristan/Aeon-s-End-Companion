@@ -61,6 +61,10 @@ export function describeAction(
         return say('charges', mage(counter.seat));
       case 'pileCards':
         return say('pileCards', named(setup.market[counter.index]?.card));
+      case 'extraPile': {
+        const { extraPile } = before;
+        return extraPile ? say('pileCards', t.extraPile[extraPile.rule.type].name) : '';
+      }
       case 'nemesisTokens': {
         const { token } = setup.nemesis;
         return say('nemesisTokens', token?.name ? localize(token.name) : t.play.nemesisTokens);
@@ -149,6 +153,13 @@ export function describeAction(
     }
     case 'sufferEmptySidePile':
       return format(t.play.graveholdSuffers, { n: before.sidePile?.rule.emptyDamage ?? 0 });
+    case 'putOnExtraPile': {
+      const { rule } = before.extraPile ?? {};
+      const card = named(findPlayerCard(action.cardId));
+      return rule ? format(t.extraPile[rule.type].put, { card }) : '';
+    }
+    case 'sufferEmptyMarketPile':
+      return format(t.play.graveholdSuffers, { n: before.extraPile?.rule.emptyDamage ?? 0 });
     case 'lookAtDecks': {
       const turnedOver = battle.mages.flatMap(({ cards }, seat) => {
         const changed = cards.discarded.length !== before.mages[seat]?.cards.discarded.length;

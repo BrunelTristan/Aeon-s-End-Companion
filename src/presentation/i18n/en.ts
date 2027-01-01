@@ -164,6 +164,26 @@ export const en = {
       },
     },
   },
+  /** The pile that a nemesis adds to the market, by type. */
+  extraPile: {
+    devoured: {
+      name: 'Devoured pile',
+      /** Where there is little room. */
+      short: 'Devoured',
+      count: 'Devoured pile: {n}',
+      empty: 'No card devoured yet',
+      fill: 'Devour',
+      fillCards: 'Devour cards',
+      fillNamed: 'Devour {name}',
+      /** Before the first turn, when two gems of the market have the same cost. */
+      setUp: 'To start, devour one gem from each pile, the most expensive first',
+      hint: 'Tap a pile: its card goes to the devoured pile.',
+      filled: '{card} → devoured pile',
+      /** What the last action was, for the undo button. */
+      put: '{card} is devoured',
+      gainHint: 'The mages can gain the last card, from the market.',
+    },
+  },
   cardTypeNoun: {
     gem: 'gem',
     relic: 'relic',

@@ -841,6 +841,208 @@ describe('PlayScreen', () => {
     });
   });
 
+  describe('extra pile', () => {
+    const devouring = (id: string) => nemesisCard(id, { text: { en: 'Devour a card.' } });
+    const startWithPile = ({
+      costs = [2, 3, 4],
+      ...options
+    }: { wide?: boolean; mageCards?: boolean; costs?: number[] } = {}) =>
+      startGame({
+        ...options,
+        catalog: testCatalog({
+          // The market has the three gems.
+          cards: [
+            ...fullCardPool().filter(({ type }) => type !== 'gem'),
+            ...costs.map((cost, n) => card(`gem-${String(n)}`, 'gem', cost)),
+          ],
+          nemeses: [
+            {
+              ...testNemesis('glutton', 5),
+              extraPile: { type: 'devoured', startsWith: 'gem', emptyDamage: 2 },
+            },
+          ],
+          nemesisCards: basicNemesisCards().map(({ id, tier }) => ({ ...devouring(id), tier })),
+        }),
+      });
+    const marketCard = (index: number) => {
+      const found = useGameStore.getState().setup?.market[index]?.card;
+      if (!found) throw new Error('No such pile');
+      return { id: found.id, name: found.name.en, text: found.text.en };
+    };
+    const pile = () => battle().extraPile?.cards ?? [];
+    const devour = (index: number) => click(new RegExp(`^Devour ${marketCard(index).name}, `));
+    const openDevouring = async (wide: boolean) => {
+      if (!wide) await click('Open the market');
+      await userEvent.click(screen.getAllByRole('button', { name: 'Devour cards' })[0]!);
+    };
+    const nemesisPlays = () =>
+      act(() => {
+        const turnOrder = { deck: [{ kind: 'nemesis' }] as const, drawn: [] };
+        useGameStore.getState().setBattle({ ...battle(), turnOrder });
+      });
+    const openPile = () => click(/^Devoured/);
+    const pileWindow = () => within(screen.getByRole('dialog', { name: /^Devoured pile/ }));
+
+    it('is counted after the nine piles of a phone', async () => {
+      await startWithPile();
+      const strip = within(screen.getByRole('list', { name: 'Market' }));
+      expect(strip.getAllByRole('listitem')).toHaveLength(10);
+      expect(strip.getByText('Devoured pile: 3')).toBeInTheDocument();
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('takes cards of the market in a row, and can be undone, on %s', async (_, wide) => {
+      await startWithPile({ wide });
+      const start = battle();
+      await openDevouring(wide);
+      await devour(3);
+      await devour(8);
+      expect(pile().slice(0, 2)).toEqual([marketCard(8).id, marketCard(3).id]);
+      expect(battle().market[3]?.count).toBe((start.market[3]?.count ?? 0) - 1);
+      expect(screen.getByText(new RegExp(`^${marketCard(8).name} → devoured pile`))).toBeVisible();
+      await click(wide ? 'Done' : 'Close');
+      await click(`Undo: ${marketCard(8).name} is devoured`);
+      await click(`Undo: ${marketCard(3).name} is devoured`);
+      expect(battle()).toEqual(start);
+    });
+
+    describe('with two gems of the same cost', () => {
+      const costs = [2, 4, 4];
+      const message = 'To start, devour one gem from each pile, the most expensive first';
+      const drawButton = () => screen.getByRole('button', { name: /^Draw turn/ });
+
+      it.each([
+        ['a phone', false],
+        ['a wide screen', true],
+      ])('must be filled before the first turn, on %s', async (_, wide) => {
+        await startWithPile({ wide, costs });
+        expect(pile()).toEqual([]);
+        expect(status()).toBe(message);
+        expect(drawButton()).toBeDisabled();
+
+        await userEvent.click(screen.getAllByRole('button', { name: 'Devour cards' })[0]!);
+        await devour(0);
+        await devour(0);
+        await devour(8);
+        expect(pile()).toEqual([marketCard(0).id]);
+        await devour(1);
+        await devour(2);
+        expect(pile()).toEqual([2, 1, 0].map((index) => marketCard(index).id));
+        await click(`First: ${marketCard(2).name}`);
+        expect(pile()).toEqual([1, 0, 2].map((index) => marketCard(index).id));
+
+        if (!wide) await click('Close');
+        expect(status()).toBe('Draw a turn to start playing');
+        expect(drawButton()).toBeEnabled();
+      });
+
+      it('must be filled again once the last gem is undone', async () => {
+        await startWithPile({ wide: true, costs });
+        await openDevouring(true);
+        for (const index of [0, 1, 2]) await devour(index);
+        await click(`Undo: ${marketCard(2).name} is devoured`);
+        expect(drawButton()).toBeDisabled();
+        expect(status()).toBe(message);
+      });
+    });
+
+    it('only takes cards on top once it has its first gems', async () => {
+      await startWithPile({ wide: true });
+      const start = pile();
+      await openDevouring(true);
+      await devour(3);
+      expect(pile()).toEqual([marketCard(3).id, ...start]);
+      expect(screen.queryByRole('button', { name: /^(First|Last): / })).not.toBeInTheDocument();
+    });
+
+    it('damages Gravehold instead of taking a card from an empty pile', async () => {
+      await startWithPile();
+      const market = battle().market.map((each, at) => (at === 3 ? { ...each, count: 0 } : each));
+      act(() => useGameStore.getState().setBattle({ ...battle(), market }));
+      await openDevouring(false);
+      await click(`Gravehold suffers 2 damage: ${marketCard(3).name}`);
+      expect(battle().graveholdLife).toBe(28);
+      expect(pile()).toHaveLength(3);
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])(
+      'is filled from the nemesis card that devours, until the next turn, on %s',
+      async (_, wide) => {
+        await startWithPile({ wide });
+        nemesisPlays();
+        await click(/^Draw turn/);
+        const devourButton = () =>
+          screen.queryByRole('button', { name: new RegExp(`^Devour ${marketCard(3).name}, `) });
+        expect(devourButton()).not.toBeInTheDocument();
+        const buttons = await screen.findAllByRole('button', { name: 'Devour cards' });
+        await userEvent.click(buttons[0]!);
+        await devour(3);
+        expect(pile()[0]).toBe(marketCard(3).id);
+
+        if (!wide) await click('Close');
+        await click(/^Draw turn/);
+        expect(devourButton()).not.toBeInTheDocument();
+      },
+    );
+
+    it('shows its cards in order, with their text', async () => {
+      await startWithPile({ wide: true });
+      await openDevouring(true);
+      await devour(3);
+      await devour(3);
+      await openPile();
+      const window = pileWindow();
+      expect(window.getAllByRole('listitem')).toHaveLength(4);
+      expect(window.getByText('×2')).toBeInTheDocument();
+      expect(window.getByText('Last')).toBeInTheDocument();
+      expect(window.getByText('First')).toBeInTheDocument();
+      const { name, text } = marketCard(3);
+      await userEvent.click(window.getByRole('button', { name: new RegExp(name) }));
+      expect(window.getByText(text)).toBeInTheDocument();
+      expect(window.queryByRole('button', { name: /^Remove/ })).not.toBeInTheDocument();
+    });
+
+    it('comes back to the market of a phone once its window is closed', async () => {
+      await startWithPile();
+      await openDevouring(false);
+      await openPile();
+      expect(screen.getAllByRole('dialog')).toHaveLength(1);
+      await click('Close');
+      expect(screen.getByRole('dialog', { name: 'Devour cards' })).toBeInTheDocument();
+    });
+
+    it('gives its last card to a mage, who can take it in hand', async () => {
+      await startWithPile({ wide: true });
+      const [id = ''] = pile();
+      await userEvent.click(screen.getAllByRole('button', { name: /^Gain a card for/ })[0]!);
+      await click(new RegExp(`^Gain ${id}, Devoured pile`));
+      expect(battle().mages[0]?.cards.discarded).toEqual([id]);
+      expect(pile()).toHaveLength(2);
+      await click(`Hand: ${id}`);
+      expect(battle().mages[0]?.cards.hand).toContain(id);
+      expect(pile()).toHaveLength(2);
+    });
+
+    it('loses its last card from its window once the cards of the mages are turned off', async () => {
+      await startWithPile({ wide: true, mageCards: false });
+      const [, second, third] = pile();
+      await openPile();
+      await userEvent.click(pileWindow().getByRole('button', { name: /^Remove/ }));
+      expect(pile()).toEqual([second, third]);
+    });
+
+    it('is missing for the other nemeses', async () => {
+      await startGame({ wide: true });
+      expect(battle().extraPile).toBeNull();
+      expect(screen.queryByRole('button', { name: /devour/i })).not.toBeInTheDocument();
+    });
+  });
+
   describe('charges', () => {
     /** A game where the first mage plays, with some charges. */
     const withCharges = async (charges: number, wide = false) => {

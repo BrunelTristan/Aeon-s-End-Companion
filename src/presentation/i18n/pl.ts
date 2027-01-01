@@ -153,6 +153,22 @@ export const pl: Messages = {
       },
     },
   },
+  extraPile: {
+    devoured: {
+      name: 'Pożarte karty',
+      short: 'Pożarte',
+      count: 'Pożarte karty: {n}',
+      empty: 'Brak pożartych kart',
+      fill: 'Pożryj',
+      fillCards: 'Pożryj karty',
+      fillNamed: 'Pożryj: {name}',
+      setUp: 'Na początek pożryj po jednym klejnocie z każdego stosu, od najdroższego',
+      hint: 'Dotknij stosu: jego karta trafi na stos pożartych kart.',
+      filled: '{card} → pożarte karty',
+      put: 'Pożarta karta: {card}',
+      gainHint: 'Magowie mogą pozyskać ostatnią kartę z rynku.',
+    },
+  },
   cardTypeNoun: {
     gem: 'Klejnot',
     relic: 'Artefakt',

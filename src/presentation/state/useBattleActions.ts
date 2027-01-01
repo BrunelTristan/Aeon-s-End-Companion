@@ -4,6 +4,7 @@ import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
 import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
+import type { PileEnd } from '@domain/battle/ExtraPile';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
@@ -35,6 +36,10 @@ export function useBattleActions() {
     moveGainedCard,
     gainSideCard,
     sufferEmptySidePile,
+    putOnExtraPile,
+    moveExtraPileCard,
+    removeExtraPileCard,
+    sufferEmptyMarketPile,
     lookAtDecks,
     drawMageCard,
     refillHand,
@@ -119,9 +124,11 @@ export function useBattleActions() {
         act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
           destroyMageCard.execute(battle, seat, from, index),
         ),
-      /** Gives a card of the market to a mage, given the place of its pile. It goes to their discard pile. */
-      gainCard: (seat: number, index: number): void => {
-        const cardId = store().setup?.market[index]?.card.id;
+      /** Gives a card of the market to a mage, given the place of its pile; null for the extra pile. It goes to their discard pile. */
+      gainCard: (seat: number, index: number | null): void => {
+        const { setup, battle: current } = store();
+        const cardId =
+          index === null ? current?.extraPile?.cards[0] : setup?.market[index]?.card.id;
         if (cardId === undefined) return;
         const gain = { seat, index, cardId, place: 'discarded' } as const;
         act({ kind: 'gainCard', ...gain }, (battle) => gainCard.execute(battle, gain));
@@ -138,6 +145,24 @@ export function useBattleActions() {
         ),
       sufferEmptySidePile: () =>
         act({ kind: 'sufferEmptySidePile' }, (battle) => sufferEmptySidePile.execute(battle)),
+      /** Moves a card to the extra pile, given the place of its pile in the market. */
+      putOnExtraPile: (index: number): void => {
+        const cardId = store().setup?.market[index]?.card.id;
+        if (cardId === undefined) return;
+        const put = { index, cardId, end: 'last' } as const;
+        act({ kind: 'putOnExtraPile', ...put }, (battle) => putOnExtraPile.execute(battle, put));
+      },
+      /** Sends the card that was just put on the extra pile to one of its ends. */
+      moveExtraPileCard: (end: PileEnd): void => {
+        const moved = moveExtraPileCard.execute(store().pastActions, end);
+        if (moved) store().setBattle(moved.battle, moved.history);
+      },
+      removeExtraPileCard: () =>
+        count({ of: 'extraPile' }, (battle) => removeExtraPileCard.execute(battle)),
+      sufferEmptyMarketPile: (index: number) =>
+        act({ kind: 'sufferEmptyMarketPile', index }, (battle) =>
+          sufferEmptyMarketPile.execute(battle, index),
+        ),
       /** Gets the next cards of these mages ready to be shown. */
       lookAtDecks: (seats: readonly number[], count: number) =>
         act({ kind: 'lookAtDecks' }, (battle) => lookAtDecks.execute(battle, seats, count)),
@@ -190,6 +215,10 @@ export function useBattleActions() {
     moveGainedCard,
     gainSideCard,
     sufferEmptySidePile,
+    putOnExtraPile,
+    moveExtraPileCard,
+    removeExtraPileCard,
+    sufferEmptyMarketPile,
     lookAtDecks,
     drawMageCard,
     refillHand,

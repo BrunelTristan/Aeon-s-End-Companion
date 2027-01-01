@@ -1,20 +1,34 @@
 import { useState } from 'react';
+import type { ExtraPile } from '@domain/battle/ExtraPile';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from '../cardStyles';
 import { CardText } from '../CardText';
 import { Sheet } from '../Sheet';
+import { ExtraPileTile } from './ExtraPileTile';
+import { FillPileButton } from './FillPileButton';
 import { MarketTile } from './MarketTile';
 import { PileCounter } from './PileCounter';
 import type { CountedPile, MarketActions } from './tableProps';
 
 interface MarketSheetProps extends MarketActions {
   piles: readonly CountedPile[];
+  /** Null for a nemesis that adds no pile to the market. */
+  extraPile: ExtraPile | null;
+  onOpenExtraPile: () => void;
+  onOpenFilling: () => void;
   onClose: () => void;
 }
 
 /** The market on a phone: the nine piles, then the text of the card whose name was tapped. */
-export function MarketSheet({ piles, onChangeMarketPile, onClose }: MarketSheetProps) {
+export function MarketSheet({
+  piles,
+  extraPile,
+  onOpenExtraPile,
+  onOpenFilling,
+  onChangeMarketPile,
+  onClose,
+}: MarketSheetProps) {
   const t = useMessages();
   const localize = useLocalize();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -33,6 +47,11 @@ export function MarketSheet({ piles, onChangeMarketPile, onClose }: MarketSheetP
             <PileCounter pile={pile} onChange={(change) => onChangeMarketPile(index, change)} />
           </MarketTile>
         ))}
+        {extraPile && (
+          <ExtraPileTile pile={extraPile} onOpen={onOpenExtraPile}>
+            <FillPileButton pile={extraPile} onFill={onOpenFilling} />
+          </ExtraPileTile>
+        )}
       </ul>
       {/* Keeps room for a usual text, so that the piles seldom move under the finger. */}
       <div aria-live="polite" className="mt-2 min-h-32">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { awaitsFirstCards } from '@domain/battle/ExtraPile';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
@@ -31,6 +32,7 @@ interface NemesisPanelProps extends Pick<
   | 'onLoseSideCardTokens'
   | 'onOpenSidePile'
   | 'onSufferEmptySidePile'
+  | 'onOpenFilling'
   | 'onChangeCard'
   | 'onOpenCard'
   | 'onOpenPile'
@@ -55,6 +57,7 @@ function NemesisPanel({
   onLoseSideCardTokens,
   onOpenSidePile,
   onSufferEmptySidePile,
+  onOpenFilling,
   onChangeCard,
   onOpenCard,
   onOpenPile,
@@ -152,6 +155,8 @@ function NemesisPanel({
         <PhoneNemesisCards
           play={nemesisCards}
           sideDeck={sideDeck}
+          extraPile={battle.extraPile}
+          onOpenFilling={onOpenFilling}
           onLoseSideCardTokens={onLoseSideCardTokens}
           reduced={reduced}
           onChangeCard={onChangeCard}
@@ -181,6 +186,7 @@ export function PhoneTable({
   onLoseSideCardTokens,
   onOpenSidePile,
   onSufferEmptySidePile,
+  onOpenFilling,
   onChangeCard,
   onChangeCharges,
   onActivatePower,
@@ -202,7 +208,7 @@ export function PhoneTable({
   onUndo,
 }: TableProps) {
   const t = useMessages();
-  const { turnOrder } = battle;
+  const { turnOrder, extraPile } = battle;
   const mages = seatedMages(setup, battle);
   const turnSeat = playingSeat(turnOrder);
   const choosing = awaitsPlayer(turnOrder);
@@ -230,7 +236,11 @@ export function PhoneTable({
             onChange={(change) => onChangeLife({ kind: 'gravehold' }, change)}
             className="w-23 rounded-xl"
           />
-          <MarketStrip piles={countedPiles(setup, battle)} onOpen={onOpenMarket} />
+          <MarketStrip
+            piles={countedPiles(setup, battle)}
+            extraPile={battle.extraPile}
+            onOpen={onOpenMarket}
+          />
           <div className="flex items-center">
             <UndoButton lastAction={lastAction} onUndo={onUndo} />
             <AppMenu />
@@ -247,6 +257,7 @@ export function PhoneTable({
             onLoseSideCardTokens={onLoseSideCardTokens}
             onOpenSidePile={onOpenSidePile}
             onSufferEmptySidePile={onSufferEmptySidePile}
+            onOpenFilling={onOpenFilling}
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
             onOpenPile={onOpenPile}
@@ -255,12 +266,20 @@ export function PhoneTable({
             onReturnCard={onReturnCard}
           />
           {(currentTurn(turnOrder) === null || choosing) && (
-            <p
-              aria-hidden="true"
-              className={`flex items-center justify-center rounded-xl border-2 border-dashed border-violet-400/60 px-6 text-center font-semibold text-balance text-violet-200 ${openSeat === null ? 'min-h-20 flex-1 text-lg' : 'min-h-11 shrink-0'}`}
+            <div
+              className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-violet-400/60 px-6 text-center font-semibold text-balance text-violet-200 ${openSeat === null ? 'min-h-20 flex-1 text-lg' : 'min-h-11 shrink-0'}`}
             >
-              {turnMessage(turnOrder, t)}
-            </p>
+              <p aria-hidden="true">{turnMessage(battle, t)}</p>
+              {extraPile && awaitsFirstCards(extraPile) && (
+                <button
+                  type="button"
+                  onClick={onOpenFilling}
+                  className="min-h-11 rounded-xl bg-rose-800 px-5 text-base font-bold text-white hover:bg-rose-700"
+                >
+                  {t.extraPile[extraPile.rule.type].fillCards}
+                </button>
+              )}
+            </div>
           )}
           <ul
             aria-label={t.prepare.mages}

@@ -196,6 +196,28 @@ describe('battle use cases', () => {
     expect(dependencies.sufferEmptySidePile.execute(given).graveholdLife).toBe(28);
   });
 
+  it('fills the extra pile of the nemesis from the market, then takes its cards back', async () => {
+    const rule = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 } as const;
+    const game = await startedGame([], { ...nemesis('glutton', 3), extraPile: rule });
+    expect(game.battle.extraPile?.rule).toEqual(rule);
+    const { dependencies } = game;
+    const pile = ['Jade', 'Opal'];
+    const battle: Battle = { ...game.battle, extraPile: { rule, cards: pile, missing: [] } };
+
+    const put = { index: 8, cardId: 'Flare', end: 'last' } as const;
+    const filled = dependencies.putOnExtraPile.execute(battle, put);
+    expect(filled.extraPile?.cards).toEqual(['Flare', ...pile]);
+    const action = { kind: 'putOnExtraPile', ...put } as const;
+    const moved = dependencies.moveExtraPileCard.execute([{ action, before: battle }], 'first');
+    expect(moved?.battle.extraPile?.cards).toEqual([...pile, 'Flare']);
+
+    expect(dependencies.removeExtraPileCard.execute(filled).extraPile?.cards).toEqual(pile);
+    const market = battle.market.map((counted) => ({ ...counted, count: 0 }));
+    expect(dependencies.sufferEmptyMarketPile.execute({ ...battle, market }, 8).graveholdLife).toBe(
+      28,
+    );
+  });
+
   it('changes a life total', async () => {
     const { dependencies, battle } = await startedGame();
     expect(dependencies.changeLife.execute(battle, { kind: 'gravehold' }, -2).graveholdLife).toBe(

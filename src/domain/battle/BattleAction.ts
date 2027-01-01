@@ -1,5 +1,5 @@
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
-import type { Battle, CardGain, LifeTarget, SideCardGain } from './Battle';
+import type { Battle, CardGain, ExtraPilePut, LifeTarget, SideCardGain } from './Battle';
 import type { BreachAction } from './Breach';
 import type { DestroyZone, MageCardMove, PreppedSpell } from './MageCards';
 import type { CardCounter } from './NemesisPlay';
@@ -9,6 +9,7 @@ export type BattleCounter =
   | { readonly of: 'life'; readonly target: LifeTarget }
   | { readonly of: 'charges'; readonly seat: number }
   | { readonly of: 'pileCards'; readonly index: number }
+  | { readonly of: 'extraPile' }
   | { readonly of: 'nemesisTokens' }
   /** On a nemesis card, given its place in play. */
   | { readonly of: 'card'; readonly index: number; readonly counter: CardCounter };
@@ -46,6 +47,8 @@ export type BattleAction =
   | ({ readonly kind: 'gainCard' } & CardGain)
   | ({ readonly kind: 'gainSideCard' } & SideCardGain)
   | { readonly kind: 'sufferEmptySidePile' }
+  | ({ readonly kind: 'putOnExtraPile' } & ExtraPilePut)
+  | { readonly kind: 'sufferEmptyMarketPile'; readonly index: number }
   /** Looking at cards only counts as an action when it turns a discard pile over. */
   | { readonly kind: 'lookAtDecks' }
   | { readonly kind: 'drawMageCard'; readonly seat: number }
@@ -84,6 +87,8 @@ export function countOf(battle: Battle, counter: BattleCounter): number {
       return battle.mages[counter.seat]?.charges ?? 0;
     case 'pileCards':
       return battle.market[counter.index]?.count ?? 0;
+    case 'extraPile':
+      return battle.extraPile?.cards.length ?? 0;
     case 'nemesisTokens':
       return battle.nemesisTokens ?? 0;
     case 'card':

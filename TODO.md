@@ -137,6 +137,7 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
   - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury
   - [x] Side cards that the players gain (`SidePile.ts`), used by Crooked Mask's corruptions: given to any mage from the tile beside the nemesis, on top of the deck, shuffled in or in hand
+  - [x] Pile that the nemesis adds to the market (`ExtraPile.ts`), used by Prince of Gluttons' devoured pile: a tenth pile with all its cards to read, filled from the market, whose last card the mages can gain
   - [x] Aeon's End box: husks with 2 life each (Foul Multitudes): a badge on their number while the card is in play; the players remember the damage of the turn
   - [ ] The other boxes
 - [ ] Nemesis-specific turn order cards (Maelstrom, Blitz, …) and Friends & Foes (idea from O)

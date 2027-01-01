@@ -149,6 +149,22 @@ export const ja: Messages = {
       },
     },
   },
+  extraPile: {
+    devoured: {
+      name: '喰らわれた山',
+      short: '喰らわれた山',
+      count: '喰らわれた山：{n}枚',
+      empty: '喰らわれたカードなし',
+      fill: '喰らう',
+      fillCards: 'カードを喰らう',
+      fillNamed: '{name}を喰らう',
+      setUp: 'はじめに、宝石の各山から1枚ずつ、コストの高い順に喰らってください',
+      hint: '山をタップすると、カードは喰らわれた山に置かれます。',
+      filled: '{card} → 喰らわれた山',
+      put: '{card}が喰らわれた',
+      gainHint: '魔術師はサプライから最後のカードを獲得できます。',
+    },
+  },
   cardTypeNoun: {
     gem: '宝石',
     relic: '遺物',

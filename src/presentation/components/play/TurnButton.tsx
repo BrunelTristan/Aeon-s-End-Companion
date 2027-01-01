@@ -1,4 +1,5 @@
 import { battleStep, type Battle } from '@domain/battle/Battle';
+import { awaitsFirstCards } from '@domain/battle/ExtraPile';
 import { currentCard } from '@domain/battle/NemesisPlay';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -19,7 +20,13 @@ export function TurnButton({ battle, onDrawTurn, onNextCard }: TurnButtonProps) 
   const { nemesisCards, sideDeck, turnOrder } = battle;
   const step = battleStep(battle);
   if (!step || !nemesisCards)
-    return <DrawTurnButton cardsLeft={turnOrder.deck.length} onDraw={onDrawTurn} />;
+    return (
+      <DrawTurnButton
+        cardsLeft={turnOrder.deck.length}
+        disabled={awaitsFirstCards(battle.extraPile)}
+        onDraw={onDrawTurn}
+      />
+    );
 
   const look =
     'min-h-12 min-w-0 flex-1 rounded-xl px-1 text-[15px] leading-tight font-bold wide:flex-none wide:px-5';

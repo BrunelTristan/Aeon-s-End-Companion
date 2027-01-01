@@ -6,6 +6,7 @@ import {
   changeCharges,
   changeLife,
   gainMarketCard,
+  putOnExtraPile,
   startBattle,
   type Battle,
   type CardGain,
@@ -13,6 +14,7 @@ import {
 } from './Battle';
 import type { BattleAction } from './BattleAction';
 import {
+  moveExtraPileCard,
   moveGainedCard,
   rememberAction,
   UNDO_LIMIT,
@@ -84,6 +86,19 @@ describe('BattleHistory', () => {
   it('moves no gained card after another action', () => {
     expect(moveGainedCard([], 'hand')).toBeNull();
     expect(moveGainedCard(play(gain('discarded'), mage(0, -1)).history, 'hand')).toBeNull();
+  });
+
+  it('sends the card just put on the extra pile to its other end, as one action', () => {
+    const rule = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 } as const;
+    const before: Battle = { ...started(), extraPile: { rule, cards: ['Opal'], missing: [] } };
+    const put = { index: 0, cardId: 'Jade', end: 'last' } as const;
+    const action = { kind: 'putOnExtraPile', ...put } as const;
+    const battle = putOnExtraPile(before, put);
+    const moved = moveExtraPileCard(rememberAction([], { action, before }, battle), 'first');
+    expect(moved?.battle.extraPile?.cards).toEqual(['Opal', 'Jade']);
+    expect(moved?.battle.market).toEqual(battle.market);
+    expect(undoLastAction(moved?.history ?? [])).toEqual({ battle: before, history: [] });
+    expect(moveExtraPileCard(play(gain('hand')).history, 'first')).toBeNull();
   });
 
   it('only keeps the last actions', () => {

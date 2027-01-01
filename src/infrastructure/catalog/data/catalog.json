@@ -12875,6 +12875,11 @@
           "pl": "Umieść po jednym Klejnocie z każdego stosu zasobów Klejnotów, zaczynając od najdroższego, odkryte na jednym stosie obok tej planszy. Ten stos to stos pożartych kart.",
           "ja": "それぞれの宝石のサプライから1枚ずつ、最もコストの高いものから順に、このマットの横に表向きで重ねて置く。この山が喰らわれた山である。"
         }
+      },
+      "extraPile": {
+        "type": "devoured",
+        "startsWith": "gem",
+        "emptyDamage": 2
       }
     },
     {

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+import { currentTurn } from '@domain/turn-order/TurnOrder';
 import type { PastAction } from '@domain/battle/BattleHistory';
 import { NemesisBoardSheet } from '@presentation/components/NemesisBoardSheet';
+import { ExtraPileSheet } from '@presentation/components/play/ExtraPileSheet';
+import { FillSheet } from '@presentation/components/play/FillSheet';
 import { GainSheet } from '@presentation/components/play/GainSheet';
 import { MageCardsSheet } from '@presentation/components/play/MageCardsSheet';
 import { MarketSheet } from '@presentation/components/play/MarketSheet';
@@ -48,6 +51,10 @@ export function PlayScreen() {
   const [gainer, setGainer] = useState<{ seat: number; since: PastAction | undefined } | null>(
     null,
   );
+  /** Cards of the market go to the extra pile, with the last action before that. */
+  const [filler, setFiller] = useState<{ since: PastAction | undefined } | null>(null);
+  /** The window of the extra pile takes the place of the market on a phone, until it is closed. */
+  const [extraPileOpen, setExtraPileOpen] = useState(false);
   const sideCard = battle?.sideDeck?.current ?? null;
   const cards = useCardsInPlay(battle?.nemesisCards ?? null, sideCard);
   const findCard = useFindNemesisCard();
@@ -66,7 +73,7 @@ export function PlayScreen() {
 
   if (!started) return null;
 
-  const turn = turnMessage(battle.turnOrder, t);
+  const turn = turnMessage(battle, t);
   const resolving = sideCard
     ? findCard(sideCard.cardId)
     : cards.find(({ status }) => status === 'current')?.card;
@@ -81,10 +88,32 @@ export function PlayScreen() {
     gained: lastGain?.seat === gainer.seat ? lastGain : null,
   };
   const gainActions = {
-    onGain: (index: number) => {
+    onGain: (index: number | null) => {
       if (gainer) actions.gainCard(gainer.seat, index);
     },
     onMoveGained: actions.moveGainedCard,
+  };
+  const { extraPile } = battle;
+  const fillAction = pastAction !== filler?.since ? pastAction?.action : undefined;
+  const filling = filler && {
+    session: filler,
+    lastFill:
+      fillAction?.kind === 'putOnExtraPile' || fillAction?.kind === 'sufferEmptyMarketPile'
+        ? fillAction
+        : null,
+  };
+  const closeFilling = () => setFiller(null);
+  const openFilling = () => {
+    setGainer(null);
+    setMarketCard(null);
+    setMarketOpen(false);
+    setFiller({ since: pastAction });
+  };
+  const extraPileActions = {
+    onPutOnExtraPile: actions.putOnExtraPile,
+    onMoveExtraPileCard: actions.moveExtraPileCard,
+    onSufferEmptyPile: actions.sufferEmptyMarketPile,
+    onOpenExtraPile: () => setExtraPileOpen(true),
   };
   const lastAction = pastAction
     ? describeAction(pastAction, battle, { setup, t, localize, findCard, findPlayerCard })
@@ -109,10 +138,14 @@ export function PlayScreen() {
         onOpenTurnOrder={() => setTurnOrderOpen(true)}
         onDrawTurn={() => {
           setGainer(null);
+          closeFilling();
           actions.drawTurn();
         }}
         onChoosePlayer={actions.choosePlayer}
-        onNextCard={actions.nextCard}
+        onNextCard={() => {
+          closeFilling();
+          actions.nextCard();
+        }}
         onChangeLife={actions.changeLife}
         onChangeNemesisTokens={actions.changeNemesisTokens}
         onLoseSideCardTokens={actions.loseSideCardTokens}
@@ -136,9 +169,14 @@ export function PlayScreen() {
         gaining={gaining}
         onToggleGaining={(seat) => {
           setMarketCard(null);
+          closeFilling();
           setGainer(seat === gainer?.seat ? null : { seat, since: pastAction });
         }}
         {...gainActions}
+        {...extraPileActions}
+        filling={filling}
+        onOpenFilling={openFilling}
+        onCloseFilling={closeFilling}
         onChangeMarketPile={actions.changeMarketPile}
         onOpenMarket={() => setMarketOpen(true)}
         openMarketCard={openMarketCard}
@@ -178,19 +216,41 @@ export function PlayScreen() {
           onClose={() => setSidePileOpen(false)}
         />
       )}
-      {inMarketSheet && (
+      {inMarketSheet && !extraPileOpen && (
         <MarketSheet
           piles={countedPiles(setup, battle)}
+          extraPile={extraPile}
+          onOpenExtraPile={extraPileActions.onOpenExtraPile}
+          onOpenFilling={openFilling}
           onChangeMarketPile={actions.changeMarketPile}
           onClose={() => setMarketOpen(false)}
         />
       )}
-      {gaining && !wide && (
+      {gaining && !wide && !extraPileOpen && (
         <GainSheet
           {...gaining}
           {...gainActions}
           piles={countedPiles(setup, battle)}
+          extraPile={extraPile}
+          onOpenExtraPile={extraPileActions.onOpenExtraPile}
           onClose={() => setGainer(null)}
+        />
+      )}
+      {filling && extraPile && !wide && !extraPileOpen && (
+        <FillSheet
+          {...extraPileActions}
+          lastFill={filling.lastFill}
+          piles={countedPiles(setup, battle)}
+          extraPile={extraPile}
+          settingUp={currentTurn(battle.turnOrder) === null}
+          onClose={closeFilling}
+        />
+      )}
+      {extraPileOpen && extraPile && (
+        <ExtraPileSheet
+          pile={extraPile}
+          onRemove={actions.removeExtraPileCard}
+          onClose={() => setExtraPileOpen(false)}
         />
       )}
       {openCard && (

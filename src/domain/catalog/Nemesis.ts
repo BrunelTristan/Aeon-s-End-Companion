@@ -1,3 +1,4 @@
+import type { CardType } from './SupplyCard';
 import type { LocalizedText } from '@domain/shared/Language';
 
 /** The symbols drawn for a token of its own. Any other token has the generic one. */
@@ -53,6 +54,22 @@ export interface SidePileRule {
   readonly emptyDamage: number;
 }
 
+/** The types of piles that a nemesis adds to the market. */
+export const EXTRA_PILE_TYPES = ['devoured'] as const;
+export type ExtraPileType = (typeof EXTRA_PILE_TYPES)[number];
+
+/**
+ * How a nemesis fills one more pile of the market with the cards of the others. Example: Prince of
+ * Gluttons devours cards, and the mages can gain the last one.
+ */
+export interface ExtraPileRule {
+  readonly type: ExtraPileType;
+  /** The pile starts with one card of each market pile of this type. */
+  readonly startsWith: CardType;
+  /** What Gravehold suffers instead of each card to take from a market pile that is empty. */
+  readonly emptyDamage: number;
+}
+
 /**
  * What is printed on the board of a nemesis, in the markup of `SupplyCard.text`; a line that starts
  * with `• ` is an item of a list.
@@ -81,4 +98,6 @@ export interface Nemesis {
   readonly sideDeck?: SideDeckRule | undefined;
   /** Missing for a nemesis that gives no side card to the players. */
   readonly sidePile?: SidePileRule | undefined;
+  /** Missing for a nemesis that adds no pile to the market. */
+  readonly extraPile?: ExtraPileRule | undefined;
 }

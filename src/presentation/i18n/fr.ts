@@ -148,6 +148,22 @@ export const fr: Messages = {
       },
     },
   },
+  extraPile: {
+    devoured: {
+      name: 'Cartes dévorées',
+      short: 'Dévorées',
+      count: 'Cartes dévorées : {n}',
+      empty: 'Aucune carte dévorée',
+      fill: 'Dévorer',
+      fillCards: 'Dévorer des cartes',
+      fillNamed: 'Dévorer {name}',
+      setUp: 'Pour commencer, dévorez une gemme de chaque pile, la plus chère en premier',
+      hint: 'Touchez une pile : sa carte va dans les cartes dévorées.',
+      filled: '{card} → cartes dévorées',
+      put: '{card} est dévorée',
+      gainHint: 'Les mages peuvent gagner la dernière carte, depuis le marché.',
+    },
+  },
   cardTypeNoun: {
     gem: 'gemme',
     relic: 'relique',

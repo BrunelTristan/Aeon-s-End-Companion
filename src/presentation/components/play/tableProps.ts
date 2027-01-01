@@ -1,11 +1,13 @@
 import type { Battle, CardGain, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
+import type { BattleAction } from '@domain/battle/BattleAction';
 import type { BreachAction } from '@domain/battle/Breach';
+import { awaitsFirstCards, type PileEnd } from '@domain/battle/ExtraPile';
 import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
 import type { GameSetup } from '@domain/setup/GameSetup';
-import { currentTurn, playingSeat, type TurnOrder } from '@domain/turn-order/TurnOrder';
+import { currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { format } from '@presentation/i18n/format';
 import type { Messages } from '@presentation/i18n/en';
 import type { SidePileActions } from './SidePileButton';
@@ -72,10 +74,28 @@ export interface MarketActions {
 
 /** What the players can do with the market while a mage gains cards. */
 export interface GainActions {
-  /** Gives the mage a card, given the place of its pile in the market. */
-  onGain: (index: number) => void;
+  /** Gives the mage a card, given the place of its pile in the market; null for the extra pile. */
+  onGain: (index: number | null) => void;
   /** Sends the card just gained to another place. */
   onMoveGained: (place: GainPlace) => void;
+}
+
+/** What the players do while cards of the market go to the extra pile. */
+export type FillAction = Extract<
+  BattleAction,
+  { kind: 'putOnExtraPile' | 'sufferEmptyMarketPile' }
+>;
+
+/** What the players can do with the pile that the nemesis adds to the market. */
+export interface ExtraPileActions {
+  /** Moves a card to the extra pile, given the place of its pile in the market. */
+  onPutOnExtraPile: (index: number) => void;
+  /** Sends the card just put on the extra pile to one of its ends. */
+  onMoveExtraPileCard: (end: PileEnd) => void;
+  /** Gravehold suffers damage instead of a card, given the place of the empty pile in the market. */
+  onSufferEmptyPile: (index: number) => void;
+  /** Shows all the cards of the extra pile. */
+  onOpenExtraPile: () => void;
 }
 
 /** What both versions of the table (phone and wide screen) need. */
@@ -88,6 +108,7 @@ export interface TableProps
     SpellActions,
     MarketActions,
     GainActions,
+    ExtraPileActions,
     SidePileActions {
   setup: GameSetup;
   battle: Battle;
@@ -105,6 +126,11 @@ export interface TableProps
   onToggleGaining: (seat: number) => void;
   /** The mage who gains cards, with the last card they gained since then. */
   gaining: { readonly seat: number; readonly gained: CardGain | null } | null;
+  /** Cards of the market go to the extra pile, or no longer do. */
+  onOpenFilling: () => void;
+  onCloseFilling: () => void;
+  /** Cards of the market go to the extra pile, with what the players did last since then. */
+  filling: { readonly session: unknown; readonly lastFill: FillAction | null } | null;
   /** Shows the market piles. Only needed where they are not already. */
   onOpenMarket: () => void;
   /** Place of the market pile whose card is shown in full beside it, on a wide screen. */
@@ -153,7 +179,8 @@ export const countedPiles = (setup: GameSetup, battle: Battle): CountedPile[] =>
   });
 
 /** Says whose turn it is, or what the players have to do first. */
-export function turnMessage(turnOrder: TurnOrder, t: Messages): string {
+export function turnMessage({ turnOrder, extraPile }: Battle, t: Messages): string {
+  if (extraPile && awaitsFirstCards(extraPile)) return t.extraPile[extraPile.rule.type].setUp;
   const seat = playingSeat(turnOrder);
   if (seat !== null) return format(t.play.playerTurn, { n: seat + 1 });
   const turn = currentTurn(turnOrder);

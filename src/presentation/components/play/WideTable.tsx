@@ -1,4 +1,5 @@
 import { MAGE_LIFE } from '@domain/battle/Battle';
+import { awaitsFirstCards } from '@domain/battle/ExtraPile';
 import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnOrder';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
@@ -12,6 +13,7 @@ import { BreachesAndHand } from './BreachesAndHand';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
+import { FillBand } from './FillBand';
 import { GainBand } from './GainBand';
 import { GraveholdTile } from './GraveholdTile';
 import { MarketBand } from './MarketBand';
@@ -60,6 +62,13 @@ export function WideTable({
   onToggleGaining,
   onGain,
   onMoveGained,
+  filling,
+  onOpenFilling,
+  onCloseFilling,
+  onPutOnExtraPile,
+  onMoveExtraPileCard,
+  onSufferEmptyPile,
+  onOpenExtraPile,
   onChangeMarketPile,
   openMarketCard,
   onOpenMarketCard,
@@ -71,7 +80,7 @@ export function WideTable({
   const computer = useComputerScreen();
   // Up to three cards in a row are always wide enough for every action on the breaches.
   const complete = useLargeScreen() || setup.mages.length < 4;
-  const { nemesisCards, turnOrder } = battle;
+  const { nemesisCards, turnOrder, extraPile } = battle;
   const choosing = awaitsPlayer(turnOrder);
   const nemesisName = name(setup.nemesis.name);
   const token = useNemesisToken(setup.nemesis, battle);
@@ -94,8 +103,18 @@ export function WideTable({
             aria-hidden="true"
             className="min-w-0 flex-1 text-[13px] leading-tight font-semibold text-violet-200 min-[800px]:text-[15px] min-[1100px]:text-lg"
           >
-            {turnMessage(turnOrder, t)}
+            {turnMessage(battle, t)}
           </p>
+          {/* The market may be out of sight on a computer. On a tablet there is no room, and it is in sight. */}
+          {extraPile && !filling && awaitsFirstCards(extraPile) && (
+            <button
+              type="button"
+              onClick={onOpenFilling}
+              className="hidden min-h-12 rounded-xl bg-rose-800 px-5 text-[15px] font-bold text-white hover:bg-rose-700 min-[1100px]:block"
+            >
+              {t.extraPile[extraPile.rule.type].fillCards}
+            </button>
+          )}
           <TurnButton battle={battle} onDrawTurn={onDrawTurn} onNextCard={onNextCard} />
         </div>
         <UndoButton lastAction={lastAction} onUndo={onUndo} />
@@ -174,6 +193,8 @@ export function WideTable({
             <WideNemesisCards
               play={nemesisCards}
               sideDeck={sideDeck}
+              extraPile={extraPile}
+              onOpenFilling={onOpenFilling}
               onLoseSideCardTokens={onLoseSideCardTokens}
               onChangeCard={onChangeCard}
               onDiscardCard={onDiscardCard}
@@ -256,13 +277,30 @@ export function WideTable({
             seat={gaining.seat}
             gained={gaining.gained}
             piles={piles}
+            extraPile={extraPile}
+            onOpenExtraPile={onOpenExtraPile}
             onGain={onGain}
             onMoveGained={onMoveGained}
             onClose={() => onToggleGaining(gaining.seat)}
           />
+        ) : filling && extraPile ? (
+          <FillBand
+            {...filling}
+            piles={piles}
+            extraPile={extraPile}
+            settingUp={currentTurn(turnOrder) === null}
+            onPutOnExtraPile={onPutOnExtraPile}
+            onMoveExtraPileCard={onMoveExtraPileCard}
+            onSufferEmptyPile={onSufferEmptyPile}
+            onOpenExtraPile={onOpenExtraPile}
+            onClose={onCloseFilling}
+          />
         ) : (
           <MarketBand
             piles={piles}
+            extraPile={extraPile}
+            onOpenExtraPile={onOpenExtraPile}
+            onOpenFilling={onOpenFilling}
             openIndex={openMarketCard}
             onOpen={onOpenMarketCard}
             onChangeMarketPile={onChangeMarketPile}

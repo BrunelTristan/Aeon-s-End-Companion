@@ -37,6 +37,14 @@ import {
   type MageCards,
   type PreppedSpell,
 } from './MageCards';
+import {
+  acceptsCard,
+  awaitsFirstCards,
+  createExtraPile,
+  putOnPile,
+  type ExtraPile,
+  type PileEnd,
+} from './ExtraPile';
 import { moveDeckCard, putOnDeck, showDeckCard } from './NemesisDeckMoves';
 import {
   changeCounter,
@@ -100,6 +108,8 @@ export interface Battle {
   readonly sideDeck: SideDeck | null;
   /** Null for a nemesis that gives no side card to the players. */
   readonly sidePile: SidePile | null;
+  /** Null for a nemesis that adds no pile to the market. */
+  readonly extraPile: ExtraPile | null;
   readonly mages: readonly MageState[];
   readonly market: readonly PileCount[];
   readonly turnOrder: TurnOrder;
@@ -118,7 +128,8 @@ const startingTokens = ({ nemesis: { token }, choices }: GameSetup): number | nu
 };
 
 /**
- * The first moment of a game: full life, no charge, full market piles and a shuffled turn order deck.
+ * The first moment of a game: full life, no charge, full market piles and a shuffled turn order deck. The
+ * extra pile of the nemesis takes its first cards from the market.
  *
  * @param nemesisDeck next card first; null when the players use their own
  * @param sideCards what makes up the side deck and the side pile of the nemesis, if it has them
@@ -128,28 +139,32 @@ export const startBattle = (
   random: RandomSource,
   nemesisDeck: readonly NemesisCard[] | null = null,
   sideCards: readonly NemesisCard[] = [],
-): Battle => ({
-  graveholdLife: GRAVEHOLD_LIFE,
-  nemesisLife: setup.nemesis.health ?? null,
-  nemesisTokens: startingTokens(setup),
-  nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
-  nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
-  sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
-  // Also with their own nemesis deck: these cards go in the decks of the mages.
-  sidePile: createSidePile(setup.nemesis.sidePile, sideCards, random),
-  mages: setup.mages.map((mage) => ({
-    life: MAGE_LIFE,
-    charges: 0,
-    maxCharges: mage.charges,
-    breaches: mage.breaches.map(startBreach),
-    cards: startMageCards(mage),
-  })),
-  market: setup.market.map(({ card }) => ({
-    count: PILE_SIZES[card.type],
-    max: PILE_SIZES[card.type],
-  })),
-  turnOrder: createTurnOrder(setup.choices.playerCount, random),
-});
+): Battle => {
+  const extraPile = createExtraPile(setup.nemesis.extraPile, setup.market);
+  return {
+    graveholdLife: GRAVEHOLD_LIFE,
+    nemesisLife: setup.nemesis.health ?? null,
+    nemesisTokens: startingTokens(setup),
+    nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
+    nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
+    sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
+    // Also with their own nemesis deck: these cards go in the decks of the mages.
+    sidePile: createSidePile(setup.nemesis.sidePile, sideCards, random),
+    extraPile,
+    mages: setup.mages.map((mage) => ({
+      life: MAGE_LIFE,
+      charges: 0,
+      maxCharges: mage.charges,
+      breaches: mage.breaches.map(startBreach),
+      cards: startMageCards(mage),
+    })),
+    market: setup.market.map(({ card }) => ({
+      count: PILE_SIZES[card.type] - (extraPile?.cards.includes(card.id) ? 1 : 0),
+      max: PILE_SIZES[card.type],
+    })),
+    turnOrder: createTurnOrder(setup.choices.playerCount, random),
+  };
+};
 
 /** What is left to do before the nemesis turn can end. */
 export type BattleStep =
@@ -232,9 +247,12 @@ function drawSideCardIfDue(battle: Battle, random: RandomSource): Battle {
     : { ...battle, sideDeck: { ...sideDeck, current: null } };
 }
 
-/** Draws the next turn. Changes nothing while the nemesis turn has a card left to resolve, side cards included. */
+/**
+ * Draws the next turn. Changes nothing while the nemesis turn has a card left to resolve, side cards
+ * included, nor while the extra pile waits for its first cards.
+ */
 export function drawBattleTurn(before: Battle, random: RandomSource): Battle {
-  if (battleStep(before)) return before;
+  if (battleStep(before) || awaitsFirstCards(before.extraPile)) return before;
   const battle = finishSideCard(before);
   const { nemesisCards, sideDeck } = battle;
   const turnOrder = drawTurn(battle.turnOrder, random);
@@ -313,7 +331,7 @@ export const putBattleCardOnDeck = (battle: Battle, index: number): Battle =>
 
 /** Whether the catalogue still has every card of the game. */
 export const knowsBattleCards = (
-  { nemesisCards, sideDeck, sidePile, mages }: Battle,
+  { nemesisCards, sideDeck, sidePile, extraPile, mages }: Battle,
   catalog: PlayerCardSource,
 ): boolean => {
   const known = catalog.nemesisCards;
@@ -322,6 +340,8 @@ export const knowsBattleCards = (
     (!nemesisCards || knowsEveryCard(nemesisCards, known)) &&
     (!sideDeck || sideDeck.cards.every((cardId) => known.some(({ id }) => id === cardId))) &&
     (!sidePile || sidePile.allCards.every((cardId) => ofPlayers.has(cardId))) &&
+    (!extraPile ||
+      [...extraPile.cards, ...extraPile.missing].every((cardId) => ofPlayers.has(cardId))) &&
     mages.every(({ cards }) =>
       [
         ...cards.hand,
@@ -384,6 +404,41 @@ export const changeMarketPile = (battle: Battle, index: number, change: number):
     at === index ? { ...pile, count: changed(pile.count, change, pile.max) } : pile,
   ),
 });
+
+/** A card that goes from the market to the extra pile. */
+export interface ExtraPilePut {
+  /** Place of its pile in the market. */
+  readonly index: number;
+  readonly cardId: string;
+  readonly end: PileEnd;
+}
+
+/**
+ * Moves a card from its market pile to the extra pile. Changes nothing when the market pile is empty,
+ * or when the extra pile still waits for other cards.
+ */
+export const putOnExtraPile = (battle: Battle, { index, cardId, end }: ExtraPilePut): Battle =>
+  battle.extraPile && acceptsCard(battle.extraPile, cardId) && battle.market[index]?.count
+    ? {
+        ...changeMarketPile(battle, index, -1),
+        extraPile: putOnPile(battle.extraPile, cardId, end),
+      }
+    : battle;
+
+/** Takes the last card of the extra pile. Changes nothing when there is none, or before it is filled. */
+export const removeExtraPileCard = (battle: Battle): Battle =>
+  battle.extraPile?.cards.length && !awaitsFirstCards(battle.extraPile)
+    ? { ...battle, extraPile: { ...battle.extraPile, cards: battle.extraPile.cards.slice(1) } }
+    : battle;
+
+/**
+ * Gravehold suffers damage instead of a card for the extra pile. Changes nothing while the market
+ * pile has a card left.
+ */
+export const sufferEmptyMarketPile = (battle: Battle, index: number): Battle =>
+  battle.extraPile && battle.market[index]?.count === 0
+    ? changeLife(battle, { kind: 'gravehold' }, -battle.extraPile.rule.emptyDamage)
+    : battle;
 
 /** The mage has every charge their power needs. */
 export const isPowerReady = ({ charges, maxCharges }: MageState): boolean =>
@@ -481,19 +536,22 @@ export const sufferEmptySidePile = (battle: Battle): Battle =>
 /** A card of the market that a mage gains. */
 export interface CardGain {
   readonly seat: number;
-  /** Place of its pile in the market. */
-  readonly index: number;
+  /** Place of its pile in the market; null for the last card of the extra pile. */
+  readonly index: number | null;
   readonly cardId: string;
   readonly place: GainPlace;
 }
 
-/** Moves a card from its market pile to the cards of a mage. Changes nothing when the pile is empty. */
-export const gainMarketCard = (battle: Battle, { seat, index, cardId, place }: CardGain): Battle =>
-  battle.market[index]?.count && battle.mages[seat]
-    ? withMageCards(changeMarketPile(battle, index, -1), seat, (cards) =>
-        gainMageCard(cards, cardId, place),
-      )
-    : battle;
+/** Moves a card from its pile to the cards of a mage. Changes nothing when the pile does not have it. */
+export function gainMarketCard(battle: Battle, { seat, index, cardId, place }: CardGain): Battle {
+  const available =
+    index === null
+      ? battle.extraPile?.cards[0] === cardId && !awaitsFirstCards(battle.extraPile)
+      : battle.market[index]?.count;
+  if (!available || !battle.mages[seat]) return battle;
+  const taken = index === null ? removeExtraPileCard(battle) : changeMarketPile(battle, index, -1);
+  return withMageCards(taken, seat, (cards) => gainMageCard(cards, cardId, place));
+}
 
 /** Gets the next cards of these mages ready to be looked at, which may turn a discard pile over. */
 export const readyBattleNextCards = (

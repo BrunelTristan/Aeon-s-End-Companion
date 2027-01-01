@@ -152,6 +152,22 @@ export const de: Messages = {
       },
     },
   },
+  extraPile: {
+    devoured: {
+      name: 'Verschlungene Karten',
+      short: 'Verschlungen',
+      count: 'Verschlungene Karten: {n}',
+      empty: 'Noch keine Karte verschlungen',
+      fill: 'Verschlingen',
+      fillCards: 'Karten verschlingen',
+      fillNamed: '{name} verschlingen',
+      setUp: 'Verschlinge zu Beginn einen Kristall von jedem Stapel, den teuersten zuerst',
+      hint: 'Tippe auf einen Stapel: Seine Karte wird verschlungen.',
+      filled: '{card} → verschlungene Karten',
+      put: '{card} wird verschlungen',
+      gainHint: 'Die Magier können die letzte Karte über den Markt erwerben.',
+    },
+  },
   cardTypeNoun: {
     gem: 'Kristall',
     relic: 'Artefakt',

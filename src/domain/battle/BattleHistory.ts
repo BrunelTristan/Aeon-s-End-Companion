@@ -1,5 +1,6 @@
-import { gainMarketCard, type Battle } from './Battle';
+import { gainMarketCard, putOnExtraPile, type Battle } from './Battle';
 import type { BattleAction } from './BattleAction';
+import type { PileEnd } from './ExtraPile';
 import type { GainPlace } from './MageCards';
 
 /** How many actions the players can undo in a row. The only place that sets it. */
@@ -51,8 +52,18 @@ export function undoLastAction(history: BattleHistory): BattleWithHistory | null
   return last ? { battle: last.before, history: history.slice(0, -1) } : null;
 }
 
+/** Does the last action again in another way. It stays one action, which is undone at once. */
+function redoLast(
+  history: BattleHistory,
+  { before }: PastAction,
+  action: BattleAction,
+  battle: Battle,
+): BattleWithHistory {
+  return { battle, history: rememberAction(history.slice(0, -1), { action, before }, battle) };
+}
+
 /**
- * Sends the card that was just gained to another place. It stays one action, which is undone at once.
+ * Sends the card that was just gained to another place.
  *
  * @returns null when the last action did not gain a card
  */
@@ -60,9 +71,17 @@ export function moveGainedCard(history: BattleHistory, place: GainPlace): Battle
   const last = history.at(-1);
   if (last?.action.kind !== 'gainCard') return null;
   const action = { ...last.action, place };
-  const battle = gainMarketCard(last.before, action);
-  return {
-    battle,
-    history: rememberAction(history.slice(0, -1), { action, before: last.before }, battle),
-  };
+  return redoLast(history, last, action, gainMarketCard(last.before, action));
+}
+
+/**
+ * Sends the card that was just put on the extra pile to one of its ends.
+ *
+ * @returns null when the last action did not put a card on it
+ */
+export function moveExtraPileCard(history: BattleHistory, end: PileEnd): BattleWithHistory | null {
+  const last = history.at(-1);
+  if (last?.action.kind !== 'putOnExtraPile') return null;
+  const action = { ...last.action, end };
+  return redoLast(history, last, action, putOnExtraPile(last.before, action));
 }

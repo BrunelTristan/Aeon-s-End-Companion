@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useRef } from 'react';
+import type { ExtraPile } from '@domain/battle/ExtraPile';
 import { awaitsNewCard, currentCard, type NemesisPlay } from '@domain/battle/NemesisPlay';
 import { useMessages } from '@presentation/i18n/useMessages';
+import { FillPileEffect } from './FillPileEffect';
 import { NemesisCardPanel } from './NemesisCardPanel';
 import { NemesisCardRow } from './NemesisCardRow';
 import { NemesisCardTile } from './NemesisCardTile';
@@ -14,11 +16,18 @@ import type { ShownSideDeck } from './useShownSideDeck';
 
 interface PhoneNemesisCardsProps extends Pick<
   TableProps,
-  'onLoseSideCardTokens' | 'onChangeCard' | 'onOpenCard' | 'onDiscardTop' | 'onReturnCard'
+  | 'onOpenFilling'
+  | 'onLoseSideCardTokens'
+  | 'onChangeCard'
+  | 'onOpenCard'
+  | 'onDiscardTop'
+  | 'onReturnCard'
 > {
   play: NemesisPlay;
   /** Null for a nemesis without a side deck. */
   sideDeck: ShownSideDeck | null;
+  /** Null for a nemesis that adds no pile to the market. */
+  extraPile: ExtraPile | null;
   /** Small tiles, even during the nemesis turn. */
   reduced: boolean;
 }
@@ -31,7 +40,9 @@ interface PhoneNemesisCardsProps extends Pick<
 export function PhoneNemesisCards({
   play,
   sideDeck,
+  extraPile,
   reduced,
+  onOpenFilling,
   onLoseSideCardTokens,
   onChangeCard,
   onOpenCard,
@@ -110,7 +121,12 @@ export function PhoneNemesisCards({
                 seen.status === 'current' && seen.state.type === 'power' && !play.turn?.revealed
               }
               tokensEditable={false}
-              effect={pileEffectButtonFor(seen, play, { onDiscardTop, onReturnCard })}
+              effect={
+                <>
+                  {pileEffectButtonFor(seen, play, { onDiscardTop, onReturnCard })}
+                  <FillPileEffect seen={seen} pile={extraPile} onFill={onOpenFilling} />
+                </>
+              }
               onChange={(counter, change) => onChangeCard(seen.index, counter, change)}
             />
           </li>

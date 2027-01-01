@@ -419,6 +419,17 @@ describe('JsonCatalogRepository with the bundled data', () => {
     }
   });
 
+  it('has the rule of the devoured pile of Prince of Gluttons, and the cards that fill it', async () => {
+    const { nemeses, nemesisCards } = await catalogPromise;
+    expect(nemeses.filter(({ extraPile }) => extraPile).map(({ id }) => id)).toEqual([
+      'PrinceOfGluttons',
+    ]);
+    const rule = nemeses.find(({ id }) => id === 'PrinceOfGluttons')?.extraPile;
+    expect(rule).toEqual({ type: 'devoured', startsWith: 'gem', emptyDamage: 2 });
+    const own = nemesisCards.filter(({ nemesisId }) => nemesisId === 'PrinceOfGluttons');
+    expect(own.some(({ text }) => /\bDevour/.test(text.en))).toBe(true);
+  });
+
   it('has the basic nemesis cards of every box', async () => {
     const { nemesisCards } = await catalogPromise;
     const counts: Record<string, number[]> = {};

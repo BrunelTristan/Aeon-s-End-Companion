@@ -12,6 +12,7 @@ import {
   moveBattleMageCard,
   prepBattleSpell,
   putBattleCardOnDeck,
+  removeExtraPileCard,
   readyBattleNextCards,
   resolveBattleCard,
   returnBattleCard,
@@ -63,6 +64,19 @@ const say = (action: BattleAction, change: (battle: Battle) => Battle, before = 
 const same = (battle: Battle) => battle;
 
 describe('describeAction', () => {
+  it('says what happens to the extra pile', () => {
+    const rule = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 } as const;
+    const before: Battle = { ...start, extraPile: { rule, cards: ['Opal'], missing: [] } };
+    const put = { index: 0, cardId: 'Jade', end: 'last' } as const;
+    expect(say({ kind: 'putOnExtraPile', ...put }, same, before)).toBe('the Jade is devoured');
+    expect(say({ kind: 'sufferEmptyMarketPile', index: 0 }, same, before)).toBe(
+      'Gravehold suffers 2 damage',
+    );
+    expect(
+      say({ kind: 'count', counter: { of: 'extraPile' } }, removeExtraPileCard, before),
+    ).toMatch(/Devoured pile/);
+  });
+
   it.each([
     [4, 'Brama gains 4 life'],
     [1, 'Brama gains 1 life'],

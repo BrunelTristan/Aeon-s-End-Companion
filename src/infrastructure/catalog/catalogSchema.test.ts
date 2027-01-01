@@ -341,6 +341,17 @@ describe('parseCatalog', () => {
     );
   });
 
+  it('requires the whole rule of an extra pile', () => {
+    const extraPile = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 };
+    expect(() => parseCatalog(withNemesis({ extraPile }))).not.toThrow();
+    expect(() => parseCatalog(withNemesis({ extraPile: { ...extraPile, type: 'eaten' } }))).toThrow(
+      /type/,
+    );
+    expect(() => parseCatalog(withNemesis({ extraPile: { type: 'devoured' } }))).toThrow(
+      /startsWith/,
+    );
+  });
+
   it('rejects unknown fields and a wrong expansion kind', () => {
     const extraField = { ...validFile(), promos: [] };
     expect(() => parseCatalog(extraField)).toThrow(/Invalid card catalogue/);

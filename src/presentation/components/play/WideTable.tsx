@@ -6,6 +6,7 @@ import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideSc
 import { AppMenu } from '../AppMenu';
 import { HeartIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
+import { NemesisNameButton } from '../NemesisNameButton';
 import { GUTTER } from '../Screen';
 import { BreachesAndHand } from './BreachesAndHand';
 import { ChargeBox } from './ChargeBox';
@@ -52,6 +53,7 @@ export function WideTable({
   onOpenPile,
   onDiscardTop,
   onReturnCard,
+  onOpenNemesis,
   onOpenPower,
   onOpenMageCards,
   gaining,
@@ -110,9 +112,11 @@ export function WideTable({
             className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${besideLife ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
           >
             <div className={`flex items-center ${besideLife ? 'gap-5' : 'gap-7'}`}>
-              <div>
+              <div className="relative">
                 <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
-                <h2 className="text-[26px] leading-tight font-bold text-rose-100">{nemesisName}</h2>
+                <h2 className="text-[26px] leading-tight font-bold text-rose-100">
+                  <NemesisNameButton nemesis={setup.nemesis} onOpen={onOpenNemesis} />
+                </h2>
               </div>
               {token && (
                 <div className="flex shrink-0 items-center gap-3">

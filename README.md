@@ -36,7 +36,7 @@ Use only the parts that help you, from a quick draw to a whole game on screen:
 
 There is no mode to choose: use what you need and ignore the rest. To play with your real cards, turn off the hands and decks of the mages in Settings. To play with your own nemesis deck, tap through the cards the app shows on its turn.
 
-**Away from home, without your boxes?** The market cards, the starting cards of the mages and the nemesis cards are all in the app, with their full text. You only need to know the rules, and what Unleash does for your nemesis: it is printed on its board, and not in the app yet. Some nemeses and mages also [still need pieces from their box](#whats-next).
+**Away from home, without your boxes?** The market cards, the starting cards of the mages and the nemesis cards are all in the app, with their full text. So are the boards of the nemeses: tap the name of yours to read what Unleash does and its special rules. You only need to know the rules of the game. Some nemeses and mages also [still need pieces from their box](#whats-next).
 
 ## From the shelf to the last breach
 

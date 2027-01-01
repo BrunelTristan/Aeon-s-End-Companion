@@ -6,6 +6,8 @@ import { HeaderButton } from '@presentation/components/HeaderButton';
 import { ChevronLeftIcon, DiceIcon } from '@presentation/components/icons';
 import { MageSheet } from '@presentation/components/MageSheet';
 import { MarketCardGrid } from '@presentation/components/MarketGrid';
+import { NemesisBoardSheet } from '@presentation/components/NemesisBoardSheet';
+import { NemesisNameButton } from '@presentation/components/NemesisNameButton';
 import { RedrawControl } from '@presentation/components/RedrawControl';
 import { Screen, Section } from '@presentation/components/Screen';
 import { AppMenu } from '@presentation/components/AppMenu';
@@ -19,7 +21,8 @@ import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 
-type Opened = { kind: 'card'; index: number } | { kind: 'mage'; seat: number };
+type Opened =
+  { kind: 'nemesis' } | { kind: 'card'; index: number } | { kind: 'mage'; seat: number };
 
 /** The drawn game, ready to lay out on the table. Anything drawn at random can be drawn again. */
 export function GameScreen() {
@@ -93,6 +96,7 @@ export function GameScreen() {
         <GameTable
           setup={setup}
           busy={busy}
+          onOpenNemesis={() => setOpened({ kind: 'nemesis' })}
           onRedrawNemesis={() => void actions.redrawNemesis()}
           onRedrawMage={(seat) => void actions.redrawMage(seat)}
           onRedrawPile={(index) => void actions.redrawPile(index)}
@@ -102,8 +106,13 @@ export function GameScreen() {
         <div className="space-y-5">
           <Section title={t.prepare.nemesis}>
             <div className="flex items-center gap-2 rounded-xl border border-rose-900 bg-rose-950/40 py-1.5 pr-1.5 pl-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-lg font-bold text-rose-100">{name(nemesis.name)}</p>
+              <div className="relative min-w-0 flex-1">
+                <p className="text-lg font-bold text-rose-100">
+                  <NemesisNameButton
+                    nemesis={nemesis}
+                    onOpen={() => setOpened({ kind: 'nemesis' })}
+                  />
+                </p>
                 <p className="text-xs text-slate-300">
                   {boxName(nemesis.expansionId)} ·{' '}
                   {format(t.difficulty.value, { value: nemesis.difficulty })} ·{' '}
@@ -161,6 +170,9 @@ export function GameScreen() {
         </div>
       )}
 
+      {opened?.kind === 'nemesis' && (
+        <NemesisBoardSheet nemesis={nemesis} withSetup onClose={close} />
+      )}
       {opened?.kind === 'card' && openedPile && (
         <CardSheet
           pile={openedPile}

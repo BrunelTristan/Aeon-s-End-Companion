@@ -65,6 +65,11 @@ const validFile = () => ({
       name: { en: 'Horde-Crone' },
       difficulty: 6,
       health: 60,
+      board: {
+        unleash: { en: 'Draw a card from the trogg deck and place it into play.' },
+        rules: { en: 'When a trogg is discarded, place it in the trogg discard pile.' },
+        increasedDifficulty: { en: '**Rules:** All troggs have three life.' },
+      },
     },
   ],
   nemesisCards: [

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { PastAction } from '@domain/battle/BattleHistory';
+import { NemesisBoardSheet } from '@presentation/components/NemesisBoardSheet';
 import { GainSheet } from '@presentation/components/play/GainSheet';
 import { MageCardsSheet } from '@presentation/components/play/MageCardsSheet';
 import { MarketSheet } from '@presentation/components/play/MarketSheet';
@@ -38,6 +39,7 @@ export function PlayScreen() {
   const [marketOpen, setMarketOpen] = useState(false);
   const [marketCard, setMarketCard] = useState<number | null>(null);
   const [openCardId, setOpenCardId] = useState<string | null>(null);
+  const [nemesisOpen, setNemesisOpen] = useState(false);
   const [openPowerSeat, setOpenPowerSeat] = useState<number | null>(null);
   const [openCards, setOpenCards] = useState<{ seat: number; cardId?: string } | null>(null);
   /** The window of the top cards takes the place of the one it was opened from, until it is closed. */
@@ -128,6 +130,7 @@ export function PlayScreen() {
         onOpenPile={() => setPileOpen(true)}
         onDiscardTop={actions.discardTopCard}
         onReturnCard={actions.returnCard}
+        onOpenNemesis={() => setNemesisOpen(true)}
         onOpenPower={setOpenPowerSeat}
         onOpenMageCards={(seat, cardId) => setOpenCards({ seat, ...(cardId && { cardId }) })}
         gaining={gaining}
@@ -219,6 +222,9 @@ export function PlayScreen() {
           onMoveMageCard={actions.moveMageCard}
           onClose={() => setDecksRevealed(false)}
         />
+      )}
+      {nemesisOpen && (
+        <NemesisBoardSheet nemesis={setup.nemesis} onClose={() => setNemesisOpen(false)} />
       )}
       {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}
     </div>

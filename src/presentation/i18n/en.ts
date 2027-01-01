@@ -58,7 +58,7 @@ export const en = {
       },
       nemesis: {
         title: 'Nemesis turn',
-        text: 'The app draws the nemesis cards. The button at the end of the turn order goes through the cards in play, the oldest first, then reveals the new one. Powers lose their token by themselves. The bar shows the cards left in the nemesis deck, by tier.',
+        text: 'The app draws the nemesis cards. The button at the end of the turn order goes through the cards in play, the oldest first, then reveals the new one. Powers lose their token by themselves. The bar shows the cards left in the nemesis deck, by tier. Tap its name to read what Unleash does and its rules.',
       },
       mages: {
         title: 'Mages',
@@ -256,6 +256,13 @@ export const en = {
       'free-charges': 'Free Charges!',
       'reuse-spells': 'Reuse Spells!',
     },
+  },
+  /** The parts of the board of a nemesis. */
+  board: {
+    unleash: 'Unleash',
+    rules: 'Rules',
+    increasedDifficulty: 'Increased difficulty',
+    setup: 'Setup',
   },
   game: {
     title: 'Your game',

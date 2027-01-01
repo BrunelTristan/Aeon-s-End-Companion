@@ -45,7 +45,7 @@ export const fr: Messages = {
       },
       nemesis: {
         title: 'Tour de la némésis',
-        text: "L'application tire les cartes de la némésis. Le bouton au bout de l'ordre du tour passe en revue les cartes en jeu, de la plus ancienne à la plus récente, puis révèle la nouvelle. Les pouvoirs perdent leur jeton tout seuls. La barre montre les cartes restantes du paquet némésis, par niveau.",
+        text: "L'application tire les cartes de la némésis. Le bouton au bout de l'ordre du tour passe en revue les cartes en jeu, de la plus ancienne à la plus récente, puis révèle la nouvelle. Les pouvoirs perdent leur jeton tout seuls. La barre montre les cartes restantes du paquet némésis, par niveau. Touchez son nom pour lire l'effet de « Déchaîné » et ses règles.",
       },
       mages: {
         title: 'Mages',
@@ -239,6 +239,12 @@ export const fr: Messages = {
       'free-charges': 'Charges gratuites !',
       'reuse-spells': 'Réutilisez vos sorts !',
     },
+  },
+  board: {
+    unleash: 'Déchaîné',
+    rules: 'Règles',
+    increasedDifficulty: 'Difficulté accrue',
+    setup: 'Mise en place',
   },
   game: {
     title: 'Votre partie',

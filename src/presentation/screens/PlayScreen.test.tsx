@@ -475,6 +475,24 @@ describe('PlayScreen', () => {
     });
   });
 
+  it.each([false, true])(
+    'shows the board of the nemesis, without its setup (wide screen: %s)',
+    async (wide) => {
+      await startGame({ wide });
+      const name = useGameStore.getState().setup?.nemesis.name.en ?? '';
+      await click(name);
+      const sheet = within(screen.getByRole('dialog', { name }));
+      expect(sheet.getAllByRole('heading', { level: 3 }).map((title) => title.textContent)).toEqual(
+        ['Unleash', 'Rules', 'Increased difficulty'],
+      );
+      expect(sheet.getByText(`${name} unleash effect.`)).toBeInTheDocument();
+      expect(sheet.queryByText(`${name} preparation.`)).not.toBeInTheDocument();
+
+      await click('Close');
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    },
+  );
+
   describe('nemesis tokens', () => {
     const withToken = (token?: NemesisToken) =>
       testCatalog({
@@ -507,8 +525,9 @@ describe('PlayScreen', () => {
       expect(battle().nemesisTokens).toBe(2);
       const labels = within(screen.getByRole('region', { name: 'Nemesis' }))
         .getAllByRole('button')
-        .map((button) => button.getAttribute('aria-label'));
-      expect(labels.slice(0, 3)).toEqual([
+        .map((button) => button.getAttribute('aria-label') ?? button.textContent);
+      expect(labels.slice(0, 4)).toEqual([
+        'rageborne',
         'Fury: remove 1',
         'Fury: add 1',
         'Remove 1 life from rageborne',
@@ -905,7 +924,7 @@ describe('PlayScreen', () => {
       await startGame({ wide, catalog });
       const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
       expect(nemesis.getByText('Special life')).toBeInTheDocument();
-      expect(nemesis.queryByRole('button')).not.toBeInTheDocument();
+      expect(nemesis.queryByRole('button', { name: /life/ })).not.toBeInTheDocument();
     },
   );
 

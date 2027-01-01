@@ -36,7 +36,7 @@ Nutze nur, was dir hilft, vom schnellen Auslosen bis zur ganzen Partie auf dem B
 
 Du musst keinen Modus wählen: Nutze, was du brauchst, und ignoriere den Rest. Wenn ihr mit euren echten Karten spielt, schalte Hand und Deck der Magier in den Einstellungen aus. Wenn ihr euren eigenen Erzfeind-Stapel benutzt, tippe die Karten, die die App in seinem Zug zeigt, einfach weiter.
 
-**Unterwegs und ohne deine Boxen?** Die Marktkarten, die Startkarten der Magier und die Erzfeind-Karten sind alle in der App, mit vollständigem Text. Du musst nur die Regeln kennen und wissen, was SPEZIAL bei deinem Erzfeind bewirkt: Das steht auf seiner Tafel und noch nicht in der App. Einige Erzfeinde und Magier [brauchen außerdem noch Material aus ihrer Box](#wie-es-weitergeht).
+**Unterwegs und ohne deine Boxen?** Die Marktkarten, die Startkarten der Magier und die Erzfeind-Karten sind alle in der App, mit vollständigem Text. Die Tafeln der Erzfeinde ebenso: Tippe auf den Namen deines Erzfeindes, um zu lesen, was SPEZIAL bewirkt und welche Sonderregeln gelten. Du musst nur die Spielregeln kennen. Einige Erzfeinde und Magier [brauchen außerdem noch Material aus ihrer Box](#wie-es-weitergeht).
 
 ## Vom Regal bis zum letzten Riss
 

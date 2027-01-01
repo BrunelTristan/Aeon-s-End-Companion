@@ -36,7 +36,7 @@ N'utilisez que ce qui vous aide, du simple tirage à la partie complète sur éc
 
 Il n'y a pas de mode à choisir : utilisez ce dont vous avez besoin et ignorez le reste. Pour jouer avec vos vraies cartes, désactivez la main et la pioche des mages dans les Réglages. Pour jouer avec votre propre paquet némésis, passez simplement les cartes que l'application montre pendant son tour.
 
-**Loin de chez vous, sans vos boîtes ?** Les cartes du marché, les cartes de départ des mages et les cartes némésis sont toutes dans l'application, avec leur texte complet. Il vous suffit de connaître les règles, et l'effet de « Déchaîné » pour votre némésis : il est imprimé sur son plateau, et pas encore dans l'application. Certaines némésis et certains mages [nécessitent aussi du matériel de leur boîte](#la-suite).
+**Loin de chez vous, sans vos boîtes ?** Les cartes du marché, les cartes de départ des mages et les cartes némésis sont toutes dans l'application, avec leur texte complet. Les plateaux des némésis aussi : touchez le nom de la vôtre pour lire l'effet de « Déchaîné » et ses règles spéciales. Il vous suffit de connaître les règles du jeu. Certaines némésis et certains mages [nécessitent aussi du matériel de leur boîte](#la-suite).
 
 ## De l'étagère à la dernière brèche
 

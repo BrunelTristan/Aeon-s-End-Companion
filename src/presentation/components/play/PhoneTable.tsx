@@ -3,6 +3,7 @@ import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnO
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { AppMenu } from '../AppMenu';
+import { NemesisNameButton } from '../NemesisNameButton';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
@@ -33,6 +34,7 @@ interface NemesisPanelProps extends Pick<
   | 'onChangeCard'
   | 'onOpenCard'
   | 'onOpenPile'
+  | 'onOpenNemesis'
   | 'onDiscardTop'
   | 'onReturnCard'
 > {
@@ -56,6 +58,7 @@ function NemesisPanel({
   onChangeCard,
   onOpenCard,
   onOpenPile,
+  onOpenNemesis,
   onDiscardTop,
   onReturnCard,
 }: NemesisPanelProps) {
@@ -74,7 +77,7 @@ function NemesisPanel({
       className={`flex shrink-0 flex-col gap-2 rounded-xl bg-[#200618] px-3 ${playing ? 'border-2 border-rose-400' : 'border border-rose-900'} ${open ? 'grow py-3' : 'min-h-18 py-2'} ${open && nemesisCards ? 'justify-start' : 'justify-center'}`}
     >
       <div className="flex items-center gap-2">
-        <div className="relative min-w-0 flex-1">
+        <div className="relative flex min-h-11 min-w-0 flex-1 flex-col justify-center">
           {open && (
             <p aria-hidden="true" className="text-[13px] font-semibold text-rose-300">
               {t.play.nemesisTurn}
@@ -93,7 +96,7 @@ function NemesisPanel({
                 {name}
               </button>
             ) : (
-              name
+              <NemesisNameButton nemesis={nemesis} onOpen={onOpenNemesis} />
             )}
           </h2>
           {!nemesisCards && <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>}
@@ -189,6 +192,7 @@ export function PhoneTable({
   onOpenPile,
   onDiscardTop,
   onReturnCard,
+  onOpenNemesis,
   onOpenPower,
   onOpenMageCards,
   gaining,
@@ -246,6 +250,7 @@ export function PhoneTable({
             onChangeCard={onChangeCard}
             onOpenCard={onOpenCard}
             onOpenPile={onOpenPile}
+            onOpenNemesis={onOpenNemesis}
             onDiscardTop={onDiscardTop}
             onReturnCard={onReturnCard}
           />

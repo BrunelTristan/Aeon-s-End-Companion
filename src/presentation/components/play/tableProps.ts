@@ -95,6 +95,8 @@ export interface TableProps
   onOpenCard: (cardId: string) => void;
   /** Shows the nemesis deck and its discard pile. */
   onOpenPile: () => void;
+  /** Shows the board of the nemesis: its Unleash effect and its rules. */
+  onOpenNemesis: () => void;
   /** Shows the text of a mage's power, given their seat. */
   onOpenPower: (seat: number) => void;
   /** Shows the cards of a mage, given their seat, with one of the hand in full. */

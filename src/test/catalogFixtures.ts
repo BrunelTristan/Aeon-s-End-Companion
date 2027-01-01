@@ -41,12 +41,20 @@ export const mage = (id: string, expansionId = 'aeons-end'): Mage => ({
   startingDeck: ['Crystal', 'Crystal', 'Crystal', 'Spark', 'Spark'],
 });
 
+const nemesisBoard = (id: string): Nemesis['board'] => ({
+  unleash: { en: `${id} unleash effect.` },
+  rules: { en: `${id} rules.` },
+  increasedDifficulty: { en: `${id} harder rules.` },
+  setup: { en: `${id} preparation.` },
+});
+
 export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end'): Nemesis => ({
   id,
   expansionId,
   name: { en: id },
   difficulty,
   health: 70,
+  board: nemesisBoard(id),
 });
 
 /** A nemesis without a life total. */
@@ -55,6 +63,7 @@ export const lifelessNemesis = (id: string, difficulty: number): Nemesis => ({
   expansionId: 'aeons-end',
   name: { en: id },
   difficulty,
+  board: nemesisBoard(id),
 });
 
 /** A basic attack of tier 1 unless told otherwise. */

@@ -1,7 +1,9 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { useGameStore } from '@presentation/state/gameStore';
 import { renderApp } from '../../test/renderApp';
+import { setWideScreen } from '../../test/wideScreen';
 
 const drawGame = async () => {
   const test = renderApp({ at: 'prepare' });
@@ -81,6 +83,22 @@ describe('GameScreen', () => {
     const sheet = screen.getByRole('dialog');
     expect(within(sheet).getByText('Do something.')).toBeInTheDocument();
     expect(within(sheet).getByText('4 charges')).toBeInTheDocument();
+  });
+
+  it.each([false, true])('shows the board of the nemesis (wide screen: %s)', async (wide) => {
+    setWideScreen(wide);
+    await drawGame();
+    const nemesisName = useGameStore.getState().setup?.nemesis.name.en ?? '';
+    await userEvent.click(screen.getByRole('button', { name: nemesisName }));
+    const sheet = within(screen.getByRole('dialog', { name: nemesisName }));
+    expect(sheet.getAllByRole('heading', { level: 3 }).map((title) => title.textContent)).toEqual([
+      'Setup',
+      'Unleash',
+      'Rules',
+      'Increased difficulty',
+    ]);
+    expect(sheet.getByText(`${nemesisName} preparation.`)).toBeInTheDocument();
+    expect(sheet.getByText(`${nemesisName} unleash effect.`)).toBeInTheDocument();
   });
 
   it('draws the whole game again', async () => {

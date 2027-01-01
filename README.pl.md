@@ -36,7 +36,7 @@ Korzystaj tylko z tego, co ci pomaga, od szybkiego losowania po całą grę na e
 
 Nie trzeba wybierać trybu: używaj tego, czego potrzebujesz, a resztę pomiń. Jeśli gracie prawdziwymi kartami, wyłącz rękę i talię magów w Ustawieniach. Jeśli używacie własnej talii Nemezis, po prostu przejdź dalej przez karty, które aplikacja pokazuje w jej turze.
 
-**Poza domem, bez swoich pudełek?** Karty rynku, początkowe karty magów i karty Nemezis są w aplikacji, z pełnym tekstem. Wystarczy znać zasady oraz działanie Wyzwolenia u wybranej Nemezis: jest ono wydrukowane na jej planszy, a w aplikacji jeszcze go nie ma. Niektóre Nemezis i niektórzy magowie [nadal wymagają też elementów ze swojego pudełka](#co-dalej).
+**Poza domem, bez swoich pudełek?** Karty rynku, początkowe karty magów i karty Nemezis są w aplikacji, z pełnym tekstem. Plansze Nemezis także: dotknij nazwy swojej Nemezis, aby przeczytać działanie Wyzwolenia i jej zasady specjalne. Wystarczy znać zasady gry. Niektóre Nemezis i niektórzy magowie [nadal wymagają też elementów ze swojego pudełka](#co-dalej).
 
 ## Od półki do ostatniej Bramy
 

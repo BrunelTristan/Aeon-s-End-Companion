@@ -49,7 +49,7 @@ export const de: Messages = {
       },
       nemesis: {
         title: 'Zug des Erzfeindes',
-        text: 'Die App zieht die Erzfeind-Karten. Die Schaltfläche am Ende der Reihenfolge geht die Karten im Spiel durch, die älteste zuerst, und deckt dann die neue auf. Pläne verlieren ihren Zeitmarker von selbst. Die Leiste zeigt die übrigen Karten im Erzfeind-Stapel nach Level.',
+        text: 'Die App zieht die Erzfeind-Karten. Die Schaltfläche am Ende der Reihenfolge geht die Karten im Spiel durch, die älteste zuerst, und deckt dann die neue auf. Pläne verlieren ihren Zeitmarker von selbst. Die Leiste zeigt die übrigen Karten im Erzfeind-Stapel nach Level. Tippe auf seinen Namen, um seinen SPEZIAL-Effekt und seine Regeln zu lesen.',
       },
       mages: {
         title: 'Magier',
@@ -243,6 +243,12 @@ export const de: Messages = {
       'free-charges': 'Kostenlose Energie!',
       'reuse-spells': 'Zauber wiederverwenden!',
     },
+  },
+  board: {
+    unleash: 'SPEZIAL',
+    rules: 'Besondere Regeln',
+    increasedDifficulty: 'Erhöhte Schwierigkeit',
+    setup: 'Spielaufbau',
   },
   game: {
     title: 'Deine Partie',

@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildNemesisDecks } from '@domain/battle/NemesisDeck';
 import type { Catalog } from '@domain/catalog/Catalog';
+import type { Nemesis } from '@domain/catalog/Nemesis';
 import { Collection } from '@domain/collection/Collection';
 import { ownedBasicNemesisCards, ownedContent } from '@domain/collection/OwnedContent';
 import { READY_MADE_MARKETS, readyMadePiles } from '@domain/market/readyMadeMarkets';
 import { PLAYER_COUNTS } from '@domain/setup/SetupChoices';
-import { LANGUAGES, localize, type Language } from '@domain/shared/Language';
+import { LANGUAGES, localize, type Language, type LocalizedText } from '@domain/shared/Language';
 import { JsonCatalogRepository } from './JsonCatalogRepository';
 
 /** Boxes whose upstream data has no mages or no nemeses (checked when the data was imported). */
@@ -26,6 +27,11 @@ const BASIC_NEMESIS_CARDS = {
   'the-descent': [8, 7, 7, 15],
   'beyond-the-breach': [8, 7, 7, 15],
 };
+
+/** The texts printed on the board of a nemesis. */
+const boardTexts = ({
+  board: { unleash, rules, increasedDifficulty, setup },
+}: Nemesis): LocalizedText[] => [unleash, rules, increasedDifficulty, ...(setup ? [setup] : [])];
 
 describe('JsonCatalogRepository with the bundled data', () => {
   /** Every language, loaded one by one the way the app does. */
@@ -284,11 +290,13 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
-  it('gives a token to every nemesis whose own cards add, remove or count its tokens', async () => {
+  it('gives a token to every nemesis whose board or own cards add, remove or count its tokens', async () => {
     const { nemeses, nemesisCards } = await catalogPromise;
     const collects = /(?<!\b(this|it) )\b(gains?|loses?|has) [^.,]*\b(nemesis|Fury|rubble) tokens?/;
-    for (const { id, name, token } of nemeses) {
-      const texts = nemesisCards.filter((c) => c.nemesisId === id).map(({ text }) => text.en);
+    for (const nemesis of nemeses) {
+      const { id, name, token } = nemesis;
+      const cards = nemesisCards.filter((c) => c.nemesisId === id).map(({ text }) => text);
+      const texts = [...cards, ...boardTexts(nemesis)].map(({ en }) => en);
       if (texts.some((text) => collects.test(text))) expect(token, name.en).toBeDefined();
     }
     expect(
@@ -298,6 +306,26 @@ describe('JsonCatalogRepository with the bundled data', () => {
       ['Rageborne', 'Fury', 1],
       ['Fortress', 'Rubble', [3, 3, 3, 0]],
     ]);
+  });
+
+  it('starts each nemesis with the tokens its board gives during setup', async () => {
+    const { nemeses } = await catalogPromise;
+    const starting = nemeses.filter(({ token }) => token && token.start !== 0);
+    expect(Object.fromEntries(starting.map(({ id, token }) => [id, token?.start]))).toEqual({
+      CarapaceQueen: 2,
+      Rageborne: 1,
+      GateWitch: 1,
+      MagusOfCloaks: 4,
+      UmbraTitan: 8,
+      Fenrix: [2, 2, 1, 0],
+      TheWailing: 1,
+      Fortress: [3, 3, 3, 0],
+      Stonemonger: [1, 1, 1, 0],
+      HeraldOfTheEnd: [2, 2, 1, 0],
+      CorruptionsCore: [2, 2, 0, 0],
+      TheWrath: 1,
+      TwiceDeadProphet: [2, 2, 1, 0],
+    });
   });
 
   it('limits the tokens of the nemeses whose board says so', async () => {
@@ -509,11 +537,32 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(untranslated.map(({ id }) => id)).toEqual([]);
   });
 
+  it('has the board of every nemesis in every language', async () => {
+    const { nemeses } = await catalogPromise;
+    for (const nemesis of nemeses) {
+      for (const text of boardTexts(nemesis)) {
+        const lines = text.en.split('\n').length;
+        for (const language of LANGUAGES) {
+          expect(text[language]?.split('\n'), `${nemesis.id} in ${language}`).toHaveLength(lines);
+        }
+      }
+    }
+    // The boards of these nemeses ask for no preparation.
+    expect(nemeses.filter(({ board }) => !board.setup).map(({ id }) => id)).toEqual([
+      'ThriceDeadProphet',
+      'Bladius',
+      'FungalMesh',
+      'FateShepherd',
+      'MistRevealed',
+    ]);
+  });
+
   it('uses only the documented text markup', async () => {
-    const { cards, mages, starterCards, mageCards, nemesisCards } = await catalogPromise;
+    const { cards, mages, starterCards, mageCards, nemeses, nemesisCards } = await catalogPromise;
     const texts = [
       ...[...cards, ...starterCards, ...mageCards, ...nemesisCards].map((card) => card.text),
       ...mages.map((mage) => mage.ability),
+      ...nemeses.flatMap(boardTexts),
     ].flatMap((text) => LANGUAGES.map((language) => localize(text, language)));
     for (const text of texts) {
       expect(text).not.toMatch(/<[a-z/]|&[a-z]+;|\(ou\)|\(hr\)/i);

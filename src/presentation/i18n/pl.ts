@@ -50,7 +50,7 @@ export const pl: Messages = {
       },
       nemesis: {
         title: 'Tura Nemezis',
-        text: 'Aplikacja dobiera karty Nemezis. Przycisk na końcu kolejności tur przechodzi przez karty w grze, od najstarszej, a potem odkrywa nową. Karty Mocy same tracą swój żeton. Pasek pokazuje karty pozostałe w talii Nemezis, według rzędów.',
+        text: 'Aplikacja dobiera karty Nemezis. Przycisk na końcu kolejności tur przechodzi przez karty w grze, od najstarszej, a potem odkrywa nową. Karty Mocy same tracą swój żeton. Pasek pokazuje karty pozostałe w talii Nemezis, według rzędów. Dotknij jej nazwy, aby przeczytać efekt Wyzwolenia i jej zasady.',
       },
       mages: {
         title: 'Magowie',
@@ -244,6 +244,12 @@ export const pl: Messages = {
       'free-charges': 'Ognia!',
       'reuse-spells': 'Ponowne użycie Zaklęć!',
     },
+  },
+  board: {
+    unleash: 'Wyzwolenie',
+    rules: 'Zasady',
+    increasedDifficulty: 'Zwiększona trudność',
+    setup: 'Przygotowanie',
   },
   game: {
     title: 'Twoja gra',

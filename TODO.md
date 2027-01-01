@@ -129,9 +129,10 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Powers that stay for the rest of the game once resolved (Hex of Vulnerability, Scaled Flesh, …): the app discards them
 - [ ] Automated minions and power countdowns linked to the nemesis deck (_Minions Management_, full version)
 - [ ] Nemesis-specific mechanics and tokens
+  - [x] Board of the nemesis (Unleash, rules, increased difficulty, setup), opened from its name on the play page and on the drawn game; the setup only on the drawn game
   - [x] Token counter of the nemesis: none, generic, or with its own name (Fury, husks, rubble); starting numbers in the catalogue
   - [ ] Final symbols of the nemesis tokens / special icons (`NemesisTokenIcon`) are placeholders
-  - [ ] Starting tokens to check on the nemesis boards: The Wailing, The Infecter, The Wrath, Twice-Dead Prophet, The Timeless, Bishop of Scrolls and Mist Revealed (0 for now)
+  - [x] Starting tokens checked on the nemesis boards: The Wailing, The Wrath and Twice-Dead Prophet start with some; The Infecter, The Timeless, Bishop of Scrolls and Mist Revealed start with none
   - [x] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks
   - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
   - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury

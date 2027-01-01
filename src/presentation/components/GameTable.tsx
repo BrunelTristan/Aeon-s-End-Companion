@@ -6,11 +6,13 @@ import { useLocalize } from '@presentation/state/useLocalize';
 import { MageAbility } from './MageAbility';
 import { MAGE_COLUMNS } from './mageColumns';
 import { MarketCard } from './MarketCard';
+import { NemesisNameButton } from './NemesisNameButton';
 import { RedrawControl } from './RedrawControl';
 
 interface GameTableProps {
   setup: GameSetup;
   busy: boolean;
+  onOpenNemesis: () => void;
   onRedrawNemesis: () => void;
   onRedrawMage: (seat: number) => void;
   onRedrawPile: (index: number) => void;
@@ -24,6 +26,7 @@ interface GameTableProps {
 export function GameTable({
   setup,
   busy,
+  onOpenNemesis,
   onRedrawNemesis,
   onRedrawMage,
   onRedrawPile,
@@ -41,9 +44,11 @@ export function GameTable({
   return (
     <div className="space-y-3">
       <section className="flex items-center gap-5 rounded-xl border border-rose-900 bg-rose-950/40 py-2.5 pr-3 pl-4">
-        <div className="min-w-0 flex-1">
+        <div className="relative min-w-0 flex-1">
           <h2 className="text-xs font-bold text-rose-300">{t.prepare.nemesis}</h2>
-          <h3 className="text-2xl leading-tight font-bold text-rose-100">{name(nemesis.name)}</h3>
+          <h3 className="text-2xl leading-tight font-bold text-rose-100">
+            <NemesisNameButton nemesis={nemesis} onOpen={onOpenNemesis} />
+          </h3>
           <p className="text-xs text-slate-300">{boxName(nemesis.expansionId)}</p>
         </div>
         <dl className="flex gap-5 text-center">

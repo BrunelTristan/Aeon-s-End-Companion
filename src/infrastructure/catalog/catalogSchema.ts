@@ -158,6 +158,12 @@ const nemesisSchema = z
     name: localizedText,
     difficulty: z.int().min(1).max(10),
     health: z.int().positive().optional(),
+    board: z.strictObject({
+      unleash: localizedText,
+      rules: localizedText,
+      increasedDifficulty: localizedText,
+      setup: localizedText.optional(),
+    }),
     token: z
       .strictObject({
         name: localizedText.optional(),

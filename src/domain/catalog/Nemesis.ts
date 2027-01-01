@@ -53,6 +53,19 @@ export interface SidePileRule {
   readonly emptyDamage: number;
 }
 
+/**
+ * What is printed on the board of a nemesis, in the markup of `SupplyCard.text`; a line that starts
+ * with `• ` is an item of a list.
+ */
+export interface NemesisBoard {
+  /** What the nemesis does each time a card says "Unleash". */
+  readonly unleash: LocalizedText;
+  readonly rules: LocalizedText;
+  readonly increasedDifficulty: LocalizedText;
+  /** Missing for the few nemeses that need no preparation. */
+  readonly setup?: LocalizedText | undefined;
+}
+
 /** A nemesis. Difficulty goes from 1 (easiest) to 10, as printed on the nemesis board. */
 export interface Nemesis {
   readonly id: string;
@@ -61,6 +74,7 @@ export interface Nemesis {
   readonly difficulty: number;
   /** Starting life. Missing when the nemesis has no life of its own and is beaten another way. */
   readonly health?: number | undefined;
+  readonly board: NemesisBoard;
   /** Missing for the many nemeses that collect no token. */
   readonly token?: NemesisToken | undefined;
   /** Missing for a nemesis that draws no side card during its turn. */

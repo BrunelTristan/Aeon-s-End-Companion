@@ -37,6 +37,20 @@ describe('PrepareScreen', () => {
     expect(ports.setupChoices.choices?.playerCount).toBe(4);
   });
 
+  it('remembers the difficulty mode, and keeps the nemesis', async () => {
+    const { ports } = await openPrepare();
+    const modes = within(screen.getByRole('group', { name: 'Difficulty mode' }));
+    expect(modes.getAllByRole('button')).toHaveLength(2);
+    expect(modes.getByRole('button', { name: 'Expert' })).toHaveAccessibleDescription(
+      'Play with the increased difficulty rules of the nemesis',
+    );
+    expect(modes.getByRole('button', { name: 'Normal' })).toHaveAttribute('aria-pressed', 'true');
+
+    await userEvent.click(modes.getByRole('button', { name: 'Expert' }));
+    expect(modes.getByRole('button', { name: 'Expert' })).toHaveAttribute('aria-pressed', 'true');
+    expect(ports.setupChoices.choices).toMatchObject({ difficultyMode: 'expert', nemesisId: null });
+  });
+
   it('picks a nemesis, or a random one within a difficulty', async () => {
     await openPrepare();
     await userEvent.click(screen.getByRole('button', { name: /Random nemesis/ }));

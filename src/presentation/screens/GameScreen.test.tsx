@@ -101,6 +101,21 @@ describe('GameScreen', () => {
     expect(sheet.getByText(`${nemesisName} unleash effect.`)).toBeInTheDocument();
   });
 
+  it.each([false, true])('only says the mode of an expert game (wide screen: %s)', async (wide) => {
+    setWideScreen(wide);
+    await drawGame();
+    expect(screen.queryByText('Normal')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Back to choices' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Expert' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Draw the game' }));
+    await screen.findByRole('heading', { name: 'Your game' });
+    expect(screen.getByText('Expert')).toBeInTheDocument();
+
+    const nemesisName = useGameStore.getState().setup?.nemesis.name.en ?? '';
+    await userEvent.click(screen.getByRole('button', { name: nemesisName }));
+    expect(within(screen.getByRole('dialog')).getByText('Expert')).toBeInTheDocument();
+  });
+
   it('draws the whole game again', async () => {
     await drawGame();
     const before = marketCards();

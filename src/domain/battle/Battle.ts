@@ -147,7 +147,9 @@ export const startBattle = (
     nemesisTokens: startingTokens(setup),
     nemesisTokenLimits: { min: setup.nemesis.token?.min, max: setup.nemesis.token?.max },
     nemesisCards: nemesisDeck && createNemesisPlay(nemesisDeck),
-    sideDeck: nemesisDeck && createSideDeck(setup.nemesis.sideDeck, sideCards),
+    sideDeck:
+      nemesisDeck &&
+      createSideDeck(setup.nemesis.sideDeck, sideCards, setup.choices.difficultyMode),
     // Also with their own nemesis deck: these cards go in the decks of the mages.
     sidePile: createSidePile(setup.nemesis.sidePile, sideCards, random),
     extraPile,

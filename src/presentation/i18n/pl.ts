@@ -242,6 +242,15 @@ export const pl: Messages = {
     value: 'Trudność {value}',
     filter: 'Poziom trudności: {range}',
   },
+  difficultyMode: {
+    label: 'Tryb trudności',
+    normal: 'Normalny',
+    expert: 'Ekspert',
+    hints: {
+      normal: 'Gra według arkusza Nemezis bez zmian',
+      expert: 'Gra z zasadami „Trudniejszy wariant” z arkusza Nemezis',
+    },
+  },
   presets: {
     names: {
       random: 'Losowo',
@@ -268,7 +277,7 @@ export const pl: Messages = {
   board: {
     unleash: 'Wyzwolenie',
     rules: 'Zasady',
-    increasedDifficulty: 'Zwiększona trudność',
+    increasedDifficulty: 'Trudniejszy wariant',
     setup: 'Przygotowanie',
   },
   game: {

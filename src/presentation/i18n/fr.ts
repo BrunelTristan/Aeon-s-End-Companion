@@ -237,6 +237,15 @@ export const fr: Messages = {
     value: 'Difficulté {value}',
     filter: 'Difficulté : {range}',
   },
+  difficultyMode: {
+    label: 'Mode de difficulté',
+    normal: 'Normal',
+    expert: 'Expert',
+    hints: {
+      normal: 'Jouer avec le plateau de la némésis tel quel',
+      expert: 'Jouer avec les règles « Pour plus de difficulté » de la némésis',
+    },
+  },
   presets: {
     names: {
       random: 'Au hasard',
@@ -263,7 +272,7 @@ export const fr: Messages = {
   board: {
     unleash: 'Déchaîné',
     rules: 'Règles',
-    increasedDifficulty: 'Difficulté accrue',
+    increasedDifficulty: 'Pour plus de difficulté',
     setup: 'Mise en place',
   },
   game: {

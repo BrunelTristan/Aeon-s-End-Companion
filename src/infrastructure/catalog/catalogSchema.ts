@@ -221,7 +221,10 @@ const nemesisSchema = z
       .strictObject({
         type: z.enum(SIDE_DECK_TYPES),
         from: z.int().positive(),
-        tokensLost: z.int().positive(),
+        tokensLost: z.strictObject({
+          normal: z.int().positive(),
+          expert: z.int().positive(),
+        }),
       })
       .optional(),
     sidePile: z

@@ -5,6 +5,7 @@ import {
   DEFAULT_SETUP_CHOICES,
   sanitizeChoices,
   withDifficulty,
+  withDifficultyMode,
   withMage,
   withNemesis,
   withPlayerCount,
@@ -19,6 +20,7 @@ describe('SetupChoices', () => {
       presetId: 'random',
       nemesisId: null,
       difficulty: 'any',
+      difficultyMode: 'normal',
       mageIds: [null, null, null, null],
     });
   });
@@ -40,6 +42,14 @@ describe('SetupChoices', () => {
     const chosen = withNemesis(DEFAULT_SETUP_CHOICES, 'rageborne');
     expect(chosen.nemesisId).toBe('rageborne');
     expect(withDifficulty(chosen, 'hard')).toMatchObject({ nemesisId: null, difficulty: 'hard' });
+  });
+
+  it('keeps the nemesis when the difficulty mode changes', () => {
+    const chosen = withNemesis(DEFAULT_SETUP_CHOICES, 'rageborne');
+    expect(withDifficultyMode(chosen, 'expert')).toEqual({
+      ...chosen,
+      difficultyMode: 'expert',
+    });
   });
 
   it('only accepts known presets', () => {
@@ -83,6 +93,7 @@ describe('SetupChoices', () => {
         presetId: 'setup-2',
         nemesisId: 'rageborne',
         difficulty: 'easy',
+        difficultyMode: 'expert',
         mageIds: ['brama', null, 'jian', null],
       };
       expect(sanitizeChoices(choices, owned)).toEqual(choices);
@@ -101,6 +112,7 @@ describe('SetupChoices', () => {
         presetId: 'gone',
         nemesisId: 'umbra-titan',
         difficulty: 'nightmare',
+        difficultyMode: 'nightmare',
         mageIds: ['brama', 'brama', 'kadir'],
       } as unknown as SetupChoices;
       expect(sanitizeChoices(broken, owned)).toEqual({

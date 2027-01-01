@@ -137,6 +137,6 @@ In every box, the players still apply the effects of the cards themselves. Even 
 
 - count the aether of a turn
 - check the rules of prepping: any breach takes any spell
-- apply the increased difficulty of a nemesis, which it only shows
+- apply the increased difficulty of a nemesis in Expert mode, which it only shows, except the Fury that Rageborne loses after a Strike
 - remember which husk is damaged while Foul Multitudes is in play
 - check the order of the first gems devoured by Prince of Gluttons, nor the defeat when every market pile is empty

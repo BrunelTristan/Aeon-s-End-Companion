@@ -241,6 +241,15 @@ export const de: Messages = {
     value: 'Schwierigkeit {value}',
     filter: 'Schwierigkeit: {range}',
   },
+  difficultyMode: {
+    label: 'Schwierigkeitsmodus',
+    normal: 'Normal',
+    expert: 'Schwieriger',
+    hints: {
+      normal: 'Mit den normalen Regeln des Erzfeindes spielen',
+      expert: 'Mit den Regeln „Erhöhte Schwierigkeit“ des Erzfeindes spielen',
+    },
+  },
   presets: {
     names: {
       random: 'Zufällig',

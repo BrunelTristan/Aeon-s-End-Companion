@@ -418,7 +418,7 @@ describe('JsonCatalogRepository with the bundled data', () => {
     expect(nemeses.find(({ id }) => id === 'Rageborne')?.sideDeck).toEqual({
       type: 'strike',
       from: 4,
-      tokensLost: 3,
+      tokensLost: { normal: 3, expert: 1 },
     });
     expect(decks).toHaveLength(6);
   });

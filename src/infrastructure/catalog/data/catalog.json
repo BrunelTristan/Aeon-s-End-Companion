@@ -13047,7 +13047,10 @@
       "sideDeck": {
         "type": "strike",
         "from": 4,
-        "tokensLost": 3
+        "tokensLost": {
+          "normal": 3,
+          "expert": 1
+        }
       }
     },
     {

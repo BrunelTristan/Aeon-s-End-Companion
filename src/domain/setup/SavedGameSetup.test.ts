@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { constantRandom, testCatalog } from '../../test/catalogFixtures';
 import { drawGameSetup, type GameSetup } from './GameSetup';
 import { restoreGameSetup, saveGameSetup } from './SavedGameSetup';
-import { DEFAULT_SETUP_CHOICES } from './SetupChoices';
+import { DEFAULT_SETUP_CHOICES, type SetupChoices } from './SetupChoices';
 
 const catalog = testCatalog();
 
@@ -25,6 +25,15 @@ describe('saved game setup', () => {
   it('restores the same game from the catalogue', () => {
     const setup = drawn();
     expect(restoreGameSetup(saveGameSetup(setup), catalog)).toEqual(setup);
+  });
+
+  it('restores a game kept before the difficulty mode existed, as a normal one', () => {
+    const setup = drawn();
+    const saved = saveGameSetup(setup);
+    const older: Partial<SetupChoices> = { ...saved.choices };
+    Reflect.deleteProperty(older, 'difficultyMode');
+    const restored = restoreGameSetup({ ...saved, choices: older as SetupChoices }, catalog);
+    expect(restored).toEqual(setup);
   });
 
   it('restores the current card texts, not the ones of the draw', () => {

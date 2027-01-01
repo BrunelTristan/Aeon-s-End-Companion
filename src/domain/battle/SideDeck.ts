@@ -1,8 +1,14 @@
+import type { DifficultyMode } from '@domain/catalog/DifficultyMode';
 import type { SideDeckRule } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { RandomSource } from '@domain/shared/RandomSource';
 import { pickOne } from '@domain/shared/pickOne';
 import { activeCard, printedCard, type NemesisPlay } from './NemesisPlay';
+
+/** The rule of a side deck in one game, whose difficulty mode is known. */
+export interface PlayedSideDeckRule extends Omit<SideDeckRule, 'tokensLost'> {
+  readonly tokensLost: number;
+}
 
 /** What makes the nemesis draw side cards, and how many. */
 export interface SideDrawCause {
@@ -22,7 +28,7 @@ export interface CurrentSideCard extends SideDrawCause {
 
 /** The side deck. Its order does not matter: each card is shuffled back once it is resolved. */
 export interface SideDeck {
-  readonly rule: SideDeckRule;
+  readonly rule: PlayedSideDeckRule;
   /** Every card of the deck, by id. */
   readonly cards: readonly string[];
   readonly current: CurrentSideCard | null;
@@ -34,10 +40,12 @@ export interface SideDeck {
 export function createSideDeck(
   rule: SideDeckRule | undefined,
   sideCards: readonly NemesisCard[],
+  mode: DifficultyMode,
 ): SideDeck | null {
   if (!rule) return null;
   const cards = sideCards.filter(({ type }) => type === rule.type).map(({ id }) => id);
-  return cards.length > 0 ? { rule, cards, current: null, lastDrawn: false } : null;
+  const played = { ...rule, tokensLost: rule.tokensLost[mode] };
+  return cards.length > 0 ? { rule: played, cards, current: null, lastDrawn: false } : null;
 }
 
 /** Draws a side card at random. */

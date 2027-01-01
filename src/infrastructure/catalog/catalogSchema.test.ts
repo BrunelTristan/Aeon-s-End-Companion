@@ -329,7 +329,7 @@ describe('parseCatalog', () => {
   });
 
   it('requires tokens on a nemesis with a side deck', () => {
-    const sideDeck = { type: 'strike', from: 4, tokensLost: 3 };
+    const sideDeck = { type: 'strike', from: 4, tokensLost: { normal: 3, expert: 1 } };
     expect(() => parseCatalog(withNemesis({ sideDeck, token: { start: 1 } }))).not.toThrow();
     expect(() => parseCatalog(withNemesis({ sideDeck }))).toThrow(/side deck collects tokens/);
   });

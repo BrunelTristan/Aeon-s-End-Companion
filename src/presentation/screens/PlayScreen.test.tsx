@@ -25,6 +25,7 @@ const click = async (name: string | RegExp) =>
 
 const startGame = async ({
   players = 2,
+  expert = false,
   wide = false,
   mageCards = true,
   nemesisCards = true,
@@ -34,6 +35,7 @@ const startGame = async ({
   const test = renderApp({ at: 'prepare', mageCards, nemesisCards, catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
+  if (expert) await click('Expert');
   await click('Draw the game');
   await click('Start the game');
   await screen.findByRole('heading', { name: 'Game in progress' });
@@ -690,7 +692,7 @@ describe('PlayScreen', () => {
         {
           ...testNemesis('rageborne', 3),
           token: { name: { en: 'Fury' }, symbol: 'fury', start: 1 },
-          sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+          sideDeck: { type: 'strike', from: 4, tokensLost: { normal: 3, expert: 1 } },
         },
       ],
       nemesisCards: [
@@ -708,11 +710,12 @@ describe('PlayScreen', () => {
       deck: Parameters<typeof createNemesisPlay>[0],
       fury: number,
       wide: boolean,
-      inPlay = 0,
+      { inPlay = 0, expert = false } = {},
     ) => {
       await startGame({
         catalog: { ...catalog, nemesisCards: [...catalog.nemesisCards, ...deck] },
         wide,
+        expert,
       });
       const play = createNemesisPlay(deck);
       act(() =>
@@ -774,6 +777,20 @@ describe('PlayScreen', () => {
       },
     );
 
+    it.each([{ wide: false }, { wide: true }])(
+      'removes only 1 Fury in expert mode, which the page reminds of (wide screen: $wide)',
+      async ({ wide }) => {
+        await playing([cleave, skewer], 5, wide, { expert: true });
+        expect(screen.getByText('Expert')).toBeInTheDocument();
+        // On a wide screen, the − of the Fury has the same name.
+        const cards = within(screen.getByRole('list', { name: 'Nemesis cards in play' }));
+        await userEvent.click(cards.getByRole('button', { name: 'Fury: remove 1' }));
+        expect(battle().nemesisTokens).toBe(4);
+        // With 4 Fury left, it Strikes again at the end of its turn.
+        expect(headings()).toEqual(['cleave', '> raze', 'placeholder']);
+      },
+    );
+
     it('has no Fury to remove when the nemesis has no token left', async () => {
       await playing([cleave, skewer], 0, false);
       expect(headings()).toEqual(['cleave', '> raze']);
@@ -784,7 +801,7 @@ describe('PlayScreen', () => {
       'goes through both side cards of a power before the new card (wide screen: $wide)',
       async ({ wide }) => {
         const rolling = nemesisCard('rolling', { type: 'power', power: 1, sideDraws: 2 });
-        await playing([rolling, skewer], 6, wide, 1);
+        await playing([rolling, skewer], 6, wide, { inPlay: 1 });
         expect(headings()).toEqual(['rolling', '> raze', 'placeholder']);
         expect(screen.queryByText('Triggers now!')).not.toBeInTheDocument();
         await click('Fury: remove 3');

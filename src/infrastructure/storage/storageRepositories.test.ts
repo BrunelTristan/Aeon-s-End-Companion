@@ -58,6 +58,7 @@ describe('LocalStorageSetupChoicesRepository', () => {
       presetId: 'setup-4',
       nemesisId: 'Rageborne',
       difficulty: 'hard',
+      difficultyMode: 'expert',
       mageIds: ['Brama', null, 'Jian', null],
     };
     await new LocalStorageSetupChoicesRepository().save(choices);

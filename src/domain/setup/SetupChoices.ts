@@ -1,3 +1,8 @@
+import {
+  DEFAULT_DIFFICULTY_MODE,
+  findDifficultyMode,
+  type DifficultyMode,
+} from '@domain/catalog/DifficultyMode';
 import type { OwnedContent } from '@domain/collection/OwnedContent';
 import { findPreset, RANDOM_PRESET_ID } from '@domain/market/marketPresets';
 import { findReadyMadeMarket, readyMadePiles } from '@domain/market/readyMadeMarkets';
@@ -17,7 +22,9 @@ export interface SetupChoices {
   /** A market preset or a ready-made market. */
   readonly presetId: string;
   readonly nemesisId: string | null;
+  /** Which nemeses can be drawn at random. */
   readonly difficulty: DifficultyFilterId;
+  readonly difficultyMode: DifficultyMode;
   readonly mageIds: readonly (string | null)[];
 }
 
@@ -26,6 +33,7 @@ export const DEFAULT_SETUP_CHOICES: SetupChoices = {
   presetId: RANDOM_PRESET_ID,
   nemesisId: null,
   difficulty: 'any',
+  difficultyMode: DEFAULT_DIFFICULTY_MODE,
   mageIds: Array.from({ length: MAX_PLAYERS }, () => null),
 };
 
@@ -60,6 +68,12 @@ export const withDifficulty = (
   choices: SetupChoices,
   difficulty: DifficultyFilterId,
 ): SetupChoices => ({ ...choices, difficulty, nemesisId: null });
+
+/** The nemesis stays the same: every one has an increased difficulty. */
+export const withDifficultyMode = (
+  choices: SetupChoices,
+  difficultyMode: DifficultyMode,
+): SetupChoices => ({ ...choices, difficultyMode });
 
 /** Gives a mage to a player. A mage plays once: another player who had it goes back to random. */
 export function withMage(choices: SetupChoices, slot: number, mageId: string | null): SetupChoices {
@@ -100,6 +114,7 @@ export function sanitizeChoices(choices: SetupChoices, owned: OwnedContent): Set
     nemesisId:
       choices.nemesisId !== null && nemesisIds.has(choices.nemesisId) ? choices.nemesisId : null,
     difficulty: findDifficultyFilter(choices.difficulty).id,
+    difficultyMode: findDifficultyMode(choices.difficultyMode),
     mageIds: Array.from({ length: MAX_PLAYERS }, (_, index) => {
       const id = choices.mageIds[index] ?? null;
       if (id === null || !mageIds.has(id) || seen.has(id)) return null;

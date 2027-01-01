@@ -186,7 +186,7 @@ describe('battle use cases', () => {
       {
         ...nemesis('rageborne', 3),
         token: { start: 4 },
-        sideDeck: { type: 'strike', from: 4, tokensLost: 3 },
+        sideDeck: { type: 'strike', from: 4, tokensLost: { normal: 3, expert: 1 } },
       },
     );
     expect(battle.sideDeck?.cards).toEqual(['raze']);

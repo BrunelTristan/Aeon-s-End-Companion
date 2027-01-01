@@ -5,6 +5,7 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useComputerScreen, useLargeScreen } from '@presentation/state/useWideScreen';
 import { AppMenu } from '../AppMenu';
+import { DifficultyModeBadge } from '../DifficultyModeBadge';
 import { HeartIcon } from '../icons';
 import { MAGE_COLUMNS } from '../mageColumns';
 import { NemesisNameButton } from '../NemesisNameButton';
@@ -135,7 +136,10 @@ export function WideTable({
           >
             <div className={`flex items-center ${besideLife ? 'gap-5' : 'gap-7'}`}>
               <div className="relative">
-                <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-[13px] font-bold text-rose-300">{t.prepare.nemesis}</p>
+                  <DifficultyModeBadge mode={setup.choices.difficultyMode} />
+                </div>
                 <h2 className="text-[26px] leading-tight font-bold text-rose-100">
                   <NemesisNameButton nemesis={setup.nemesis} onOpen={onOpenNemesis} />
                 </h2>

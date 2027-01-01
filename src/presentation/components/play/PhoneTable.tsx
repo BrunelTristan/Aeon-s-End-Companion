@@ -4,6 +4,7 @@ import { awaitsPlayer, currentTurn, playingSeat } from '@domain/turn-order/TurnO
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { AppMenu } from '../AppMenu';
+import { DifficultyModeBadge } from '../DifficultyModeBadge';
 import { NemesisNameButton } from '../NemesisNameButton';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
@@ -53,7 +54,7 @@ interface NemesisPanelProps extends Pick<
  * room of the table for its cards: it stays small when the players use their own.
  */
 function NemesisPanel({
-  setup: { nemesis },
+  setup: { nemesis, choices },
   battle,
   reduced,
   onExpand,
@@ -117,6 +118,8 @@ function NemesisPanel({
               <NemesisNameButton nemesis={nemesis} onOpen={onOpenNemesis} />
             )}
           </h2>
+          {/* An open mage needs the room. */}
+          {!reduced && <DifficultyModeBadge mode={choices.difficultyMode} />}
         </div>
         {token && (
           <NemesisTokenButton

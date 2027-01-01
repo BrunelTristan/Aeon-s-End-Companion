@@ -1,3 +1,4 @@
+import type { ByDifficultyMode } from './DifficultyMode';
 import type { CardType } from './SupplyCard';
 import type { LocalizedText } from '@domain/shared/Language';
 
@@ -36,7 +37,7 @@ export interface SideDeckRule {
   /** With this many tokens or more at the end of its turn, the nemesis draws one more side card. */
   readonly from: number;
   /** Tokens the nemesis loses for each side card. */
-  readonly tokensLost: number;
+  readonly tokensLost: ByDifficultyMode;
 }
 
 /** The types of side cards that the players gain, from a pile of their own. */

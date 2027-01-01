@@ -257,6 +257,17 @@ export const en = {
     value: 'Difficulty {value}',
     filter: 'Difficulty: {range}',
   },
+  /** The names of the rulebook. Not the difficulty of a nemesis, from 1 to 10. */
+  difficultyMode: {
+    label: 'Difficulty mode',
+    normal: 'Normal',
+    expert: 'Expert',
+    /** What each mode changes, in a tooltip. */
+    hints: {
+      normal: 'Play with the board of the nemesis as written',
+      expert: 'Play with the increased difficulty rules of the nemesis',
+    },
+  },
   presets: {
     names: {
       random: 'Random',

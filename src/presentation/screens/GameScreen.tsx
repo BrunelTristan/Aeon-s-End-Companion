@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CardSheet } from '@presentation/components/CardSheet';
+import { DifficultyModeBadge } from '@presentation/components/DifficultyModeBadge';
 import { FailureAlert } from '@presentation/components/FailureAlert';
 import { GameTable } from '@presentation/components/GameTable';
 import { HeaderButton } from '@presentation/components/HeaderButton';
@@ -104,7 +105,10 @@ export function GameScreen() {
         />
       ) : (
         <div className="space-y-5">
-          <Section title={t.prepare.nemesis}>
+          <Section
+            title={t.prepare.nemesis}
+            aside={<DifficultyModeBadge mode={setup.choices.difficultyMode} />}
+          >
             <div className="flex items-center gap-2 rounded-xl border border-rose-900 bg-rose-950/40 py-1.5 pr-1.5 pl-3">
               <div className="relative min-w-0 flex-1">
                 <p className="text-lg font-bold text-rose-100">
@@ -171,7 +175,12 @@ export function GameScreen() {
       )}
 
       {opened?.kind === 'nemesis' && (
-        <NemesisBoardSheet nemesis={nemesis} withSetup onClose={close} />
+        <NemesisBoardSheet
+          nemesis={nemesis}
+          mode={setup.choices.difficultyMode}
+          withSetup
+          onClose={close}
+        />
       )}
       {opened?.kind === 'card' && openedPile && (
         <CardSheet

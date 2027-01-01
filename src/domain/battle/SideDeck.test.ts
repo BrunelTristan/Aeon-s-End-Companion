@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import type { DifficultyMode } from '@domain/catalog/DifficultyMode';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import { drawGameSetup } from '@domain/setup/GameSetup';
-import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
+import { DEFAULT_SETUP_CHOICES, withDifficultyMode } from '@domain/setup/SetupChoices';
 import type { DeckCard } from '@domain/turn-order/TurnOrder';
 import {
   constantRandom,
@@ -37,14 +38,28 @@ const ROLLING = nemesisCard('rolling', { type: 'power', power: 1, sideDraws: 2 }
 function battleWith(
   deck: readonly NemesisCard[],
   fury: number,
-  { inPlay = 0, sideDeck = true } = {},
+  {
+    inPlay = 0,
+    sideDeck = true,
+    mode = 'normal',
+  }: { inPlay?: number; sideDeck?: boolean; mode?: DifficultyMode } = {},
 ): Battle {
-  const drawn = drawGameSetup(testCatalog(), DEFAULT_SETUP_CHOICES, first);
+  const drawn = drawGameSetup(
+    testCatalog(),
+    withDifficultyMode(DEFAULT_SETUP_CHOICES, mode),
+    first,
+  );
   if (!drawn.ok) throw new Error('Draw failed');
   const rageborne = {
     ...nemesis('rageborne', 2),
     token: { start: fury },
-    ...(sideDeck && { sideDeck: { type: 'strike' as const, from: 4, tokensLost: 3 } }),
+    ...(sideDeck && {
+      sideDeck: {
+        type: 'strike' as const,
+        from: 4,
+        tokensLost: { normal: 3, expert: 1 },
+      },
+    }),
   };
   const battle = startBattle({ ...drawn.value, nemesis: rageborne }, first, deck, SIDE_CARDS);
   const play = battle.nemesisCards;
@@ -230,6 +245,32 @@ describe('SideDeck', () => {
       const cleave = next(back);
       expect(sideCardOf(cleave)).toMatchObject({ by: 'cleave' });
       expect(battleStep(changeNemesisTokens(cleave, 9))).toBeNull();
+    });
+  });
+
+  describe('in expert mode', () => {
+    const expert = { mode: 'expert' } as const;
+
+    it('loses 1 token for a side card instead of 3', () => {
+      const turn = draw(battleWith([CLEAVE, SKEWER], 3, expert));
+      expect(sideCardLoss(turn)).toBe(1);
+      expect(loseSideCardTokens(turn).nemesisTokens).toBe(2);
+      expect(sideCardLoss(draw(battleWith([CLEAVE, SKEWER], 0, expert)))).toBe(0);
+    });
+
+    it('draws at the end of the turn with the tokens it keeps, removed or not', () => {
+      const turn = draw(battleWith([CLEAVE], 5, expert));
+      expect(battleStep(turn)).toEqual({ next: 'last-side-card' });
+      expect(battleStep(loseSideCardTokens(turn))).toEqual({ next: 'last-side-card' });
+      const calm = draw(battleWith([CLEAVE], 4, expert));
+      expect(battleStep(calm)).toBeNull();
+    });
+
+    it('still draws only once at the end of the turn', () => {
+      const sideCard = next(draw(battleWith([SKEWER, SKEWER], 9, expert)));
+      const paid = loseSideCardTokens(sideCard);
+      expect(paid.nemesisTokens).toBe(8);
+      expect(battleStep(paid)).toBeNull();
     });
   });
 

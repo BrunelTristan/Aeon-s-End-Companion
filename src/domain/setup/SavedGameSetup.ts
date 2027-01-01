@@ -1,4 +1,5 @@
 import type { Catalog } from '@domain/catalog/Catalog';
+import { findDifficultyMode } from '@domain/catalog/DifficultyMode';
 import type { MarketSlot } from '@domain/market/MarketPreset';
 import type { GameSetup } from './GameSetup';
 import type { SetupChoices } from './SetupChoices';
@@ -41,7 +42,11 @@ export function restoreGameSetup(saved: SavedGameSetup, catalog: Catalog): GameS
 
   if (!nemesis || market.some((pile) => !pile) || seated.some((mage) => !mage)) return null;
   return {
-    choices: saved.choices,
+    // Missing from the games kept before the app had this choice.
+    choices: {
+      ...saved.choices,
+      difficultyMode: findDifficultyMode(saved.choices.difficultyMode),
+    },
     market: market.filter((pile) => pile !== undefined),
     nemesis,
     mages: seated.filter((mage) => mage !== undefined),

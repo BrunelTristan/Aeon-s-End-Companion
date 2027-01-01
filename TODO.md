@@ -82,6 +82,11 @@ Everything is built and must work in **English** first. The **French translation
 
 - [x] Turn order deck by player count, following the official rules, including solo with 3 turn cards (_Order Randomizer_)
 - [ ] Allow solo to have 3 or 4 turn order (for adjusting difficulty)
+- [x] Difficulty mode of the rulebook, chosen with the nemesis: Normal or Expert (increased difficulty of the nemesis)
+- [x] Expert mode of Rageborne: it loses 1 Fury after a Strike instead of 3
+- [ ] Expert mode of Crooked Mask: a destroyed corruption goes to the discard pile of any player
+- [ ] Expert mode of Prince of Gluttons: devour nine more cards before the first turn
+- [ ] Extinction mode: Expert, with 8 life per mage, 25 for Gravehold and 10 more for the nemesis
 - [x] Draw, reshuffle at the end of the round, history of the round
 - [x] Card-effect actions, behind a tap on the turn order: show the cards of the draw pile, move them or discard the next one; put a discarded card back on top, at the bottom or shuffled in
 

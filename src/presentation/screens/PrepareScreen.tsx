@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { DIFFICULTY_MODES } from '@domain/catalog/DifficultyMode';
 import { findPreset } from '@domain/market/marketPresets';
 import {
   activeMageChoices,
   PLAYER_COUNTS,
   withDifficulty,
+  withDifficultyMode,
   withMage,
   withNemesis,
   withPlayerCount,
@@ -119,6 +121,18 @@ export function PrepareScreen() {
               </span>
               <ChevronDownIcon className="shrink-0 text-rose-200" />
             </button>
+            <Segmented
+              label={t.difficultyMode.label}
+              options={DIFFICULTY_MODES.map((mode) => ({
+                value: mode,
+                label: t.difficultyMode[mode],
+                hint: t.difficultyMode.hints[mode],
+              }))}
+              value={choices.difficultyMode}
+              onChange={(mode) =>
+                actions.updateChoices((current) => withDifficultyMode(current, mode))
+              }
+            />
           </Section>
         </div>
 

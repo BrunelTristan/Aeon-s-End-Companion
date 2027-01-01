@@ -238,6 +238,15 @@ export const ja: Messages = {
     value: '難易度{value}',
     filter: '難易度：{range}',
   },
+  difficultyMode: {
+    label: '難易度モード',
+    normal: '通常',
+    expert: '熟練者',
+    hints: {
+      normal: 'ネメシスの通常のルールで遊びます',
+      expert: 'ネメシスの難化ルールを使って遊びます',
+    },
+  },
   presets: {
     names: {
       random: 'ランダム',
@@ -264,7 +273,7 @@ export const ja: Messages = {
   board: {
     unleash: '暴走',
     rules: 'ルール',
-    increasedDifficulty: '難易度上昇',
+    increasedDifficulty: '難化ルール',
     setup: '準備',
   },
   game: {

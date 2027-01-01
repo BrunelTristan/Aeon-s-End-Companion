@@ -302,7 +302,11 @@ export function PlayScreen() {
         />
       )}
       {nemesisOpen && (
-        <NemesisBoardSheet nemesis={setup.nemesis} onClose={() => setNemesisOpen(false)} />
+        <NemesisBoardSheet
+          nemesis={setup.nemesis}
+          mode={setup.choices.difficultyMode}
+          onClose={() => setNemesisOpen(false)}
+        />
       )}
       {openPower && <PowerSheet mage={openPower} onClose={() => setOpenPowerSeat(null)} />}
     </div>

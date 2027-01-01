@@ -3,6 +3,7 @@ import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
+import { DifficultyModeBadge } from './DifficultyModeBadge';
 import { MageAbility } from './MageAbility';
 import { MAGE_COLUMNS } from './mageColumns';
 import { MarketCard } from './MarketCard';
@@ -45,7 +46,10 @@ export function GameTable({
     <div className="space-y-3">
       <section className="flex items-center gap-5 rounded-xl border border-rose-900 bg-rose-950/40 py-2.5 pr-3 pl-4">
         <div className="relative min-w-0 flex-1">
-          <h2 className="text-xs font-bold text-rose-300">{t.prepare.nemesis}</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xs font-bold text-rose-300">{t.prepare.nemesis}</h2>
+            <DifficultyModeBadge mode={choices.difficultyMode} />
+          </div>
           <h3 className="text-2xl leading-tight font-bold text-rose-100">
             <NemesisNameButton nemesis={nemesis} onOpen={onOpenNemesis} />
           </h3>

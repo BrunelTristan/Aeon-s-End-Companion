@@ -1,5 +1,6 @@
 import { z } from '@infrastructure/shared/zod';
 import type { SetupChoicesRepository } from '@application/setup/SetupChoicesRepository';
+import { DIFFICULTY_MODES } from '@domain/catalog/DifficultyMode';
 import { DIFFICULTY_FILTERS } from '@domain/setup/difficulty';
 import {
   DEFAULT_SETUP_CHOICES,
@@ -19,6 +20,7 @@ const schema = z.object({
     difficulty: z
       .enum(DIFFICULTY_FILTERS.map(({ id }) => id))
       .catch(DEFAULT_SETUP_CHOICES.difficulty),
+    difficultyMode: z.enum(DIFFICULTY_MODES).catch(DEFAULT_SETUP_CHOICES.difficultyMode),
     mageIds: z.array(z.string().nullable()).catch([...DEFAULT_SETUP_CHOICES.mageIds]),
   }),
 });

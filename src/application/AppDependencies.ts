@@ -21,6 +21,7 @@ import type { LoseSideCardTokens } from './battle/LoseSideCardTokens';
 import type { MoveNemesisCard } from './battle/MoveNemesisCard';
 import type { PutNemesisCardOnDeck } from './battle/PutNemesisCardOnDeck';
 import type { ResolveNemesisCard } from './battle/ResolveNemesisCard';
+import type { ResolveSideBoard } from './battle/ResolveSideBoard';
 import type { ReturnNemesisCard } from './battle/ReturnNemesisCard';
 import type { ShowNemesisCard } from './battle/ShowNemesisCard';
 import type { StartGame } from './battle/StartGame';
@@ -78,6 +79,7 @@ export interface AppDependencies {
   readonly changeMarketPile: ChangeMarketPile;
   readonly changeNemesisTokens: ChangeNemesisTokens;
   readonly loseSideCardTokens: LoseSideCardTokens;
+  readonly resolveSideBoard: ResolveSideBoard;
   readonly changeCharges: ChangeCharges;
   readonly activatePower: ActivatePower;
   readonly changeBreach: ChangeBreach;

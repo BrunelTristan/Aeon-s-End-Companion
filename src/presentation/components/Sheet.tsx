@@ -5,6 +5,8 @@ import { CloseIcon } from './icons';
 
 interface SheetProps {
   title: ReactNode;
+  /** At the right of the title. */
+  controls?: ReactNode;
   onClose: () => void;
   /** More room on a computer. */
   large?: boolean;
@@ -17,7 +19,14 @@ interface SheetProps {
  * A dialog: a bottom sheet reachable with the thumb, or a window on a wide screen. The back gesture, Escape, the close button or the
  * backdrop close it.
  */
-export function Sheet({ title, onClose, large = false, tall = false, children }: SheetProps) {
+export function Sheet({
+  title,
+  controls,
+  onClose,
+  large = false,
+  tall = false,
+  children,
+}: SheetProps) {
   const t = useMessages();
   const titleId = useId();
   const panel = useRef<HTMLDivElement>(null);
@@ -57,6 +66,7 @@ export function Sheet({ title, onClose, large = false, tall = false, children }:
           <h2 id={titleId} className="min-w-0 flex-1 pt-2 text-lg font-bold text-slate-50">
             {title}
           </h2>
+          {controls}
           <button
             type="button"
             onClick={onClose}

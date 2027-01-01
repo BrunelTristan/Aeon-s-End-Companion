@@ -47,7 +47,8 @@ describe('HelpScreen', () => {
     async (device) => {
       await openHelp(device);
       Object.values(buttons)
-        .filter((text) => device === 'phone' || text !== buttons.nemesisTokens)
+        // Each of these two opens the same board, on its own devices.
+        .filter((text) => text !== (device === 'phone' ? buttons.sideBoard : buttons.nemesisTokens))
         .forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
     },
   );

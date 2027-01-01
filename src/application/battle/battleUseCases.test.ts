@@ -5,7 +5,13 @@ import type { Battle } from '@domain/battle/Battle';
 import { createNemesisPlay, startNemesisTurn } from '@domain/battle/NemesisPlay';
 import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
-import { basicNemesisCards, nemesis, nemesisCard, testCatalog } from '../../test/catalogFixtures';
+import {
+  basicNemesisCards,
+  huskTrack,
+  nemesis,
+  nemesisCard,
+  testCatalog,
+} from '../../test/catalogFixtures';
 import { createTestDependencies } from '../../test/testDependencies';
 
 async function startedGame(
@@ -206,6 +212,14 @@ describe('battle use cases', () => {
     const given = dependencies.gainSideCard.execute(battle, { seat: 1, place: 'shuffled' });
     expect(given.mages[1]?.cards.deck).toContain('contagion');
     expect(dependencies.sufferEmptySidePile.execute(given).graveholdLife).toBe(28);
+  });
+
+  it('resolves the current line of the side board of the nemesis', async () => {
+    const queen = { ...nemesis('queen', 3), token: { start: 5, max: 15 }, sideBoard: huskTrack };
+    const { dependencies, battle } = await startedGame([], queen);
+    const resolve = (before: Battle) => dependencies.resolveSideBoard.execute(before, huskTrack);
+    expect(resolve(battle).nemesisTokens).toBe(7);
+    expect(resolve(resolve(battle)).graveholdLife).toBe(25);
   });
 
   it('fills the extra pile of the nemesis from the market, then takes its cards back', async () => {

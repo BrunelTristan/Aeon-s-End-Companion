@@ -26,6 +26,7 @@ export function useBattleActions() {
     changeMarketPile,
     changeNemesisTokens,
     loseSideCardTokens,
+    resolveSideBoard,
     changeCharges,
     activatePower,
     changeBreach,
@@ -106,6 +107,12 @@ export function useBattleActions() {
         count({ of: 'nemesisTokens' }, (battle) => changeNemesisTokens.execute(battle, change)),
       loseSideCardTokens: () =>
         act({ kind: 'loseSideCardTokens' }, (battle) => loseSideCardTokens.execute(battle)),
+      /** Does what the current line of the nemesis' side board says. */
+      resolveSideBoard: (): void => {
+        const board = store().setup?.nemesis.sideBoard;
+        if (!board) return;
+        act({ kind: 'resolveSideBoard' }, (battle) => resolveSideBoard.execute(battle, board));
+      },
       changeCharges: (seat: number, change: number) =>
         count({ of: 'charges', seat }, (battle) => changeCharges.execute(battle, seat, change)),
       activatePower: (seat: number) =>
@@ -208,6 +215,7 @@ export function useBattleActions() {
     changeMarketPile,
     changeNemesisTokens,
     loseSideCardTokens,
+    resolveSideBoard,
     changeCharges,
     activatePower,
     changeBreach,

@@ -337,6 +337,28 @@ describe('JsonCatalogRepository with the bundled data', () => {
     ]);
   });
 
+  it('has the Husk Track in every language, with buttons that do what its lines say', async () => {
+    const { nemeses } = await catalogPromise;
+    const boards = nemeses.filter(({ sideBoard }) => sideBoard);
+    expect(boards.map(({ id }) => id)).toEqual(['CarapaceQueen']);
+    const board = boards[0]?.sideBoard;
+    expect(
+      board?.lines.map(({ upTo, text, effect, defeat }) => [
+        upTo,
+        text.en,
+        effect &&
+          ('tokens' in effect ? effect.tokens : `Gravehold ${String(effect.graveholdDamage)}`),
+        defeat,
+      ]),
+    ).toEqual([
+      [3, 'Place four husks into play.', 4, undefined],
+      [6, 'Any player discards a prepped spell. Place two husks into play.', 2, undefined],
+      [10, 'Gravehold suffers 5 damage.', 'Gravehold 5', undefined],
+      [12, 'The player with the lowest life suffers 3 damage. Discard a husk.', -1, undefined],
+      [15, 'The players lose.', undefined, true],
+    ]);
+  });
+
   it('marks the cards whose text the app can apply to the nemesis deck or discard pile', async () => {
     const { nemesisCards } = await catalogPromise;
     const effectOf = (text: string) => {

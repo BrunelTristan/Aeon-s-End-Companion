@@ -110,6 +110,7 @@ export const pl: Messages = {
       prepOverTwo: 'Przygotuj na dwóch Bramach',
       power: 'Użyj zdolności',
       nemesisTokens: 'Żetony',
+      sideBoard: 'Dodatkowa plansza',
       sidePile: 'Daj Zepsucia',
       shield: 'Tarcze',
       resolved: 'Rozpatrzona w tej turze',

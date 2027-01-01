@@ -29,6 +29,7 @@ interface NemesisPanelProps extends Pick<
   | 'battle'
   | 'onChangeLife'
   | 'onChangeNemesisTokens'
+  | 'onOpenSideBoard'
   | 'onLoseSideCardTokens'
   | 'onOpenSidePile'
   | 'onSufferEmptySidePile'
@@ -57,6 +58,7 @@ function NemesisPanel({
   onExpand,
   onChangeLife,
   onChangeNemesisTokens,
+  onOpenSideBoard,
   onLoseSideCardTokens,
   onOpenSidePile,
   onSufferEmptySidePile,
@@ -117,8 +119,12 @@ function NemesisPanel({
         {token && (
           <NemesisTokenButton
             token={token}
-            open={changingTokens}
-            onToggle={() => setChangingTokens(!changingTokens)}
+            {...(nemesis.sideBoard
+              ? { onClick: onOpenSideBoard }
+              : {
+                  open: changingTokens,
+                  onClick: () => setChangingTokens(!changingTokens),
+                })}
           />
         )}
         {sidePile && (
@@ -194,6 +200,7 @@ export function PhoneTable({
   onNextCard,
   onChangeLife,
   onChangeNemesisTokens,
+  onOpenSideBoard,
   onLoseSideCardTokens,
   onOpenSidePile,
   onSufferEmptySidePile,
@@ -266,6 +273,7 @@ export function PhoneTable({
             onExpand={() => setOpenedSeat(null)}
             onChangeLife={onChangeLife}
             onChangeNemesisTokens={onChangeNemesisTokens}
+            onOpenSideBoard={onOpenSideBoard}
             onLoseSideCardTokens={onLoseSideCardTokens}
             onOpenSidePile={onOpenSidePile}
             onSufferEmptySidePile={onSufferEmptySidePile}

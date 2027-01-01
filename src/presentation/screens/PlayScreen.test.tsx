@@ -11,6 +11,7 @@ import {
   basicNemesisCards,
   card,
   fullCardPool,
+  huskTrack,
   lifelessNemesis,
   nemesis as testNemesis,
   nemesisCard,
@@ -601,6 +602,86 @@ describe('PlayScreen', () => {
         expect(screen.queryByRole('button', { name: /nemesis tokens/i })).not.toBeInTheDocument();
       },
     );
+  });
+
+  describe('side board', () => {
+    const catalog = testCatalog({
+      nemeses: [
+        {
+          ...testNemesis('queen', 3),
+          token: { name: { en: 'Husks' }, symbol: 'husk', start: 5, max: 15 },
+          sideBoard: huskTrack,
+        },
+      ],
+    });
+    const board = () => within(screen.getByRole('dialog', { name: 'Husk Track' }));
+    const current = () =>
+      within(
+        board()
+          .getAllByRole('listitem')
+          .find((line) => line.getAttribute('aria-current')) as HTMLElement,
+      );
+    const open = (wide: boolean) => click(wide ? 'Husk Track' : /^Husks: \d+$/);
+
+    it.each([{ wide: false }, { wide: true }])(
+      'highlights one line, and does what it says (wide screen: $wide)',
+      async ({ wide }) => {
+        await startGame({ catalog, wide });
+        await open(wide);
+        expect(
+          board()
+            .getAllByRole('heading', { level: 3 })
+            .map((h) => h.textContent),
+        ).toEqual(['0–3 husks', '4–6 husks', '7–10 husks', '11–12 husks', '13+ husks']);
+        expect(current().getByText('Discard a spell. Place two husks.')).toBeInTheDocument();
+
+        await click('Place 2 husks');
+        expect(battle().nemesisTokens).toBe(7);
+        expect(board().getAllByText('Husks: 2 added')).not.toHaveLength(0);
+        expect(screen.queryByRole('button', { name: 'Place 2 husks' })).not.toBeInTheDocument();
+
+        // Some cards use the board twice: it stays open, on its new line.
+        expect(current().getByRole('heading')).toHaveTextContent('7–10 husks');
+        await click('Gravehold suffers 5 damage');
+        expect(battle().graveholdLife).toBe(25);
+        expect(battle().nemesisTokens).toBe(7);
+
+        await click('Close');
+        await click('Undo: Gravehold suffers 5 damage');
+        await click('Undo: Husks: 2 added');
+        expect(battle().nemesisTokens).toBe(5);
+        expect(battle().graveholdLife).toBe(30);
+      },
+    );
+
+    it('changes the tokens one by one in the window, the only place to do it on a phone', async () => {
+      await startGame({ catalog });
+      expect(screen.queryByRole('button', { name: 'Husks: add 1' })).not.toBeInTheDocument();
+      await open(false);
+      await userEvent.dblClick(board().getByRole('button', { name: 'Husks: remove 1' }));
+      expect(battle().nemesisTokens).toBe(3);
+      expect(current().getByRole('heading')).toHaveTextContent('0–3 husks');
+      await click('Place 4 husks');
+      await userEvent.click(board().getByRole('button', { name: 'Husks: add 1' }));
+      expect(battle().nemesisTokens).toBe(8);
+      // What was resolved before is no longer said.
+      expect(board().queryByText(/added$/)).not.toBeInTheDocument();
+    });
+
+    it('keeps − and + on the page of a wide screen', async () => {
+      await startGame({ catalog, wide: true });
+      await click('Husks: add 1');
+      expect(battle().nemesisTokens).toBe(6);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('has nothing to do on the line where the players lose', async () => {
+      await startGame({ catalog });
+      act(() => useGameStore.getState().setBattle({ ...battle(), nemesisTokens: 13 }));
+      await open(false);
+      expect(current().getByText('The players lose.')).toBeInTheDocument();
+      expect(current().queryByRole('button')).not.toBeInTheDocument();
+    });
   });
 
   describe('side deck', () => {

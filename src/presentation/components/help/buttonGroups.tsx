@@ -31,6 +31,7 @@ import { CostBadge } from '../CostBadge';
 import type { CardPlace } from '../placeLooks';
 import { BreachRing } from '../play/BreachRing';
 import { NEMESIS_TOKEN_LOOKS } from '../play/nemesisTokenLooks';
+import { SideBoardPicture } from '../play/SideBoardPicture';
 import { SIDE_PILE_LOOK } from '../play/sidePileLooks';
 
 export type Device = 'phone' | 'tablet' | 'computer';
@@ -210,6 +211,17 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         ),
         look: `border ${NEMESIS_TOKEN_LOOKS.nemesisToken}`,
         on: PHONE,
+      },
+      {
+        text: 'sideBoard',
+        icon: (
+          <SideBoardPicture
+            lines={[{ upTo: 3 }, { upTo: 6 }, { upTo: 8, defeat: true }]}
+            tokens={5}
+          />
+        ),
+        look: `border ${NEMESIS_TOKEN_LOOKS.husk}`,
+        on: WIDE,
       },
       {
         text: 'sidePile',

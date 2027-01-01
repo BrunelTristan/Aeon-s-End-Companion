@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { huskTrack } from '../../test/catalogFixtures';
 import { parseCatalog } from './catalogSchema';
 
 const validFile = () => ({
@@ -339,6 +340,21 @@ describe('parseCatalog', () => {
     expect(() => parseCatalog(withNemesis({ sidePile: { type: 'corruption' } }))).toThrow(
       /emptyDamage/,
     );
+  });
+
+  it('requires a side board whose lines cover every token of the nemesis, in order', () => {
+    const token = { start: 2, max: 15 };
+    const withBoard =
+      (sideBoard: object, tokens: object = token) =>
+      () =>
+        parseCatalog(withNemesis({ sideBoard: { ...huskTrack, ...sideBoard }, token: tokens }));
+    const [first, second] = huskTrack.lines;
+    expect(withBoard({})).not.toThrow();
+    expect(withBoard({}, { start: 2 })).toThrow(/one space for each token/);
+    expect(withBoard({}, { start: 2, max: 12 })).toThrow(/one space for each token/);
+    expect(withBoard({ lines: [second, first] }, { start: 2, max: 3 })).toThrow(/fewest tokens/);
+    expect(withBoard({ range: { en: 'husks' } })).toThrow(/where the range goes/);
+    expect(withBoard({ lines: [{ ...first, upTo: 15, effect: { tokens: 4 } }] })).toThrow(/effect/);
   });
 
   it('requires the whole rule of an extra pile', () => {

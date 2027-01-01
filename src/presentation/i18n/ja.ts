@@ -106,6 +106,7 @@ export const ja: Messages = {
       prepOverTwo: '2つの破孔にセット',
       power: '能力を起動',
       nemesisTokens: 'トークン',
+      sideBoard: '追加ボード',
       sidePile: '堕落カードを渡す',
       shield: 'シールド',
       resolved: 'このターンに処理済み',

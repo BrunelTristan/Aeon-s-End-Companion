@@ -24,6 +24,7 @@ import { MoveNemesisCard } from '@application/battle/MoveNemesisCard';
 import { PutNemesisCardOnDeck } from '@application/battle/PutNemesisCardOnDeck';
 import { RefillHand } from '@application/battle/RefillHand';
 import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
+import { ResolveSideBoard } from '@application/battle/ResolveSideBoard';
 import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
 import { StartGame } from '@application/battle/StartGame';
@@ -94,6 +95,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     changeLife: new ChangeLife(),
     changeMarketPile: new ChangeMarketPile(),
     changeNemesisTokens: new ChangeNemesisTokens(),
+    resolveSideBoard: new ResolveSideBoard(),
     loseSideCardTokens: new LoseSideCardTokens(),
     changeCharges: new ChangeCharges(),
     activatePower: new ActivatePower(),

@@ -17,14 +17,16 @@ export interface ShownNemesisToken {
   label: string;
 }
 
-/** The token of the nemesis, with its own name or the generic one. Null if it collects none. */
+/** The token of the nemesis, with its own name or the generic one. Null if it collects none, or without a game. */
 export function useNemesisToken(
-  { token }: Nemesis,
-  { nemesisTokens, nemesisTokenLimits, nemesisCards }: Battle,
+  nemesis: Nemesis | undefined,
+  battle: Battle | null,
 ): ShownNemesisToken | null {
   const t = useMessages();
   const localize = useLocalize();
-  if (!token || nemesisTokens === null) return null;
+  const { token } = nemesis ?? {};
+  if (!token || !battle || battle.nemesisTokens === null) return null;
+  const { nemesisTokens, nemesisTokenLimits, nemesisCards } = battle;
   const name = token.name ? localize(token.name) : t.play.nemesisTokens;
   const life = nemesisCards && tokenLife(nemesisCards);
   return {

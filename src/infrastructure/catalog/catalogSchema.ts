@@ -156,6 +156,39 @@ const mageCardSchema = z
 
 const tokenCount = z.int().min(0);
 
+const sideBoardSchema = z
+  .strictObject({
+    name: localizedText,
+    rule: localizedText,
+    range: localizedText,
+    lines: z
+      .array(
+        z.strictObject({
+          upTo: z.int().min(0),
+          text: localizedText,
+          effect: z
+            .union([
+              z.strictObject({
+                tokens: z.int().refine((change) => change !== 0),
+                label: localizedText,
+              }),
+              z.strictObject({ graveholdDamage: z.int().positive() }),
+            ])
+            .optional(),
+          defeat: z.literal(true).optional(),
+        }),
+      )
+      .min(1),
+  })
+  .refine(({ range }) => Object.values(range).every((text) => text?.includes('{range}') ?? true), {
+    message: 'The name of a range says where the range goes',
+    path: ['range'],
+  })
+  .refine(({ lines }) => lines.every(({ upTo }, index) => upTo > (lines[index - 1]?.upTo ?? -1)), {
+    message: 'Lines go from the fewest tokens to the most',
+    path: ['lines'],
+  });
+
 const nemesisSchema = z
   .strictObject({
     id,
@@ -183,6 +216,7 @@ const nemesisSchema = z
         { message: 'A nemesis starts with a number of tokens within its limits', path: ['start'] },
       )
       .optional(),
+    sideBoard: sideBoardSchema.optional(),
     sideDeck: z
       .strictObject({
         type: z.enum(SIDE_DECK_TYPES),
@@ -204,6 +238,10 @@ const nemesisSchema = z
   .refine(({ token, sideDeck }) => !sideDeck || token, {
     message: 'A nemesis with a side deck collects tokens',
     path: ['sideDeck'],
+  })
+  .refine(({ token, sideBoard }) => !sideBoard || token?.max === sideBoard.lines.at(-1)?.upTo, {
+    message: 'A side board has one space for each token that its nemesis can have',
+    path: ['sideBoard'],
   });
 
 const nemesisCardSchema = z

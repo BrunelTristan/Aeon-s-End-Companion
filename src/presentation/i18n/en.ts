@@ -119,6 +119,7 @@ export const en = {
       prepOverTwo: 'Prep over two breaches',
       power: 'Activate the ability',
       nemesisTokens: 'Tokens',
+      sideBoard: 'Side board',
       sidePile: 'Give corruptions',
       shield: 'Shields',
       resolved: 'Resolved this turn',

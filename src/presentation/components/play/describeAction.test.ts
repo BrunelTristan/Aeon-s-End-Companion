@@ -22,12 +22,20 @@ import {
 } from '@domain/battle/Battle';
 import type { BattleAction } from '@domain/battle/BattleAction';
 import type { BreachAction } from '@domain/battle/Breach';
+import { resolveSideBoard } from '@domain/battle/SideBoard';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { GameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
 import type { TurnOrder } from '@domain/turn-order/TurnOrder';
 import { en } from '@presentation/i18n/en';
-import { card, constantRandom, mage, nemesis, nemesisCard } from '../../../test/catalogFixtures';
+import {
+  card,
+  constantRandom,
+  huskTrack,
+  mage,
+  nemesis,
+  nemesisCard,
+} from '../../../test/catalogFixtures';
 import { describeAction } from './describeAction';
 
 const random = constantRandom(0);
@@ -52,9 +60,14 @@ const nemesisTurn = drawBattleTurn(start, random);
 /** The minion is in play, and a player has the turn. */
 const later = drawBattleTurn(nemesisTurn, random);
 
-const say = (action: BattleAction, change: (battle: Battle) => Battle, before = start) =>
+const say = (
+  action: BattleAction,
+  change: (battle: Battle) => Battle,
+  before = start,
+  of = setup,
+) =>
   describeAction({ action, before }, change(before), {
-    setup,
+    setup: of,
     t: en,
     localize: (text) => text.en,
     findCard: (id) => cards.find((found) => found.id === id),
@@ -113,6 +126,25 @@ describe('describeAction', () => {
     const text = 'Fury: 3 removed';
     expect(say({ kind: 'count', counter: { of: 'nemesisTokens' } }, fewer)).toBe(text);
     expect(say({ kind: 'loseSideCardTokens' }, fewer)).toBe(text);
+  });
+
+  it.each([
+    [5, 'Husks: 2 added'],
+    [8, 'Gravehold suffers 5 damage'],
+    [11, 'Husks: 1 removed'],
+  ])('says what a line of the side board did (%i husks)', (nemesisTokens, text) => {
+    const queen: GameSetup = {
+      ...setup,
+      nemesis: {
+        ...nemesis('Queen', 3),
+        token: { name: { en: 'Husks' }, start: 2, max: 15 },
+        sideBoard: huskTrack,
+      },
+    };
+    const resolve = (battle: Battle) => resolveSideBoard(battle, huskTrack);
+    expect(say({ kind: 'resolveSideBoard' }, resolve, { ...start, nemesisTokens }, queen)).toBe(
+      text,
+    );
   });
 
   it.each<[CardCounter, number, string]>([

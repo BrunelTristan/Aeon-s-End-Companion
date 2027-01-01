@@ -18,6 +18,7 @@ export type BattleCounter =
 export type BattleAction =
   | { readonly kind: 'count'; readonly counter: BattleCounter }
   | { readonly kind: 'loseSideCardTokens' }
+  | { readonly kind: 'resolveSideBoard' }
   | { readonly kind: 'activatePower'; readonly seat: number }
   | {
       readonly kind: 'changeBreach';

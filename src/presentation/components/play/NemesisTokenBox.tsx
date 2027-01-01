@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { NemesisTokenIcon } from '../icons';
 import { CounterBox } from './CounterBox';
 import { TokenLifeBadge } from './TokenLifeBadge';
@@ -5,6 +6,8 @@ import type { ShownNemesisToken } from './useNemesisToken';
 
 interface NemesisTokenBoxProps {
   token: ShownNemesisToken;
+  /** Shown before the box instead of their name; null for nothing. */
+  before?: ReactNode;
   onChange: (change: number) => void;
   /** Size of the box. */
   className: string;
@@ -15,14 +18,17 @@ interface NemesisTokenBoxProps {
 /** The tokens of the nemesis: their name, then a box to change them like a life total. */
 export function NemesisTokenBox({
   token: { name, look, count, limits, life, label },
+  before = (
+    <span aria-hidden="true" className="text-sm leading-tight font-semibold text-rose-200">
+      {name}
+    </span>
+  ),
   onChange,
   ...size
 }: NemesisTokenBoxProps) {
   return (
     <>
-      <span aria-hidden="true" className="text-sm leading-tight font-semibold text-rose-200">
-        {name}
-      </span>
+      {before}
       <CounterBox
         {...size}
         look={look}

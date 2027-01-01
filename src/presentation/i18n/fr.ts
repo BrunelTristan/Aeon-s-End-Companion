@@ -105,6 +105,7 @@ export const fr: Messages = {
       prepOverTwo: 'Préparer sur deux brèches',
       power: 'Activer la capacité',
       nemesisTokens: 'Jetons',
+      sideBoard: 'Plateau annexe',
       sidePile: 'Donner des corruptions',
       shield: 'Boucliers',
       resolved: 'Résolue ce tour-ci',

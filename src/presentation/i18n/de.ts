@@ -109,6 +109,7 @@ export const de: Messages = {
       prepOverTwo: 'An zwei Risse binden',
       power: 'Fähigkeit einsetzen',
       nemesisTokens: 'Marker',
+      sideBoard: 'Zusatztableau',
       sidePile: 'Verderbnis geben',
       shield: 'Schilde',
       resolved: 'In diesem Zug abgehandelt',

@@ -11,6 +11,7 @@ import { NemesisCardSheet } from '@presentation/components/play/NemesisCardSheet
 import { NemesisPileSheet } from '@presentation/components/play/NemesisPileSheet';
 import { PhoneTable } from '@presentation/components/play/PhoneTable';
 import { PowerSheet } from '@presentation/components/play/PowerSheet';
+import { SideBoardSheet } from '@presentation/components/play/SideBoardSheet';
 import { SidePileSheet } from '@presentation/components/play/SidePileSheet';
 import { describeAction } from '@presentation/components/play/describeAction';
 import { countedPiles, seatedMages, turnMessage } from '@presentation/components/play/tableProps';
@@ -19,6 +20,7 @@ import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
 import { useFindPlayerCard } from '@presentation/components/play/useFindPlayerCard';
+import { useNemesisToken } from '@presentation/components/play/useNemesisToken';
 import { useShownBattle } from '@presentation/components/play/useShownBattle';
 import { WideTable } from '@presentation/components/play/WideTable';
 import { format } from '@presentation/i18n/format';
@@ -41,6 +43,7 @@ export function PlayScreen() {
   const pastAction = useGameStore((state) => state.pastActions.at(-1));
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
+  const [sideBoardOpen, setSideBoardOpen] = useState(false);
   const [sidePileOpen, setSidePileOpen] = useState(false);
   const [marketOpen, setMarketOpen] = useState(false);
   const [marketCard, setMarketCard] = useState<number | null>(null);
@@ -63,6 +66,7 @@ export function PlayScreen() {
   const findCard = useFindNemesisCard();
   const findPlayerCard = useFindPlayerCard();
   const localize = useLocalize();
+  const token = useNemesisToken(setup?.nemesis, battle);
   const openCard = cards.find(({ card }) => card.id === openCardId);
   const openPower = openPowerSeat === null ? undefined : setup?.mages[openPowerSeat];
   // A phone opens the whole market; a wide screen already shows it, and opens one card.
@@ -151,6 +155,7 @@ export function PlayScreen() {
         }}
         onChangeLife={actions.changeLife}
         onChangeNemesisTokens={actions.changeNemesisTokens}
+        onOpenSideBoard={() => setSideBoardOpen(true)}
         onLoseSideCardTokens={actions.loseSideCardTokens}
         onOpenSidePile={() => setSidePileOpen(true)}
         onSufferEmptySidePile={actions.sufferEmptySidePile}
@@ -207,6 +212,16 @@ export function PlayScreen() {
           onPutOnDeck={actions.putOnDeck}
           onDiscardCard={actions.discardCard}
           onClose={() => setPileOpen(false)}
+        />
+      )}
+      {sideBoardOpen && setup.nemesis.sideBoard && token && (
+        <SideBoardSheet
+          board={setup.nemesis.sideBoard}
+          token={token}
+          lastAction={lastAction}
+          onChangeTokens={actions.changeNemesisTokens}
+          onResolve={actions.resolveSideBoard}
+          onClose={() => setSideBoardOpen(false)}
         />
       )}
       {sidePileOpen && battle.sidePile && (

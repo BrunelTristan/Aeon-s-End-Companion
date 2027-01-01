@@ -3,6 +3,7 @@ import { countOf, type BattleCounter } from '@domain/battle/BattleAction';
 import type { PastAction } from '@domain/battle/BattleHistory';
 import { movedCard } from '@domain/battle/MageCards';
 import { currentCard } from '@domain/battle/NemesisPlay';
+import { currentLine } from '@domain/battle/SideBoard';
 import type { PlayerCard } from '@domain/catalog/PlayerCard';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
@@ -82,6 +83,13 @@ export function describeAction(
       return counted(action.counter);
     case 'loseSideCardTokens':
       return counted({ of: 'nemesisTokens' });
+    case 'resolveSideBoard': {
+      const { sideBoard: board } = setup.nemesis;
+      const effect = board?.lines[currentLine(board.lines, before.nemesisTokens ?? 0)]?.effect;
+      return effect && 'graveholdDamage' in effect
+        ? format(t.play.graveholdSuffers, { n: effect.graveholdDamage })
+        : counted({ of: 'nemesisTokens' });
+    }
     case 'activatePower': {
       const power = setup.mages[action.seat]?.abilityName;
       return format(words.activatePower, {

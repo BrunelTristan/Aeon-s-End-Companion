@@ -12785,6 +12785,115 @@
         "symbol": "husk",
         "start": 2,
         "max": 15
+      },
+      "sideBoard": {
+        "name": {
+          "en": "Husk Track",
+          "fr": "Piste des Bogues",
+          "de": "Hüllen-Leiste",
+          "pl": "Tor Skorup",
+          "ja": "殻の子トラック"
+        },
+        "rule": {
+          "en": "When Carapace Queen Swarms, resolve the highlighted line.",
+          "fr": "Lorsque Reine Carapace Essaime, résolvez la ligne en surbrillance.",
+          "de": "Wenn die Carapax-Königin schwärmt, führt die hervorgehobene Zeile aus.",
+          "pl": "Kiedy Królowa Roju przywołuje Rój, rozpatrz podświetlony wiersz.",
+          "ja": "甲殻の女王が群舞を行うとき、強調表示された行を解決する。"
+        },
+        "range": {
+          "en": "{range} husks",
+          "fr": "{range} bogues",
+          "de": "{range} Hüllen",
+          "pl": "Skorupy: {range}",
+          "ja": "殻の子{range}個"
+        },
+        "lines": [
+          {
+            "upTo": 3,
+            "text": {
+              "en": "Place four husks into play.",
+              "fr": "Placez quatre bogues en jeu.",
+              "de": "Bringt 4 Hüllen ins Spiel.",
+              "pl": "Umieść w grze cztery Skorupy.",
+              "ja": "殻の子トークン4個をプレイに出す。"
+            },
+            "effect": {
+              "tokens": 4,
+              "label": {
+                "en": "Place 4 husks",
+                "fr": "Placer 4 bogues",
+                "de": "4 Hüllen ins Spiel",
+                "pl": "Umieść 4 Skorupy",
+                "ja": "殻の子を4個置く"
+              }
+            }
+          },
+          {
+            "upTo": 6,
+            "text": {
+              "en": "Any player discards a prepped spell. Place two husks into play.",
+              "fr": "Un joueur défausse un sort préparé. Placez deux bogues en jeu.",
+              "de": "Wählt 1 Spieler, der 1 gebundenen Zauber abwirft. Bringt 2 Hüllen ins Spiel.",
+              "pl": "Dowolny gracz odrzuca przygotowane Zaklęcie. Umieść w grze dwie Skorupy.",
+              "ja": "プレイヤー1人は自分のセット中の呪文1枚を捨てる。殻の子トークン2個をプレイに出す。"
+            },
+            "effect": {
+              "tokens": 2,
+              "label": {
+                "en": "Place 2 husks",
+                "fr": "Placer 2 bogues",
+                "de": "2 Hüllen ins Spiel",
+                "pl": "Umieść 2 Skorupy",
+                "ja": "殻の子を2個置く"
+              }
+            }
+          },
+          {
+            "upTo": 10,
+            "text": {
+              "en": "Gravehold suffers 5 damage.",
+              "fr": "Gravehold subit 5 dégâts.",
+              "de": "Die Feste erleidet 5 Schaden.",
+              "pl": "Gravehold otrzymuje 5 obrażeń.",
+              "ja": "グレイヴホールドは5ダメージを受ける。"
+            },
+            "effect": {
+              "graveholdDamage": 5
+            }
+          },
+          {
+            "upTo": 12,
+            "text": {
+              "en": "The player with the lowest life suffers 3 damage. Discard a husk.",
+              "fr": "Le joueur ayant le moins de vie subit 3 dégâts. Défaussez une bogue.",
+              "de": "Der Spieler mit dem geringsten übrigen Leben erleidet 3 Schaden. Werft 1 Hülle ab.",
+              "pl": "Gracz z najmniejszą liczbą punktów życia otrzymuje 3 obrażenia. Odrzuć jedną Skorupę.",
+              "ja": "体力が最も少ないプレイヤー1人は3ダメージを受ける。殻の子トークン1個を捨てる。"
+            },
+            "effect": {
+              "tokens": -1,
+              "label": {
+                "en": "Discard 1 husk",
+                "fr": "Défausser 1 bogue",
+                "de": "1 Hülle abwerfen",
+                "pl": "Odrzuć 1 Skorupę",
+                "ja": "殻の子を1個捨てる"
+              }
+            }
+          },
+          {
+            "upTo": 15,
+            "text": {
+              "en": "The players lose.",
+              "fr": "Les joueurs perdent la partie.",
+              "de": "Die Spieler haben verloren.",
+              "pl": "Gracze przegrywają.",
+              "ja": "プレイヤーはゲームに敗北する。"
+            },
+            "defeat": true
+          }
+        ]
       }
     },
     {

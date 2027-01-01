@@ -21,6 +21,7 @@ import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
 import { PlayerNumber } from './PlayerNumber';
 import { PowerButton } from './PowerButton';
+import { SideBoardButton } from './SideBoardButton';
 import { SidePileButton } from './SidePileButton';
 import { countedPiles, seatedMages, turnMessage, type TableProps } from './tableProps';
 import { TurnButton } from './TurnButton';
@@ -41,6 +42,7 @@ export function WideTable({
   onNextCard,
   onChangeLife,
   onChangeNemesisTokens,
+  onOpenSideBoard,
   onLoseSideCardTokens,
   onOpenSidePile,
   onSufferEmptySidePile,
@@ -141,6 +143,15 @@ export function WideTable({
                 <div className="flex shrink-0 items-center gap-3">
                   <NemesisTokenBox
                     token={token}
+                    {...(setup.nemesis.sideBoard && {
+                      before: (
+                        <SideBoardButton
+                          board={setup.nemesis.sideBoard}
+                          token={token}
+                          onOpen={onOpenSideBoard}
+                        />
+                      ),
+                    })}
                     onChange={onChangeNemesisTokens}
                     className="h-15 w-37.5 shrink-0 min-[1100px]:w-42.5"
                     numberSize="text-4xl"

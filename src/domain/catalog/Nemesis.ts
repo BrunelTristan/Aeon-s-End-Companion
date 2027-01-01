@@ -70,6 +70,41 @@ export interface ExtraPileRule {
   readonly emptyDamage: number;
 }
 
+/** What the app does for the players when they resolve a line of a side board. */
+export type SideBoardEffect =
+  | {
+      /** Tokens that the nemesis gains, or loses when negative. */
+      readonly tokens: number;
+      /** What the button says, such as "Place 4 husks". */
+      readonly label: LocalizedText;
+    }
+  | { readonly graveholdDamage: number };
+
+/** A line of a side board, for some numbers of tokens: from the line before it to its own limit. */
+export interface SideBoardLine {
+  /** The most tokens that the line is for, which is also its last space. */
+  readonly upTo: number;
+  readonly text: LocalizedText;
+  /** The part of the text that the app can do. The players do the rest themselves. */
+  readonly effect?: SideBoardEffect | undefined;
+  /** The players lose the game. */
+  readonly defeat?: boolean | undefined;
+}
+
+/**
+ * A second board that holds the tokens of a nemesis, and says what to resolve depending on how many
+ * there are. Example: the Husk Track, when Carapace Queen Swarms.
+ */
+export interface SideBoard {
+  readonly name: LocalizedText;
+  /** When to resolve a line. */
+  readonly rule: LocalizedText;
+  /** How to name the tokens of a line: "{range} husks". */
+  readonly range: LocalizedText;
+  /** From the fewest tokens to the most. */
+  readonly lines: readonly SideBoardLine[];
+}
+
 /**
  * What is printed on the board of a nemesis, in the markup of `SupplyCard.text`; a line that starts
  * with `• ` is an item of a list.
@@ -94,6 +129,8 @@ export interface Nemesis {
   readonly board: NemesisBoard;
   /** Missing for the many nemeses that collect no token. */
   readonly token?: NemesisToken | undefined;
+  /** Missing for a nemesis whose tokens have no board of their own. */
+  readonly sideBoard?: SideBoard | undefined;
   /** Missing for a nemesis that draws no side card during its turn. */
   readonly sideDeck?: SideDeckRule | undefined;
   /** Missing for a nemesis that gives no side card to the players. */

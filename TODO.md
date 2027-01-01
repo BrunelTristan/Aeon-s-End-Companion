@@ -137,6 +137,7 @@ Everything is built and must work in **English** first. The **French translation
   - [x] Token rules: Magus of Cloaks keeps 2 to 8 tokens, Carapace Queen has at most 15 husks
   - [ ] Tokens that are not a simple count: Deathmind's Bridge tokens, The Terror in Brass's Armor Chart
   - [x] Side deck drawn during the nemesis turn (`SideDeck.ts`), used by Rageborne's strike deck: each strike is a step of the nemesis turn, with a button to remove 3 Fury; one more at the end of the turn from 4 Fury
+  - [x] Board that holds the tokens of a nemesis (`SideBoard.ts`), used by Carapace Queen's Husk Track: what to resolve when it Swarms, with a button on the current line, opened from the tokens on a phone and from a small picture of the board on wide screens
   - [x] Side cards that the players gain (`SidePile.ts`), used by Crooked Mask's corruptions: given to any mage from the tile beside the nemesis, on top of the deck, shuffled in or in hand
   - [x] Pile that the nemesis adds to the market (`ExtraPile.ts`), used by Prince of Gluttons' devoured pile: a tenth pile with all its cards to read, filled from the market, whose last card the mages can gain
   - [x] Aeon's End box: husks with 2 life each (Foul Multitudes): a badge on their number while the card is in play; the players remember the damage of the turn

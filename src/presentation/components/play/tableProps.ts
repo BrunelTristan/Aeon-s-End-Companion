@@ -145,6 +145,8 @@ export interface TableProps
   onNextCard: () => void;
   onChangeLife: (target: LifeTarget, change: number) => void;
   onChangeNemesisTokens: (change: number) => void;
+  /** Shows the board that holds the tokens of the nemesis. */
+  onOpenSideBoard: () => void;
   /** Removes the tokens that the current side card costs the nemesis. */
   onLoseSideCardTokens: () => void;
   /** What the last action was; null when no action is left to undo. */

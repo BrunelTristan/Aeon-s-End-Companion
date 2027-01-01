@@ -1,7 +1,7 @@
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { Expansion } from '@domain/catalog/Expansion';
 import type { Mage } from '@domain/catalog/Mage';
-import type { Nemesis } from '@domain/catalog/Nemesis';
+import type { Nemesis, SideBoard } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { CardType, SupplyCard } from '@domain/catalog/SupplyCard';
 import { findReadyMadeMarket } from '@domain/market/readyMadeMarkets';
@@ -56,6 +56,32 @@ export const nemesis = (id: string, difficulty: number, expansionId = 'aeons-end
   health: 70,
   board: nemesisBoard(id),
 });
+
+/** The side board of Carapace Queen, with short texts. */
+export const huskTrack: SideBoard = {
+  name: { en: 'Husk Track' },
+  rule: { en: 'Resolve the highlighted line.' },
+  range: { en: '{range} husks' },
+  lines: [
+    {
+      upTo: 3,
+      text: { en: 'Place four husks.' },
+      effect: { tokens: 4, label: { en: 'Place 4 husks' } },
+    },
+    {
+      upTo: 6,
+      text: { en: 'Discard a spell. Place two husks.' },
+      effect: { tokens: 2, label: { en: 'Place 2 husks' } },
+    },
+    { upTo: 10, text: { en: 'Gravehold suffers.' }, effect: { graveholdDamage: 5 } },
+    {
+      upTo: 12,
+      text: { en: 'Discard a husk.' },
+      effect: { tokens: -1, label: { en: 'Discard 1 husk' } },
+    },
+    { upTo: 15, text: { en: 'The players lose.' }, defeat: true },
+  ],
+};
 
 /** A nemesis without a life total. */
 export const lifelessNemesis = (id: string, difficulty: number): Nemesis => ({

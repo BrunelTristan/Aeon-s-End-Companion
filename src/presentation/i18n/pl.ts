@@ -112,6 +112,7 @@ export const pl: Messages = {
       nemesisTokens: 'Żetony',
       sideBoard: 'Dodatkowa plansza',
       sidePile: 'Daj Zepsucia',
+      extraPile: 'Pożryj karty',
       shield: 'Tarcze',
       resolved: 'Rozpatrzona w tej turze',
       redraw: 'Wylosuj coś innego',

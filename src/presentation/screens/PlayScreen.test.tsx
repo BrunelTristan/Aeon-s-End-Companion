@@ -991,6 +991,23 @@ describe('PlayScreen', () => {
       expect(battle()).toEqual(start);
     });
 
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('is filled from the tile beside the nemesis, on %s', async (_, wide) => {
+      await startWithPile({ wide });
+      const nemesis = within(screen.getByRole('region', { name: 'Nemesis' }));
+      await userEvent.click(
+        nemesis.getByRole('button', { name: 'Devour cards, Devoured pile: 3' }),
+      );
+      await devour(3);
+      expect(pile()[0]).toBe(marketCard(3).id);
+      await click(wide ? 'Done' : 'Close');
+      expect(
+        nemesis.getByRole('button', { name: 'Devour cards, Devoured pile: 4' }),
+      ).toBeInTheDocument();
+    });
+
     describe('with two gems of the same cost', () => {
       const costs = [2, 4, 4];
       const message = 'To start, devour one gem from each pile, the most expensive first';

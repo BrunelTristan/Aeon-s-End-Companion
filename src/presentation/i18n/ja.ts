@@ -108,6 +108,7 @@ export const ja: Messages = {
       nemesisTokens: 'トークン',
       sideBoard: '追加ボード',
       sidePile: '堕落カードを渡す',
+      extraPile: 'カードを喰らう',
       shield: 'シールド',
       resolved: 'このターンに処理済み',
       redraw: '抽選し直す',

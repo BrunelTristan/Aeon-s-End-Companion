@@ -13,6 +13,7 @@ import { BreachesAndHand } from './BreachesAndHand';
 import { ChargeBox } from './ChargeBox';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
+import { ExtraPileButton } from './ExtraPileButton';
 import { FillBand } from './FillBand';
 import { GainBand } from './GainBand';
 import { GraveholdTile } from './GraveholdTile';
@@ -88,7 +89,7 @@ export function WideTable({
   const token = useNemesisToken(setup.nemesis, battle);
   const sideDeck = useShownSideDeck(setup.nemesis, battle);
   const sidePile = useShownSidePile(battle);
-  const besideLife = token !== null || sidePile !== null;
+  const besideLife = token !== null || sidePile !== null || extraPile !== null;
   const piles = countedPiles(setup, battle);
 
   return (
@@ -128,7 +129,7 @@ export function WideTable({
           aria-label={t.prepare.nemesis}
           className={`flex min-h-20 shrink-0 flex-col justify-center gap-3 rounded-xl border bg-[#200618] px-5 py-2 ${currentTurn(turnOrder)?.kind === 'nemesis' ? 'border-rose-400 ring-1 ring-rose-400' : 'border-rose-900'}`}
         >
-          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens or side cards need more room. */}
+          {/* The deck goes on a line of its own until the screen is wide enough for both, even with a long name. Tokens, side cards or an extra pile need more room. */}
           <div
             className={`flex flex-wrap items-center gap-x-7 gap-y-2.5 ${besideLife ? 'min-[1280px]:flex-nowrap' : 'min-[1100px]:flex-nowrap'}`}
           >
@@ -170,6 +171,21 @@ export function WideTable({
                     pile={sidePile}
                     onOpenSidePile={onOpenSidePile}
                     onSufferEmptySidePile={onSufferEmptySidePile}
+                    className="h-15 min-w-22"
+                  />
+                </div>
+              )}
+              {extraPile && (
+                <div className="flex shrink-0 items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="text-sm leading-tight font-semibold text-rose-200"
+                  >
+                    {t.extraPile[extraPile.rule.type].short}
+                  </span>
+                  <ExtraPileButton
+                    pile={extraPile}
+                    onFill={onOpenFilling}
                     className="h-15 min-w-22"
                   />
                 </div>

@@ -8,6 +8,7 @@ import { NemesisNameButton } from '../NemesisNameButton';
 import { GraveholdTile } from './GraveholdTile';
 import { CounterBox } from './CounterBox';
 import { DiscardPileButton } from './DiscardPileButton';
+import { ExtraPileButton } from './ExtraPileButton';
 import { MarketStrip } from './MarketStrip';
 import { NemesisDeckBar } from './NemesisDeckBar';
 import { NemesisTokenBox } from './NemesisTokenBox';
@@ -70,10 +71,11 @@ function NemesisPanel({
   onDiscardTop,
   onReturnCard,
 }: NemesisPanelProps) {
-  const { nemesisLife: life, nemesisCards, turnOrder } = battle;
+  const { nemesisLife: life, nemesisCards, turnOrder, extraPile } = battle;
   const token = useNemesisToken(nemesis, battle);
   const sideDeck = useShownSideDeck(nemesis, battle);
   const sidePile = useShownSidePile(battle);
+  const besideLife = token !== null || sidePile !== null || extraPile !== null;
   const [changingTokens, setChangingTokens] = useState(false);
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
@@ -86,7 +88,7 @@ function NemesisPanel({
     </p>
   );
   // A reminder before the first turn and during those of the nemesis: the other turns need the room.
-  const reminds = open || (currentTurn(turnOrder) === null && !awaitsFirstCards(battle.extraPile));
+  const reminds = open || (currentTurn(turnOrder) === null && !awaitsFirstCards(extraPile));
   const ownDeck = !nemesisCards && reminds && (
     <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>
   );
@@ -100,7 +102,7 @@ function NemesisPanel({
         <div className="relative flex min-h-11 min-w-0 flex-1 flex-col justify-center">
           {large && turnLabel}
           <h2
-            className={`leading-tight font-bold text-rose-100 ${large && !token && !sidePile ? 'text-2xl' : 'text-[17px]'}`}
+            className={`leading-tight font-bold wrap-break-word hyphens-auto text-rose-100 [hyphenate-limit-chars:10] ${large && !besideLife ? 'text-2xl' : 'text-[17px]'}`}
           >
             {playing && reduced ? (
               <button
@@ -134,6 +136,9 @@ function NemesisPanel({
             onSufferEmptySidePile={onSufferEmptySidePile}
             className="h-13 min-w-13.5"
           />
+        )}
+        {extraPile && (
+          <ExtraPileButton pile={extraPile} onFill={onOpenFilling} className="h-13 min-w-13.5" />
         )}
         {life === null ? (
           <span className="shrink-0 text-sm font-semibold text-rose-200">
@@ -172,7 +177,7 @@ function NemesisPanel({
         <PhoneNemesisCards
           play={nemesisCards}
           sideDeck={sideDeck}
-          extraPile={battle.extraPile}
+          extraPile={extraPile}
           onOpenFilling={onOpenFilling}
           onLoseSideCardTokens={onLoseSideCardTokens}
           reduced={reduced}

@@ -111,6 +111,7 @@ export const de: Messages = {
       nemesisTokens: 'Marker',
       sideBoard: 'Zusatztableau',
       sidePile: 'Verderbnis geben',
+      extraPile: 'Karten verschlingen',
       shield: 'Schilde',
       resolved: 'In diesem Zug abgehandelt',
       redraw: 'Neu auslosen',

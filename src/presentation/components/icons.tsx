@@ -190,6 +190,13 @@ export const SidePileIcon = (props: SVGProps<SVGSVGElement>) => (
   </Icon>
 );
 
+/** The cards that a nemesis takes from the market: the fangs of an open mouth. */
+export const ExtraPileIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon fill="currentColor" stroke="none" {...props}>
+    <path d="M2 3C8 1 16 1 22 3c0 3.8-1 7-2.9 10-1.6-2-2.4-4-2.7-6.5L14.2 9 12 6.3 9.8 9 7.6 6.5C7.3 9 6.5 11 4.9 13 3 10 2 6.8 2 3zM3.5 21.3C9 23 15 23 20.5 21.3c0-2.8-.8-5.3-2.4-7.6-1.4 1.6-2.1 3.1-2.4 5L13.8 16.8 12 19 10.2 16.8 8.3 18.7C8 16.8 7.3 15.3 5.9 13.7 4.3 16 3.5 18.5 3.5 21.3z" />
+  </Icon>
+);
+
 /** Destroying a breach or a card. A placeholder, and the only place that draws the symbol. */
 export const DestroyIcon = (props: SVGProps<SVGSVGElement>) => (
   <Icon {...props}>

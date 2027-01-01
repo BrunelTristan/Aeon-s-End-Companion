@@ -13,6 +13,7 @@ import {
   DestroyIcon,
   DiceIcon,
   DiscardIcon,
+  ExtraPileIcon,
   EyeIcon,
   HandIcon,
   LinkIcon,
@@ -30,6 +31,7 @@ import {
 import { CostBadge } from '../CostBadge';
 import type { CardPlace } from '../placeLooks';
 import { BreachRing } from '../play/BreachRing';
+import { EXTRA_PILE_LOOK } from '../play/extraPileLooks';
 import { NEMESIS_TOKEN_LOOKS } from '../play/nemesisTokenLooks';
 import { SideBoardPicture } from '../play/SideBoardPicture';
 import { SIDE_PILE_LOOK } from '../play/sidePileLooks';
@@ -228,6 +230,11 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         icon: <SidePileIcon />,
         look: `border text-teal-300 ${SIDE_PILE_LOOK}`,
         needs: 'mageCards',
+      },
+      {
+        text: 'extraPile',
+        icon: <ExtraPileIcon className="text-rose-300" />,
+        look: `border ${EXTRA_PILE_LOOK}`,
       },
       { text: 'shield', icon: <ShieldIcon />, look: PLAIN, needs: 'nemesisCards' },
       {

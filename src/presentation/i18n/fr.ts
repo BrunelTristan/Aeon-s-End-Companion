@@ -107,6 +107,7 @@ export const fr: Messages = {
       nemesisTokens: 'Jetons',
       sideBoard: 'Plateau annexe',
       sidePile: 'Donner des corruptions',
+      extraPile: 'Dévorer des cartes',
       shield: 'Boucliers',
       resolved: 'Résolue ce tour-ci',
       redraw: 'Tirer autre chose',

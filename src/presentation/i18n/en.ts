@@ -121,6 +121,7 @@ export const en = {
       nemesisTokens: 'Tokens',
       sideBoard: 'Side board',
       sidePile: 'Give corruptions',
+      extraPile: 'Devour cards',
       shield: 'Shields',
       resolved: 'Resolved this turn',
       redraw: 'Draw another',

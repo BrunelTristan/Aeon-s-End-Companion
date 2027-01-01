@@ -56,6 +56,7 @@ export type BattleAction =
   | { readonly kind: 'lookAtDecks' }
   | { readonly kind: 'drawMageCard'; readonly seat: number }
   | { readonly kind: 'refillHand'; readonly seat: number }
+  | { readonly kind: 'shuffleMageDeck'; readonly seat: number }
   | { readonly kind: 'drawTurn' }
   | { readonly kind: 'choosePlayer'; readonly seat: number }
   | { readonly kind: 'showTurnCards'; readonly which: number | 'all' }

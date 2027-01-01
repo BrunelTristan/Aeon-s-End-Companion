@@ -264,5 +264,8 @@ describe('describeAction', () => {
     expect(say({ ...gain, place: 'hand' }, same)).toBe('Brama gains the Jade in hand');
     expect(say({ kind: 'drawMageCard', seat: 0 }, same)).toBe('Brama draws a card');
     expect(say({ kind: 'refillHand', seat: 1 }, same)).toBe('Xaxos refills their hand');
+    expect(say({ kind: 'shuffleMageDeck', seat: 0 }, same)).toBe(
+      'Brama shuffles their discard pile into their deck',
+    );
   });
 });

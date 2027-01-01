@@ -384,6 +384,7 @@ export const de: Messages = {
     noMageDiscard: 'Noch keine Karte abgeworfen',
     drawCard: 'Karte ziehen',
     refillHand: 'Zugende: auf {n} Karten nachziehen',
+    shuffleIntoDeck: 'In das Deck mischen',
     moveMageCard: {
       discard: 'Abwerfen',
       takeBack: 'Zurück auf die Hand',
@@ -522,6 +523,7 @@ export const de: Messages = {
     lookAtDecks: 'Ablagestapel umgedreht ({names})',
     drawMageCard: '{name} zieht eine Karte',
     refillHand: '{name} füllt die Hand auf',
+    shuffleMageDeck: '{name} mischt den Ablagestapel in das Deck',
     drawTurn: 'Gezogener Zug ({card})',
     choosePlayer: 'Jokerkarte: {name} ist am Zug',
     showTurnCard: 'Reihenfolgekarte aufgedeckt ({card})',

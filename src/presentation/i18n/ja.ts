@@ -379,6 +379,7 @@ export const ja: Messages = {
     noMageDiscard: '捨て札はまだありません',
     drawCard: 'カードを引く',
     refillHand: 'ターン終了：{n}枚まで引く',
+    shuffleIntoDeck: 'デッキに加えてシャッフル',
     moveMageCard: {
       discard: '捨てる',
       takeBack: '手札に戻す',
@@ -523,6 +524,7 @@ export const ja: Messages = {
     lookAtDecks: '捨て山を裏返してデッキにした（{names}）',
     drawMageCard: '{name}がカードを引く',
     refillHand: '{name}が手札を補充',
+    shuffleMageDeck: '{name}が捨て山をデッキに加えてシャッフル',
     drawTurn: '引いたターン（{card}）',
     choosePlayer: 'ワイルドカード：{name}の手番',
     showTurnCard: '見たターン順カード（{card}）',

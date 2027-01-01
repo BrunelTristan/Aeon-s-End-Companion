@@ -612,6 +612,10 @@ export const drawBattleMageCard = (battle: Battle, seat: number): Battle =>
 export const refillBattleHand = (battle: Battle, seat: number): Battle =>
   withMageCards(battle, seat, refillHand);
 
+/** Shuffles the discard pile of a mage into their deck. An empty one still shuffles the deck. */
+export const shuffleBattleMageDeck = (battle: Battle, seat: number, random: RandomSource): Battle =>
+  withMageCards(battle, seat, (cards) => shuffleDiscardedIn(cards, random));
+
 /** Focuses, opens or destroys a breach of a mage, which discards its spells. Breach I has the index 0. */
 export const changeMageBreach = (
   battle: Battle,

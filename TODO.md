@@ -171,6 +171,7 @@ Everything is built and must work in **English** first. The **French translation
   - [ ] Number of copies of the side cards (facets, Rips, …)
   - [x] Hand, deck and discard pile of each mage in the app, which Settings can turn off
   - [x] Destroy a card in hand, in the discard pile or in the deck, once shown
+  - [x] Shuffle the discard pile into the deck (Gather Darkness, Chaos Flail, …)
   - [x] Gain a card from the market, for any mage at any time: in the discard pile, on top of the deck or in hand
   - [x] Look at the top cards of the deck of a mage, then discard them or leave them; the top card of every deck at once (Sifter's Pearl, Time Rift)
   - [ ] Change the order of the cards looked at (Thought Totem), or prep one of them (Eternity Charm, Starfall)

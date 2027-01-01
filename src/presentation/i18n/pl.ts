@@ -385,6 +385,7 @@ export const pl: Messages = {
     noMageDiscard: 'Brak odrzuconych kart',
     drawCard: 'Dobierz kartę',
     refillHand: 'Koniec tury: dobierz do {n} kart',
+    shuffleIntoDeck: 'Wtasuj do talii',
     moveMageCard: {
       discard: 'Odrzuć',
       takeBack: 'Weź z powrotem na rękę',
@@ -525,6 +526,7 @@ export const pl: Messages = {
     lookAtDecks: 'Odwrócono stos kart odrzuconych ({names})',
     drawMageCard: '{name} dobiera kartę',
     refillHand: '{name} uzupełnia rękę',
+    shuffleMageDeck: '{name} wtasowuje stos kart odrzuconych do talii',
     drawTurn: 'Dobrana tura ({card})',
     choosePlayer: 'Karta Jokera: gra {name}',
     showTurnCard: 'Odkryta karta tury ({card})',

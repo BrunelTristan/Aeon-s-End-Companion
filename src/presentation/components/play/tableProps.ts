@@ -71,6 +71,8 @@ export interface MageCardActions {
   onDrawMageCard: (seat: number) => void;
   /** Draws up to a full hand. */
   onRefillHand: (seat: number) => void;
+  /** Shuffles the discard pile into the deck. */
+  onShuffleDeck: (seat: number) => void;
 }
 
 /** What the players can do with a market pile, given its place in the market. */

@@ -45,6 +45,7 @@ export function useBattleActions() {
     lookAtDecks,
     drawMageCard,
     refillHand,
+    shuffleMageDeck,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,
@@ -181,6 +182,8 @@ export function useBattleActions() {
         act({ kind: 'drawMageCard', seat }, (battle) => drawMageCard.execute(battle, seat)),
       refillHand: (seat: number) =>
         act({ kind: 'refillHand', seat }, (battle) => refillHand.execute(battle, seat)),
+      shuffleMageDeck: (seat: number) =>
+        act({ kind: 'shuffleMageDeck', seat }, (battle) => shuffleMageDeck.execute(battle, seat)),
       nextCard: () => act({ kind: 'nextCard' }, (battle) => resolveNemesisCard.execute(battle)),
       changeCard: (index: number, counter: CardCounter, change: number) =>
         count({ of: 'card', index, counter }, (battle) =>
@@ -234,6 +237,7 @@ export function useBattleActions() {
     lookAtDecks,
     drawMageCard,
     refillHand,
+    shuffleMageDeck,
     resolveNemesisCard,
     changeNemesisCard,
     discardNemesisCard,

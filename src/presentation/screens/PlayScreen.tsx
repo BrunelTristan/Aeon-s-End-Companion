@@ -293,6 +293,7 @@ export function PlayScreen() {
           onRevealDecks={revealDecks}
           onDrawMageCard={actions.drawMageCard}
           onRefillHand={actions.refillHand}
+          onShuffleDeck={actions.shuffleMageDeck}
           onClose={() => setOpenCards(null)}
         />
       )}

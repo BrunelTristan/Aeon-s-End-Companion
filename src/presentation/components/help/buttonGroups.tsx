@@ -154,7 +154,7 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         places: ['turnOrder', 'mages', 'nemesis'],
       },
       { text: 'bottom', icon: <PileBottomIcon />, places: ['turnOrder'] },
-      { text: 'shuffle', icon: <ShuffleIcon />, places: ['turnOrder'] },
+      { text: 'shuffle', icon: <ShuffleIcon />, places: ['turnOrder', 'mages'] },
       {
         text: 'move',
         icon: (

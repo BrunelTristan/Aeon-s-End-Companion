@@ -380,6 +380,7 @@ export const fr: Messages = {
     noMageDiscard: 'Aucune carte défaussée',
     drawCard: 'Piocher une carte',
     refillHand: "Fin du tour : piocher jusqu'à {n} cartes",
+    shuffleIntoDeck: 'Mélanger dans la pioche',
     moveMageCard: {
       discard: 'Défausser',
       takeBack: 'Reprendre en main',
@@ -524,6 +525,7 @@ export const fr: Messages = {
     lookAtDecks: 'Défausse retournée ({names})',
     drawMageCard: '{name} pioche une carte',
     refillHand: '{name} complète sa main',
+    shuffleMageDeck: '{name} mélange sa défausse dans sa pioche',
     drawTurn: 'Tour tiré ({card})',
     choosePlayer: 'Carte joker : {name} joue',
     showTurnCard: "Carte de l'ordre du tour vue ({card})",

@@ -11,6 +11,7 @@ import {
   prepSpell,
   readyNextCards,
   refillHand,
+  shuffleDiscardedIn,
   startMageCards,
   type MageCards,
 } from './MageCards';
@@ -152,6 +153,14 @@ describe('MageCards', () => {
     expect(twice.hand.at(-1)).toBe('Flare');
     expect(twice.deck).toEqual(['Opal', 'Ruby']);
     expect(twice.discarded).toEqual([]);
+  });
+
+  it('shuffles the discard pile and the deck together, and nothing else', () => {
+    // The lowest number always picks the first card left.
+    const shuffled = shuffleDiscardedIn(cards, { next: () => 0 });
+    expect(shuffled).toEqual({ ...cards, deck: expect.any(Array) as string[], discarded: [] });
+    expect(shuffled.deck).not.toEqual([...cards.deck, ...cards.discarded]);
+    expect(shuffled.deck.toSorted()).toEqual(['Flare', 'Jade', 'Opal', 'Ruby']);
   });
 
   it('refills the hand to 5 cards, and no further', () => {

@@ -27,6 +27,7 @@ import { ResolveNemesisCard } from '@application/battle/ResolveNemesisCard';
 import { ResolveSideBoard } from '@application/battle/ResolveSideBoard';
 import { ReturnNemesisCard } from '@application/battle/ReturnNemesisCard';
 import { ShowNemesisCard } from '@application/battle/ShowNemesisCard';
+import { ShuffleMageDeck } from '@application/battle/ShuffleMageDeck';
 import { StartGame } from '@application/battle/StartGame';
 import { SufferEmptySidePile } from '@application/battle/SufferEmptySidePile';
 import { PutOnExtraPile } from '@application/battle/PutOnExtraPile';
@@ -115,6 +116,7 @@ export function createUseCases(ports: Ports): AppDependencies {
     lookAtDecks: new LookAtDecks(),
     drawMageCard: new DrawMageCard(),
     refillHand: new RefillHand(),
+    shuffleMageDeck: new ShuffleMageDeck(random),
     resolveNemesisCard: new ResolveNemesisCard(random),
     changeNemesisCard: new ChangeNemesisCard(random),
     discardNemesisCard: new DiscardNemesisCard(random),

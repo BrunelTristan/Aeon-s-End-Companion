@@ -320,6 +320,15 @@ describe('battle use cases', () => {
     expect(full.mages[1]).toEqual(battle.mages[1]);
   });
 
+  it('shuffles the discard pile of one mage into their deck', async () => {
+    const { dependencies, battle } = await startedGame();
+    const discarded = dependencies.moveMageCard.execute(battle, 0, 'discard', 0);
+    const shuffled = dependencies.shuffleMageDeck.execute(discarded, 0);
+    expect(shuffled.mages[0]?.cards).toMatchObject({ deck: { length: 6 }, discarded: [] });
+    expect(shuffled.mages[0]?.cards.hand).toEqual(discarded.mages[0]?.cards.hand);
+    expect(shuffled.mages[1]).toEqual(battle.mages[1]);
+  });
+
   it('preps several spells to any breach, closed or not, and casts them one by one', async () => {
     const { dependencies, battle } = await startedGame();
     const { prepSpell, castSpell, changeBreach } = dependencies;

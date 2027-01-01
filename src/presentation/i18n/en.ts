@@ -408,6 +408,7 @@ export const en = {
     noMageDiscard: 'No card discarded yet',
     drawCard: 'Draw a card',
     refillHand: 'End of turn: draw up to {n} cards',
+    shuffleIntoDeck: 'Shuffle into the deck',
     moveMageCard: {
       discard: 'Discard',
       takeBack: 'Take back in hand',
@@ -551,6 +552,7 @@ export const en = {
     lookAtDecks: 'Discard pile turned over ({names})',
     drawMageCard: '{name} draws a card',
     refillHand: '{name} refills their hand',
+    shuffleMageDeck: '{name} shuffles their discard pile into their deck',
     drawTurn: 'Turn drawn ({card})',
     choosePlayer: 'Wild card: {name} plays',
     showTurnCard: 'Turn order card shown ({card})',

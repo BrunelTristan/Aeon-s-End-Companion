@@ -2226,6 +2226,37 @@ describe('PlayScreen', () => {
       expect(cardsOf(0).discarded).toEqual([]);
     });
 
+    describe('shuffled', () => {
+      const SHUFFLE = 'Shuffle into the deck: Discard pile';
+
+      it('shuffles the discard pile into the deck, hides its cards, and undoes it', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: ['Crystal', 'Crystal'], discarded: ['Spark', 'Crystal'] });
+        await userEvent.click(deckButtons()[0]!);
+        await click('Show this card: card 1');
+        await click(SHUFFLE);
+        expect(cardsOf(0)).toMatchObject({ deck: { length: 4 }, discarded: [] });
+        expect(cardsOf(0).deck).toContain('Spark');
+        // The card looked at may be anywhere now.
+        expect(section('Deck').queryByRole('button', { name: /^Discard/ })).toBeNull();
+        expect(section('Deck').getByText('Hidden')).toBeInTheDocument();
+
+        await userEvent.keyboard('{Escape}');
+        await click(/^Undo: .+ shuffles their discard pile into their deck$/);
+        expect(cardsOf(0)).toMatchObject({
+          deck: ['Crystal', 'Crystal'],
+          discarded: ['Spark', 'Crystal'],
+        });
+      });
+
+      it('cannot be used without any card in the deck nor in the discard pile', async () => {
+        await startGame({ wide: true });
+        setCards(0, { deck: [], discarded: [] });
+        await userEvent.click(deckButtons()[0]!);
+        expect(sheet().getByRole('button', { name: SHUFFLE })).toBeDisabled();
+      });
+    });
+
     describe('looked at in the deck', () => {
       const show = (n: number) => click(`Show this card: card ${String(n)}`);
       const inDeck = (name: string) => section('Deck').getByRole('button', { name });

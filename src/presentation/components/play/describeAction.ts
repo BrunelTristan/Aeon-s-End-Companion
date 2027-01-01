@@ -179,6 +179,8 @@ export function describeAction(
       return format(words.drawMageCard, { name: mage(action.seat) });
     case 'refillHand':
       return format(words.refillHand, { name: mage(action.seat) });
+    case 'shuffleMageDeck':
+      return format(words.shuffleMageDeck, { name: mage(action.seat) });
     case 'drawTurn':
       return turnCard(words.drawTurn, currentTurn(battle.turnOrder));
     case 'choosePlayer':

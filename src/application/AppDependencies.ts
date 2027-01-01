@@ -24,6 +24,7 @@ import type { ResolveNemesisCard } from './battle/ResolveNemesisCard';
 import type { ResolveSideBoard } from './battle/ResolveSideBoard';
 import type { ReturnNemesisCard } from './battle/ReturnNemesisCard';
 import type { ShowNemesisCard } from './battle/ShowNemesisCard';
+import type { ShuffleMageDeck } from './battle/ShuffleMageDeck';
 import type { StartGame } from './battle/StartGame';
 import type { SufferEmptySidePile } from './battle/SufferEmptySidePile';
 import type { PutOnExtraPile } from './battle/PutOnExtraPile';
@@ -98,6 +99,7 @@ export interface AppDependencies {
   readonly lookAtDecks: LookAtDecks;
   readonly drawMageCard: DrawMageCard;
   readonly refillHand: RefillHand;
+  readonly shuffleMageDeck: ShuffleMageDeck;
   readonly resolveNemesisCard: ResolveNemesisCard;
   readonly changeNemesisCard: ChangeNemesisCard;
   readonly discardNemesisCard: DiscardNemesisCard;

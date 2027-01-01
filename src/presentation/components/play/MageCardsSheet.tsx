@@ -14,7 +14,7 @@ import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { useWideScreen } from '@presentation/state/useWideScreen';
 import { IconButton } from '../IconButton';
-import { DestroyIcon, DiscardIcon, EyeIcon, HandIcon } from '../icons';
+import { DestroyIcon, DiscardIcon, EyeIcon, HandIcon, ShuffleIcon } from '../icons';
 import { PLACE_LOOKS } from '../placeLooks';
 import { Sheet } from '../Sheet';
 import { collapsePile } from './collapsePile';
@@ -62,6 +62,7 @@ export function MageCardsSheet({
   onRevealDecks,
   onDrawMageCard,
   onRefillHand,
+  onShuffleDeck,
   onClose,
 }: MageCardsSheetProps) {
   const t = useMessages();
@@ -87,6 +88,13 @@ export function MageCardsSheet({
     setDestroyingId(null);
     if (openKey?.startsWith('deck')) setOpenKey(null);
     action(seat);
+  };
+  /** Nobody knows the place of any card of the deck any more. */
+  const shuffleDeck = () => {
+    setLookedAt(0);
+    setDestroyingId(null);
+    if (!openKey?.startsWith('hand')) setOpenKey(null);
+    onShuffleDeck(seat);
   };
   /** The places of a pile change: another card would open instead. */
   const leave = (from: DestroyZone) => {
@@ -276,16 +284,28 @@ export function MageCardsSheet({
             <PileTitle
               count={cards.discarded.length}
               action={
-                !wide &&
-                hidden > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAll(!showAll)}
-                    className={TEXT_BUTTON}
-                  >
-                    {showAll ? t.play.showLess : format(t.play.showMore, { n: hidden })}
-                  </button>
-                )
+                <div className="flex items-center gap-2">
+                  {!wide && hidden > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAll(!showAll)}
+                      className={TEXT_BUTTON}
+                    >
+                      {showAll ? t.play.showLess : format(t.play.showMore, { n: hidden })}
+                    </button>
+                  )}
+                  <IconButton
+                    tooltip={t.play.shuffleIntoDeck}
+                    label={format(t.play.cardAction, {
+                      action: t.play.shuffleIntoDeck,
+                      card: t.play.discardPile,
+                    })}
+                    icon={<ShuffleIcon />}
+                    disabled={!canDraw(cards)}
+                    className={PLACE_LOOKS.mages}
+                    onClick={shuffleDeck}
+                  />
+                </div>
               }
             >
               {t.play.discardPile}

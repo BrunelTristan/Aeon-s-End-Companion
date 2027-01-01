@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { PLACE_COLORS, PLACE_LOOKS, type CardPlace } from '../placeLooks';
+import { PLACE_COLORS, PLACE_LOOKS, type SharedPlace } from '../placeLooks';
 
-/** Halves on the diagonal, thirds or quarters: an equal part of the border for each place. */
-function splitColors(places: readonly CardPlace[]): string {
+/** Halves on the diagonal, or thirds: an equal part of the border for each place. */
+function splitColors(places: readonly SharedPlace[]): string {
   const part = 100 / places.length;
   const stops = places.map(
     (place, index) =>
@@ -18,7 +18,7 @@ export function SplitBorder({
   places,
   children,
 }: {
-  places: readonly CardPlace[];
+  places: readonly SharedPlace[];
   children: ReactNode;
 }) {
   const [place] = places;

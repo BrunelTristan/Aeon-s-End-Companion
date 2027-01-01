@@ -25,18 +25,16 @@ describe('HelpScreen', () => {
     expect(text).toBeVisible();
   });
 
-  it('explains the buttons that only a phone has', async () => {
+  it('says to hold the buttons on a phone', async () => {
     await openHelp('phone');
-    expect(screen.getByText(buttons.nemesisTokens)).toBeInTheDocument();
     expect(screen.getByText(holdHint)).toBeInTheDocument();
   });
 
   it.each([
     { device: 'tablet', hint: holdHint },
     { device: 'computer', hint: hoverHint },
-  ] as const)('leaves them out on a $device, in full', async ({ device, hint }) => {
+  ] as const)('shows every button at once on a $device', async ({ device, hint }) => {
     await openHelp(device);
-    expect(screen.queryByText(buttons.nemesisTokens)).not.toBeInTheDocument();
     [hint, buttons.closedBreach, buttons.undo].forEach((text) =>
       expect(screen.getByText(text)).toBeVisible(),
     );
@@ -46,10 +44,7 @@ describe('HelpScreen', () => {
     'explains each symbol only once on a %s',
     async (device) => {
       await openHelp(device);
-      Object.values(buttons)
-        // Each of these two opens the same board, on its own devices.
-        .filter((text) => text !== (device === 'phone' ? buttons.sideBoard : buttons.nemesisTokens))
-        .forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
+      Object.values(buttons).forEach((text) => expect(screen.getByText(text)).toBeInTheDocument());
     },
   );
 
@@ -57,22 +52,26 @@ describe('HelpScreen', () => {
     await openHelp('phone');
     const cards = screen.getByRole('heading', { name: en.help.groups.cards, hidden: true });
     const section = within(cards.closest('section') as HTMLElement);
-    [en.play.turnOrder, en.help.groups.mages, en.help.groups.nemesis, 'Corruptions'].forEach(
-      (place) => expect(section.getByText(place)).toBeInTheDocument(),
+    [en.play.turnOrder, en.help.groups.mages, en.help.groups.nemesis].forEach((place) =>
+      expect(section.getByText(place)).toBeInTheDocument(),
     );
   });
+
+  it.each(['phone', 'tablet', 'computer'] as const)(
+    'leaves out what only one nemesis has on a %s',
+    async (device) => {
+      await openHelp(device);
+      expect(screen.getByText(buttons.nemesisTokens)).toBeInTheDocument();
+      expect(screen.queryByText(/corruption|devour|husk/i)).not.toBeInTheDocument();
+    },
+  );
 
   it('leaves the cards of the mages out once they are turned off', async () => {
     renderApp({ at: 'help', mageCards: false });
     await screen.findByRole('heading', { name: 'Help' });
-    [
-      buttons.market,
-      buttons.hand,
-      buttons.spellBreach,
-      buttons.sidePile,
-      en.sidePile.corruption.name,
-      en.help.topics.mageCards.text,
-    ].forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
+    [buttons.market, buttons.hand, buttons.spellBreach, en.help.topics.mageCards.text].forEach(
+      (text) => expect(screen.queryByText(text)).not.toBeInTheDocument(),
+    );
     [buttons.power, buttons.discard].forEach((text) =>
       expect(screen.getByText(text)).toBeInTheDocument(),
     );

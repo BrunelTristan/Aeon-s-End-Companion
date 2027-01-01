@@ -1,16 +1,15 @@
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useComputerScreen, useWideScreen } from '@presentation/state/useWideScreen';
 import { usePreferencesStore } from '@presentation/state/preferencesStore';
-import { PLACE_COLORS, type CardPlace } from '../placeLooks';
+import { PLACE_COLORS, type SharedPlace } from '../placeLooks';
 import { BUTTON_GROUPS, type GuideEntry } from './buttonGroups';
 import { SplitBorder } from './SplitBorder';
 
 /** The places that have cards, with the option that turns them off. */
-const PLACES: readonly { place: CardPlace; needs?: GuideEntry['needs'] }[] = [
+const PLACES: readonly { place: SharedPlace; needs?: GuideEntry['needs'] }[] = [
   { place: 'turnOrder' },
   { place: 'mages', needs: 'mageCards' },
   { place: 'nemesis', needs: 'nemesisCards' },
-  { place: 'corruptions', needs: 'mageCards' },
 ];
 
 function Symbol({
@@ -19,7 +18,7 @@ function Symbol({
 }: {
   entry: GuideEntry;
   /** The places that this game has. */
-  shown: readonly CardPlace[];
+  shown: readonly SharedPlace[];
 }) {
   return (
     <span className="shrink-0" aria-hidden="true">
@@ -47,11 +46,10 @@ export function ButtonGuide() {
   };
   const device = computer ? 'computer' : wide ? 'tablet' : 'phone';
   const places = PLACES.filter(({ needs }) => !needs || inApp[needs]).map(({ place }) => place);
-  const placeNames: Readonly<Record<CardPlace, string>> = {
+  const placeNames: Readonly<Record<SharedPlace, string>> = {
     turnOrder: t.play.turnOrder,
     mages: t.help.groups.mages,
     nemesis: t.help.groups.nemesis,
-    corruptions: t.sidePile.corruption.name,
   };
   const isShown = ({ on, needs, places: ofEntry }: GuideEntry) =>
     (!on || on.includes(device)) &&

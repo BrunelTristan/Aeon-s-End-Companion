@@ -13,7 +13,6 @@ import {
   DestroyIcon,
   DiceIcon,
   DiscardIcon,
-  ExtraPileIcon,
   EyeIcon,
   HandIcon,
   LinkIcon,
@@ -25,16 +24,12 @@ import {
   PileTopIcon,
   ShieldIcon,
   ShuffleIcon,
-  SidePileIcon,
   UndoIcon,
 } from '../icons';
 import { CostBadge } from '../CostBadge';
-import type { CardPlace } from '../placeLooks';
+import type { SharedPlace } from '../placeLooks';
 import { BreachRing } from '../play/BreachRing';
-import { EXTRA_PILE_LOOK } from '../play/extraPileLooks';
 import { NEMESIS_TOKEN_LOOKS } from '../play/nemesisTokenLooks';
-import { SideBoardPicture } from '../play/SideBoardPicture';
-import { SIDE_PILE_LOOK } from '../play/sidePileLooks';
 
 export type Device = 'phone' | 'tablet' | 'computer';
 
@@ -53,7 +48,7 @@ interface GuideEntryBase {
  * holds the cards of none of them.
  */
 export type GuideEntry = GuideEntryBase &
-  ({ look: string; places?: never } | { places: readonly CardPlace[]; look?: never });
+  ({ look: string; places?: never } | { places: readonly SharedPlace[]; look?: never });
 
 interface ButtonGroup {
   group: keyof Messages['help']['groups'];
@@ -86,6 +81,9 @@ const breach = (
  * The buttons and symbols without a text of their own. Each symbol is there once, with a general
  * label, even when several places have it. When one changes, or comes to another place or device,
  * change it here too.
+ *
+ * What only one nemesis has (its own token, pile or board) is left out: with every nemesis in the
+ * app, they would fill the page. A generic token stands for all of them.
  */
 export const BUTTON_GROUPS: readonly ButtonGroup[] = [
   {
@@ -142,7 +140,7 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
       {
         text: 'hand',
         icon: <HandIcon />,
-        places: ['mages', 'corruptions'],
+        places: ['mages'],
       },
       { text: 'discard', icon: <DiscardIcon />, places: ['turnOrder', 'mages', 'nemesis'] },
       {
@@ -153,10 +151,10 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
       {
         text: 'top',
         icon: <PileTopIcon />,
-        places: ['turnOrder', 'mages', 'nemesis', 'corruptions'],
+        places: ['turnOrder', 'mages', 'nemesis'],
       },
       { text: 'bottom', icon: <PileBottomIcon />, places: ['turnOrder'] },
-      { text: 'shuffle', icon: <ShuffleIcon />, places: ['turnOrder', 'corruptions'] },
+      { text: 'shuffle', icon: <ShuffleIcon />, places: ['turnOrder'] },
       {
         text: 'move',
         icon: (
@@ -212,29 +210,6 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
           </span>
         ),
         look: `border ${NEMESIS_TOKEN_LOOKS.nemesisToken}`,
-        on: PHONE,
-      },
-      {
-        text: 'sideBoard',
-        icon: (
-          <SideBoardPicture
-            lines={[{ upTo: 3 }, { upTo: 6 }, { upTo: 8, defeat: true }]}
-            tokens={5}
-          />
-        ),
-        look: `border ${NEMESIS_TOKEN_LOOKS.husk}`,
-        on: WIDE,
-      },
-      {
-        text: 'sidePile',
-        icon: <SidePileIcon />,
-        look: `border text-teal-300 ${SIDE_PILE_LOOK}`,
-        needs: 'mageCards',
-      },
-      {
-        text: 'extraPile',
-        icon: <ExtraPileIcon className="text-rose-300" />,
-        look: `border ${EXTRA_PILE_LOOK}`,
       },
       { text: 'shield', icon: <ShieldIcon />, look: PLAIN, needs: 'nemesisCards' },
       {

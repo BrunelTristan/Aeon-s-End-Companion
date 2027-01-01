@@ -55,7 +55,7 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 - A new screen must be added to `scripts/lighthouse.js`.
 - **When a visual change alters a screen shown in `README.md`, update its image in `docs/images/`** in the same task: a real capture of the production build, in English, never a mockup. Keep the file name, the format (WebP) and the size (phone: 360×800 at 2x; computer: 1440×930 at 1.5x), and show the same believable game in every image (4 players against Rageborne, mid-game counters). Update the `alt` text in `README.md` and its translations if what the image shows has changed.
 - **`README.md` is the reference; `README.fr.md`, `README.de.md`, `README.pl.md` and `README.ja.md` are its translations**, opened from the flags. Change all five in the same task, with the game terms of the interface in each language.
-- A new or changed icon button must be explained in Help: `src/presentation/components/help/buttonGroups.tsx`, with the devices that show it.
+- A new or changed icon button must be explained in Help: `src/presentation/components/help/buttonGroups.tsx`, with the devices that show it. Except what only one nemesis has (its own token, pile or board): Help only shows a generic token, or it would grow with each nemesis.
 
 ## Data
 

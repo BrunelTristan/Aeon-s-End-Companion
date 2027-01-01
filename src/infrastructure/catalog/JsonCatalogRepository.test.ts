@@ -626,7 +626,7 @@ describe('JsonCatalogRepository', () => {
     nemesisCards: [],
   };
 
-  it('loads and parses the data once, then returns the same catalogue', async () => {
+  it('loads the data once, then returns the same catalogue', async () => {
     const load = vi.fn(() => Promise.resolve(minimalFile));
     const repository = new JsonCatalogRepository(load);
 
@@ -636,11 +636,6 @@ describe('JsonCatalogRepository', () => {
     expect(second).toBe(first);
     expect(load).toHaveBeenCalledTimes(1);
     expect(first.expansions[0]?.id).toBe('aeons-end');
-  });
-
-  it('rejects invalid data', async () => {
-    const repository = new JsonCatalogRepository(() => Promise.resolve({ cards: 'none' }));
-    await expect(repository.read()).rejects.toThrow(/Invalid card catalogue/);
   });
 
   it('can retry after a failed load', async () => {

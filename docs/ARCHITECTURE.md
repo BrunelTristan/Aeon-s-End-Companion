@@ -9,7 +9,7 @@ The app follows clean architecture: game rules sit at the centre and know nothin
                  │                         │
    ┌─────────────▼─────────┐   ┌───────────▼───────────┐
    │ presentation          │   │ infrastructure        │
-   │ React, Zustand, i18n  │   │ JSON + Zod, storage,  │
+   │ React, Zustand, i18n  │   │ JSON, storage,        │
    │                       │   │ Web Crypto, wake lock │
    └─────────────┬─────────┘   └───────────┬───────────┘
                  │  calls use cases        │  implements ports
@@ -49,7 +49,7 @@ src/
     <feature>/           use cases and ports for that feature
   infrastructure/
     random/          CryptoRandomSource (later also a seeded source)
-    catalog/         JsonCatalogRepository (bundled JSON, validated with Zod), cut by language
+    catalog/         JsonCatalogRepository (bundled JSON, cut by language), catalogSchema (Zod, build only)
     storage/         localStorage repositories (collection, banned cards, last choices)
     device/          WakeLock adapter
   presentation/
@@ -69,7 +69,7 @@ Example: the player taps "Draw the game".
 1. **Presentation.** The button handler calls `useDependencies().drawGameSetup.execute(choices)` and puts the result in a Zustand store.
 2. **Application.** The `DrawGameSetup` use case reads the owned cards, mages and nemeses (minus banned cards) through the `CatalogReader`, `CollectionRepository` and `BannedCardsRepository` ports, saves the choices for the next game, then calls the domain.
 3. **Domain.** `drawGameSetup(pool, choices, random)` returns a `GameSetup` or a typed failure; the market part comes from `drawMarket(preset, cards, random)`. Both are pure and deterministic for a given `RandomSource`.
-4. **Infrastructure.** Behind the ports, `JsonCatalogRepository` parses the bundled JSON with Zod and localStorage repositories store the collection, banned cards and last choices.
+4. **Infrastructure.** Behind the ports, `JsonCatalogRepository` reads the bundled JSON, which the build already checked with Zod (`scripts/catalogByLanguage.ts`), and localStorage repositories store the collection, banned cards and last choices.
 5. **Composition.** `createDependencies()` is the only place where `new JsonCatalogRepository()` and the other adapters appear; `createUseCases()` wires them into the use cases.
 
 ## State

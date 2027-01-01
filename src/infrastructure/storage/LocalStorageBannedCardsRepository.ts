@@ -1,15 +1,23 @@
-import { z } from '@infrastructure/shared/zod';
 import type { BannedCardsRepository } from '@application/market/BannedCardsRepository';
 import { JsonStorage } from './JsonStorage';
+import { isListOf, isObject, isString } from './savedData';
 
-const schema = z.object({ version: z.literal(1), cardIds: z.array(z.string()) });
+interface SavedBannedCards {
+  readonly version: 1;
+  readonly cardIds: readonly string[];
+}
+
+const parse = (data: unknown): SavedBannedCards | null =>
+  isObject(data) && data.version === 1 && isListOf(isString)(data.cardIds)
+    ? { version: 1, cardIds: data.cardIds }
+    : null;
 
 /** Keeps the banned market cards in this browser's localStorage. */
 export class LocalStorageBannedCardsRepository implements BannedCardsRepository {
-  private readonly entry: JsonStorage<z.infer<typeof schema>>;
+  private readonly entry: JsonStorage<SavedBannedCards>;
 
   constructor(storage: Storage = localStorage) {
-    this.entry = new JsonStorage('aec-banned-cards', schema, storage);
+    this.entry = new JsonStorage('aec-banned-cards', parse, storage);
   }
 
   load(): Promise<ReadonlySet<string>> {

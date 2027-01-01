@@ -24,6 +24,20 @@ const libraries = (names, message) => ({
 
 const UI_LIBS = ['react', 'react-dom', 'zustand'];
 
+/** The catalogue is checked when the app is built: the players must not download what checks it. */
+const NO_ZOD = {
+  group: ['zod', 'zod/*', '**/catalogSchema'],
+  message: 'Zod only runs in the build (scripts/catalogByLanguage.ts), never in the app.',
+};
+
+const INFRASTRUCTURE_PATTERNS = [
+  layers(
+    ['presentation', 'composition'],
+    'Adapters implement ports; they must not know about the UI or the wiring.',
+  ),
+  libraries(UI_LIBS, 'Adapters must not depend on the UI framework.'),
+];
+
 export default defineConfig([
   globalIgnores(['dist', 'dev-dist', 'coverage', 'node_modules', 'docs/research']),
 
@@ -102,6 +116,7 @@ export default defineConfig([
               'The application layer depends only on the domain and on its own ports.',
             ),
             libraries(UI_LIBS, 'Use cases must not depend on the UI framework.'),
+            NO_ZOD,
           ],
         },
       ],
@@ -111,18 +126,14 @@ export default defineConfig([
   {
     files: ['src/infrastructure/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            layers(
-              ['presentation', 'composition'],
-              'Adapters implement ports; they must not know about the UI or the wiring.',
-            ),
-            libraries(UI_LIBS, 'Adapters must not depend on the UI framework.'),
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { patterns: [...INFRASTRUCTURE_PATTERNS, NO_ZOD] }],
+    },
+  },
+
+  {
+    files: ['src/infrastructure/catalog/catalogSchema.ts', 'src/**/catalogSchema.test.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: INFRASTRUCTURE_PATTERNS }],
     },
   },
 
@@ -137,6 +148,7 @@ export default defineConfig([
               ['infrastructure', 'composition'],
               'The UI receives dependencies through AppDependencies (see DependenciesProvider), never concrete adapters.',
             ),
+            NO_ZOD,
           ],
         },
       ],

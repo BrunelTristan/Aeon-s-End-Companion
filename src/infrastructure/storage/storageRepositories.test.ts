@@ -48,6 +48,14 @@ describe('LocalStorageBannedCardsRepository', () => {
 });
 
 describe('LocalStorageSetupChoicesRepository', () => {
+  it.each(['not json', 'null', '{"version":2,"choices":{}}', '{"version":1,"choices":[]}'])(
+    'reads %s as no choices',
+    async (raw) => {
+      localStorage.setItem('aec-setup-choices', raw);
+      expect(await new LocalStorageSetupChoicesRepository().load()).toBeNull();
+    },
+  );
+
   it('returns null before the first save', async () => {
     expect(await new LocalStorageSetupChoicesRepository().load()).toBeNull();
   });

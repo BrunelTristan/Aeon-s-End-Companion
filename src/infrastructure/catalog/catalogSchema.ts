@@ -1,4 +1,4 @@
-import { z } from '@infrastructure/shared/zod';
+import { z } from 'zod';
 import type { Catalog } from '@domain/catalog/Catalog';
 import { BREACH_POSITIONS } from '@domain/catalog/Mage';
 import { MAGE_CARD_TYPES } from '@domain/catalog/MageCard';
@@ -384,7 +384,10 @@ export const catalogFileSchema = z
     });
   });
 
-/** Validates the catalogue file and maps it to the domain. Throws a readable error when it is invalid. */
+/**
+ * Validates the catalogue file and maps it to the domain. Throws a readable error when it is invalid.
+ * Only for the build and the tests (scripts/catalogByLanguage.ts): the app gets checked data.
+ */
 export function parseCatalog(data: unknown): Catalog {
   const result = catalogFileSchema.safeParse(data);
   if (!result.success) {

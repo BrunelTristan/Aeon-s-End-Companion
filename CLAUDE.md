@@ -14,13 +14,13 @@ Mobile-first web app (PWA) for the Aeon's End board game. The MVP covers game se
 
 Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-| Layer          | Folder                            | May import             | Contains                                                                      |
-| -------------- | --------------------------------- | ---------------------- | ----------------------------------------------------------------------------- |
-| Domain         | `src/domain`                      | nothing outside itself | Entities, value objects, pure game rules                                      |
-| Application    | `src/application`                 | domain                 | Use cases (one per user action), ports (interfaces), `AppDependencies`        |
-| Infrastructure | `src/infrastructure`              | domain, application    | Adapters implementing ports: JSON catalogue + Zod, storage, crypto, wake lock |
-| Presentation   | `src/presentation`                | domain, application    | React components, Zustand UI stores, i18n                                     |
-| Composition    | `src/composition`, `src/main.tsx` | everything             | Creates adapters and use cases and hands them to the UI                       |
+| Layer          | Folder                            | May import             | Contains                                                                |
+| -------------- | --------------------------------- | ---------------------- | ----------------------------------------------------------------------- |
+| Domain         | `src/domain`                      | nothing outside itself | Entities, value objects, pure game rules                                |
+| Application    | `src/application`                 | domain                 | Use cases (one per user action), ports (interfaces), `AppDependencies`  |
+| Infrastructure | `src/infrastructure`              | domain, application    | Adapters implementing ports: JSON catalogue, storage, crypto, wake lock |
+| Presentation   | `src/presentation`                | domain, application    | React components, Zustand UI stores, i18n                               |
+| Composition    | `src/composition`, `src/main.tsx` | everything             | Creates adapters and use cases and hands them to the UI                 |
 
 - `eslint.config.js` enforces the dependency rule. **Never disable or loosen these rules to make code pass; change the design instead.**
 - The domain is plain TypeScript: no React, Zustand, Zod, browser APIs or `Math.random`. Randomness comes from the `RandomSource` port.
@@ -59,7 +59,7 @@ Clean architecture; details and examples in [docs/ARCHITECTURE.md](docs/ARCHITEC
 
 ## Data
 
-- `src/infrastructure/catalog/data/catalog.json` is the only source of truth for card data, in every language: edit it by hand. The build cuts it by language (`scripts/catalogByLanguage.ts`), so that a player only downloads English and their own. The Zod schema (`catalogSchema.ts`) and `JsonCatalogRepository.test.ts` check it; the text markup is described in `src/domain/catalog/SupplyCard.ts`.
+- `src/infrastructure/catalog/data/catalog.json` is the only source of truth for card data, in every language: edit it by hand. The build cuts it by language (`scripts/catalogByLanguage.ts`), so that a player only downloads English and their own. The build and the tests check it with the Zod schema (`catalogSchema.ts`), and `JsonCatalogRepository.test.ts` checks its content. The app itself never loads Zod nor checks the catalogue again: it would slow down every start (ESLint enforces it). Data saved on the device is checked with `savedData.ts`; the text markup is described in `src/domain/catalog/SupplyCard.ts`.
 
 ## Git: the owner commits, never the agent
 

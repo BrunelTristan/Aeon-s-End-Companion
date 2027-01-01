@@ -4,7 +4,7 @@ How to run, check and release Aeon's End Companion. The structure of the code is
 
 ## Stack
 
-React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Zustand · Zod · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
+React 19 · TypeScript 7 · Vite 8 · Tailwind CSS 4 · Zustand · Zod (build only) · vite-plugin-pwa · Vitest + Testing Library · ESLint + Prettier
 
 The code follows clean architecture and SOLID principles.
 

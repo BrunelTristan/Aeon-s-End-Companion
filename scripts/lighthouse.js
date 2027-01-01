@@ -9,7 +9,9 @@
 //        npm run lighthouse -- --update-baseline    also save the scores as the new reference
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { cpus } from 'node:os';
 import { dirname, extname, join, sep } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import lighthouse, { desktopConfig } from 'lighthouse';
@@ -22,6 +24,9 @@ const CATEGORIES = ['performance', 'accessibility', 'best-practices'];
 // Lighthouse's own presets; its default one is a phone.
 const DEVICES = { phone: undefined, computer: desktopConfig };
 const STEP_TIMEOUT = 10_000;
+// Another program at work (tests, a build, an antivirus) makes the pages look slower than they are.
+// Times in milliseconds.
+const QUIET = { maxBusy: 0.25, sample: 500, samples: 3, giveUpAfter: 60_000 };
 const updateBaseline = process.argv.includes('--update-baseline');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,11 +108,44 @@ async function startGame(page, url) {
   }
 }
 
+/** The share of the processor in use, from 0 to 1, over the next moment. */
+async function busyShare() {
+  const read = () => {
+    const times = cpus().map((cpu) => cpu.times);
+    const idle = times.reduce((sum, each) => sum + each.idle, 0);
+    const all = times.reduce((sum, each) => sum + Object.values(each).reduce((a, b) => a + b), 0);
+    return { idle, all };
+  };
+  const before = read();
+  await sleep(QUIET.sample);
+  const after = read();
+  return 1 - (after.idle - before.idle) / (after.all - before.all || 1);
+}
+
+/** Audits that started although the computer was still busy. */
+let busyAudits = 0;
+
+/** Waits until the other programs leave the processor alone, for several samples in a row. */
+async function waitForQuiet() {
+  const start = Date.now();
+  let quiet = 0;
+  while (quiet < QUIET.samples) {
+    if (Date.now() - start > QUIET.giveUpAfter) {
+      busyAudits += 1;
+      return;
+    }
+    quiet = (await busyShare()) < QUIET.maxBusy ? quiet + 1 : 0;
+  }
+  const extra = Date.now() - start - QUIET.samples * QUIET.sample;
+  if (extra > 1000) console.log(`  (waited ${Math.round(extra / 1000)} s for a quiet computer)`);
+}
+
 async function audit(page, device, url, title) {
   await page.goto('about:blank');
   const session = await page.createCDPSession();
   await session.send('Network.clearBrowserCache');
   await session.detach();
+  await waitForQuiet();
 
   // The page's storage holds the collection and the game: keep it.
   const flags = { onlyCategories: CATEGORIES, disableStorageReset: true, logLevel: 'error' };
@@ -191,6 +229,9 @@ try {
   if (updateBaseline) {
     writeFileSync(baselineFile, `${JSON.stringify(results, null, 2)}\n`);
     console.log('\nBaseline saved.');
+  }
+  if (busyAudits > 0) {
+    console.warn(`\nThe computer stayed busy during ${busyAudits} audits: scores may be too low.`);
   }
   if (alerts.length > 0) {
     console.error(`\nALERT\n${alerts.map((line) => `  ${line}`).join('\n')}`);

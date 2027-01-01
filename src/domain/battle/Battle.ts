@@ -68,7 +68,7 @@ import {
   type SideDrawCause,
   type SideDeck,
 } from './SideDeck';
-import { createSidePile, returnToSidePile, type SidePile } from './SidePile';
+import { createSidePile, returnToSidePile, staysWithMages, type SidePile } from './SidePile';
 
 export const GRAVEHOLD_LIFE = 30;
 export const MAGE_LIFE = 10;
@@ -155,7 +155,12 @@ export const startBattle = (
       nemesisDeck &&
       createSideDeck(setup.nemesis.sideDeck, sideCards, setup.choices.difficultyMode),
     // Also with their own nemesis deck: these cards go in the decks of the mages.
-    sidePile: createSidePile(setup.nemesis.sidePile, sideCards, random),
+    sidePile: createSidePile(
+      setup.nemesis.sidePile,
+      sideCards,
+      setup.choices.difficultyMode,
+      random,
+    ),
     extraPile,
     mages: setup.mages.map((mage) => ({
       life: MAGE_LIFE,
@@ -506,23 +511,34 @@ export const prepBattleSpell = (
 export const castBattleSpell = (battle: Battle, seat: number, index: number): Battle =>
   withMageCards(battle, seat, (cards) => castSpell(cards, index));
 
+/** A card of a mage to destroy. */
+export interface CardDestruction {
+  readonly seat: number;
+  readonly from: DestroyZone;
+  /** Its place in the pile it comes from. */
+  readonly index: number;
+  /** The mage whose discard pile takes it. Only for a side card that stays with the mages. */
+  readonly toSeat?: number | undefined;
+}
+
 /**
- * Destroys a card of a mage, given its place in the pile it comes from. A side card goes to the
- * bottom of the side pile.
+ * Destroys a card of a mage. A side card goes to the bottom of the side pile, or to the discard pile
+ * of the chosen mage: then, nothing changes until the players choose one.
  */
 export function destroyBattleMageCard(
   battle: Battle,
-  seat: number,
-  from: DestroyZone,
-  index: number,
+  { seat, from, index, toSeat }: CardDestruction,
 ): Battle {
   const cardId = battle.mages[seat]?.cards[from][index];
   if (cardId === undefined) return battle;
   const { sidePile } = battle;
-  return {
-    ...withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index)),
-    sidePile: sidePile && returnToSidePile(sidePile, cardId),
-  };
+  const destroyed = withMageCards(battle, seat, (cards) => destroyMageCard(cards, from, index));
+  if (staysWithMages(sidePile, cardId)) {
+    return toSeat === undefined || !battle.mages[toSeat]
+      ? battle
+      : withMageCards(destroyed, toSeat, (cards) => gainMageCard(cards, cardId, 'discarded'));
+  }
+  return { ...destroyed, sidePile: sidePile && returnToSidePile(sidePile, cardId) };
 }
 
 /**

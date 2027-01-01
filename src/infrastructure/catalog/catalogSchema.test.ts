@@ -335,11 +335,12 @@ describe('parseCatalog', () => {
   });
 
   it('requires what an empty side pile costs, but no token', () => {
-    const sidePile = { type: 'corruption', emptyDamage: 2 };
+    const destroyedTo = { normal: 'pile', expert: 'discarded' };
+    const sidePile = { type: 'corruption', emptyDamage: 2, destroyedTo };
     expect(() => parseCatalog(withNemesis({ sidePile }))).not.toThrow();
-    expect(() => parseCatalog(withNemesis({ sidePile: { type: 'corruption' } }))).toThrow(
-      /emptyDamage/,
-    );
+    expect(() =>
+      parseCatalog(withNemesis({ sidePile: { type: 'corruption', destroyedTo } })),
+    ).toThrow(/emptyDamage/);
   });
 
   it('requires a side board whose lines cover every token of the nemesis, in order', () => {

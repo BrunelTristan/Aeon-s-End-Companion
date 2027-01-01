@@ -1,11 +1,18 @@
 import type { Catalog } from '@domain/catalog/Catalog';
 import type { Expansion } from '@domain/catalog/Expansion';
 import type { Mage } from '@domain/catalog/Mage';
-import type { Nemesis, SideBoard } from '@domain/catalog/Nemesis';
+import type { Nemesis, SideBoard, SidePileRule } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import type { CardType, SupplyCard } from '@domain/catalog/SupplyCard';
 import { findReadyMadeMarket } from '@domain/market/readyMadeMarkets';
 import type { RandomSource } from '@domain/shared/RandomSource';
+
+/** The side pile of Crooked Mask. */
+export const corruptionRule: SidePileRule = {
+  type: 'corruption',
+  emptyDamage: 2,
+  destroyedTo: { normal: 'pile', expert: 'discarded' },
+};
 
 /** Small, hand-written catalogue data for tests. */
 export const expansion = (

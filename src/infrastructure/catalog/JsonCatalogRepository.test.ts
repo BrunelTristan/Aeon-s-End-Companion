@@ -436,6 +436,7 @@ describe('JsonCatalogRepository with the bundled data', () => {
       expect(nemeses.find(({ id }) => id === mask)?.sidePile, mask).toEqual({
         type: 'corruption',
         emptyDamage: 2,
+        destroyedTo: { normal: 'pile', expert: 'discarded' },
       });
       expect(corruptions.filter(({ nemesisId }) => nemesisId === mask)).toHaveLength(11);
     }

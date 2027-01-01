@@ -7,6 +7,7 @@ import type { Nemesis } from '@domain/catalog/Nemesis';
 import type { NemesisCard } from '@domain/catalog/NemesisCard';
 import {
   basicNemesisCards,
+  corruptionRule,
   huskTrack,
   nemesis,
   nemesisCard,
@@ -204,7 +205,7 @@ describe('battle use cases', () => {
       nemesisCard(id, { type: 'corruption', tier: 0, nemesisId });
     const { dependencies, battle } = await startedGame(
       [sideCard('contagion', 'rageborne'), sideCard('other', 'crooked-mask')],
-      { ...nemesis('rageborne', 3), sidePile: { type: 'corruption', emptyDamage: 2 } },
+      { ...nemesis('rageborne', 3), sidePile: corruptionRule },
     );
     expect(battle.nemesisCards).toBeNull();
     expect(battle.sidePile?.cards).toEqual(['contagion']);
@@ -301,7 +302,11 @@ describe('battle use cases', () => {
     expect(discarded.mages[0]?.cards.discarded).toEqual(['Crystal']);
     expect(discarded.mages[1]).toEqual(battle.mages[1]);
 
-    const destroyed = dependencies.destroyMageCard.execute(discarded, 0, 'discarded', 0);
+    const destroyed = dependencies.destroyMageCard.execute(discarded, {
+      seat: 0,
+      from: 'discarded',
+      index: 0,
+    });
     expect(destroyed.mages[0]?.cards).toEqual({ ...discarded.mages[0]?.cards, discarded: [] });
     expect(destroyed.mages[1]).toEqual(battle.mages[1]);
 

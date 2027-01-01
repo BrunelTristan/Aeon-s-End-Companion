@@ -386,6 +386,7 @@ export const fr: Messages = {
       discardFromDeck: 'Défausser',
     },
     destroyMageCard: 'Détruire',
+    whoseDiscardPile: 'Dans la défausse de quel mage ?',
     topCards: 'Carte du dessus de chaque pioche',
     revealTopCards: 'Révéler la première carte de chaque pioche',
     noTopCard: 'Plus aucune carte à piocher',
@@ -514,6 +515,7 @@ export const fr: Messages = {
     prepSpellOverTwo: '{name} prépare {card} sur les brèches {breach} et {next}',
     castSpell: '{name} lance {card}',
     destroyMageCard: '{name} détruit {card}',
+    destroyToDiscard: '{name} détruit {card} (défausse de {owner})',
     gainCard: {
       discarded: '{name} gagne {card}',
       deck: '{name} gagne {card}, au-dessus de sa pioche',

@@ -36,10 +36,15 @@ export const catalogByLanguage = (): Plugin => {
     configResolved(config) {
       alias = config.resolve.alias;
     },
+    // The dev server stays up while the schema, or a file that it imports, changes: load it again.
+    watchChange() {
+      schema = undefined;
+    },
     resolveId: (id) => (id.startsWith(PREFIX) ? `\0${id}` : undefined),
     async load(id) {
       if (!id.startsWith(`\0${PREFIX}`)) return undefined;
       this.addWatchFile(CATALOG);
+      this.addWatchFile(SCHEMA);
       const language = id.slice(PREFIX.length + 1);
       schema ??= loadSchema();
       const { parseCatalog } = await schema;

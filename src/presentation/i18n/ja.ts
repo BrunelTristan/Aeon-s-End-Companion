@@ -385,6 +385,7 @@ export const ja: Messages = {
       discardFromDeck: '捨てる',
     },
     destroyMageCard: '破壊',
+    whoseDiscardPile: '誰の捨て山に置きますか？',
     topCards: '各デッキの一番上のカード',
     revealTopCards: '各デッキの一番上のカードを公開',
     noTopCard: '引けるカードがありません',
@@ -513,6 +514,7 @@ export const ja: Messages = {
     prepSpellOverTwo: '{name}が{card}を破孔{breach}と{next}にセット',
     castSpell: '{name}が{card}をキャスト',
     destroyMageCard: '{name}が{card}を破壊',
+    destroyToDiscard: '{name}が{card}を破壊（{owner}の捨て山へ）',
     gainCard: {
       discarded: '{name}が{card}を獲得',
       deck: '{name}が{card}を獲得（デッキの一番上）',

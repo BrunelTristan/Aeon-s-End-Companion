@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import type { Battle, LifeTarget, SideGainPlace } from '@domain/battle/Battle';
+import type { Battle, CardDestruction, LifeTarget, SideGainPlace } from '@domain/battle/Battle';
 import type { BattleAction, BattleCounter } from '@domain/battle/BattleAction';
 import { rememberAction } from '@domain/battle/BattleHistory';
 import type { BreachAction } from '@domain/battle/Breach';
-import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
+import type { GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { PileEnd } from '@domain/battle/ExtraPile';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
@@ -131,9 +131,9 @@ export function useBattleActions() {
         ),
       castSpell: (seat: number, index: number) =>
         act({ kind: 'castSpell', seat, index }, (battle) => castSpell.execute(battle, seat, index)),
-      destroyMageCard: (seat: number, from: DestroyZone, index: number) =>
-        act({ kind: 'destroyMageCard', seat, from, index }, (battle) =>
-          destroyMageCard.execute(battle, seat, from, index),
+      destroyMageCard: (destruction: CardDestruction) =>
+        act({ kind: 'destroyMageCard', ...destruction }, (battle) =>
+          destroyMageCard.execute(battle, destruction),
         ),
       /** Gives a card of the market to a mage, given the place of its pile; null for the extra pile. It goes to their discard pile. */
       gainCard: (seat: number, index: number | null): void => {

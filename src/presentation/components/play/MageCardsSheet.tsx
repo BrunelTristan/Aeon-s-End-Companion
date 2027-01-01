@@ -7,6 +7,7 @@ import {
   type DestroyZone,
   type MageCardMove,
 } from '@domain/battle/MageCards';
+import { staysWithMages, type SidePile } from '@domain/battle/SidePile';
 import type { PlayerCard } from '@domain/catalog/PlayerCard';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -17,6 +18,7 @@ import { DestroyIcon, DiscardIcon, EyeIcon, HandIcon } from '../icons';
 import { PLACE_LOOKS } from '../placeLooks';
 import { Sheet } from '../Sheet';
 import { collapsePile } from './collapsePile';
+import { DiscardPileChoice } from './DiscardPileChoice';
 import { groupHand } from './groupHand';
 import { HiddenCardItem } from './HiddenCardItem';
 import { HiddenCardsGap } from './HiddenCardsGap';
@@ -29,6 +31,9 @@ import { useFindPlayerCard } from './useFindPlayerCard';
 
 interface MageCardsSheetProps extends MageCardActions, Pick<SpellActions, 'onRevealDecks'> {
   seated: SeatedMage;
+  /** Every mage of the game, this one included. */
+  mages: readonly SeatedMage[];
+  sidePile: SidePile | null;
   /** The card in hand shown in full at first. */
   firstCardId: string | undefined;
   onClose: () => void;
@@ -48,6 +53,8 @@ const TEXT_BUTTON =
 /** The hand, the deck and the discard pile of a mage. The breaches show the prepped spells. */
 export function MageCardsSheet({
   seated: { seat, mage, state },
+  mages,
+  sidePile,
   firstCardId,
   onMoveMageCard,
   onDestroyMageCard,
@@ -66,6 +73,8 @@ export function MageCardsSheet({
   const [showAll, setShowAll] = useState(false);
   /** How many cards of the deck are face up, from the next one. Closing the window hides them. */
   const [lookedAt, setLookedAt] = useState(0);
+  /** The card to destroy, while the players choose the discard pile that takes it. */
+  const [destroyingId, setDestroyingId] = useState<string | null>(null);
 
   const opening = (key: string) => ({
     open: openKey === key,
@@ -75,11 +84,13 @@ export function MageCardsSheet({
   /** The first cards of the deck go to the hand. */
   const draw = (action: (seat: number) => void, stillLookedAt: number) => {
     setLookedAt(Math.max(0, stillLookedAt));
+    setDestroyingId(null);
     if (openKey?.startsWith('deck')) setOpenKey(null);
     action(seat);
   };
   /** The places of a pile change: another card would open instead. */
   const leave = (from: DestroyZone) => {
+    setDestroyingId(null);
     if (from !== 'hand') setOpenKey(null);
     if (from === 'deck') setLookedAt(Math.max(0, lookedAt - 1));
   };
@@ -96,18 +107,33 @@ export function MageCardsSheet({
     />
   );
 
-  const destroyButton = (from: DestroyZone, index: number, { name }: PlayerCard) => (
-    <IconButton
-      tooltip={t.play.destroyMageCard}
-      label={format(t.play.cardAction, { action: t.play.destroyMageCard, card: localize(name) })}
-      icon={<DestroyIcon />}
-      className={DESTROY_BUTTON}
-      onClick={() => {
-        leave(from);
-        onDestroyMageCard(seat, from, index);
-      }}
-    />
-  );
+  const destroy = (from: DestroyZone, index: number, toSeat?: number) => {
+    leave(from);
+    onDestroyMageCard({ seat, from, index, toSeat });
+  };
+  const destroyButton = (from: DestroyZone, index: number, { id, name }: PlayerCard) => {
+    const stays = staysWithMages(sidePile, id);
+    // A mage who plays alone has the only discard pile.
+    const asks = stays && mages.length > 1;
+    const asking = id === destroyingId;
+    return (
+      <IconButton
+        tooltip={t.play.destroyMageCard}
+        label={format(t.play.cardAction, { action: t.play.destroyMageCard, card: localize(name) })}
+        icon={<DestroyIcon />}
+        pressed={asks ? asking : undefined}
+        className={`${DESTROY_BUTTON} ${asking ? 'bg-rose-950 ring-2 ring-rose-400' : ''}`}
+        onClick={() => {
+          if (asks) setDestroyingId(asking ? null : id);
+          else destroy(from, index, stays ? seat : undefined);
+        }}
+      />
+    );
+  };
+  const question = (from: DestroyZone, index: number, { id }: PlayerCard) =>
+    id === destroyingId && (
+      <DiscardPileChoice mages={mages} onChoose={(toSeat) => destroy(from, index, toSeat)} />
+    );
 
   const nextCards = cards.deck.slice(0, lookedAt).flatMap((cardId, index) => {
     const card = find(cardId);
@@ -147,6 +173,7 @@ export function MageCardsSheet({
           </>
         }
         effect={effectOf(card)}
+        question={question('discarded', index, card)}
         {...opening(`discarded ${String(index)}`)}
       />
     );
@@ -178,6 +205,7 @@ export function MageCardsSheet({
                     </>
                   }
                   effect={effectOf(card)}
+                  question={question('hand', index, card)}
                   {...opening(`hand ${card.id}`)}
                 />
               ))}
@@ -216,6 +244,7 @@ export function MageCardsSheet({
                       {destroyButton('deck', index, card)}
                     </>
                   }
+                  question={question('deck', index, card)}
                   {...opening(`deck ${String(index)}`)}
                 />
               ))}

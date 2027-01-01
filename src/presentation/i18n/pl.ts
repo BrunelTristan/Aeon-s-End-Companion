@@ -391,6 +391,7 @@ export const pl: Messages = {
       discardFromDeck: 'Odrzuć',
     },
     destroyMageCard: 'Zniszcz',
+    whoseDiscardPile: 'Na czyj stos kart odrzuconych?',
     topCards: 'Wierzchnia karta każdej talii',
     revealTopCards: 'Odkryj wierzchnią kartę każdej talii',
     noTopCard: 'Brak kart do dobrania',
@@ -515,6 +516,7 @@ export const pl: Messages = {
     prepSpellOverTwo: '{name} przygotowuje na Bramach {breach} i {next}: {card}',
     castSpell: '{name} aktywuje: {card}',
     destroyMageCard: '{name} niszczy: {card}',
+    destroyToDiscard: '{name} niszczy: {card} (stos kart odrzuconych: {owner})',
     gainCard: {
       discarded: '{name} pozyskuje: {card}',
       deck: '{name} pozyskuje na wierzch talii: {card}',

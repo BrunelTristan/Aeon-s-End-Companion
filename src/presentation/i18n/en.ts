@@ -414,6 +414,8 @@ export const en = {
       discardFromDeck: 'Discard',
     },
     destroyMageCard: 'Destroy',
+    /** A destroyed card that stays with the mages, when the nemesis says so. */
+    whoseDiscardPile: 'In whose discard pile?',
     /** The top cards of every deck, that a card such as Sifters Pearl reveals. */
     topCards: 'Top card of each deck',
     revealTopCards: 'Reveal the top card of each deck',
@@ -540,6 +542,7 @@ export const en = {
     prepSpellOverTwo: '{name} preps {card} to breaches {breach} and {next}',
     castSpell: '{name} casts {card}',
     destroyMageCard: '{name} destroys {card}',
+    destroyToDiscard: '{name} destroys {card}, now in the discard pile of {owner}',
     gainCard: {
       discarded: '{name} gains {card}',
       deck: '{name} gains {card}, on top of the deck',

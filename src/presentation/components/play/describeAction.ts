@@ -134,12 +134,12 @@ export function describeAction(
       });
     }
     case 'destroyMageCard': {
-      const { seat, from, index } = action;
+      const { seat, from, index, toSeat } = action;
       const cardId = before.mages[seat]?.cards[from][index];
-      return format(words.destroyMageCard, {
-        name: mage(seat),
-        card: named(findPlayerCard(cardId ?? '')),
-      });
+      const values = { name: mage(seat), card: named(findPlayerCard(cardId ?? '')) };
+      return toSeat === undefined
+        ? format(words.destroyMageCard, values)
+        : format(words.destroyToDiscard, { ...values, owner: mage(toSeat) });
     }
     case 'gainCard':
       return format(words.gainCard[action.place], {

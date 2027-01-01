@@ -10,6 +10,7 @@ import type { NemesisToken } from '@domain/catalog/Nemesis';
 import {
   basicNemesisCards,
   card,
+  corruptionRule,
   fullCardPool,
   huskTrack,
   lifelessNemesis,
@@ -847,15 +848,19 @@ describe('PlayScreen', () => {
     const corruption = (id: string) =>
       nemesisCard(id, { type: 'corruption', tier: 0, nemesisId: 'mask' });
     const startWithPile = (
-      options: { wide?: boolean; mageCards?: boolean; left?: string[] } = {},
+      options: {
+        players?: number;
+        expert?: boolean;
+        wide?: boolean;
+        mageCards?: boolean;
+        left?: string[];
+      } = {},
     ) => {
       const { left = ['contagion', 'nothingness', 'grim-sight'], ...others } = options;
       return startGame({
         ...others,
         catalog: testCatalog({
-          nemeses: [
-            { ...testNemesis('mask', 5), sidePile: { type: 'corruption', emptyDamage: 2 } },
-          ],
+          nemeses: [{ ...testNemesis('mask', 5), sidePile: corruptionRule }],
           nemesisCards: [...basicNemesisCards(), ...left.map(corruption)],
         }),
       });
@@ -909,6 +914,67 @@ describe('PlayScreen', () => {
       await click(`Destroy: ${id}`);
       expect(battle().sidePile?.cards.at(-1)).toBe(id);
       expect(battle().sidePile?.cards).toHaveLength(3);
+    });
+
+    describe('in expert mode', () => {
+      const question = () => screen.queryByRole('group', { name: 'In whose discard pile?' });
+      /** The first mage has a corruption in hand, and the window of their cards is open on it. */
+      const openCorruption = async (options: Parameters<typeof startWithPile>[0] = {}) => {
+        await startWithPile({ expert: true, ...options });
+        const id = nextId();
+        await click('Corruptions: 3 left');
+        await click(`Hand: ${mageName(0)}`);
+        await click('Done');
+        if (!options.wide) await click(mageName(0));
+        await click(id);
+        return id;
+      };
+
+      it.each([
+        ['a phone', false],
+        ['a wide screen', true],
+      ])('asks which discard pile takes a destroyed corruption, on %s', async (_, wide) => {
+        const id = await openCorruption({ players: 4, wide });
+        const before = battle();
+        await click(`Destroy: ${id}`);
+        expect(battle()).toBe(before);
+        const choice = within(question() as HTMLElement);
+        expect(choice.getAllByRole('button')).toHaveLength(4);
+
+        await userEvent.click(choice.getByRole('button', { name: new RegExp(mageName(2)) }));
+        expect(question()).not.toBeInTheDocument();
+        expect(cardsOf(0)?.hand).not.toContain(id);
+        expect(cardsOf(2)?.discarded).toEqual([id]);
+        expect(battle().sidePile?.cards).toHaveLength(2);
+
+        await click('Close');
+        await click(
+          `Undo: ${mageName(0)} destroys ${id}, now in the discard pile of ${mageName(2)}`,
+        );
+        expect(battle()).toEqual(before);
+      });
+
+      it('destroys nothing when the players change their mind', async () => {
+        const id = await openCorruption();
+        await click(`Destroy: ${id}`);
+        await click(`Destroy: ${id}`);
+        expect(question()).not.toBeInTheDocument();
+        expect(cardsOf(0)?.hand).toContain(id);
+      });
+
+      it('asks nothing for the other cards', async () => {
+        await openCorruption();
+        await click('Destroy: Crystal');
+        expect(question()).not.toBeInTheDocument();
+        expect(battle().mages.flatMap(({ cards }) => cards.discarded)).toEqual([]);
+      });
+
+      it('asks nothing to a mage who plays alone', async () => {
+        const id = await openCorruption({ players: 1 });
+        await click(`Destroy: ${id}`);
+        expect(question()).not.toBeInTheDocument();
+        expect(cardsOf(0)?.discarded).toEqual([id]);
+      });
     });
 
     it('damages Gravehold once it is empty, from the window then from the tile', async () => {

@@ -12940,7 +12940,11 @@
       },
       "sidePile": {
         "type": "corruption",
-        "emptyDamage": 2
+        "emptyDamage": 2,
+        "destroyedTo": {
+          "normal": "pile",
+          "expert": "discarded"
+        }
       }
     },
     {
@@ -15572,7 +15576,11 @@
       },
       "sidePile": {
         "type": "corruption",
-        "emptyDamage": 2
+        "emptyDamage": 2,
+        "destroyedTo": {
+          "normal": "pile",
+          "expert": "discarded"
+        }
       }
     },
     {

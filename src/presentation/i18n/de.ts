@@ -390,6 +390,7 @@ export const de: Messages = {
       discardFromDeck: 'Abwerfen',
     },
     destroyMageCard: 'Zerstören',
+    whoseDiscardPile: 'Auf wessen Ablagestapel?',
     topCards: 'Oberste Karte jedes Decks',
     revealTopCards: 'Oberste Karte jedes Decks aufdecken',
     noTopCard: 'Keine Karte mehr zum Ziehen',
@@ -512,6 +513,7 @@ export const de: Messages = {
     prepSpellOverTwo: '{name} bindet {card} an Riss {breach} und {next}',
     castSpell: '{name} wirkt {card}',
     destroyMageCard: '{name} zerstört {card}',
+    destroyToDiscard: '{name} zerstört {card}, jetzt auf dem Ablagestapel von {owner}',
     gainCard: {
       discarded: '{name} erwirbt {card}',
       deck: '{name} erwirbt {card}, oben auf das Deck',

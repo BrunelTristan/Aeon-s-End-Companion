@@ -8,8 +8,8 @@ export type DifficultyMode = (typeof DIFFICULTY_MODES)[number];
 
 export const DEFAULT_DIFFICULTY_MODE: DifficultyMode = 'normal';
 
-/** A number of the rules that depends on the mode. */
-export type ByDifficultyMode = Readonly<Record<DifficultyMode, number>>;
+/** A part of the rules that depends on the mode: most of the time, a number. */
+export type ByDifficultyMode<Value = number> = Readonly<Record<DifficultyMode, Value>>;
 
 /** The mode with this id, or the default one when it is unknown or missing. */
 export const findDifficultyMode = (id: string | undefined): DifficultyMode =>

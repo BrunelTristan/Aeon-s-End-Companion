@@ -284,6 +284,8 @@ export function PlayScreen() {
       {openMage && !decksRevealed && (
         <MageCardsSheet
           seated={openMage}
+          mages={mages}
+          sidePile={battle.sidePile}
           firstCardId={openCards?.cardId}
           onMoveMageCard={actions.moveMageCard}
           onDestroyMageCard={actions.destroyMageCard}

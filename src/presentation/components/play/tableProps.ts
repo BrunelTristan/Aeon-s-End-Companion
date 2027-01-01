@@ -1,8 +1,15 @@
-import type { Battle, CardGain, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
+import type {
+  Battle,
+  CardDestruction,
+  CardGain,
+  LifeTarget,
+  MageState,
+  PileCount,
+} from '@domain/battle/Battle';
 import type { BattleAction } from '@domain/battle/BattleAction';
 import type { BreachAction } from '@domain/battle/Breach';
 import { awaitsFirstCards, type ExtraPile, type PileEnd } from '@domain/battle/ExtraPile';
-import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
+import type { GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Mage } from '@domain/catalog/Mage';
@@ -58,8 +65,7 @@ export interface SpellActions {
 export interface MageCardActions {
   /** Moves a card, given its place where it comes from. */
   onMoveMageCard: (seat: number, move: MageCardMove, index: number) => void;
-  /** Removes a card from the game, given its place in the pile it comes from. */
-  onDestroyMageCard: (seat: number, from: DestroyZone, index: number) => void;
+  onDestroyMageCard: (destruction: CardDestruction) => void;
   /** The players look at this many cards of the deck, from the next one. */
   onLookAtDeck: (seat: number, count: number) => void;
   onDrawMageCard: (seat: number) => void;

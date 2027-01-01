@@ -1,9 +1,8 @@
-import { destroyBattleMageCard, type Battle } from '@domain/battle/Battle';
-import type { DestroyZone } from '@domain/battle/MageCards';
+import { destroyBattleMageCard, type Battle, type CardDestruction } from '@domain/battle/Battle';
 
-/** Removes a card of a mage from the game: in hand, in the discard pile or in the deck. */
+/** Destroys a card of a mage, which leaves the game unless the nemesis has another rule for it. */
 export class DestroyMageCard {
-  execute(battle: Battle, seat: number, from: DestroyZone, index: number): Battle {
-    return destroyBattleMageCard(battle, seat, from, index);
+  execute(battle: Battle, destruction: CardDestruction): Battle {
+    return destroyBattleMageCard(battle, destruction);
   }
 }

@@ -44,15 +44,20 @@ export interface SideDeckRule {
 export const SIDE_PILE_TYPES = ['corruption'] as const;
 export type SidePileType = (typeof SIDE_PILE_TYPES)[number];
 
+/** Where a destroyed side card goes: to the bottom of its pile, or to the discard pile of any mage. */
+export const SIDE_DESTROY_PLACES = ['pile', 'discarded'] as const;
+export type SideDestroyPlace = (typeof SIDE_DESTROY_PLACES)[number];
+
 /**
  * How the players gain the side cards of a nemesis. Example: Crooked Mask gives corruptions, which go
- * in the decks of the mages, then to the bottom of the pile once destroyed.
+ * in the decks of the mages, then to the bottom of the pile once destroyed, except in Expert mode.
  */
 export interface SidePileRule {
   /** The type of the side cards that make up the pile. */
   readonly type: SidePileType;
   /** What Gravehold suffers instead of each card to gain, once the pile is empty. */
   readonly emptyDamage: number;
+  readonly destroyedTo: ByDifficultyMode<SideDestroyPlace>;
 }
 
 /** The types of piles that a nemesis adds to the market. */

@@ -18,15 +18,27 @@ interface MageCardItemProps {
   actions: ReactNode;
   /** Under its text. */
   effect?: ReactNode;
+  /** What one of its buttons asks, even when its text is not shown. */
+  question?: ReactNode;
 }
 
 /** A card of a mage on one line. A tap shows its text under it; its buttons stay in place. */
-export function MageCardItem({ card, lead, open, onToggle, actions, effect }: MageCardItemProps) {
+export function MageCardItem({
+  card,
+  lead,
+  open,
+  onToggle,
+  actions,
+  effect,
+  question,
+}: MageCardItemProps) {
   const t = useMessages();
   const localize = useLocalize();
   const style = CARD_STYLES[card.type];
   return (
-    <li className={open ? `my-1 rounded-xl border pr-0 pb-2.5 ${style.panel}` : 'py-0.5'}>
+    <li
+      className={open || question ? `my-1 rounded-xl border pr-0 pb-2.5 ${style.panel}` : 'py-0.5'}
+    >
       <div className="flex items-center gap-2">
         {lead}
         <button
@@ -54,6 +66,7 @@ export function MageCardItem({ card, lead, open, onToggle, actions, effect }: Ma
           {effect}
         </div>
       )}
+      {question && <div className="mt-2 px-3">{question}</div>}
     </li>
   );
 }

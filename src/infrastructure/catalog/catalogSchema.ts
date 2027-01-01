@@ -6,6 +6,7 @@ import {
   EXTRA_PILE_TYPES,
   NEMESIS_TOKEN_SYMBOLS,
   SIDE_DECK_TYPES,
+  SIDE_DESTROY_PLACES,
   SIDE_PILE_TYPES,
 } from '@domain/catalog/Nemesis';
 import {
@@ -228,7 +229,14 @@ const nemesisSchema = z
       })
       .optional(),
     sidePile: z
-      .strictObject({ type: z.enum(SIDE_PILE_TYPES), emptyDamage: z.int().positive() })
+      .strictObject({
+        type: z.enum(SIDE_PILE_TYPES),
+        emptyDamage: z.int().positive(),
+        destroyedTo: z.strictObject({
+          normal: z.enum(SIDE_DESTROY_PLACES),
+          expert: z.enum(SIDE_DESTROY_PLACES),
+        }),
+      })
       .optional(),
     extraPile: z
       .strictObject({

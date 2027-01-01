@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import type { ExtraPile } from '@domain/battle/ExtraPile';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
-import { CARD_STYLES } from '../cardStyles';
+import { CostBadge } from '../CostBadge';
 import { CardsIcon, ChevronDownIcon } from '../icons';
 import { EXTRA_PILE_LOOK } from './extraPileLooks';
 import { useFindPlayerCard } from './useFindPlayerCard';
@@ -46,15 +45,7 @@ export function ExtraPileTile({ pile: { rule, cards }, onOpen, children }: Extra
             <span className="min-w-0 flex-1 wrap-break-word">
               {card ? localize(card.name) : words.empty}
             </span>{' '}
-            {card && (
-              <span
-                role="img"
-                aria-label={format(t.cost.aether, { cost: card.cost })}
-                className={`flex size-5.5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${CARD_STYLES[card.type].badge}`}
-              >
-                {card.cost}
-              </span>
-            )}
+            {card && <CostBadge card={card} className="size-5.5 text-xs" />}
           </span>
         </span>
       </button>

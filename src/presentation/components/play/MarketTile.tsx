@@ -1,8 +1,7 @@
 import { useRef, type ReactNode } from 'react';
-import { format } from '@presentation/i18n/format';
-import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from '../cardStyles';
+import { CostBadge } from '../CostBadge';
 import { besideCostNameSize } from '../tileNameSize';
 import { OpenMarketCard } from './OpenMarketCard';
 import type { CountedPile } from './tableProps';
@@ -20,7 +19,6 @@ interface MarketTileProps {
 
 /** A market pile: a tap on the name opens or closes the card, its counter or its button is below. */
 export function MarketTile({ pile, open, onToggle, children, bandIndex }: MarketTileProps) {
-  const t = useMessages();
   const { card, count } = pile;
   const name = useLocalize()(card.name);
   const style = CARD_STYLES[card.type];
@@ -44,14 +42,7 @@ export function MarketTile({ pile, open, onToggle, children, bandIndex }: Market
         <span
           className={`w-full leading-tight font-semibold text-slate-50 ${besideCostNameSize(name)}`}
         >
-          <span
-            role="img"
-            aria-label={format(t.cost.aether, { cost: card.cost })}
-            className={`float-right ml-0.5 flex size-5.5 items-center justify-center rounded-full text-xs font-extrabold ${style.badge}`}
-          >
-            {card.cost}
-          </span>{' '}
-          {name}
+          <CostBadge card={card} className="float-right ml-0.5 size-5.5 text-xs" /> {name}
         </span>
       </button>
       {open && bandIndex !== undefined && (

@@ -82,6 +82,7 @@ export const fr: Messages = {
       undo: 'Annuler',
       counter: 'Retirer ou ajouter 1',
       openClose: 'Ouvrir ou fermer',
+      cost: 'Coût de la carte',
       cards: 'Ouvrir les cartes',
       market: 'Gagner une carte',
       show: 'Voir',

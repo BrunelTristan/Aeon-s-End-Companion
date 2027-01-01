@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import type { PlayerCard } from '@domain/catalog/PlayerCard';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from '../cardStyles';
 import { CardText } from '../CardText';
+import { CostBadge } from '../CostBadge';
 import { ChevronDownIcon } from '../icons';
 
 interface MageCardItemProps {
@@ -39,15 +39,9 @@ export function MageCardItem({ card, lead, open, onToggle, actions, effect }: Ma
             <span className="block text-[15px] font-semibold text-slate-50">
               {localize(card.name)}
             </span>{' '}
-            <span className="block text-xs font-semibold">
-              {t.cardType[card.type]}
-              {card.cost > 0 && (
-                <>
-                  {' · '}
-                  <span aria-hidden="true">{card.cost} Æ</span>
-                  <span className="sr-only">{format(t.cost.aether, { cost: card.cost })}</span>
-                </>
-              )}
+            <span className="flex items-center gap-1.25 text-xs font-semibold">
+              {t.cardType[card.type]}{' '}
+              <CostBadge card={card} className="size-4.25 text-[11px] leading-none" />
             </span>
           </span>
           {open && <ChevronDownIcon className="size-4.5 shrink-0 rotate-180 text-slate-300" />}

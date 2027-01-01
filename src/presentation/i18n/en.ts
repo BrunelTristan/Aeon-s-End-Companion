@@ -96,6 +96,7 @@ export const en = {
       undo: 'Undo',
       counter: 'Remove or add 1',
       openClose: 'Open or close',
+      cost: 'Cost of the card',
       cards: 'Open the cards',
       market: 'Gain a card',
       show: 'Show',

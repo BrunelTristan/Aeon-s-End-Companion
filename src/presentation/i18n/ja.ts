@@ -83,6 +83,7 @@ export const ja: Messages = {
       undo: '元に戻す',
       counter: '1減らす・増やす',
       openClose: '開く・閉じる',
+      cost: 'カードのコスト',
       cards: 'カードを開く',
       market: 'カードを獲得',
       show: '見る',

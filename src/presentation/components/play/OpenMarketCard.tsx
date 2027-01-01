@@ -1,9 +1,9 @@
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
-import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from '../cardStyles';
 import { CardText } from '../CardText';
+import { CostBadge } from '../CostBadge';
 import { CloseIcon } from '../icons';
 
 /** The columns of the market band. Keep them in step with the grid of MarketBand. */
@@ -50,13 +50,7 @@ export function OpenMarketCard({ card, index, onClose }: OpenMarketCardProps) {
     >
       <div className={`rounded-[14px] pb-3.5 pl-3.5 ${style.open}`}>
         <div className="flex items-center gap-2.5 pt-1 pr-1">
-          <span
-            role="img"
-            aria-label={format(t.cost.aether, { cost: card.cost })}
-            className={`flex size-9 shrink-0 items-center justify-center rounded-full font-extrabold ${style.badge}`}
-          >
-            {card.cost}
-          </span>
+          <CostBadge card={card} className="size-9" />
           <div className="min-w-0 flex-1">
             <p className={`text-[13px] leading-tight font-bold ${style.accent}`}>
               {t.cardType[card.type]}

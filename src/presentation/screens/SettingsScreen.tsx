@@ -3,6 +3,7 @@ import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { Collection } from '@domain/collection/Collection';
 import { CollectionEditor } from '@presentation/components/CollectionEditor';
 import { CloseButton } from '@presentation/components/CloseButton';
+import { CostBadge } from '@presentation/components/CostBadge';
 import { LanguageSwitch } from '@presentation/components/LanguageSwitch';
 import { Screen, Section } from '@presentation/components/Screen';
 import { Toggle } from '@presentation/components/Toggle';
@@ -92,8 +93,10 @@ export function SettingsScreen() {
                 >
                   <span className="min-w-0">
                     <span className="block font-semibold text-slate-100">{name(card.name)}</span>
-                    <span className="block text-xs text-slate-400">
-                      {t.cardType[card.type]} · {card.cost} · {boxName(card.expansionId)}
+                    <span className="flex items-center gap-1.25 text-xs text-slate-400">
+                      {t.cardType[card.type]}{' '}
+                      <CostBadge card={card} className="size-4.25 text-[11px] leading-none" />{' '}
+                      <span className="min-w-0">· {boxName(card.expansionId)}</span>
                     </span>
                   </span>
                   <button

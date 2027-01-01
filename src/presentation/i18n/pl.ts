@@ -87,6 +87,7 @@ export const pl: Messages = {
       undo: 'Cofnij',
       counter: 'Odejmij lub dodaj 1',
       openClose: 'Otwórz lub zamknij',
+      cost: 'Koszt karty',
       cards: 'Otwórz karty',
       market: 'Pozyskaj kartę',
       show: 'Odkryj',

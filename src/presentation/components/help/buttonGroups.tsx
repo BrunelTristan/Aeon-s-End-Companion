@@ -27,6 +27,7 @@ import {
   SidePileIcon,
   UndoIcon,
 } from '../icons';
+import { CostBadge } from '../CostBadge';
 import type { CardPlace } from '../placeLooks';
 import { BreachRing } from '../play/BreachRing';
 import { NEMESIS_TOKEN_LOOKS } from '../play/nemesisTokenLooks';
@@ -61,6 +62,8 @@ const PLAIN = 'text-slate-200';
 const FILLED = 'bg-slate-800 text-slate-200';
 /** A ring fills the frame, and its glow goes past it. */
 const RING = 'overflow-visible!';
+/** Three of them fit in the frame. */
+const COST = 'size-5 text-xs leading-none';
 
 const PHONE: readonly Device[] = ['phone'];
 const WIDE: readonly Device[] = ['tablet', 'computer'];
@@ -101,6 +104,18 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
             <ChevronDownIcon className="size-4.5 -rotate-90" />
             <ChevronDownIcon className="size-4.5 rotate-180" />
           </>
+        ),
+        look: PLAIN,
+      },
+      {
+        // One circle for each colour: the type of the card.
+        text: 'cost',
+        icon: (
+          <span className="flex w-11 flex-wrap justify-center gap-0.5">
+            <CostBadge card={{ type: 'gem', cost: 3 }} className={COST} />
+            <CostBadge card={{ type: 'relic', cost: 4 }} className={COST} />
+            <CostBadge card={{ type: 'spell', cost: 5 }} className={COST} />
+          </span>
         ),
         look: PLAIN,
       },

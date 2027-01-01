@@ -7,6 +7,7 @@ import { useLocalize } from '@presentation/state/useLocalize';
 import type { ReactNode } from 'react';
 import { CARD_STYLES } from './cardStyles';
 import { CardText } from './CardText';
+import { CostBadge } from './CostBadge';
 import { BanIcon, DiceIcon } from './icons';
 import { Sheet } from './Sheet';
 
@@ -43,12 +44,7 @@ export function CardSheet({ pile, actions, onClose }: CardSheetProps) {
             </span>
             <span className="block text-xl">{name(card.name)}</span>
           </span>
-          <span
-            aria-label={format(t.cost.aether, { cost: card.cost })}
-            className={`flex size-10 shrink-0 items-center justify-center rounded-full text-lg font-extrabold ${style.badge}`}
-          >
-            {card.cost}
-          </span>
+          <CostBadge card={card} className="size-10 text-lg" />
         </span>
       }
     >

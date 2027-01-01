@@ -5,6 +5,7 @@ import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from './cardStyles';
 import { CardText } from './CardText';
+import { CostBadge } from './CostBadge';
 import { BanIcon, DiceIcon } from './icons';
 
 interface PileActions {
@@ -37,13 +38,7 @@ export function MarketCard({ card, actions }: MarketCardProps) {
             {cardName}
           </h3>
         </div>
-        <span
-          role="img"
-          aria-label={format(t.cost.aether, { cost: card.cost })}
-          className={`flex size-9 shrink-0 items-center justify-center rounded-full font-extrabold ${style.badge}`}
-        >
-          {card.cost}
-        </span>
+        <CostBadge card={card} className="size-9" />
       </div>
       {/* With enough width the buttons sit beside the text, which makes the card shorter. */}
       <div className="flex flex-1 flex-col gap-2 min-[1100px]:flex-row">

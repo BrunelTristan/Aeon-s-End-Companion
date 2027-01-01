@@ -86,6 +86,7 @@ export const de: Messages = {
       undo: 'Rückgängig',
       counter: '1 abziehen oder hinzufügen',
       openClose: 'Öffnen oder schließen',
+      cost: 'Kosten der Karte',
       cards: 'Karten öffnen',
       market: 'Karte erwerben',
       show: 'Aufdecken',

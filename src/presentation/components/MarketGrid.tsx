@@ -1,10 +1,10 @@
 import type { MarketSlot } from '@domain/market/MarketPreset';
 import type { Market } from '@domain/market/MarketSolver';
-import { format } from '@presentation/i18n/format';
 import { costRuleLabel } from '@presentation/i18n/labels';
 import { useMessages } from '@presentation/i18n/useMessages';
 import { useLocalize } from '@presentation/state/useLocalize';
 import { CARD_STYLES } from './cardStyles';
+import { CostBadge } from './CostBadge';
 import { tileNameSize } from './tileNameSize';
 
 /** The nine slots of a market preset, before drawing: type and cost rule of each pile. */
@@ -62,12 +62,7 @@ export function MarketCardGrid({
                 <span className={`text-[11px] font-bold tracking-wide uppercase ${style.accent}`}>
                   {t.cardType[card.type]}
                 </span>{' '}
-                <span
-                  aria-label={format(t.cost.aether, { cost: card.cost })}
-                  className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${style.badge}`}
-                >
-                  {card.cost}
-                </span>
+                <CostBadge card={card} className="size-6 text-xs" />
               </span>
             </button>
           </li>

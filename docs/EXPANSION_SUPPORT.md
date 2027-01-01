@@ -1,6 +1,6 @@
 # Expansion support
 
-What the app supports for the cards of each box. Update it by hand when a box moves forward.
+What the app supports for the cards of each box: the [mechanics](#mechanics), the [translations](#translation), and [what is still to come](#still-to-come). Update it by hand when a box moves forward.
 
 - ✅ holds for **every** card of that kind in the box
 - ❌ does not, or not for all of them (the number of cards done is given when some are)
@@ -10,8 +10,18 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 ## Mechanics
 
-- **Manual**: the app has the controls the players need to apply every effect by hand, on a phone too. The tokens and side decks of a mage or nemesis (husks, Fury, strikes, corruptions, …) must be in the app: using the physical ones does not count
-- **Automatic**: the app applies every effect by itself
+There are two levels of support. Take a card that says "Gravehold suffers 3 damage":
+
+- **Manual**: the players read the card and apply it in the app, here by lowering the life of Gravehold by 3.
+- **Automatic**: the app does it by itself, and only asks the players when they have a choice to make.
+
+A box is ticked **manual** when its cards can be played with the app alone:
+
+- Everything that a card changes can be changed in the app, on a phone too: life, charges, breaches, cards, piles, turn order, …
+- The tokens and side decks of its mages and nemeses (husks, Fury, strikes, corruptions, …) are in the app. Using the ones from the box does not count.
+- The players may still have to read, choose, add up their aether, or remember something until the end of the turn.
+
+A box is ticked **automatic** when the players no longer apply any effect themselves.
 
 | Wave | Box                    | Mage: manual | Mage: automatic | Nemesis: manual | Nemesis: automatic |
 | ---- | ---------------------- | ------------ | --------------- | --------------- | ------------------ |
@@ -45,7 +55,7 @@ What the app supports for the cards of each box. Update it by hand when a box mo
 
 ## Translation
 
-Every card of that kind is in the catalogue with a text in that language. English is the reference, so it has no column. The market cards are not in this table: French, German (waves 1 to 4), Polish (waves 1 to 5) and Japanese (the names of waves 1 to 3 and The New Age, and the texts of wave 1, The Outer Dark, Buried Secrets and The New Age) are in the app. For a new language, add its two columns on the right, and its flag and line in the [README](../README.md#in-your-language), which sums up the coverage, and in each translation of the README.
+A box is ticked when every card of that kind has a text in that language. English is the reference, so it has no column.
 
 | Wave | Box                    | French Mage | French Nemesis | German Mage | German Nemesis | Polish Mage | Polish Nemesis | Japanese Mage | Japanese Nemesis |
 | ---- | ---------------------- | ----------- | -------------- | ----------- | -------------- | ----------- | -------------- | ------------- | ---------------- |
@@ -77,16 +87,56 @@ Every card of that kind is in the catalogue with a text in that language. Englis
 | 9    | The Surface            | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
 | 9    | The Returned           | ❌          | ❌             | ❌          | ❌             | ❌          | ❌             | ❌            | ❌               |
 
-## What is missing
+The market cards are not in this table. Those translated are:
 
-- **Mage cards**: the catalogue has them all in English. The app holds the hand, deck and discard pile of each mage, starting cards included. The players can draw, prep, cast, discard, take back, destroy and gain cards. They can also look at up to 4 cards of a deck, then discard, destroy or leave each of them; Sifters Pearl and Time Rift show the top card of every deck at once. The cards left in the deck cannot change order yet (Thought Totem). A spell that touches two breaches is prepped over both. Any breach takes any spell: the app does not check the rules of prepping yet. It does not have the side cards yet.
-- **Mages of the ticked boxes (Aeon's End, The Depths, The Nameless, Shattered Dreams), manual**: nothing. The players add up their aether themselves, and Adelheim's charges are spent apart from the card that Aethereal Ward discards. When Nook's Mystic Orb returns a spell to the supply, they destroy it, then add a card to its pile.
-- **Breaches**: every mage starts with the breaches of their board, special costs included. The Cast button shows the damage that the opened breaches of the spell add. Three things are not in the app yet: what special breaches add besides a fixed damage (a charge, Raven's Knowledge, …), the breaches a mage gains during the game (Dezmodia's Sigil breaches, Rhys's Artificial breaches), and the breach of Kiri's Phoenix.
-- **Nemesis cards, manual**:
-  - The app shows the board of every nemesis (Unleash, rules, increased difficulty and setup), opened from its name. The players apply it themselves, except for what is listed below.
-  - The app counts the tokens a nemesis collects (generic ones, Fury, husks, rubble), but not those of Deathmind and The Terror in Brass, which have places of their own. Rageborne's strike deck and Crooked Mask's corruptions (both versions) are in the app, but not the other side decks yet. The players use the physical ones. While Foul Multitudes is in play, the number of husks shows that each has 2 life; the players remember which one is damaged until the end of the turn.
-  - Corruptions go on top of the deck, are shuffled in with the discard pile (Unleash) or go in hand, and return to the bottom of their pile once destroyed. When the pile is empty, Gravehold suffers 2 damage instead. The players resolve them at the right moment themselves: the app only puts them first in the hand. The increased difficulty is not in the app.
-  - Prince of Gluttons' devoured pile is the tenth pile of the market. It starts with one card of each gem pile, the most expensive first. When two of them have the same cost, their order is a choice: the players fill the pile themselves, and the first turn waits until it has one gem of each pile (the app does not check their order). The players choose which pile is devoured, one card at a time, and the mages can gain the last card. An empty pile costs Gravehold 2 life instead. The app does not check that every pile is empty, which loses the game, and the players devour the 9 more cards of the increased difficulty themselves, before the first turn.
-  - Twice-Dead Prophet's prophecies, which take the bottom card of the nemesis deck, cannot be applied yet. The app or the players can do everything else that cards do to that deck and its discard pile.
-  - The turn order cards that some nemeses add or replace (Assault, Maelstrom, Blitz, …) are not in the app yet; the Aeon's End box has none. The players can reorder the turn order deck, and discard or put back its cards.
-- **Nemesis cards, automatic**: the app draws the cards and counts down power tokens, but the players apply the effects.
+- **French**: every box
+- **German**: waves 1 to 4
+- **Polish**: waves 1 to 5
+- **Japanese**: the names of waves 1 to 3 and The New Age, and the texts of wave 1, The Outer Dark, Buried Secrets and The New Age
+
+For a new language, add its two columns on the right, and its flag and line in the [README](../README.md#in-your-language), which sums up the coverage, and in each translation of the README.
+
+## Still to come
+
+What the app cannot do yet, and will be developed later. The names are examples, not full lists.
+
+### Before a box can be ticked manual
+
+**Mages**
+
+| To come                                                | Needed by                                                                    |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Side cards                                             | Mazra, Razra, Auren, Alcheia, Stake, Tressa                                  |
+| Tokens of a mage                                       | Quilius (Trophy), Gygar (Surge), Soskel (Energize), Qu (Form), Naftir (Link) |
+| Æ tokens, kept from one turn to another                | Kain, Nadea, Brama (The Descent)                                             |
+| What a special breach adds, other than a fixed damage  | Raven (Knowledge)                                                            |
+| Breaches gained during the game                        | Dezmodia (Sigil breaches), Rhys (Artificial breaches), Kiri (Phoenix breach) |
+| Putting an opened breach back in its starting position | Yan Magda (The Returned)                                                     |
+
+**Nemeses**
+
+| To come                                                       | Needed by                                                                              |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Side decks, other than strikes and corruptions                | Horde-Crone (troggs), Hollow Crown (acolytes), Twice-Dead Prophet (prophecies)         |
+| Tracks, mats and position charts                              | Blight Lord, Wayward One, Knight of Shackles, Wraithmonger, Necroswarm                 |
+| Tokens that are not a simple count                            | Deathmind (Bridge), The Terror in Brass (Armor Chart), Maiden of Thorns (Thorn marker) |
+| Supply piles that a nemesis adds                              | Blight Lord (Tainted Jade), The Wailing (Cracked Onyx), The Blight (Tainted Halo)      |
+| Piles and decks made of market cards, other than the devoured | Ageless Walker and The Timeless (exiled pile), Thief of Dreams (Dream deck)            |
+| Turn order cards of a nemesis                                 | Maelstrom: Risen (Assault), Thief of Dreams (Delirium), Paradox of Myth and Bone       |
+| Several lives or decks at once                                | Experiment 153 (four maws), Paradox of Myth and Bone                                   |
+| Powers that stay for the rest of the game once resolved       | Hex of Vulnerability (Buried Secrets), Marked for Death (Outcasts)                     |
+
+**Market cards**, which have no column above
+
+- Changing the order of the cards looked at in the deck of a mage (Thought Totem)
+- Prepping one of these cards directly (Eternity Charm, Starfall)
+
+### Before a box can be ticked automatic
+
+In every box, the players still apply the effects of the cards themselves. Even in the boxes ticked manual, the app does not:
+
+- count the aether of a turn
+- check the rules of prepping: any breach takes any spell
+- apply the increased difficulty of a nemesis, which it only shows
+- remember which husk is damaged while Foul Multitudes is in play
+- check the order of the first gems devoured by Prince of Gluttons, nor the defeat when every market pile is empty

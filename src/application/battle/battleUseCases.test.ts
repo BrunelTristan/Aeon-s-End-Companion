@@ -224,7 +224,10 @@ describe('battle use cases', () => {
 
   it('fills the extra pile of the nemesis from the market, then takes its cards back', async () => {
     const rule = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 } as const;
-    const game = await startedGame([], { ...nemesis('glutton', 3), extraPile: rule });
+    const game = await startedGame([], {
+      ...nemesis('glutton', 3),
+      extraPile: { ...rule, moreCards: { normal: 0, expert: 9 } },
+    });
     expect(game.battle.extraPile?.rule).toEqual(rule);
     const { dependencies } = game;
     const pile = ['Jade', 'Opal'];

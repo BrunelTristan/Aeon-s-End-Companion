@@ -181,6 +181,10 @@ export const en = {
       fillNamed: 'Devour {name}',
       /** Before the first turn, when two gems of the market have the same cost. */
       setUp: 'To start, devour one gem from each pile, the most expensive first',
+      /** Then, still before the first turn, when the nemesis asks for more cards. */
+      setUpAll: 'To start, devour {n} cards: one gem from each pile first, then any card',
+      setUpMore: 'To start, devour cards from any pile: {n} left',
+      left: '{n} left',
       hint: 'Tap a pile: its card goes to the devoured pile.',
       filled: '{card} → devoured pile',
       /** What the last action was, for the undo button. */

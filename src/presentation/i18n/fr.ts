@@ -162,6 +162,10 @@ export const fr: Messages = {
       fillCards: 'Dévorer des cartes',
       fillNamed: 'Dévorer {name}',
       setUp: 'Pour commencer, dévorez une gemme de chaque pile, la plus chère en premier',
+      setUpAll:
+        "Pour commencer, dévorez {n} cartes : d'abord une gemme de chaque pile, puis au choix",
+      setUpMore: "Pour commencer, dévorez des cartes de n'importe quelle pile : encore {n}",
+      left: 'encore {n}',
       hint: 'Touchez une pile : sa carte va dans les cartes dévorées.',
       filled: '{card} → cartes dévorées',
       put: '{card} est dévorée',

@@ -447,7 +447,12 @@ describe('JsonCatalogRepository with the bundled data', () => {
       'PrinceOfGluttons',
     ]);
     const rule = nemeses.find(({ id }) => id === 'PrinceOfGluttons')?.extraPile;
-    expect(rule).toEqual({ type: 'devoured', startsWith: 'gem', emptyDamage: 2 });
+    expect(rule).toEqual({
+      type: 'devoured',
+      startsWith: 'gem',
+      moreCards: { normal: 0, expert: 9 },
+      emptyDamage: 2,
+    });
     const own = nemesisCards.filter(({ nemesisId }) => nemesisId === 'PrinceOfGluttons');
     expect(own.some(({ text }) => /\bDevour/.test(text.en))).toBe(true);
   });

@@ -166,6 +166,10 @@ export const de: Messages = {
       fillCards: 'Karten verschlingen',
       fillNamed: '{name} verschlingen',
       setUp: 'Verschlinge zu Beginn einen Kristall von jedem Stapel, den teuersten zuerst',
+      setUpAll:
+        'Verschlinge zu Beginn {n} Karten: zuerst einen Kristall von jedem Stapel, dann beliebige',
+      setUpMore: 'Verschlinge zu Beginn Karten von beliebigen Stapeln: noch {n}',
+      left: 'noch {n}',
       hint: 'Tippe auf einen Stapel: Seine Karte wird verschlungen.',
       filled: '{card} → verschlungene Karten',
       put: '{card} wird verschlungen',

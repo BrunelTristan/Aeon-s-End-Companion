@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import type { DifficultyMode } from '@domain/catalog/DifficultyMode';
 import type { ExtraPileRule } from '@domain/catalog/Nemesis';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import type { GameSetup } from '@domain/setup/GameSetup';
-import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
+import { DEFAULT_SETUP_CHOICES, withDifficultyMode } from '@domain/setup/SetupChoices';
 import { card, constantRandom, mage, nemesis, nemesisCard } from '../../test/catalogFixtures';
 import { currentTurn } from '@domain/turn-order/TurnOrder';
 import {
@@ -18,7 +19,12 @@ import {
 import { createExtraPile, fillsExtraPile } from './ExtraPile';
 import { EMPTY_DECK_ATTACK } from './NemesisPlay';
 
-const RULE: ExtraPileRule = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 };
+const RULE: ExtraPileRule = {
+  type: 'devoured',
+  startsWith: 'gem',
+  moreCards: { normal: 0, expert: 9 },
+  emptyDamage: 2,
+};
 const CARDS = [
   card('Ruby', 'gem', 4),
   card('Jade', 'gem', 2),
@@ -33,9 +39,9 @@ const marketOf = (cards: readonly SupplyCard[]) =>
     card: found,
   }));
 
-function battleWith(cards = CARDS): Battle {
+function battleWith(cards = CARDS, mode: DifficultyMode = 'normal'): Battle {
   const setup: GameSetup = {
-    choices: DEFAULT_SETUP_CHOICES,
+    choices: withDifficultyMode(DEFAULT_SETUP_CHOICES, mode),
     nemesis: { ...nemesis('glutton', 5), extraPile: RULE },
     mages: [mage('Brama')],
     market: marketOf(cards),
@@ -61,7 +67,7 @@ describe('ExtraPile', () => {
   });
 
   it('is missing for a nemesis without the rule, whose piles are full', () => {
-    expect(createExtraPile(undefined, marketOf(CARDS))).toBeNull();
+    expect(createExtraPile(undefined, marketOf(CARDS), 'expert')).toBeNull();
     const battle = withoutPile();
     expect(put(battle, RUBY)).toBe(battle);
     expect(removeExtraPileCard(battle)).toBe(battle);
@@ -142,6 +148,55 @@ describe('ExtraPile', () => {
       const filled = put(put(started, JADE), RUBY);
       const less = removeExtraPileCard(filled);
       expect(pileOf(less)).toEqual(['Jade', 'Opal']);
+      expect(draw(less)).not.toBe(less);
+    });
+  });
+
+  describe('in expert mode', () => {
+    const draw = (battle: Battle) => drawBattleTurn(battle, constantRandom(0));
+    const fill = (battle: Battle, indexes: readonly number[]) =>
+      indexes.reduce((filled, index) => put(filled, index), battle);
+    /** Nine cards: every spell, then gems. */
+    const NINE = [3, 3, 3, 3, 3, 0, 0, 1, 2];
+
+    it('waits for nine more cards of any pile on top of the gems: twelve in all', () => {
+      const start = battleWith(CARDS, 'expert');
+      expect(pileOf(start)).toEqual(['Jade', 'Ruby', 'Opal']);
+      expect(draw(start)).toBe(start);
+
+      const almost = fill(start, NINE.slice(0, -1));
+      expect(pileOf(almost)).toHaveLength(11);
+      expect(draw(almost)).toBe(almost);
+
+      const filled = put(almost, 2);
+      expect(pileOf(filled)).toHaveLength(12);
+      expect(pileOf(filled)?.slice(-3)).toEqual(['Jade', 'Ruby', 'Opal']);
+      expect(currentTurn(draw(filled).turnOrder)).not.toBeNull();
+    });
+
+    it('takes twelve cards of any pile, in any order, when two gems have the same cost', () => {
+      const tied = CARDS.map((found) => (found.id === 'Jade' ? { ...found, cost: 4 } : found));
+      const start = battleWith(tied, 'expert');
+      expect(pileOf(start)).toEqual([]);
+      expect(pileOf(put(start, FLARE))).toEqual(['Flare']);
+
+      const almost = fill(start, [...NINE, 0, 1]);
+      expect(pileOf(almost)).toHaveLength(11);
+      expect(draw(almost)).toBe(almost);
+      const filled = put(almost, 2);
+      expect(draw(filled)).not.toBe(filled);
+    });
+
+    it('takes a card of another pile, without damage, when one is empty before the first turn', () => {
+      const spent = fill(battleWith(CARDS, 'expert'), NINE.slice(0, 5));
+      expect(counts(spent)[FLARE]).toBe(0);
+      expect(put(spent, FLARE)).toBe(spent);
+      expect(sufferEmptyMarketPile(spent, FLARE)).toBe(spent);
+    });
+
+    it('never waits again once it is filled', () => {
+      const less = removeExtraPileCard(fill(battleWith(CARDS, 'expert'), NINE));
+      expect(pileOf(less)).toHaveLength(11);
       expect(draw(less)).not.toBe(less);
     });
   });

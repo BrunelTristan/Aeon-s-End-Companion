@@ -358,7 +358,8 @@ describe('parseCatalog', () => {
   });
 
   it('requires the whole rule of an extra pile', () => {
-    const extraPile = { type: 'devoured', startsWith: 'gem', emptyDamage: 2 };
+    const moreCards = { normal: 0, expert: 9 };
+    const extraPile = { type: 'devoured', startsWith: 'gem', moreCards, emptyDamage: 2 };
     expect(() => parseCatalog(withNemesis({ extraPile }))).not.toThrow();
     expect(() => parseCatalog(withNemesis({ extraPile: { ...extraPile, type: 'eaten' } }))).toThrow(
       /type/,

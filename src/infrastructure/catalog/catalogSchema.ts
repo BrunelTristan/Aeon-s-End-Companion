@@ -234,6 +234,7 @@ const nemesisSchema = z
       .strictObject({
         type: z.enum(EXTRA_PILE_TYPES),
         startsWith: z.enum(CARD_TYPES),
+        moreCards: z.strictObject({ normal: z.int().min(0), expert: z.int().min(0) }),
         emptyDamage: z.int().positive(),
       })
       .optional(),

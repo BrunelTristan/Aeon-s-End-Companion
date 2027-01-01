@@ -1,7 +1,7 @@
 import type { Battle, CardGain, LifeTarget, MageState, PileCount } from '@domain/battle/Battle';
 import type { BattleAction } from '@domain/battle/BattleAction';
 import type { BreachAction } from '@domain/battle/Breach';
-import { awaitsFirstCards, type PileEnd } from '@domain/battle/ExtraPile';
+import { awaitsFirstCards, type ExtraPile, type PileEnd } from '@domain/battle/ExtraPile';
 import type { DestroyZone, GainPlace, MageCardMove, PreppedSpell } from '@domain/battle/MageCards';
 import type { CardCounter } from '@domain/battle/NemesisPlay';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
@@ -180,9 +180,19 @@ export const countedPiles = (setup: GameSetup, battle: Battle): CountedPile[] =>
     return pile ? [{ card, ...pile }] : [];
   });
 
+/** Which cards the players have to put on the extra pile before the first turn. */
+export function firstCardsMessage(
+  { rule, cards, missing, moreCards = 0 }: ExtraPile,
+  t: Messages,
+): string {
+  const words = t.extraPile[rule.type];
+  if (missing.length > 0) return words.setUp;
+  return format(cards.length === 0 ? words.setUpAll : words.setUpMore, { n: moreCards });
+}
+
 /** Says whose turn it is, or what the players have to do first. */
 export function turnMessage({ turnOrder, extraPile }: Battle, t: Messages): string {
-  if (extraPile && awaitsFirstCards(extraPile)) return t.extraPile[extraPile.rule.type].setUp;
+  if (extraPile && awaitsFirstCards(extraPile)) return firstCardsMessage(extraPile, t);
   const seat = playingSeat(turnOrder);
   if (seat !== null) return format(t.play.playerTurn, { n: seat + 1 });
   const turn = currentTurn(turnOrder);

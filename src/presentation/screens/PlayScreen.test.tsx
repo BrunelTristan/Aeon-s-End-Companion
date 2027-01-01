@@ -946,7 +946,7 @@ describe('PlayScreen', () => {
     const startWithPile = ({
       costs = [2, 3, 4],
       ...options
-    }: { wide?: boolean; mageCards?: boolean; costs?: number[] } = {}) =>
+    }: { wide?: boolean; mageCards?: boolean; expert?: boolean; costs?: number[] } = {}) =>
       startGame({
         ...options,
         catalog: testCatalog({
@@ -958,7 +958,12 @@ describe('PlayScreen', () => {
           nemeses: [
             {
               ...testNemesis('glutton', 5),
-              extraPile: { type: 'devoured', startsWith: 'gem', emptyDamage: 2 },
+              extraPile: {
+                type: 'devoured',
+                startsWith: 'gem',
+                moreCards: { normal: 0, expert: 9 },
+                emptyDamage: 2,
+              },
             },
           ],
           nemesisCards: basicNemesisCards().map(({ id, tier }) => ({ ...devouring(id), tier })),
@@ -1063,6 +1068,50 @@ describe('PlayScreen', () => {
         expect(drawButton()).toBeDisabled();
         expect(status()).toBe(message);
       });
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('needs twelve cards before the first turn in expert mode, on %s', async (_, wide) => {
+      await startWithPile({ wide, expert: true });
+      const drawButton = () => screen.getByRole('button', { name: /^Draw turn/ });
+      expect(pile()).toHaveLength(3);
+      expect(status()).toBe('To start, devour cards from any pile: 9 left');
+      expect(drawButton()).toBeDisabled();
+
+      await userEvent.click(screen.getAllByRole('button', { name: 'Devour cards' })[0]!);
+      for (let n = 0; n < 5; n += 1) await devour(8);
+      expect(screen.getByText(/ → devoured pile · 4 left/)).toBeVisible();
+      // No damage for an empty pile: the players take their cards from another one.
+      expect(battle().market[8]?.count).toBe(0);
+      await devour(8);
+      expect(screen.queryByRole('button', { name: /^Gravehold suffers/ })).not.toBeInTheDocument();
+      expect(pile()).toHaveLength(8);
+
+      for (let n = 0; n < 4; n += 1) await devour(3);
+      expect(pile()).toHaveLength(12);
+      if (!wide) await click('Close');
+      expect(status()).toBe('Draw a turn to start playing');
+      expect(drawButton()).toBeEnabled();
+      await click(`Undo: ${marketCard(3).name} is devoured`);
+      expect(drawButton()).toBeDisabled();
+      expect(status()).toBe('To start, devour cards from any pile: 1 left');
+    });
+
+    it.each([
+      ['a phone', false],
+      ['a wide screen', true],
+    ])('takes any card first in expert mode, even with a tie, on %s', async (_, wide) => {
+      await startWithPile({ wide, expert: true, costs: [2, 4, 4] });
+      expect(status()).toBe(
+        'To start, devour 12 cards: one gem from each pile first, then any card',
+      );
+      await userEvent.click(screen.getAllByRole('button', { name: 'Devour cards' })[0]!);
+      await devour(8);
+      await devour(3);
+      expect(pile()).toEqual([marketCard(3).id, marketCard(8).id]);
+      expect(screen.getByText(/ → devoured pile \(Last\) · 10 left/)).toBeVisible();
     });
 
     it('only takes cards on top once it has its first gems', async () => {

@@ -12988,6 +12988,10 @@
       "extraPile": {
         "type": "devoured",
         "startsWith": "gem",
+        "moreCards": {
+          "normal": 0,
+          "expert": 9
+        },
         "emptyDamage": 2
       }
     },

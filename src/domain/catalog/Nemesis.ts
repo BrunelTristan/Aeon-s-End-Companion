@@ -67,6 +67,8 @@ export interface ExtraPileRule {
   readonly type: ExtraPileType;
   /** The pile starts with one card of each market pile of this type. */
   readonly startsWith: CardType;
+  /** Cards of any market pile that the players then put on top of them, before the first turn. */
+  readonly moreCards: ByDifficultyMode;
   /** What Gravehold suffers instead of each card to take from a market pile that is empty. */
   readonly emptyDamage: number;
 }

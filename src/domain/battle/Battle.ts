@@ -140,7 +140,11 @@ export const startBattle = (
   nemesisDeck: readonly NemesisCard[] | null = null,
   sideCards: readonly NemesisCard[] = [],
 ): Battle => {
-  const extraPile = createExtraPile(setup.nemesis.extraPile, setup.market);
+  const extraPile = createExtraPile(
+    setup.nemesis.extraPile,
+    setup.market,
+    setup.choices.difficultyMode,
+  );
   return {
     graveholdLife: GRAVEHOLD_LIFE,
     nemesisLife: setup.nemesis.health ?? null,
@@ -455,10 +459,10 @@ export const removeExtraPileCard = (battle: Battle): Battle =>
 
 /**
  * Gravehold suffers damage instead of a card for the extra pile. Changes nothing while the market
- * pile has a card left.
+ * pile has a card left, nor before the first turn: the players take a card of another pile.
  */
 export const sufferEmptyMarketPile = (battle: Battle, index: number): Battle =>
-  battle.extraPile && battle.market[index]?.count === 0
+  battle.extraPile && !awaitsFirstCards(battle.extraPile) && battle.market[index]?.count === 0
     ? changeLife(battle, { kind: 'gravehold' }, -battle.extraPile.rule.emptyDamage)
     : battle;
 

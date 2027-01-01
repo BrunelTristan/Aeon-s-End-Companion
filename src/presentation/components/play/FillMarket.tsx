@@ -10,7 +10,12 @@ import { ExtraPileTile } from './ExtraPileTile';
 import { marketColumns } from './extraPileLooks';
 import { MarketTile } from './MarketTile';
 import { SUFFER_LOOK } from './sidePileLooks';
-import type { CountedPile, ExtraPileActions, FillAction } from './tableProps';
+import {
+  firstCardsMessage,
+  type CountedPile,
+  type ExtraPileActions,
+  type FillAction,
+} from './tableProps';
 import { useFindPlayerCard } from './useFindPlayerCard';
 
 export interface FillMarketProps extends ExtraPileActions {
@@ -49,6 +54,8 @@ export function FillMarket({
   const openCard = openIndex === null ? undefined : piles[openIndex]?.card;
   const { type, startsWith, emptyDamage } = extraPile.rule;
   const words = t.extraPile[type];
+  const awaited = awaitsFirstCards(extraPile);
+  const { moreCards = 0 } = extraPile;
   const put = lastFill?.kind === 'putOnExtraPile' ? lastFill : null;
   const putCard = put && find(put.cardId);
   const putName = putCard ? localize(putCard.name) : '';
@@ -61,9 +68,12 @@ export function FillMarket({
   const suffers = format(t.play.graveholdSuffers, { n: emptyDamage });
 
   const said = () => {
-    if (!lastFill) return awaitsFirstCards(extraPile) ? words.setUp : words.hint;
+    if (!lastFill) return awaited ? firstCardsMessage(extraPile, t) : words.hint;
     if (!put) return suffers;
-    return format(words.filled, { card: putName }) + (choosesEnd ? ` (${ends[put.end]})` : '');
+    const left = moreCards > 0 ? ` · ${format(words.left, { n: moreCards })}` : '';
+    return (
+      format(words.filled, { card: putName }) + (choosesEnd ? ` (${ends[put.end]})` : '') + left
+    );
   };
 
   return (
@@ -99,7 +109,7 @@ export function FillMarket({
         {piles.map((pile, index) => {
           const { card, count, max } = pile;
           const name = localize(card.name);
-          const accepted = acceptsCard(extraPile, card.id);
+          const accepted = count > 0 && acceptsCard(extraPile, card.id);
           return (
             <MarketTile
               key={card.id}
@@ -107,7 +117,8 @@ export function FillMarket({
               open={index === openIndex}
               onToggle={() => setOpenIndex(index === openIndex ? null : index)}
             >
-              {count === 0 ? (
+              {/* Before the first turn, the players take a card of another pile instead. */}
+              {count === 0 && !awaited ? (
                 <button
                   type="button"
                   aria-label={format(t.play.cardAction, { action: suffers, card: name })}

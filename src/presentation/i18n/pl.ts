@@ -167,6 +167,10 @@ export const pl: Messages = {
       fillCards: 'Pożryj karty',
       fillNamed: 'Pożryj: {name}',
       setUp: 'Na początek pożryj po jednym klejnocie z każdego stosu, od najdroższego',
+      setUpAll:
+        'Na początek pożryj karty ({n}): najpierw po jednym klejnocie z każdego stosu, potem dowolne',
+      setUpMore: 'Na początek pożryj karty z dowolnych stosów: zostało {n}',
+      left: 'zostało {n}',
       hint: 'Dotknij stosu: jego karta trafi na stos pożartych kart.',
       filled: '{card} → pożarte karty',
       put: 'Pożarta karta: {card}',

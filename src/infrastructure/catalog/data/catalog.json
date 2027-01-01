@@ -1674,7 +1674,7 @@
       },
       "text": {
         "en": "**Link** _(Two spells with Link may be prepped to the same breach.)_\n**Cast:** Deal 3 damage.\nIf this is not the first Thermal Dart you have cast this turn, gain 1 charge.",
-        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brêche.)_\n**Lancer:** Infligez 3 dégâts.\nSi ce n'est pas la première Fléchette Thermique que vous lancez ce tour-ci, gagnez 1 charge.",
+        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brèche.)_\n**Lancer :** Infligez 3 dégâts.\nSi ce n'est pas la première Fléchette Thermique que vous lancez ce tour-ci, gagnez 1 charge.",
         "de": "**Verknüpfbar.** _(Bis zu 2 verknüpfbare Zauber dürfen gleichzeitig an 1 Riss gebunden sein.)_\n**Wirken:** Füge 3 Schaden zu.\nIst dies dein mindestens 2. gerade gewirkter Thermalpfeil? Erhalte 1 Energie.",
         "pl": "**Więź** _(Dwa Zaklęcia z Więzią mogą być przygotowane na tej samej Bramie.)_\n**Aktywacja:** Zadaj 3 obrażenia.\nJeżeli nie jest to pierwszy Termiczny Grot aktywowany przez ciebie w tej turze, otrzymujesz 1 Ładunek."
       }
@@ -1693,7 +1693,7 @@
       },
       "text": {
         "en": "**Cast:** Deal 4 damage.\nIf there are six or more other cards in your discard pile, deal 3 additional damage.",
-        "fr": "**Lancer:** Infligez 4 dégâts.\nS'il y a six cartes ou plus dans votre défausse, infligez 3 dégâts supplémentaires.",
+        "fr": "**Lancer :** Infligez 4 dégâts.\nS'il y a six cartes ou plus dans votre défausse, infligez 3 dégâts supplémentaires.",
         "de": "**Wirken:** Füge 4 Schaden zu.\nSind 6 oder mehr Karten in deinem Ablagestapel? +3 Schaden.",
         "pl": "**Aktywacja:** Zadaj 4 obrażenia.\nJeżeli w twoim stosie kart odrzuconych jest co najmniej 6 innych kart, zadaj 3 dodatkowe obrażenia."
       }
@@ -1712,7 +1712,7 @@
       },
       "text": {
         "en": "**Link** _(Two spells with Link may be prepped to the same breach.)_\n**Cast:** Deal 2 damage.\nGain 1 Æ.",
-        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brêche.)_\n**Lancer:** Infligez 2 dégâts.\nGagnez 1 Æ.",
+        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brèche.)_\n**Lancer :** Infligez 2 dégâts.\nGagnez 1 Æ.",
         "de": "**Verknüpfbar.** _(Bis zu 2 verknüpfbare Zauber dürfen gleichzeitig an 1 Riss gebunden sein.)_\n**Wirken:** Füge 2 Schaden zu.\nErhalte 1 Æ für Aktionen ausführen.",
         "pl": "**Więź** _(Dwa Zaklęcia z Więzią mogą być przygotowane na tej samej Bramie.)_\n**Aktywacja:** Zadaj 2 obrażenia.\nOtrzymaj 1 Æ."
       }
@@ -1731,7 +1731,7 @@
       },
       "text": {
         "en": "Any ally draws two cards.\n{or}\nDestroy this. Suffer 1 damage. Place a card in play from the nemesis deck on top of the nemesis deck.",
-        "fr": "Un allié pioche deux cartes.\n{or}\nDétruisez cette carte. Subissez 1 dégât. Placez une carte Némésis actuellement en jeu sur la pioche Némésis.",
+        "fr": "Un allié pioche deux cartes.\n{or}\nDétruisez cette carte. Subissez 1 dégât. Placez une carte Némésis actuellement en jeu sur le paquet Némésis.",
         "de": "Wähle 1 anderen Spieler, der 2 Karten zieht.\n{or}\nZerstöre diese Karte. Erleide 1 Schaden. Lege 1 Erzfeind-Karte in der Auslage zurück auf den Erzfeind-Stapel.",
         "pl": "Dowolny sojusznik dobiera dwie karty.\n{or}\nZniszcz tę kartę. Otrzymujesz 1 obrażenie. Umieść kartę Nemezis, która jest w grze, na wierzchu talii Nemezis."
       }
@@ -1750,7 +1750,7 @@
       },
       "text": {
         "en": "**Link** _(Two spells with Link may be prepped to the same breach.)_\n**Cast:** Deal 1 damage.\nIf the nemesis tier is 2 or higher, deal 1 additional damage.",
-        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brêche.)_\n**Lancer:** Infligez 1 dégât.\nSi le palier de la Némésis est 2 ou plus, infligez 1 dégât supplémentaire.",
+        "fr": "**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brèche.)_\n**Lancer :** Infligez 1 dégât.\nSi le palier de la Némésis est 2 ou plus, infligez 1 dégât supplémentaire.",
         "de": "**Verknüpfbar.** _(Bis zu 2 verknüpfbare Zauber dürfen gleichzeitig an 1 Riss gebunden sein.)_\n**Wirken:** Füge 1 Schaden zu.\nIst das Erzfeind-Level 2 oder höher? +1 Schaden.",
         "pl": "**Więź** _(Dwa Zaklęcia z Więzią mogą być przygotowane na tej samej Bramie.)_\n**Aktywacja:** Zadaj 1 obrażenie.\nJeżeli rząd kart Nemezis jest wyższy niż 1, zadaj 1 dodatkowe obrażenie."
       }
@@ -1769,7 +1769,7 @@
       },
       "text": {
         "en": "While prepped, other spells you cast deal 1 additional damage.\n**Link** _(Two spells with Link may be prepped to the same breach.)_\n**Cast:** Deal 3 damage.",
-        "fr": "Lorsque préparés, les autres sorts que vous lancez infligent 1 dégât supplémentaire.\n**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brêche.)_\n**Lancer:** Infligez 3 dégâts.",
+        "fr": "Lorsque préparés, les autres sorts que vous lancez infligent 1 dégât supplémentaire.\n**Lien** _(Deux sorts ayant Lien peuvent être préparés sur la même brèche.)_\n**Lancer :** Infligez 3 dégâts.",
         "de": "**Verknüpfbar.** _(Bis zu 2 verknüpfbare Zauber dürfen gleichzeitig an 1 Riss gebunden sein.)_\n**Gebunden:** Deine anderen Zauber fügen +1 Schaden zu.\n**Wirken:** Füge 3 Schaden zu.",
         "pl": "Gdy przygotowane: pozostałe aktywowane przez ciebie Zaklęcia zadają 1 dodatkowe obrażenie.\n**Więź** _(Dwa Zaklęcia z Więzią mogą być przygotowane na tej samej Bramie.)_\n**Aktywacja:** Zadaj 3 obrażenia."
       }
@@ -7392,7 +7392,7 @@
       },
       "ability": {
         "en": "Activate during your main phase:\nFocus any player's breach. Repeat this three additional times.\n{or}\nAny ally with no closed breaches draws three cards and then preps up to three spells from their hand.",
-        "fr": "S'active durant votre phase principale:\nStabilisez la brèche de n'importe quel joueur. Répétez ceci trois fois.\n{or}\nUn allié n'ayant aucune brèche fermée pioche trois cartes et prépare jusqu'à trois sorts de sa main.",
+        "fr": "S'active durant votre phase principale :\nStabilisez la brèche de n'importe quel joueur. Répétez ceci trois fois.\n{or}\nUn allié n'ayant aucune brèche fermée pioche trois cartes et prépare jusqu'à trois sorts de sa main.",
         "de": "In DEINEM SPIELER-ZUG während Aktionen ausführen:\nWähle 4x je 1 Spieler und bündele 1 seiner Risse.\n{or}\nWähle 1 anderen Spieler ohne dunkle Risse. Dieser Spieler zieht 3 Karten und bindet dann bis zu 3 Zauber seiner Wahl von der Hand an seine Risse.",
         "pl": "Użyj podczas swojej fazy głównej:\nWzmocnij Bramę dowolnego gracza. Powtórz to jeszcze trzy razy.\n{or}\nDowolny sojusznik, który nie ma zamkniętych Bram, dobiera trzy karty, a następnie może przygotować do trzech Zaklęć ze swojej ręki."
       },
@@ -7421,7 +7421,7 @@
       },
       "ability": {
         "en": "Activate during your casting or main phase:\nAny ally gains 1 charge and discards a random card in hand. Focus one of your breaches. Gain 1 life. Destroy a card in your hand or discard pile.",
-        "fr": "S'active durant votre phase principale:\nUn allié gagne 1 charge et défausse au hasard une carte de sa main. Stabilisez une de vos brèches. Gagnez 1 Vie. Détruisez une carte de votre main ou de votre défausse.",
+        "fr": "S'active durant votre phase principale :\nUn allié gagne 1 charge et défausse au hasard une carte de sa main. Stabilisez une de vos brèches. Gagnez 1 Vie. Détruisez une carte de votre main ou de votre défausse.",
         "de": "In DEINEM SPIELER-ZUG während Aktionen ausführen:\nWähle 1 anderen Spieler, der 1 Energie erhält und 1 zufällige Karte von seiner Hand abwirft. Bündele 1 deiner Risse. Heile 1 Leben. Zerstöre 1 Karte deiner Wahl auf deiner Hand oder in deinem Ablagestapel.",
         "pl": "Użyj podczas swojej fazy głównej:\nDowolny sojusznik otrzymuje 1 Ładunek i odrzuca losową kartę z ręki. Wzmocnij jedną ze swoich Bram. Otrzymujesz 1 punkt życia. Zniszcz kartę ze swojej ręki lub stosu kart odrzuconych."
       },
@@ -9882,11 +9882,13 @@
       "type": "spell",
       "name": {
         "en": "Smolder",
+        "fr": "Consumer",
         "de": "Schwelbrand",
         "pl": "Zarzewie"
       },
       "text": {
         "en": "This spell may be prepped to a closed breach without focusing it.\n**Cast:** Deal 1 damage.",
+        "fr": "Ce sort peut être préparé sur une brèche fermée sans qu'il faille la stabiliser.\n**Lancer :** Infligez 1 dégât.",
         "de": "**Dauerhaft:** Darf an einen dunklen Riss gebunden werden (ohne ihn gebündelt zu haben).\n**Wirken:** Füge 1 Schaden zu.",
         "pl": "To Zaklęcie może być przygotowane na zamkniętej bramie bez jej wzmocnienia.\n**Aktywacja:** Zadaj 1 obrażenie."
       },
@@ -9898,11 +9900,13 @@
       "type": "spell",
       "name": {
         "en": "Pyre",
+        "fr": "Bûcher",
         "de": "Scheiterhaufen",
         "pl": "Stos"
       },
       "text": {
         "en": "**Cast:** Deal 1 damage.\nAny ally may discard a card in hand. If they do, deal 2 additional damage.",
+        "fr": "**Lancer :** Infligez 1 dégât.\nUn allié peut défausser une carte de sa main. S'il le fait, infligez 2 dégâts supplémentaires.",
         "de": "**Wirken:** Füge 1 Schaden zu.\nWirft 1 anderer Spieler 1 Karte seiner Wahl von der Hand? +2 Schaden.",
         "pl": "**Aktywacja:** Zadaj 1 obrażenie.\nDowolny sojusznik może odrzucić kartę z ręki. Jeżeli to zrobi, zadaj 2 dodatkowe obrażenia."
       },
@@ -13383,28 +13387,28 @@
       "board": {
         "unleash": {
           "en": "Knight of Shackles focuses its closed breach with the lowest focus cost.",
-          "fr": "Chevalier des Entraves stabilise sa brèche fermée ayant le coût de stabilisation le plus faible.",
+          "fr": "Chevalier des Entraves stabilise sa brèche fermée ayant le plus faible coût de stabilisation.",
           "de": "Der Ritter des Schreckens bündelt seinen dunklen Riss mit den geringsten Bündelungskosten.",
           "pl": "Rycerz Kajdan wzmacnia swoją zamkniętą Bramę o najniższym koszcie wzmocnienia.",
           "ja": "Knight of Shacklesは、自身の閉鎖状態の破孔のうち、強化コストが最も低い1枚を強化する。"
         },
         "rules": {
           "en": "During any player's main phase, that player may spend Æ equal to the focus cost of one of the Knight of Shackles' closed breaches to turn that breach 90° counterclockwise. Once one of Knight of Shackles' breaches is opened, it will remain open for the rest of the game.\nWhen Knight of Shackles opens a breach, resolve the effect listed on that breach.\nBreach I: Two different players each suffer 2 damage.\nBreach II: Place the most recently discarded minion in the nemesis discard pile back into play. (Ignore its **Persistent:** effect this turn.)\nBreach III: Gravehold suffers 7 damage.\nBreach IV: Knight of Shackles succeeds in summoning its full skeletal legion. Gravehold is overrun and the players lose the game.",
-          "fr": "Pendant la phase principale de n'importe quel joueur, ce joueur peut dépenser autant d'Æ que le coût de stabilisation d'une des brèches fermées de Chevalier des Entraves pour faire tourner cette brèche de 90° dans le sens antihoraire. Une fois qu'une brèche de Chevalier des Entraves est ouverte, elle reste ouverte pour le reste de la partie.\nLorsque Chevalier des Entraves ouvre une brèche, résolvez l'effet indiqué sur cette brèche.\nBrèche I : Deux joueurs différents subissent chacun 2 dégâts.\nBrèche II : Remettez en jeu le serviteur de la défausse de la némésis ayant été défaussé le plus récemment. (Ignorez son effet **Durable :** ce tour-ci.)\nBrèche III : Gravehold subit 7 dégâts.\nBrèche IV : Chevalier des Entraves parvient à invoquer toute sa légion de squelettes. Gravehold est envahi et les joueurs perdent la partie.",
+          "fr": "Durant sa phase principale, un joueur peut dépenser autant d'Æ que le coût de stabilisation d'une des brèches fermées du Chevalier des Entraves pour la tourner de 90° dans le sens antihoraire. Une fois qu'une brèche du Chevalier des Entraves est ouverte, elle le reste jusqu'à la fin de la partie.\nLorsque le Chevalier des Entraves ouvre une brèche, appliquez l'effet indiqué sur cette brèche.\nBrèche I : Deux joueurs différents subissent chacun 2 dégâts.\nBrèche II : Remettez en jeu le dernier serviteur à avoir été placé dans la défausse de la némésis. (Ignorez son effet **Durable :** pour ce tour.)\nBrèche III : Gravehold subit 7 dégâts.\nBrèche IV : Chevalier des Entraves parvient à invoquer toute sa légion squelettique au complet. Gravehold est envahie et les joueurs perdent la partie.",
           "de": "Während Aktionen ausführen darf jeder Spieler in seinem Zug Æ in Höhe der Bündelungskosten 1 dunklen Risses des Ritters des Schreckens bezahlen, um diesen Riss um 90° gegen den Uhrzeigersinn zu drehen. Ist ein Riss des Ritters des Schreckens einmal aktiv, bleibt er für den Rest der Partie aktiv.\nWenn der Ritter des Schreckens einen Riss aktiviert, handelt den Effekt ab, der auf diesem Riss steht.\nRiss I: Wählt 2 verschiedene Spieler, die je 2 Schaden erleiden.\nRiss II: Bringt das zuletzt abgeworfene Monster vom Erzfeind-Ablagestapel zurück ins Spiel. (Ignoriert in diesem Zug seinen **Ansturm:**-Effekt.)\nRiss III: Die Feste erleidet 7 Schaden.\nRiss IV: Dem Ritter des Schreckens gelingt es, seine gesamte Skelett-Legion zu beschwören. Die Feste wird überrannt und die Spieler haben die Partie verloren.",
           "pl": "Podczas fazy głównej dowolnego gracza ten gracz może wydać Æ w liczbie równej kosztowi wzmocnienia jednej z zamkniętych Bram Rycerza Kajdan, aby obrócić tę Bramę o 90° w kierunku przeciwnym do ruchu wskazówek zegara. Kiedy Brama Rycerza Kajdan zostanie otwarta, pozostaje otwarta do końca gry.\nKiedy Rycerz Kajdan otwiera Bramę, rozpatrz efekt podany na tej Bramie.\nBrama I: Dwóch różnych graczy otrzymuje po 2 obrażenia.\nBrama II: Umieść z powrotem w grze ostatniego odrzuconego Poplecznika ze stosu kart odrzuconych Nemezis. (Zignoruj jego efekt **Trwały:** w tej turze.)\nBrama III: Gravehold otrzymuje 7 obrażeń.\nBrama IV: Rycerz Kajdan przyzywa cały swój legion szkieletów. Gravehold zostaje zdobyte i gracze przegrywają grę.",
           "ja": "プレイヤーは自分のメインフェイズ中、Knight of Shacklesの閉鎖状態の破孔1枚の強化コストに等しいÆを消費して、その破孔を反時計回りに90°回してもよい。Knight of Shacklesの破孔は一度開放されると、ゲーム終了まで開放状態のままになる。\nKnight of Shacklesが破孔を開放したとき、その破孔に書かれた効果を適用する。\n破孔I：異なる2人のプレイヤーは、それぞれ2ダメージを受ける。\n破孔II：ネメシスカードの捨て山にある、最も新しく捨てられたミニオン1枚をプレイに戻す。（このターン、その**継続：**効果は無視する。）\n破孔III：グレイヴホールドは7ダメージを受ける。\n破孔IV：Knight of Shacklesは骸骨の全軍団の召喚に成功する。グレイヴホールドは蹂躙され、プレイヤーはゲームに敗北する。"
         },
         "increasedDifficulty": {
           "en": "**Rules:** Knight of Shackles' breaches' focus cost is increased by 1 Æ.",
-          "fr": "**Règles :** Le coût de stabilisation des brèches de Chevalier des Entraves est augmenté de 1 Æ.",
+          "fr": "**Règles :** Le coût de stabilisation des brèches du Chevalier des Entraves est augmenté de 1 Æ.",
           "de": "**Besondere Regeln:** Die Bündelungskosten der Risse des Ritters des Schreckens sind um 1 Æ erhöht.",
           "pl": "**Zasady:** Koszt wzmocnienia Bram Rycerza Kajdan jest wyższy o 1 Æ.",
           "ja": "**ルール：**Knight of Shacklesの破孔の強化コストは1 Æ増える。"
         },
         "setup": {
           "en": "Place the Knight of Shackles breach mat next to this mat.\nPlace the four Knight of Shackles breach tokens on the breach mat to their matching positions.",
-          "fr": "Placez le plateau des brèches de Chevalier des Entraves à côté de ce plateau.\nPlacez les quatre jetons Brèche de Chevalier des Entraves sur les positions correspondantes du plateau des brèches.",
+          "fr": "Placez le plateau des brèches du Chevalier des Entraves à côté de ce plateau.\nPlacez les quatre jetons Brèche du Chevalier des Entraves sur le plateau des brèches aux positions correspondantes.",
           "de": "Legt das Riss-Tableau des Ritters des Schreckens neben dieses Tableau.\nLegt die 4 Riss-Plättchen des Ritters des Schreckens auf die passenden Positionen des Riss-Tableaus.",
           "pl": "Umieść planszę Bram Rycerza Kajdan obok tej planszy.\nUmieść cztery żetony Bram Rycerza Kajdan na odpowiadających im pozycjach planszy Bram.",
           "ja": "Knight of Shacklesの破孔マットをこのマットの横に置く。\nKnight of Shacklesの破孔トークン4枚を、破孔マットのそれぞれ対応する位置に置く。"
@@ -13432,21 +13436,21 @@
         },
         "rules": {
           "en": "At the end of the nemesis turn, if Maiden of Thorns has two or more nemesis tokens, it Impales. Any player or Gravehold (based on the Thorn marker) suffers damage equal to the number of cards in the Thorn supply pile. That player or Gravehold suffers additional damage equal to the nemesis tier minus one. Maiden of Thorns loses two nemesis tokens, and Advance. Repeat this until Maiden of Thorns has 0 or 1 nemesis tokens.\nAdvance means to flip the Thorn marker over and place it on the next most expensive supply pile. If there are no supply piles more expensive than the Thorn supply pile, move the Thorn marker to the least expensive supply pile instead.\nWhen the Thorn supply pile is empty, Advance.\nWhen all supply piles are empty, the players lose.",
-          "fr": "À la fin du tour de la némésis, si Demoiselle des Épines possède deux jetons Némésis ou plus, elle Empale. Un joueur ou Gravehold (selon le marqueur Épines) subit autant de dégâts que le nombre de cartes de la pile Épines. Ce joueur ou Gravehold subit des dégâts supplémentaires égaux au palier de la némésis moins un. Demoiselle des Épines perd deux jetons Némésis, puis Avancez. Répétez ceci jusqu'à ce que Demoiselle des Épines possède 0 ou 1 jeton Némésis.\nAvancer signifie retourner le marqueur Épines et le placer sur la pile de la réserve immédiatement plus chère. Si aucune pile de la réserve n'est plus chère que la pile Épines, déplacez plutôt le marqueur Épines sur la pile la moins chère de la réserve.\nLorsque la pile Épines est vide, Avancez.\nLorsque toutes les piles de la réserve sont vides, les joueurs perdent la partie.",
+          "fr": "À la fin du tour de la némésis, si Demoiselle des Épines possède deux jetons Némésis ou plus, elle Empale. Un joueur ou Gravehold (selon le marqueur Épines) subit un nombre de dégâts égal au nombre de cartes dans la pile Épines. Ce joueur ou Gravehold subit en plus un nombre de dégâts égal au palier de la némésis moins un. Puis, Demoiselle des Épines perd deux jetons Némésis et Avance. Répétez ceci jusqu'à ce que Demoiselle des Épines n'ait plus que 0 ou 1 jeton Némésis.\nAvance signifie retourner le marqueur Épines et le placer sur la prochaine pile de la réserve plus chère. S'il n'existe pas de pile de la réserve plus chère que l'actuelle pile Épines, déplacez le marqueur Épines sur la pile la moins chère de la réserve.\nLorsque la pile Épines est vide, Demoiselle des Épines Avance.\nLorsque toutes les piles de la réserve sont vides, les joueurs ont perdu la partie.",
           "de": "Hat die Dornen-Maid am Ende des Erzfeind-Zuges 2 oder mehr Erzfeind-Marker, spießt sie auf: 1 Spieler eurer Wahl oder die Feste (je nach Dornen-Marker) erleidet Schaden in Höhe der Anzahl der Karten im Dornen-Vorrat. Dieser Spieler oder die Feste erleidet zusätzlichen Schaden in Höhe des Erzfeind-Levels minus 1. Die Dornen-Maid verliert 2 Erzfeind-Marker, dann Vorrücken. Wiederholt das, bis die Dornen-Maid 0 oder 1 Erzfeind-Marker hat.\nVorrücken bedeutet: Dreht den Dornen-Marker um und legt ihn auf den nächstteureren Vorrat. Gibt es keinen teureren Vorrat als den Dornen-Vorrat, legt den Dornen-Marker stattdessen auf den günstigsten Vorrat.\nWenn der Dornen-Vorrat leer ist: Vorrücken.\nWenn alle Vorräte leer sind, haben die Spieler verloren.",
           "pl": "Na koniec tury Nemezis, jeżeli Panna Cierni ma dwa lub więcej żetonów Nemezis, następuje Przebicie. Dowolny gracz albo Gravehold (zależnie od znacznika Cierni) otrzymuje obrażenia równe liczbie kart w stosie zasobów Cierni. Ten gracz albo Gravehold otrzymuje dodatkowe obrażenia równe rzędowi Nemezis minus jeden. Panna Cierni traci dwa żetony Nemezis i następuje Przesunięcie. Powtarzaj to, aż Panna Cierni będzie miała 0 lub 1 żeton Nemezis.\nPrzesunięcie oznacza: odwróć znacznik Cierni i umieść go na następnym droższym stosie zasobów. Jeżeli nie ma stosów zasobów droższych niż stos zasobów Cierni, zamiast tego przenieś znacznik Cierni na najtańszy stos zasobów.\nKiedy stos zasobów Cierni jest pusty, następuje Przesunięcie.\nKiedy wszystkie stosy zasobów są puste, gracze przegrywają.",
           "ja": "ネメシスターンの終了時、Maiden of Thornsがネメシストークンを2個以上保有しているなら、串刺しを行う。プレイヤー1人またはグレイヴホールド（棘マーカーによる）は、棘のサプライの山にあるカードの枚数に等しいダメージを受ける。そのプレイヤーまたはグレイヴホールドは、ネメシスの階層-1に等しいダメージを追加で受ける。Maiden of Thornsはネメシストークン2個を失い、前進を行う。Maiden of Thornsのネメシストークンが0個か1個になるまで、これを繰り返す。\n前進とは、棘マーカーを裏返し、次にコストの高いサプライの山に置くことである。棘のサプライの山よりコストの高いサプライの山がないなら、代わりに棘マーカーを最もコストの低いサプライの山に移す。\n棘のサプライの山が空になったとき、前進を行う。\nすべてのサプライの山が空になったとき、プレイヤーはゲームに敗北する。"
         },
         "increasedDifficulty": {
           "en": "**Rules:** When Maiden of Thorns Impales, if the nemesis tier is 2, that player or Gravehold suffers twice as much damage instead of 1 additional damage. If the nemesis tier is 3, that player or Gravehold suffers three times as much damage instead of 2 additional damage.",
-          "fr": "**Règles :** Lorsque Demoiselle des Épines Empale, si le palier de la némésis est 2, ce joueur ou Gravehold subit deux fois plus de dégâts au lieu de 1 dégât supplémentaire. Si le palier de la némésis est 3, ce joueur ou Gravehold subit trois fois plus de dégâts au lieu de 2 dégâts supplémentaires.",
+          "fr": "**Règles :** Lorsque Demoiselle des Épines Empale, si le palier de la némésis est 2, le joueur ou Gravehold subit le double des dégâts au lieu de subir 1 dégât de plus. Si le palier de la némésis est 3, le joueur ou Gravehold subit le triple des dégâts au lieu de subir 2 dégâts de plus.",
           "de": "**Besondere Regeln:** Wenn die Dornen-Maid aufspießt und das Erzfeind-Level 2 ist, erleidet dieser Spieler oder die Feste doppelt so viel Schaden (statt 1 zusätzlichen Schaden). Ist das Erzfeind-Level 3, erleidet dieser Spieler oder die Feste dreimal so viel Schaden (statt 2 zusätzlichen Schaden).",
           "pl": "**Zasady:** Kiedy następuje Przebicie, a rząd Nemezis to 2, ten gracz albo Gravehold otrzymuje dwa razy więcej obrażeń zamiast 1 dodatkowego obrażenia. Jeżeli rząd Nemezis to 3, ten gracz albo Gravehold otrzymuje trzy razy więcej obrażeń zamiast 2 dodatkowych obrażeń.",
           "ja": "**ルール：**Maiden of Thornsが串刺しを行うとき、ネメシスの階層が2なら、そのプレイヤーまたはグレイヴホールドは、追加の1ダメージの代わりに2倍のダメージを受ける。ネメシスの階層が3なら、そのプレイヤーまたはグレイヴホールドは、追加の2ダメージの代わりに3倍のダメージを受ける。"
         },
         "setup": {
           "en": "The supply must contain at least five supply piles with different costs.\nDestroy two cards in each gem supply pile.\nPlace the Thorn marker Gravehold side up on the least expensive supply pile. The supply pile that the Thorn marker is on is the Thorn supply pile. When the nemesis tier is 2, replace this token with the \"+1 damage\" version of the token. When the nemesis tier is 3, replace this token with the \"+2 damage\" version of the token.",
-          "fr": "La réserve doit contenir au moins cinq piles ayant des coûts différents.\nDétruisez deux cartes de chaque pile de gemmes de la réserve.\nPlacez le marqueur Épines, côté Gravehold visible, sur la pile la moins chère de la réserve. La pile de la réserve sur laquelle se trouve le marqueur Épines est la pile Épines. Lorsque le palier de la némésis est 2, remplacez ce marqueur par sa version « +1 dégât ». Lorsque le palier de la némésis est 3, remplacez ce marqueur par sa version « +2 dégâts ».",
+          "fr": "La réserve doit contenir au moins cinq piles ayant un coût différent.\nDétruisez deux cartes de chacune des piles de cartes Gemme de la réserve.\nPlacez le marqueur Épines face Gravehold visible sur la pile la moins chère de la réserve. La pile sur laquelle se trouve le marqueur Épines est la pile Épines. Lorsque la némésis passe au palier 2, remplacez ce marqueur par sa version « +1 dégât ». Lorsque la némésis passe au palier 3, remplacez ce marqueur par sa version « +2 dégâts ».",
           "de": "Es muss mindestens 5 Vorräte mit unterschiedlichen Kosten geben.\nZerstört 2 Karten in jedem Kristall-Vorrat.\nLegt den Dornen-Marker mit der Seite der Feste nach oben auf den günstigsten Vorrat. Der Vorrat, auf dem der Dornen-Marker liegt, ist der Dornen-Vorrat. Wenn das Erzfeind-Level 2 ist, ersetzt diesen Marker durch die Version „+1 Schaden“. Wenn das Erzfeind-Level 3 ist, ersetzt diesen Marker durch die Version „+2 Schaden“.",
           "pl": "Rynek zasobów musi zawierać co najmniej pięć stosów zasobów o różnych kosztach.\nZniszcz dwie karty z każdego stosu zasobów Klejnotów.\nUmieść znacznik Cierni, stroną Gravehold ku górze, na najtańszym stosie zasobów. Stos zasobów, na którym leży znacznik Cierni, to stos zasobów Cierni. Kiedy rząd Nemezis to 2, zastąp ten znacznik jego wersją „+1 obrażenie”. Kiedy rząd Nemezis to 3, zastąp ten znacznik jego wersją „+2 obrażenia”.",
           "ja": "サプライには、コストの異なるサプライの山が5つ以上なければならない。\nそれぞれの宝石のサプライの山のカード2枚を破壊する。\n棘マーカーを、グレイヴホールドの面を上にして、最もコストの低いサプライの山に置く。棘マーカーが置かれているサプライの山が、棘のサプライの山である。ネメシスの階層が2になったとき、このトークンを「+1ダメージ」のものに替える。ネメシスの階層が3になったとき、このトークンを「+2ダメージ」のものに替える。"

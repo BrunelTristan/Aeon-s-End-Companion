@@ -63,7 +63,7 @@ A box is ticked when every card of that kind has a text in that language. Englis
 | 1    | The Depths             | ✅          | ❌             | ✅          | ❌             | ✅          | ❌             | ✅            | ✅               |
 | 1    | The Nameless           | ✅          | ✅             | ✅          | ❌             | ✅          | ❌             | ✅            | ✅               |
 | 2    | War Eternal            | ❌          | ✅             | ✅          | ❌ (25/70)     | ✅          | ❌ (25/70)     | ❌            | ❌ (4/70)        |
-| 2    | The Void               | ❌          | ✅             | ✅          | ❌             | ✅          | ❌             | ❌            | ❌               |
+| 2    | The Void               | ✅          | ✅             | ✅          | ❌             | ✅          | ❌             | ❌            | ❌               |
 | 2    | The Outer Dark         | ❌          | ❌ (3/21)      | ✅          | ❌ (3/21)      | ✅          | ❌ (3/21)      | ✅            | ✅               |
 | 3    | Legacy                 | –           | ❌             | –           | ❌ (22/97)     | –           | ❌ (22/97)     | –             | ❌ (1/97)        |
 | 3    | Buried Secrets         | –           | ❌             | –           | ✅             | –           | ✅             | –             | ✅               |

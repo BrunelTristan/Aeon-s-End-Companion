@@ -12,6 +12,13 @@ export const pl: Messages = {
     loading: 'Wczytywanie kart…',
     loadError: 'Nie udało się wczytać kart. Odśwież stronę, aby spróbować ponownie.',
   },
+  failed: {
+    text: 'Na tej stronie wystąpił błąd. Odśwież ją, aby spróbować ponownie.',
+    gameText:
+      'Wystąpił błąd. Odśwież stronę, aby spróbować ponownie. Jeśli błąd się powtórzy, obecna gra jest uszkodzona: porzuć ją, aby rozpocząć inną.',
+    reload: 'Odśwież stronę',
+    forgetGame: 'Porzuć tę grę',
+  },
   language: {
     label: 'Język',
     loadError: 'Nie udało się pobrać tego języka. Sprawdź połączenie i spróbuj ponownie.',

@@ -34,6 +34,21 @@ export const usePreferencesStore = create<PreferencesState>()(
       nemesisCards: true,
       setNemesisCards: (nemesisCards) => set({ nemesisCards }),
     }),
-    { name: 'aec-preferences', version: 1 },
+    {
+      name: 'aec-preferences',
+      version: 1,
+      // What was kept can be damaged, or name a language that the app does not have any more.
+      merge: (kept, current) => {
+        const found = (kept ?? {}) as Partial<Record<keyof PreferencesState, unknown>>;
+        const choice = (value: unknown, otherwise: boolean) =>
+          typeof value === 'boolean' ? value : otherwise;
+        return {
+          ...current,
+          locale: LOCALES.find((locale) => locale === found.locale) ?? current.locale,
+          mageCards: choice(found.mageCards, current.mageCards),
+          nemesisCards: choice(found.nemesisCards, current.nemesisCards),
+        };
+      },
+    },
   ),
 );

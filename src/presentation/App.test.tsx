@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { startBattle, type Battle } from '@domain/battle/Battle';
 import type { SupplyCard } from '@domain/catalog/SupplyCard';
 import { drawGameSetup } from '@domain/setup/GameSetup';
 import { DEFAULT_SETUP_CHOICES } from '@domain/setup/SetupChoices';
@@ -171,6 +172,39 @@ describe('App', () => {
     const kept = localStorage.getItem('aec-game') ?? '';
     expect(kept).toContain(first.card.id);
     expect(kept).not.toContain('Gain 2 aether.');
+  });
+
+  describe('when a screen cannot be displayed', () => {
+    beforeEach(() => {
+      // React writes the errors that a boundary catches in the console.
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    /** A game kept on the device, with one part missing. */
+    const openDamagedGame = () => {
+      const catalog = testCatalog();
+      const drawn = drawGameSetup(catalog, DEFAULT_SETUP_CHOICES, constantRandom(0.5));
+      if (!drawn.ok) throw new Error('Draw failed');
+      const battle = { ...startBattle(drawn.value, constantRandom(0.5)), turnOrder: undefined };
+      useGameStore.setState({ setup: drawn.value, battle: battle as unknown as Battle });
+      window.history.replaceState(null, '', '/#/play');
+      renderApp({ catalog });
+    };
+
+    it('explains it instead of an empty page, and keeps the game until the players forget it', async () => {
+      openDamagedGame();
+      expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+      expect(screen.getByRole('button', { name: 'Reload the page' })).toBeInTheDocument();
+      expect(useGameStore.getState().battle).not.toBeNull();
+
+      await userEvent.click(screen.getByRole('button', { name: 'Forget this game' }));
+      expect(await screen.findByRole('button', { name: /^Continue/ })).toBeDisabled();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+      expect(localStorage.getItem('aec-game')).toContain('"battle":null');
+      await userEvent.click(screen.getByRole('button', { name: 'New game' }));
+      expect(await screen.findByRole('button', { name: 'Draw the game' })).toBeInTheDocument();
+    });
   });
 
   it('shows an error when the catalogue cannot be loaded', async () => {

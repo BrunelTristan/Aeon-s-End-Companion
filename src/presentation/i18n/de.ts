@@ -9,6 +9,13 @@ export const de: Messages = {
     loadError:
       'Die Kartendaten konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.',
   },
+  failed: {
+    text: 'Auf dieser Seite ist ein Fehler aufgetreten. Lade sie neu, um es erneut zu versuchen.',
+    gameText:
+      'Es ist ein Fehler aufgetreten. Lade die Seite neu, um es erneut zu versuchen. Passiert es noch einmal, ist die laufende Partie beschädigt: Verwirf sie, um eine andere zu beginnen.',
+    reload: 'Seite neu laden',
+    forgetGame: 'Diese Partie verwerfen',
+  },
   language: {
     label: 'Sprache',
     loadError:

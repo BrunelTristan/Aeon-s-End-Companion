@@ -7,6 +7,13 @@ export const fr: Messages = {
     loading: 'Chargement des cartes…',
     loadError: 'Impossible de charger les cartes. Rechargez la page pour réessayer.',
   },
+  failed: {
+    text: 'Un problème est survenu sur cette page. Rechargez-la pour réessayer.',
+    gameText:
+      'Un problème est survenu. Rechargez la page pour réessayer. Si cela se reproduit, la partie en cours est endommagée : oubliez-la pour en commencer une autre.',
+    reload: 'Recharger la page',
+    forgetGame: 'Oublier cette partie',
+  },
   language: {
     label: 'Langue',
     loadError: "Cette langue n'a pas pu être téléchargée. Vérifiez votre connexion et réessayez.",

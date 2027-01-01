@@ -1,9 +1,11 @@
 import { useEffect, type ReactNode } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { useDependencies } from './dependencies/DependenciesContext';
 import { loadMessages, useMessagesStore } from './i18n/messagesStore';
 import { useMessages } from './i18n/useMessages';
 import { useRoute } from './navigation/router';
 import { AboutScreen } from './screens/AboutScreen';
+import { FailedScreen } from './screens/FailedScreen';
 import { GameScreen } from './screens/GameScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -74,13 +76,19 @@ export function App() {
   }
   return (
     <Shell>
-      {route === 'home' && <HomeScreen />}
-      {route === 'settings' && <SettingsScreen />}
-      {route === 'help' && <HelpScreen />}
-      {route === 'about' && <AboutScreen />}
-      {route === 'game' && <GameScreen />}
-      {route === 'play' && <PlayScreen />}
-      {route === 'prepare' && <PrepareScreen />}
+      {/* The key forgets the failure when another screen opens. */}
+      <ErrorBoundary
+        key={route}
+        fallback={(retry) => <FailedScreen route={route} onRetry={retry} />}
+      >
+        {route === 'home' && <HomeScreen />}
+        {route === 'settings' && <SettingsScreen />}
+        {route === 'help' && <HelpScreen />}
+        {route === 'about' && <AboutScreen />}
+        {route === 'game' && <GameScreen />}
+        {route === 'play' && <PlayScreen />}
+        {route === 'prepare' && <PrepareScreen />}
+      </ErrorBoundary>
     </Shell>
   );
 }

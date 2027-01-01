@@ -20,6 +20,15 @@ export const en = {
     loading: 'Loading the cards…',
     loadError: 'The card data could not be loaded. Reload the page to try again.',
   },
+  /** When a screen cannot be displayed. */
+  failed: {
+    text: 'Something went wrong on this page. Reload it to try again.',
+    /** On a screen that shows the game in progress. */
+    gameText:
+      'Something went wrong. Reload the page to try again. If it happens again, the game in progress is damaged: forget it to start another one.',
+    reload: 'Reload the page',
+    forgetGame: 'Forget this game',
+  },
   language: {
     label: 'Language',
     loadError: 'This language could not be downloaded. Check your connection and try again.',

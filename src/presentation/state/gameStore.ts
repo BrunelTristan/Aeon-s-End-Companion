@@ -30,6 +30,8 @@ interface GameState extends GameData {
   setBattle: (battle: Battle | null, pastActions?: BattleHistory) => void;
   setFailure: (failure: SetupFailure | null) => void;
   setBusy: (busy: boolean) => void;
+  /** Leaves no game at all, on the device either. */
+  forget: () => void;
   /** Gives back the game kept on the device, with the content of the loaded catalogue. */
   restore: (catalog: Catalog) => void;
   /** Shows the drawn game with the texts of a catalogue that has one more language. */
@@ -62,6 +64,7 @@ export const useGameStore = create<GameState>()(
       setBattle: (battle, pastActions = []) => set({ battle, pastActions }),
       setFailure: (failure) => set({ failure }),
       setBusy: (busy) => set({ busy }),
+      forget: () => set(({ choices }) => ({ ...INITIAL_GAME, choices })),
       restore: (catalog) =>
         set(({ setup, saved, battle, pastActions }) => {
           if (setup || !saved) return { saved: null };

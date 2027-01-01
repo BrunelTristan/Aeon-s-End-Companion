@@ -56,9 +56,13 @@ export const en = {
         title: 'Turn order',
         text: '“Draw turn” draws the next turn order card and says who plays. When no card is left, the deck is shuffled by itself. After a wild card, tap the mage who plays. Tap the turn order cards to look at them or move them, when a card says so.',
       },
-      nemesis: {
+      nemesisCards: {
         title: 'Nemesis turn',
-        text: 'The app draws the nemesis cards. The button at the end of the turn order goes through the cards in play, the oldest first, then reveals the new one. Powers lose their token by themselves. The bar shows the cards left in the nemesis deck, by tier. Tap its name to read what Unleash does and its rules.',
+        text: 'The app draws the nemesis cards. The button at the end of the turn order goes through the cards in play, the oldest first, then reveals the new one. Powers lose their token by themselves. The bar shows the cards left in the nemesis deck, by tier. You can turn this off in Settings.',
+      },
+      nemesis: {
+        title: 'Nemesis',
+        text: 'Keep its life and its tokens up to date in the app. Tap its name to read what Unleash does and its rules.',
       },
       mages: {
         title: 'Mages',
@@ -557,6 +561,9 @@ export const en = {
     mageCards: 'Hand and deck of the mages',
     mageCardsHint:
       'Shows the hand, the deck and the discard pile of each mage. Turn it off to only use your real cards.',
+    nemesisCards: 'Nemesis cards',
+    nemesisCardsHint:
+      'The app draws the nemesis cards and goes through them on its turn. Turn it off to only use your real cards.',
     bannedCards: 'Banned cards',
     noBannedCards: 'No banned cards. You can ban a card from the market of a drawn game.',
     unban: 'Allow',

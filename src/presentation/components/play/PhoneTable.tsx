@@ -46,7 +46,10 @@ interface NemesisPanelProps extends Pick<
   onExpand: () => void;
 }
 
-/** The nemesis. Only the highlight tells that it is its turn while a mage is open. */
+/**
+ * The nemesis. Only the highlight tells that it is its turn while a mage is open. It only takes the
+ * room of the table for its cards: it stays small when the players use their own.
+ */
 function NemesisPanel({
   setup: { nemesis },
   battle,
@@ -72,22 +75,30 @@ function NemesisPanel({
   const [changingTokens, setChangingTokens] = useState(false);
   const playing = currentTurn(turnOrder)?.kind === 'nemesis';
   const open = playing && !reduced;
+  const large = open && nemesisCards !== null;
   const t = useMessages();
   const name = useLocalize()(nemesis.name);
+  const turnLabel = open && (
+    <p aria-hidden="true" className="text-[13px] font-semibold text-rose-300">
+      {t.play.nemesisTurn}
+    </p>
+  );
+  // A reminder before the first turn and during those of the nemesis: the other turns need the room.
+  const reminds = open || (currentTurn(turnOrder) === null && !awaitsFirstCards(battle.extraPile));
+  const ownDeck = !nemesisCards && reminds && (
+    <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>
+  );
   return (
     <section
       aria-label={t.prepare.nemesis}
-      className={`flex shrink-0 flex-col gap-2 rounded-xl bg-[#200618] px-3 ${playing ? 'border-2 border-rose-400' : 'border border-rose-900'} ${open ? 'grow py-3' : 'min-h-18 py-2'} ${open && nemesisCards ? 'justify-start' : 'justify-center'}`}
+      className={`flex shrink-0 flex-col gap-2 rounded-xl bg-[#200618] px-3 ${playing ? 'border-2 border-rose-400' : 'border border-rose-900'} ${large ? 'grow justify-start py-3' : 'min-h-18 justify-center py-2'}`}
     >
+      {!large && turnLabel}
       <div className="flex items-center gap-2">
         <div className="relative flex min-h-11 min-w-0 flex-1 flex-col justify-center">
-          {open && (
-            <p aria-hidden="true" className="text-[13px] font-semibold text-rose-300">
-              {t.play.nemesisTurn}
-            </p>
-          )}
+          {large && turnLabel}
           <h2
-            className={`leading-tight font-bold text-rose-100 ${open && !token && !sidePile ? 'text-2xl' : 'text-[17px]'}`}
+            className={`leading-tight font-bold text-rose-100 ${large && !token && !sidePile ? 'text-2xl' : 'text-[17px]'}`}
           >
             {playing && reduced ? (
               <button
@@ -102,7 +113,6 @@ function NemesisPanel({
               <NemesisNameButton nemesis={nemesis} onOpen={onOpenNemesis} />
             )}
           </h2>
-          {!nemesisCards && <p className="text-xs text-rose-200">{t.play.physicalDeck}</p>}
         </div>
         {token && (
           <NemesisTokenButton
@@ -134,6 +144,7 @@ function NemesisPanel({
           />
         )}
       </div>
+      {ownDeck}
       {token && changingTokens ? (
         <div className="flex items-center justify-between gap-2.5">
           <NemesisTokenBox
@@ -212,6 +223,7 @@ export function PhoneTable({
   const mages = seatedMages(setup, battle);
   const turnSeat = playingSeat(turnOrder);
   const choosing = awaitsPlayer(turnOrder);
+  const filling = awaitsFirstCards(extraPile);
   const [openedSeat, setOpenedSeat] = useState<number | null>(null);
 
   const openSeat = openedSeat ?? turnSeat;
@@ -267,10 +279,10 @@ export function PhoneTable({
           />
           {(currentTurn(turnOrder) === null || choosing) && (
             <div
-              className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-violet-400/60 px-6 text-center font-semibold text-balance text-violet-200 ${openSeat === null ? 'min-h-20 flex-1 text-lg' : 'min-h-11 shrink-0'}`}
+              className={`flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-violet-400/60 px-3 py-1 text-center leading-tight font-semibold text-balance text-violet-200 ${openSeat === null ? `min-h-20 grow ${filling ? '' : 'text-lg'}` : 'min-h-11'}`}
             >
               <p aria-hidden="true">{turnMessage(battle, t)}</p>
-              {extraPile && awaitsFirstCards(extraPile) && (
+              {extraPile && filling && (
                 <button
                   type="button"
                   onClick={onOpenFilling}

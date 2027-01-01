@@ -9,7 +9,8 @@ import { usePreferencesStore } from '@presentation/state/preferencesStore';
 export function HelpScreen() {
   const t = useMessages();
   const showsMageCards = usePreferencesStore((state) => state.mageCards);
-  const { mageCards, ...topics } = t.help.topics;
+  const showsNemesisCards = usePreferencesStore((state) => state.nemesisCards);
+  const { turnOrder, nemesisCards, mageCards, ...topics } = t.help.topics;
   return (
     <Screen title={t.help.title} corner={<CloseButton />}>
       <div className="space-y-2.5 wide:space-y-3">
@@ -25,13 +26,16 @@ export function HelpScreen() {
           <ButtonGuide />
         </HelpTopic>
         <div className="space-y-2.5 wide:grid wide:grid-cols-2 wide:gap-3 wide:space-y-0 min-[1100px]:wide:grid-cols-3">
-          {[...Object.values(topics), ...(showsMageCards ? [mageCards] : [])].map(
-            ({ title, text }) => (
-              <HelpTopic key={title} title={title}>
-                <p className="text-slate-300">{text}</p>
-              </HelpTopic>
-            ),
-          )}
+          {[
+            turnOrder,
+            ...(showsNemesisCards ? [nemesisCards] : []),
+            ...Object.values(topics),
+            ...(showsMageCards ? [mageCards] : []),
+          ].map(({ title, text }) => (
+            <HelpTopic key={title} title={title}>
+              <p className="text-slate-300">{text}</p>
+            </HelpTopic>
+          ))}
         </div>
       </div>
     </Screen>

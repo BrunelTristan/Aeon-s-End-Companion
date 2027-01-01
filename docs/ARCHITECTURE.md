@@ -76,7 +76,7 @@ Example: the player taps "Draw the game".
 
 - **Game state** (setup, turn order deck, health, minions) is a domain object. Use cases change it. `gameStore` keeps it in the local storage, so it survives closing the app; a game kept by a version of the app with another shape is forgotten. Every action goes through `act()` in `useBattleActions`, which remembers the action and the game as it was before it (`BattleHistory`). A new action only needs its kind in `BattleAction` and its words in `describeAction`; changes of the same counter in a row count as one.
 - **Zustand stores** in `presentation/state` hold what the screens show and call use cases. They do not contain game rules.
-- **Preferences** (language) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
+- **Preferences** (language, whether the app holds the cards of the mages and of the nemesis) live in a small Zustand store persisted to localStorage, because they are purely a UI concern.
 
 ## Languages
 

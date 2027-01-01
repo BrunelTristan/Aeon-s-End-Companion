@@ -270,6 +270,26 @@ export function drawBattleTurn(before: Battle, random: RandomSource): Battle {
   return drawSideCardIfDue(next, random);
 }
 
+/** The game without the nemesis cards of the app, for players who use their own. */
+export const withoutNemesisCards = (battle: Battle): Battle => ({
+  ...battle,
+  nemesisCards: null,
+  sideDeck: null,
+});
+
+/**
+ * Draws the next turn for players who use their own nemesis cards: nothing has to be resolved in the
+ * app first. The cards of the app wait as they are, out of any nemesis turn.
+ */
+export function drawTurnWithOwnNemesisCards(battle: Battle, random: RandomSource): Battle {
+  const { nemesisCards, sideDeck } = battle;
+  return {
+    ...drawBattleTurn(withoutNemesisCards(battle), random),
+    nemesisCards: nemesisCards && endNemesisTurn(nemesisCards),
+    sideDeck: sideDeck && { ...sideDeck, current: null, lastDrawn: false },
+  };
+}
+
 const withCards = (battle: Battle, change: (play: NemesisPlay) => NemesisPlay): Battle =>
   battle.nemesisCards ? { ...battle, nemesisCards: change(battle.nemesisCards) } : battle;
 

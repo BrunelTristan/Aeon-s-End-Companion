@@ -2,6 +2,7 @@ import { act, createEvent, fireEvent, screen, waitFor, within } from '@testing-l
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useGameStore } from '@presentation/state/gameStore';
+import { usePreferencesStore } from '@presentation/state/preferencesStore';
 import { UNDO_LIMIT } from '@domain/battle/BattleHistory';
 import type { MageCards } from '@domain/battle/MageCards';
 import { createNemesisPlay } from '@domain/battle/NemesisPlay';
@@ -25,10 +26,11 @@ const startGame = async ({
   players = 2,
   wide = false,
   mageCards = true,
+  nemesisCards = true,
   catalog = testCatalog(),
 } = {}) => {
   setWideScreen(wide);
-  const test = renderApp({ at: 'prepare', mageCards, catalog });
+  const test = renderApp({ at: 'prepare', mageCards, nemesisCards, catalog });
   await screen.findByRole('button', { name: 'Draw the game' });
   await click(String(players));
   await click('Draw the game');
@@ -1717,6 +1719,40 @@ describe('PlayScreen', () => {
     it('asks for the physical deck when the app cannot build one', async () => {
       await startGame();
       expect(screen.getByText('Use your own nemesis deck')).toBeInTheDocument();
+    });
+
+    describe('turned off in Settings', () => {
+      const catalog = testCatalog({ nemesisCards: basicNemesisCards() });
+      const nemesisTurn = async () => {
+        while (!/^The nemesis is playing/.test(status() ?? '')) await click(/^Draw turn/);
+      };
+
+      it.each([{ wide: false }, { wide: true }])(
+        'has nothing to resolve during the nemesis turn (wide screen: $wide)',
+        async ({ wide }) => {
+          await startGame({ wide, nemesisCards: false, catalog });
+          await nemesisTurn();
+          expect(screen.getByText('Use your own nemesis deck')).toBeInTheDocument();
+          expect(screen.queryByRole('img', { name: /nemesis deck/i })).toBeNull();
+          expect(screen.queryByRole('list', { name: 'Nemesis cards in play' })).toBeNull();
+          const { drawn } = battle().turnOrder;
+          await click(/^Draw turn/);
+          expect(battle().turnOrder.drawn).not.toEqual(drawn);
+          expect(battle().nemesisCards).toMatchObject({ turn: null, inPlay: [] });
+          expect(battle().nemesisCards?.deck).toHaveLength(15);
+        },
+      );
+
+      it('can change during a game, which keeps its nemesis deck', async () => {
+        await startGame({ catalog });
+        await nemesisTurn();
+        act(() => usePreferencesStore.getState().setNemesisCards(false));
+        expect(screen.getByText('Use your own nemesis deck')).toBeInTheDocument();
+        await click(/^Draw turn/);
+        act(() => usePreferencesStore.getState().setNemesisCards(true));
+        expect(screen.getByRole('img', { name: /^Nemesis deck: tier 1/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /^Draw turn/ })).toBeInTheDocument();
+      });
     });
   });
 

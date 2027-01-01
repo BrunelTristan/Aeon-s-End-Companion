@@ -19,6 +19,7 @@ import { TurnOrderSheet } from '@presentation/components/play/TurnOrderSheet';
 import { useCardsInPlay } from '@presentation/components/play/useCardsInPlay';
 import { useFindNemesisCard } from '@presentation/components/play/useFindNemesisCard';
 import { useFindPlayerCard } from '@presentation/components/play/useFindPlayerCard';
+import { useShownBattle } from '@presentation/components/play/useShownBattle';
 import { WideTable } from '@presentation/components/play/WideTable';
 import { format } from '@presentation/i18n/format';
 import { useMessages } from '@presentation/i18n/useMessages';
@@ -34,7 +35,9 @@ export function PlayScreen() {
   const wide = useWideScreen();
   const actions = useBattleActions();
   const setup = useGameStore((state) => state.setup);
-  const battle = useGameStore((state) => state.battle);
+  /** The whole game, which the last action is about, even when a part of it is not shown. */
+  const wholeBattle = useGameStore((state) => state.battle);
+  const battle = useShownBattle();
   const pastAction = useGameStore((state) => state.pastActions.at(-1));
   const [turnOrderOpen, setTurnOrderOpen] = useState(false);
   const [pileOpen, setPileOpen] = useState(false);
@@ -65,7 +68,7 @@ export function PlayScreen() {
   // A phone opens the whole market; a wide screen already shows it, and opens one card.
   const inMarketSheet = marketOpen && !wide;
   const openMarketCard = wide ? marketCard : null;
-  const started = setup !== null && battle !== null;
+  const started = setup !== null && battle !== null && wholeBattle !== null;
 
   useEffect(() => {
     if (!started) goBackTo('home');
@@ -116,7 +119,7 @@ export function PlayScreen() {
     onOpenExtraPile: () => setExtraPileOpen(true),
   };
   const lastAction = pastAction
-    ? describeAction(pastAction, battle, { setup, t, localize, findCard, findPlayerCard })
+    ? describeAction(pastAction, wholeBattle, { setup, t, localize, findCard, findPlayerCard })
     : null;
   const revealDecks = () => {
     actions.lookAtDecks(

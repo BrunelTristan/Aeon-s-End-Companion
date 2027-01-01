@@ -10,6 +10,7 @@ import type { DeckPlace } from '@domain/turn-order/TurnOrderPiles';
 import { useDependencies } from '@presentation/dependencies/DependenciesContext';
 import { navigateAbove } from '@presentation/navigation/router';
 import { useGameStore } from './gameStore';
+import { usePreferencesStore } from './preferencesStore';
 
 /** What the players can do once the game starts. Each action calls one use case. */
 export function useBattleActions() {
@@ -79,7 +80,10 @@ export function useBattleActions() {
         store().setBattle(battle);
         navigateAbove('home', 'play');
       },
-      drawTurn: () => act({ kind: 'drawTurn' }, (battle) => drawTurn.execute(battle)),
+      drawTurn: () =>
+        act({ kind: 'drawTurn' }, (battle) =>
+          drawTurn.execute(battle, !usePreferencesStore.getState().nemesisCards),
+        ),
       choosePlayer: (seat: number) =>
         act({ kind: 'choosePlayer', seat }, (battle) => choosePlayer.execute(battle, seat)),
       showTurnCards: (which: number | 'all') =>

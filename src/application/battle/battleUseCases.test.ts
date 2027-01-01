@@ -117,6 +117,18 @@ describe('battle use cases', () => {
     expect(dependencies.drawTurn.execute(battle).turnOrder.drawn).toHaveLength(1);
   });
 
+  it('draws a nemesis turn without its cards when the players use their own', async () => {
+    const { dependencies, battle } = await startedGame();
+    const nemesisCards = createNemesisPlay([nemesisCard('haze', { type: 'minion', health: 5 })]);
+    const turnOrder = { deck: [{ kind: 'nemesis' }] as const, drawn: [] };
+    const start = { ...battle, nemesisCards, turnOrder };
+    expect(dependencies.drawTurn.execute(start).nemesisCards?.turn).not.toBeNull();
+    expect(dependencies.drawTurn.execute(start, true)).toMatchObject({
+      nemesisCards,
+      turnOrder: { drawn: [{ kind: 'nemesis' }] },
+    });
+  });
+
   it('gives the turn of a wild card to a player', async () => {
     const { dependencies, battle } = await startedGame();
     const wild = { ...battle, turnOrder: { deck: [], drawn: [{ kind: 'wild' }] as const } };

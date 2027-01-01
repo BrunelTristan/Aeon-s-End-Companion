@@ -5,9 +5,13 @@ import { PLACE_COLORS, type CardPlace } from '../placeLooks';
 import { BUTTON_GROUPS, type GuideEntry } from './buttonGroups';
 import { SplitBorder } from './SplitBorder';
 
-const PLACES: readonly CardPlace[] = ['turnOrder', 'mages', 'nemesis', 'corruptions'];
-/** What is left of them once the app does not hold the cards of the mages. */
-const PLACES_WITHOUT_MAGE_CARDS: readonly CardPlace[] = ['turnOrder', 'nemesis'];
+/** The places that have cards, with the option that turns them off. */
+const PLACES: readonly { place: CardPlace; needs?: GuideEntry['needs'] }[] = [
+  { place: 'turnOrder' },
+  { place: 'mages', needs: 'mageCards' },
+  { place: 'nemesis', needs: 'nemesisCards' },
+  { place: 'corruptions', needs: 'mageCards' },
+];
 
 function Symbol({
   entry: { icon, look, places },
@@ -37,17 +41,22 @@ export function ButtonGuide() {
   const t = useMessages();
   const wide = useWideScreen();
   const computer = useComputerScreen();
-  const mageCards = usePreferencesStore((state) => state.mageCards);
+  const inApp = {
+    mageCards: usePreferencesStore((state) => state.mageCards),
+    nemesisCards: usePreferencesStore((state) => state.nemesisCards),
+  };
   const device = computer ? 'computer' : wide ? 'tablet' : 'phone';
-  const places = mageCards ? PLACES : PLACES_WITHOUT_MAGE_CARDS;
+  const places = PLACES.filter(({ needs }) => !needs || inApp[needs]).map(({ place }) => place);
   const placeNames: Readonly<Record<CardPlace, string>> = {
     turnOrder: t.play.turnOrder,
     mages: t.help.groups.mages,
     nemesis: t.help.groups.nemesis,
     corruptions: t.sidePile.corruption.name,
   };
-  const isShown = ({ on, needsMageCards }: GuideEntry) =>
-    (!on || on.includes(device)) && (!needsMageCards || mageCards);
+  const isShown = ({ on, needs, places: ofEntry }: GuideEntry) =>
+    (!on || on.includes(device)) &&
+    (!needs || inApp[needs]) &&
+    (!ofEntry || ofEntry.some((place) => places.includes(place)));
 
   return (
     <div className="space-y-5 wide:columns-2 wide:gap-8 min-[1100px]:wide:columns-3">

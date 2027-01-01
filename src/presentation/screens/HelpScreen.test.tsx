@@ -77,6 +77,27 @@ describe('HelpScreen', () => {
     );
   });
 
+  it('leaves the nemesis cards out once they are turned off', async () => {
+    renderApp({ at: 'help', nemesisCards: false });
+    await screen.findByRole('heading', { name: 'Help' });
+    [
+      buttons.shield,
+      buttons.resolved,
+      buttons.backInPlay,
+      en.help.topics.nemesisCards.text,
+    ].forEach((text) => expect(screen.queryByText(text)).not.toBeInTheDocument());
+    [buttons.cards, buttons.nemesisTokens, en.help.topics.nemesis.text].forEach((text) =>
+      expect(screen.getByText(text)).toBeInTheDocument(),
+    );
+  });
+
+  it('leaves out the button that opens the cards once the app holds none', async () => {
+    renderApp({ at: 'help', mageCards: false, nemesisCards: false });
+    await screen.findByRole('heading', { name: 'Help' });
+    expect(screen.queryByText(buttons.cards)).not.toBeInTheDocument();
+    expect(screen.getByText(buttons.discard)).toBeInTheDocument();
+  });
+
   it('uses every text about a button', () => {
     const used = BUTTON_GROUPS.flatMap(({ states = [], entries }) => [...states, ...entries]);
     expect([...new Set(used.map(({ text }) => text))].sort()).toEqual(Object.keys(buttons).sort());

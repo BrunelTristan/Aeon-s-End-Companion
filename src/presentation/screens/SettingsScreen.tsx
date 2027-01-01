@@ -16,7 +16,7 @@ import { useGameActions } from '@presentation/state/useGameActions';
 import { useExpansionName } from '@presentation/state/useCatalogNames';
 import { useLocalize } from '@presentation/state/useLocalize';
 
-/** Language, cards of the mages, collection and banned cards. Every change is saved at once. */
+/** Language, cards that the app holds, collection and banned cards. Every change is saved at once. */
 export function SettingsScreen() {
   const t = useMessages();
   const name = useLocalize();
@@ -28,6 +28,8 @@ export function SettingsScreen() {
   const setCollection = useAppDataStore((state) => state.setCollection);
   const mageCards = usePreferencesStore((state) => state.mageCards);
   const setMageCards = usePreferencesStore((state) => state.setMageCards);
+  const nemesisCards = usePreferencesStore((state) => state.nemesisCards);
+  const setNemesisCards = usePreferencesStore((state) => state.setNemesisCards);
   const [banned, setBanned] = useState<readonly SupplyCard[] | null>(null);
 
   useEffect(() => {
@@ -62,12 +64,18 @@ export function SettingsScreen() {
         </Section>
 
         <Section title={t.settings.atTheTable}>
-          <div className="wide:max-w-150">
+          <div className="space-y-2 wide:max-w-150">
             <Toggle
               label={t.settings.mageCards}
               description={t.settings.mageCardsHint}
               on={mageCards}
               onChange={setMageCards}
+            />
+            <Toggle
+              label={t.settings.nemesisCards}
+              description={t.settings.nemesisCardsHint}
+              on={nemesisCards}
+              onChange={setNemesisCards}
             />
           </div>
         </Section>

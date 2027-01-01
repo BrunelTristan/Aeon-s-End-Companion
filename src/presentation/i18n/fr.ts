@@ -43,9 +43,13 @@ export const fr: Messages = {
         title: 'Ordre du tour',
         text: "« Tour suivant » tire la prochaine carte d'ordre du tour et indique qui joue. Quand il n'y a plus de carte, la pioche est remélangée toute seule. Après une carte joker, touchez le mage qui joue. Touchez les cartes d'ordre du tour pour les regarder ou les déplacer, quand une carte le demande.",
       },
-      nemesis: {
+      nemesisCards: {
         title: 'Tour de la némésis',
-        text: "L'application tire les cartes de la némésis. Le bouton au bout de l'ordre du tour passe en revue les cartes en jeu, de la plus ancienne à la plus récente, puis révèle la nouvelle. Les pouvoirs perdent leur jeton tout seuls. La barre montre les cartes restantes du paquet némésis, par niveau. Touchez son nom pour lire l'effet de « Déchaîné » et ses règles.",
+        text: "L'application tire les cartes de la némésis. Le bouton au bout de l'ordre du tour passe en revue les cartes en jeu, de la plus ancienne à la plus récente, puis révèle la nouvelle. Les pouvoirs perdent leur jeton tout seuls. La barre montre les cartes restantes du paquet némésis, par niveau. Vous pouvez désactiver cette option dans les Réglages.",
+      },
+      nemesis: {
+        title: 'Némésis',
+        text: "Tenez à jour ses points de vie et ses jetons dans l'application. Touchez son nom pour lire l'effet de « Déchaîné » et ses règles.",
       },
       mages: {
         title: 'Mages',
@@ -535,6 +539,9 @@ export const fr: Messages = {
     mageCards: 'Main et pioche des mages',
     mageCardsHint:
       'Affiche la main, la pioche et la défausse de chaque mage. Désactivez cette option pour utiliser seulement vos vraies cartes.',
+    nemesisCards: 'Cartes de la némésis',
+    nemesisCardsHint:
+      "L'application tire les cartes de la némésis et les passe en revue pendant son tour. Désactivez cette option pour utiliser seulement vos vraies cartes.",
     bannedCards: 'Cartes bannies',
     noBannedCards:
       "Aucune carte bannie. Vous pouvez bannir une carte depuis le marché d'une partie tirée.",

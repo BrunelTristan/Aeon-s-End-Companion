@@ -18,6 +18,9 @@ interface PreferencesState {
   /** Whether the app shows the hand, the deck and the discard pile of the mages. */
   mageCards: boolean;
   setMageCards: (mageCards: boolean) => void;
+  /** Whether the app draws the nemesis cards and goes through them during the nemesis turn. */
+  nemesisCards: boolean;
+  setNemesisCards: (nemesisCards: boolean) => void;
 }
 
 /** UI preferences, kept in this browser only. */
@@ -28,6 +31,8 @@ export const usePreferencesStore = create<PreferencesState>()(
       setLocale: (locale) => set({ locale }),
       mageCards: true,
       setMageCards: (mageCards) => set({ mageCards }),
+      nemesisCards: true,
+      setNemesisCards: (nemesisCards) => set({ nemesisCards }),
     }),
     { name: 'aec-preferences', version: 1 },
   ),

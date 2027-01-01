@@ -16,6 +16,7 @@ import {
   changeNemesisTokens,
   discardBattleCard,
   drawBattleTurn,
+  drawTurnWithOwnNemesisCards,
   knowsBattleCards,
   loseSideCardTokens,
   resolveBattleCard,
@@ -81,6 +82,14 @@ describe('SideDeck', () => {
     const after = draw(paid);
     expect(after.nemesisTokens).toBe(0);
     expect(sideCardOf(after)).toBeNull();
+  });
+
+  it('takes the side card back once the players use their own nemesis cards', () => {
+    const turn = draw(battleWith([CLEAVE, SKEWER], 7));
+    expect(sideCardOf(turn)).not.toBeNull();
+    const after = drawTurnWithOwnNemesisCards(turn, first);
+    expect(after.sideDeck).toMatchObject({ current: null, lastDrawn: false });
+    expect(after.nemesisTokens).toBe(7);
   });
 
   it('never changes the tokens by itself', () => {

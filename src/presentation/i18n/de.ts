@@ -47,9 +47,13 @@ export const de: Messages = {
         title: 'Reihenfolge',
         text: '„Nächster Zug“ zieht die nächste Reihenfolgekarte und sagt, wer am Zug ist. Ist keine Karte mehr übrig, wird das Deck von selbst gemischt. Tippe nach einer Jokerkarte auf den Magier, der am Zug ist. Tippe auf die Reihenfolgekarten, um sie anzusehen oder zu verschieben, wenn eine Karte es verlangt.',
       },
-      nemesis: {
+      nemesisCards: {
         title: 'Zug des Erzfeindes',
-        text: 'Die App zieht die Erzfeind-Karten. Die Schaltfläche am Ende der Reihenfolge geht die Karten im Spiel durch, die älteste zuerst, und deckt dann die neue auf. Pläne verlieren ihren Zeitmarker von selbst. Die Leiste zeigt die übrigen Karten im Erzfeind-Stapel nach Level. Tippe auf seinen Namen, um seinen SPEZIAL-Effekt und seine Regeln zu lesen.',
+        text: 'Die App zieht die Erzfeind-Karten. Die Schaltfläche am Ende der Reihenfolge geht die Karten im Spiel durch, die älteste zuerst, und deckt dann die neue auf. Pläne verlieren ihren Zeitmarker von selbst. Die Leiste zeigt die übrigen Karten im Erzfeind-Stapel nach Level. In den Einstellungen kannst du das ausschalten.',
+      },
+      nemesis: {
+        title: 'Erzfeind',
+        text: 'Halte sein Leben und seine Marker in der App aktuell. Tippe auf seinen Namen, um seinen SPEZIAL-Effekt und seine Regeln zu lesen.',
       },
       mages: {
         title: 'Magier',
@@ -533,6 +537,9 @@ export const de: Messages = {
     mageCards: 'Hand und Deck der Magier',
     mageCardsHint:
       'Zeigt die Hand, das Deck und den Ablagestapel jedes Magiers. Schalte es aus, um nur deine echten Karten zu benutzen.',
+    nemesisCards: 'Erzfeind-Karten',
+    nemesisCardsHint:
+      'Die App zieht die Erzfeind-Karten und geht sie in seinem Zug durch. Schalte es aus, um nur deine echten Karten zu benutzen.',
     bannedCards: 'Gesperrte Karten',
     noBannedCards:
       'Keine gesperrten Karten. Du kannst eine Karte im Markt einer ausgelosten Partie sperren.',

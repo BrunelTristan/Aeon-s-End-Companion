@@ -39,13 +39,16 @@ interface GuideEntryBase {
   text: keyof Messages['help']['buttons'];
   /** Drawn like the real button. */
   icon: ReactNode;
-  /** Only shown while the app holds the cards of the mages. */
-  needsMageCards?: boolean;
+  /** Only shown while the app holds these cards. */
+  needs?: 'mageCards' | 'nemesisCards';
   /** The devices that show it; all of them by default. */
   on?: readonly Device[];
 }
 
-/** Its frame is either its own, or the colours of the places that have it. */
+/**
+ * Its frame is either its own, or the colours of the places that have it: it is left out when the app
+ * holds the cards of none of them.
+ */
 export type GuideEntry = GuideEntryBase &
   ({ look: string; places?: never } | { places: readonly CardPlace[]; look?: never });
 
@@ -130,14 +133,13 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'market',
         icon: <MarketIcon />,
         look: 'border border-violet-400 bg-violet-900 text-violet-50',
-        needsMageCards: true,
+        needs: 'mageCards',
       },
       { text: 'show', icon: <EyeIcon />, places: ['turnOrder', 'mages', 'nemesis'] },
       {
         text: 'hand',
         icon: <HandIcon />,
         places: ['mages', 'corruptions'],
-        needsMageCards: true,
       },
       { text: 'discard', icon: <DiscardIcon />, places: ['turnOrder', 'mages', 'nemesis'] },
       {
@@ -179,7 +181,7 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'spellBreach',
         icon: breach((closed) => changeBreach(closed, 'open'), ['']),
         look: RING,
-        needsMageCards: true,
+        needs: 'mageCards',
       },
     ],
     entries: [
@@ -187,7 +189,7 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'prepOverTwo',
         icon: <LinkIcon className="size-5" />,
         look: 'bg-violet-600 text-white',
-        needsMageCards: true,
+        needs: 'mageCards',
       },
       {
         text: 'power',
@@ -213,10 +215,15 @@ export const BUTTON_GROUPS: readonly ButtonGroup[] = [
         text: 'sidePile',
         icon: <SidePileIcon />,
         look: `border text-teal-300 ${SIDE_PILE_LOOK}`,
-        needsMageCards: true,
+        needs: 'mageCards',
       },
-      { text: 'shield', icon: <ShieldIcon />, look: PLAIN },
-      { text: 'resolved', icon: <CheckIcon strokeWidth="3.5" />, look: 'text-green-300' },
+      { text: 'shield', icon: <ShieldIcon />, look: PLAIN, needs: 'nemesisCards' },
+      {
+        text: 'resolved',
+        icon: <CheckIcon strokeWidth="3.5" />,
+        look: 'text-green-300',
+        needs: 'nemesisCards',
+      },
     ],
   },
   {

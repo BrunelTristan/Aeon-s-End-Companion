@@ -17,6 +17,7 @@ import {
   changeNemesisTokens,
   discardBattleCard,
   drawBattleTurn,
+  drawTurnWithOwnNemesisCards,
   isPowerReady,
   resolveBattleCard,
   startBattle,
@@ -248,6 +249,30 @@ describe('Battle', () => {
       const second = drawBattleTurn(first, random);
       expect(inPlay(second)).toEqual(['haze']);
       expect(second.nemesisCards?.turn).toMatchObject({ current: 0, resolved: 0, revealed: false });
+    });
+
+    describe('while the players use their own', () => {
+      it('draws every turn without touching the cards of the app', () => {
+        const start = withTurns(NEMESIS, NEMESIS, PLAYER);
+        const first = drawTurnWithOwnNemesisCards(start, random);
+        const last = drawTurnWithOwnNemesisCards(
+          drawTurnWithOwnNemesisCards(first, random),
+          random,
+        );
+        expect(first.turnOrder.drawn).toEqual([NEMESIS]);
+        expect(last.turnOrder.drawn).toEqual([NEMESIS, NEMESIS, PLAYER]);
+        expect(last.nemesisCards).toEqual(start.nemesisCards);
+      });
+
+      it('leaves a nemesis turn that the app had started', () => {
+        const nemesisTurn = drawBattleTurn(withTurns(NEMESIS, PLAYER, NEMESIS), random);
+        const playerTurn = drawTurnWithOwnNemesisCards(nemesisTurn, random);
+        expect(playerTurn.turnOrder.drawn).toEqual([NEMESIS, PLAYER]);
+        expect(playerTurn.nemesisCards?.turn).toBeNull();
+        expect(inPlay(playerTurn)).toEqual(['haze']);
+        // Back to the cards of the app: the next nemesis turn goes through them again.
+        expect(drawBattleTurn(playerTurn, random).nemesisCards?.turn).toMatchObject({ current: 0 });
+      });
     });
 
     it('leaves the nemesis cards alone during a player turn', () => {

@@ -48,9 +48,13 @@ export const pl: Messages = {
         title: 'Kolejność tur',
         text: '„Następna tura” dobiera kolejną kartę tury i mówi, kto gra. Gdy nie ma już kart, talia tasuje się sama. Po karcie Jokera dotknij maga, który gra. Dotknij kart tury, aby je obejrzeć lub przesunąć, gdy nakazuje to karta.',
       },
-      nemesis: {
+      nemesisCards: {
         title: 'Tura Nemezis',
-        text: 'Aplikacja dobiera karty Nemezis. Przycisk na końcu kolejności tur przechodzi przez karty w grze, od najstarszej, a potem odkrywa nową. Karty Mocy same tracą swój żeton. Pasek pokazuje karty pozostałe w talii Nemezis, według rzędów. Dotknij jej nazwy, aby przeczytać efekt Wyzwolenia i jej zasady.',
+        text: 'Aplikacja dobiera karty Nemezis. Przycisk na końcu kolejności tur przechodzi przez karty w grze, od najstarszej, a potem odkrywa nową. Karty Mocy same tracą swój żeton. Pasek pokazuje karty pozostałe w talii Nemezis, według rzędów. Możesz to wyłączyć w Ustawieniach.',
+      },
+      nemesis: {
+        title: 'Nemezis',
+        text: 'Zapisuj w aplikacji jej życie i żetony. Dotknij jej nazwy, aby przeczytać efekt Wyzwolenia i jej zasady.',
       },
       mages: {
         title: 'Magowie',
@@ -536,6 +540,9 @@ export const pl: Messages = {
     mageCards: 'Ręka i talia magów',
     mageCardsHint:
       'Pokazuje rękę, talię i stos kart odrzuconych każdego maga. Wyłącz, aby używać tylko prawdziwych kart.',
+    nemesisCards: 'Karty Nemezis',
+    nemesisCardsHint:
+      'Aplikacja dobiera karty Nemezis i przechodzi przez nie w jej turze. Wyłącz, aby używać tylko prawdziwych kart.',
     bannedCards: 'Zablokowane karty',
     noBannedCards: 'Brak zablokowanych kart. Kartę możesz zablokować na rynku wylosowanej gry.',
     unban: 'Dopuść',
